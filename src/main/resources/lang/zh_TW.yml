@@ -1,0 +1,1969 @@
+# ReportDesk 訊息（繁體中文）
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>你沒有權限執行此操作。'
+  player-only: '<red>此指令僅限玩家使用。'
+  unknown-command: '<red>未知子指令。請使用 %command% help。'
+  usage: '<gray>用法: <white>%usage%'
+  loading: '<yellow>檢舉資料仍在載入中，請稍後再試。'
+  reload-success: '<green>已重新載入設定與訊息。'
+  reload-failed: '<red>重新載入失敗，請檢查主控台。'
+  invalid-input: '<red>無效輸入: %reason%'
+  player-not-found: '<red>找不到玩家 <white>%player%</white>。'
+  offline-target-disabled: '<red>此伺服器已停用對離線玩家的檢舉。'
+  self-report: '<red>你無法檢舉自己。'
+  cancelled: '<gray>輸入已取消。'
+  page: '<gray>第 <white>%page%</white> / <white>%pages%</white> 頁'
+  none: '<gray>無'
+  'yes': '是'
+  'no': '否'
+  back: '返回'
+  close: '關閉'
+  refresh: '重新整理'
+  previous: '<gray>上一頁'
+  previous-lore:
+    - '<yellow>點擊回到上一頁'
+  next: '<gray>下一頁'
+  next-lore:
+    - '<yellow>點擊前往下一頁'
+  search: '搜尋'
+  filter: '篩選'
+  stats: '統計'
+  confirm: '確認'
+  cancel: '取消'
+  enabled: '<green>已啟用'
+  disabled: '<red>已停用'
+  unknown-error: '<red>發生未知錯誤，請檢查主控台。'
+  action-cooldown: '<yellow>操作過於頻繁，請稍等。'
+  input-timeout: '<gray>輸入等待超時，操作已取消。'
+  target-offline: '<red>目標玩家不線上。'
+  report-not-found: '<red>找不到檢舉 <white>#%id%</white>。'
+  invalid-id: '<red>檢舉 ID 必須是數字。'
+  invalid-verdict: '<red>無效的判定。可用: resolved, rejected, duplicate, insufficient。'
+  category: '類別'
+  reporter: '檢舉者'
+  target: '目標'
+  status: '狀態'
+  verdict: '判定'
+  created: '建立'
+  claimed-by: '經辦人'
+  claimed-at: '接手時間'
+  closed-by: '關閉者'
+  closed-at: '關閉時間'
+  detail: '詳情'
+  note: '備註'
+  notes: '備註'
+  evidence: '證據'
+  system: '系統'
+  close-note: '關閉備註'
+  target-history: '目標歷史'
+  target-history-value: '%open% 件未結 / 共 %total% 件'
+  no-open-reports: '<gray>目前沒有其他未結檢舉。'
+  priority: '優先級'
+  sla: '期限'
+  sla-none: '<gray>無追蹤'
+  sla-overdue: '<red>%time%（已逾期）'
+  replies: '對話'
+  replies-value: '<white>%total%</white> 則訊息，<red>%unread%</red> 則未讀'
+  unread: '未讀'
+  last-reply: '最後回覆'
+  overdue-label: '只看逾期'
+  smart-score: '智慧評分'
+  staff: '管理組'
+
+status:
+  open: '<yellow>未處理'
+  claimed: '<aqua>已接手'
+  resolved: '<green>已確認'
+  rejected: '<red>已駁回'
+  duplicate: '<gray>重複'
+  auto-closed: '<dark_gray>自動關閉'
+  all: '<white>全部'
+
+verdict:
+  resolved: '已確認'
+  rejected: '已駁回'
+  duplicate: '重複'
+  insufficient: '證據不足'
+  auto-closed: '自動關閉'
+
+priority:
+  low: '<gray>低</gray>'
+  normal: '<white>普通</white>'
+  high: '<gold>高</gold>'
+  urgent: '<red>緊急</red>'
+
+report:
+  success: '<green>檢舉已提交，編號 <white>#%id%</white>。管理組將盡快處理。'
+  success-staff: '<gold>%reporter% <gray>檢舉了 <white>%target%</white><gray>（%category%），編號 <white>#%id%</white>。'
+  cooldown: '<yellow>檢舉冷卻中：還需 <white>%seconds%</white> 秒。'
+  daily-limit: '<red>你已達到每日檢舉上限（%limit%）。'
+  same-target: '<yellow>你已檢舉過該玩家，請 %seconds% 秒後再試。'
+  duplicate: '<yellow>你對該玩家已有未結檢舉（#%id%）。'
+  max-open: '<yellow>該玩家已有 %limit% 件未結檢舉，請等待管理組處理。'
+  account-too-young: '<red>你的帳戶需存在滿 %minutes% 分鐘才可檢舉。'
+  detail-short: '<red>檢舉詳情至少需要 %min% 個字元。'
+  detail-long: '<red>檢舉詳情不得超過 %max% 個字元。'
+  detail-blocked: '<red>檢舉詳情包含禁用詞：%word%。'
+  detail-required: '<red>請輸入檢舉詳情。'
+  category-unknown: '<red>未知檢舉類別：%category%。'
+  category-disabled: '<red>該檢舉類別已停用。'
+  target-required: '<red>請指定要檢舉的玩家。'
+  gui-disabled: '<red>檢舉介面已停用。請使用 /report <玩家> <類別> <詳情>。'
+  help-header: '<gold>===== ReportDesk 說明 ====='
+  help-line-report: '<gray>/report <yellow>開啟檢舉介面'
+  help-line-target: '<gray>/report <玩家> <yellow>選擇類別'
+  help-line-direct: '<gray>/report <玩家> <類別> <詳情...> <yellow>直接提交'
+  help-line-status: '<gray>/report status <yellow>查看自己的檢舉'
+  help-line-view: '<gray>/report view <id> <yellow>查看自己的某筆檢舉'
+  help-line-reply: '<gray>/report reply <id> <訊息...> <yellow>回覆某筆檢舉'
+  help-line-replies: '<gray>/report replies <id> [頁] <yellow>讀取某筆檢舉的對話'
+  help-line-history: '<gray>/report history [狀態] [頁] <yellow>查看自己的檢舉歷史'
+  help-line-cancel: '<gray>/report cancel <yellow>取消聊天輸入'
+  own-header: '<gold>===== 你的檢舉（%count% 件）====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>你尚未提交過檢舉。'
+  own-info-header: '<gold>===== 你的檢舉 #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== 我的檢舉歷史（%filter% · 共 %count% 件）====='
+  history-stats: '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已處理 <white>%closed%</white> <dark_gray>| <gray>未讀回覆 <white>%unread%</white>'
+  history-hint: '<gray>使用 <white>/report view <id></white> 查看完整詳情，<white>/report replies <id></white> 查看對話。'
+  history-unknown-filter: '<red>未知的狀態篩選 %filter%。可用: all / open / claimed / resolved / rejected / duplicate / auto-closed。'
+  menu-title-players: '<dark_aqua>檢舉中心 <dark_gray>» <gray>選擇玩家'
+  menu-title-categories: '<dark_aqua>檢舉中心 <dark_gray>» <gray>選擇類別'
+  menu-title-confirm: '<dark_aqua>檢舉中心 <dark_gray>» <gray>確認檢舉'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>點擊檢舉此玩家'
+    - '<dark_gray>線上: %online%'
+  confirm-target: '<gray>目標: <white>%target%'
+  confirm-category: '<gray>類別: <white>%category%'
+  confirm-detail-empty: '<gray>詳情: <dark_gray>（空）'
+  confirm-detail: '<gray>詳情: <white>%detail%'
+  confirm-submit: '<green>提交檢舉'
+  confirm-edit: '<yellow>補充 / 編輯詳情'
+  confirm-cancel: '<red>取消'
+  search-prompt: '<yellow>在聊天欄輸入玩家名，或輸入 <white>cancel</white> 取消。'
+  detail-prompt: '<yellow>在聊天欄輸入檢舉詳情，或輸入 <white>cancel</white> 取消。'
+  reply-disabled: '<red>此伺服器已停用檢舉對話。'
+  reply-not-allowed: '<red>管理組已停用玩家回覆。'
+  reply-sent: '<green>已發送回覆。'
+  reply-full: '<red>該檢舉回覆已達上限（%limit%）。'
+  replies-header: '<gold>===== 檢舉 #%id% 對話（%count% 則）====='
+  replies-empty: '<gray>尚無回覆。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>詳情已保存。'
+  submitted-broadcast: '<gray>【檢舉】<white>%target%</white> <gray>被檢舉（%category%），編號 <white>#%id%</white>。'
+  chat-title: '<dark_aqua>聊天選擇 <dark_gray>| <gray>%target% <dark_gray>| <gray>第 %page% 頁'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>訊息: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ 已選（點擊取消）'
+  chat-state-unselected: '<yellow>點擊選取此訊息'
+  chat-empty: '<yellow>沒有抓到該玩家的聊天記錄，將繼續一般檢舉流程。'
+  chat-select-none: '<red>請至少選取一則聊天訊息。'
+  chat-limit: '<gray>每筆檢舉最多選取 %limit% 則聊天訊息。'
+  chat-continue: '<green>繼續（已選 %count% 則）'
+  chat-continue-lore:
+    - '<gray>上限: %max% 則'
+    - '<yellow>點擊進入確認頁'
+  chat-clear-name: '<red>清除選取'
+  chat-clear-lore:
+    - '<gray>移除所有已選聊天訊息'
+  confirm-chat-name: '<yellow>已選聊天訊息: %count% 則'
+  confirm-chat-lore:
+    - '<gray>管理組將針對這些訊息:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>尚未選取聊天訊息'
+  confirm-chat-edit-name: '<yellow>重新選取聊天訊息'
+  confirm-chat-edit-lore:
+    - '<gray>返回多選頁'
+
+gui:
+  list-title: '<dark_aqua>檢舉 <dark_gray>» <gray>第 %page% 頁'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>狀態: %status%'
+    - '<gray>類別: <white>%category%'
+    - '<gray>優先級: %priority% <dark_gray>| <gray>期限: %sla%'
+    - '<gray>檢舉者: <white>%reporter%'
+    - '<gray>經辦: <white>%claimed%'
+    - '<gray>建立: <white>%created%'
+    - '<gray>對話: <white>%replies%</white> <dark_gray>| <gray>未讀: <red>%unread%</red>'
+    - ''
+    - '<yellow>點擊查看詳情'
+  filter-name: '<yellow>篩選 / 搜尋'
+  filter-lore:
+    - '<gray>目前: %status%'
+    - '<yellow>點擊開啟篩選選單'
+  filter-menu-title: '<dark_aqua>檢舉 <dark_gray>» <gray>篩選'
+  filter-status-lore:
+    - '<gray>點擊以此狀態篩選'
+  filter-category-name: '<gray>類別: %category%'
+  filter-category-lore:
+    - '<gray>點擊切換類別'
+    - '<gray>選「全部類別」可清除此篩選'
+  filter-mine-name: '<yellow>只看我的: %state%'
+  filter-mine-lore:
+    - '<gray>顯示我接手中的檢舉'
+    - '<yellow>點擊切換'
+  filter-sort-name: '<yellow>排序: %sort%'
+  filter-sort-lore:
+    - '<gray>依建立時間排序'
+    - '<yellow>點擊切換'
+  filter-reset-name: '<red>重設篩選'
+  filter-reset-lore:
+    - '<gray>顯示全部檢舉，最新在前'
+  filter-selected: '<green>目前選中'
+  filter-mine-label: '只看我的'
+  filter-query-label: '關鍵字 %query%'
+  filter-all-categories: '<white>全部類別'
+  filter-sort-newest: '最新在前'
+  filter-sort-oldest: '最舊在前'
+  filter-sort-priority: '優先級在前'
+  filter-sort-smart: '<aqua>依智慧分'
+  filter-priority-name: '<yellow>優先級: %priority%'
+  filter-priority-lore:
+    - '<gray>點擊切換優先級篩選'
+    - '<gray>選「全部優先級」可清除此篩選'
+  filter-all-priorities: '<white>全部優先級'
+  filter-overdue-name: '<red>只看逾期: %state%'
+  filter-overdue-lore:
+    - '<gray>顯示已逾期的未結檢舉'
+    - '<yellow>點擊切換'
+  filter-overdue-label: '只看逾期'
+  stats-name: '<aqua>檢舉統計'
+  stats-lore:
+    - '<gray>總計: <white>%total%'
+    - '<gray>未結: <white>%open%'
+    - '<gray>已接手: <white>%claimed%'
+    - '<gray>已關閉: <white>%closed%'
+    - ''
+    - '<yellow>點擊查看完整統計'
+  search-name: '<yellow>搜尋'
+  search-lore:
+    - '<gray>依 ID、玩家名或關鍵字搜尋'
+    - '<yellow>點擊輸入'
+  page-name: '<white>第 %page% / %pages% 頁'
+  empty: '<gray>沒有符合目前篩選的檢舉。'
+  detail-title: '<dark_aqua>檢舉 <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>檢舉 #%id%'
+  detail-info-lore:
+    - '<gray>目標: <white>%target%'
+    - '<gray>檢舉者: <white>%reporter%'
+    - '<gray>類別: <white>%category%'
+    - '<gray>狀態: %status%'
+    - '<gray>優先級: %priority% <dark_gray>| <gray>期限: %sla%'
+    - '<gray>對話: <white>%replies%</white>'
+    - '<gray>建立: <white>%created%'
+    - '<gray>經辦: <white>%claimed%'
+    - '<gray>關閉者: <white>%closed%'
+    - '<gray>判定: <white>%verdict%'
+    - '<gray>目標歷史: %targetOpen% 件未結 / 共 %targetTotal% 件'
+  detail-detail-name: '<white>詳情'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>目前舉報狀態下不可用'
+  detail-claim-name: '<aqua>接手此檢舉'
+  detail-claim-lore:
+    - '<gray>將此檢舉標記為已接手'
+    - '<yellow>點擊接手'
+  detail-release-name: '<yellow>放棄接手'
+  detail-release-lore:
+    - '<gray>從身上取下此檢舉'
+  detail-teleport-name: '<light_purple>傳送至目標'
+  detail-teleport-lore:
+    - '<gray>僅在目標線上時有效'
+  detail-close-name: '<red>處理此檢舉'
+  detail-close-lore:
+    - '<gray>選擇判定並關閉'
+  detail-evidence-name: '<gold>查看證據'
+  detail-evidence-lore:
+    - '<gray>證據層: %state%'
+    - '<yellow>點擊非同步載入'
+  detail-notes-name: '<yellow>管理組備註'
+  detail-notes-lore:
+    - '<gray>%count% 則'
+    - '<yellow>點擊查看'
+  detail-replies-name: '<yellow>對話（%count% 則）'
+  detail-replies-lore:
+    - '<gray>與檢舉者溝通'
+    - '<gray>未讀: <red>%unread%</red>'
+    - '<yellow>點擊開啟'
+  detail-reopen-name: '<green>重新開啟檢舉'
+  detail-reopen-lore:
+    - '<gray>只能重新開啟已關閉的檢舉'
+  detail-delete-name: '<dark_red>刪除檢舉'
+  detail-delete-lore:
+    - '<gray>此操作無法復原'
+  detail-close-note-name: '<yellow>關閉備註'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>下一件未結'
+  detail-next-lore:
+    - '<gray>未結檢舉共 %count% 件'
+    - '<yellow>點擊跳到最舊的一件'
+  history-title: '<dark_aqua>我的檢舉歷史 <dark_gray>» <gray>第 %page% / %pages% 頁 <dark_gray>（%total% 件）'
+  history-entry-name: '<white>我的檢舉歷史'
+  history-entry-lore:
+    - '<gray>你提交過的全部檢舉'
+    - '<dark_gray>含狀態、結果與對話'
+  history-header-name: '<white>我的檢舉歷史'
+  history-header-lore:
+    - '<gray><white>%total%</white> 件相符'
+    - '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已處理 <white>%closed%</white>'
+    - '<gray>未讀回覆 <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>提交於 %time%'
+    - '<gray>結果: %verdict%'
+    - '<gray>%replies% 則回覆（%unread% 未讀）'
+    - '<yellow>點擊查看完整詳情'
+  history-filter-title: '<dark_aqua>我的檢舉歷史 <dark_gray>» <gray>篩選'
+  history-detail-title: '<dark_aqua>我的檢舉 <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>檢舉 #%id%'
+  history-info-lore:
+    - '<gray>狀態: %status%'
+    - '<gray>類別: %category%'
+    - '<gray>目標: %target%'
+    - '<gray>提交: %created%'
+    - '<gray>優先級: %priority% <dark_gray>| <gray>期限: %sla%'
+  history-result-name: '<white>結果'
+  history-result-verdict: '<gray>判定: %verdict%'
+  history-result-claimed: '<gray>由 %claimedBy% 接手 <dark_gray>（%claimedAt%）'
+  history-result-pending: '<gray>處理中 <dark_gray>（優先級 %priority%，期限 %sla%）'
+  history-result-closed-by: '<gray>由 %closedBy% 關閉 <dark_gray>（%closedAt%）'
+  history-result-note: '<gray>關閉備註: %note%'
+  history-result-target: '<gray>同一目標: %open% 件未結 <dark_gray>/ 共 %total% 件'
+  history-evidence-name: '<white>證據快照'
+  history-evidence-lore:
+    - '<gray>狀態: %state%'
+    - '<gray>摘要: %summary%'
+  history-replies-name: '<yellow>此檢舉的對話（%count% 則）'
+  history-replies-lore:
+    - '<gray>%unread% 則未讀'
+    - '<gray>最後: %lastReply%'
+    - '<yellow>點擊閱讀完整對話'
+  history-reply-name: '<green>回覆此檢舉'
+  history-reply-lore:
+    - '<gray>為管理組補充留言'
+    - '<yellow>接著在聊天欄輸入'
+  history-reply-disabled: '<gray>管理組已停用玩家回覆，或此檢舉不接受回覆。'
+  history-reply-prompt: '<yellow>在聊天欄輸入回覆，或輸入 <white>cancel</white> 取消。'
+  history-replies-title: '<dark_aqua>檢舉 #%id% <dark_gray>» <gray>我的對話'
+  delete-title: '<dark_red>刪除 #%id%？'
+  delete-yes-name: '<red>永久刪除'
+  delete-yes-lore:
+    - '<gray>也會刪除證據檔案'
+  delete-no-name: '<green>取消'
+  delete-no-lore:
+    - '<gray>返回詳情'
+  verdict-title: '<dark_aqua>處理檢舉 #%id%'
+  verdict-resolved-name: '<green>確認'
+  verdict-resolved-lore:
+    - '<gray>標記為已確認並關閉'
+  verdict-rejected-name: '<red>駁回'
+  verdict-rejected-lore:
+    - '<gray>標記為駁回並關閉'
+  verdict-duplicate-name: '<gray>重複'
+  verdict-duplicate-lore:
+    - '<gray>標記為重複並關閉'
+  verdict-insufficient-name: '<yellow>證據不足'
+  verdict-insufficient-lore:
+    - '<gray>標記為證據不足並關閉'
+  post-process-title: '<dark_aqua>案件 #%id% <dark_gray>» <gray>處罰 / 獎勵'
+  post-process-info-name: '<white>檢舉 #%id%'
+  post-process-info-lore:
+    - '<gray>被檢舉玩家：<white>%target%'
+    - '<gray>檢舉人：<white>%reporter%'
+    - '<gray>對下方模板一鍵執行，或跳過'
+  post-process-punish-label: '<red>» 處罰 <white>%target%'
+  post-process-punish-name: '<red>處罰'
+  post-process-punish-lore:
+    - '<gray>對 <white>%target% 執行'
+  post-process-punish-all-name: '<red>一鍵處罰全部'
+  post-process-punish-all-lore:
+    - '<gray>依序執行全部處罰模板'
+  post-process-reward-label: '<gold>» 獎勵 <white>%reporter%'
+  post-process-reward-name: '<gold>獎勵'
+  post-process-reward-lore:
+    - '<gray>對 <white>%reporter% 執行'
+  post-process-reward-all-name: '<gold>一鍵獎勵全部'
+  post-process-reward-all-lore:
+    - '<gray>依序執行全部獎勵模板'
+  post-process-command-line: '<gray>指令：<dark_gray>%text%'
+  post-process-command-more: '<gray>另有 %count% 條，將全部執行'
+  post-process-skip-name: '<dark_gray>跳過'
+  post-process-skip-lore:
+    - '<gray>不執行任何處罰或獎勵，返回'
+  post-process-skipped: '<gray>已跳過檢舉 #%id% 的處罰 / 獎勵。'
+  post-process-punish-done: '<green>已對 #%id% 觸發 %count% 條處罰。'
+  post-process-reward-done: '<green>已為 #%id% 的檢舉人觸發 %count% 條獎勵。'
+  post-process-already-executed: '<gray>已執行，請勿重複點擊。'
+  notes-title: '<dark_aqua>檢舉 #%id% <dark_gray>» <gray>備註'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>尚無管理組備註。'
+  notes-add-name: '<green>新增備註'
+  notes-add-lore:
+    - '<gray>在聊天欄輸入備註'
+  notes-add-prompt: '<yellow>在聊天欄輸入管理組備註，或輸入 <white>cancel</white>。'
+  replies-title: '<dark_aqua>檢舉 #%id% <dark_gray>» <gray>對話'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>角色: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>此檢舉尚無對話。'
+  replies-add-name: '<green>回覆檢舉者'
+  replies-add-lore:
+    - '<gray>在聊天欄輸入回覆'
+    - '<gray>檢舉者將收到遊戲內提示'
+  replies-add-prompt: '<yellow>在聊天欄輸入回覆，或輸入 <white>cancel</white>。'
+  search-prompt: '<yellow>輸入檢舉 ID、玩家名或關鍵字，或輸入 <white>cancel</white>。'
+  loading: '<yellow>載入中…'
+  evidence-loading: '<yellow>非同步載入證據中…'
+  admin:
+    hub-title: '<dark_aqua>管理檯 <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk 管理檯'
+    hub-info-lore:
+      - '<gray>伺服器: <white>%server%'
+      - '<gray>檢舉總計: <white>%total%'
+      - '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已接手 <white>%claimed%'
+      - '<gray>已關閉 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>監控中玩家: <white>%watching%'
+      - ''
+      - '<gray>點擊卡片開啟對應工具'
+    hub-reports-name: '<aqua>檢舉佇列'
+    hub-reports-lore:
+      - '<gray>篩選、搜尋並瀏覽全部檢舉'
+      - '<yellow>點擊開啟'
+    hub-next-name: '<green>下一件待處理'
+    hub-next-lore:
+      - '<gray>跳到最舊的未處理檢舉'
+      - '<yellow>點擊開始處理'
+    hub-players-name: '<yellow>玩家目錄'
+    hub-players-lore:
+      - '<gray>依玩家查看檢舉、傳送、監控'
+      - '<yellow>點擊開啟'
+    hub-stats-name: '<aqua>統計'
+    hub-stats-lore:
+      - '<gray>狀態、類別排行、目標與管理組'
+      - '<yellow>點擊查看'
+    hub-watch-name: '<red>監控清單'
+    hub-watch-lore:
+      - '<gray>管理監控中的玩家'
+      - '<yellow>點擊開啟'
+    hub-config-name: '<yellow>遊戲內設定'
+    hub-config-lore:
+      - '<gray>在遊戲中查看與編輯設定'
+      - '<yellow>點擊開啟'
+    hub-audit-name: '<gold>稽核日誌'
+    hub-audit-lore:
+      - '<gray>瀏覽管理員操作記錄'
+      - '<yellow>點擊翻頁'
+    hub-misc-name: '<gray>其他工具'
+    hub-misc-lore:
+      - '<gray>狀態、數據工具、稽核、Webhook 測試與說明'
+      - '<yellow>點擊開啟'
+    queue-title: '<dark_aqua>檢舉佇列 <dark_gray>» <gray>第 %page% / %pages% 頁'
+    queue-header-name: '<gold>檢舉佇列 <dark_gray>| <gray>共 %total% 件'
+    queue-header-lore:
+      - '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已接手 <white>%claimed%'
+      - '<gray>已關閉 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>篩選: <white>%filter%'
+      - '<gray>搜尋: <white>%query%'
+      - ''
+      - '<yellow>點擊檢舉開啟其詳情'
+      - '<gray>上排: 0 篩選 / 1 逾期 / 2 統計 / 6 搜尋 / 8 下一件'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · 逾期</red>'
+
+    queue-item-quick-claim: '<yellow>右鍵快速接手</yellow>'
+
+    filter-header-name: '<gold>篩選與搜尋 <dark_gray>| <gray>%total% 件'
+    filter-header-lore:
+      - '<gray>目前篩選: <white>%filter%'
+      - '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已接手 <white>%claimed%'
+      - '<gray>逾期 <red>%overdue%'
+      - ''
+      - '<yellow>點擊 10-16 號狀態切換'
+      - '<gray>下方按鈕可設類別、我的、排序與優先級'
+    refresh-name: '<green>重新整理'
+    refresh-lore:
+      - '<yellow>點擊重新載入此頁'
+    back: '<gray>返回'
+    hub-back: '<gray>返回管理檯'
+    disabled: '<red>管理檯已停用（gui.admin.enabled=false）。'
+    online: '<green>線上'
+    offline: '<gray>離線'
+    no-open: '<gray>目前沒有待處理的檢舉。'
+    players-title: '<dark_aqua>玩家目錄 <dark_gray>» <gray>第 %page% / %pages% 頁'
+    players-header-name: '<gold>玩家目錄 <dark_gray>| <gray>%count% 名玩家'
+    players-header-lore:
+      - '<gray>搜尋: <white>%query%'
+      - '<gray>目前線上: <white>%online%'
+      - '<gray>第 <white>%page%</white> / %pages% 頁'
+      - ''
+      - '<yellow>點擊頭像開啟玩家頁'
+      - '<gray>使用右上角的綠寶石搜尋'
+    players-search-name: '<yellow>搜尋玩家'
+    players-search-lore:
+      - '<gray>目前搜尋: <white>%query%'
+      - '<yellow>點擊輸入關鍵字'
+    players-search-prompt: '<yellow>輸入要搜尋的玩家名，或輸入 <white>cancel</white>。'
+    players-empty: '<gray>找不到相符的玩家。'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>被檢舉: <white>%target%</white> 件 <dark_gray>| <gray>未結 <red>%open%</red> 件'
+      - '<gray>作為檢舉者: <white>%reporter%</white> 件'
+      - '<gray>已確認: <white>%resolved%</white> 件'
+      - '<gray>最後活動: <white>%last%'
+      - ''
+      - '<yellow>點擊開啟玩家頁'
+    player-title: '<dark_aqua>玩家 <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>被檢舉: <white>%target%</white> 件（未結 <red>%open%</red>）'
+      - '<gray>作為檢舉者: <white>%reporter%</white> 件'
+      - '<gray>已確認: <white>%resolved%</white> 件'
+      - '<gray>最後活動: <white>%last%'
+      - '<gray>監控中: <white>%watching%'
+    player-open-name: '<green>未結檢舉'
+    player-open-lore:
+      - '<gray>此玩家未關閉的檢舉'
+      - '<yellow>點擊開啟'
+    player-all-name: '<aqua>所有相關檢舉'
+    player-all-lore:
+      - '<gray>作為目標或檢舉者的全部檢舉'
+      - '<yellow>點擊開啟'
+    player-verdict-name: '<gold>已處理檢舉'
+    player-verdict-lore:
+      - '<gray>作為目標的完整歷史'
+      - '<yellow>點擊開啟'
+    player-reporter-name: '<yellow>提交的檢舉'
+    player-reporter-lore:
+      - '<gray>此玩家提交的檢舉'
+      - '<yellow>點擊開啟'
+    player-tp-name: '<light_purple>傳送至玩家'
+    player-tp-lore:
+      - '<gray>僅在玩家線上時有效'
+      - '<yellow>點擊傳送'
+    player-watch-name: '<red>監控此玩家'
+    player-watch-lore:
+      - '<gray>被檢舉時將收到提醒'
+      - '<yellow>點擊開始監控'
+    player-unwatch-name: '<gray>停止監控'
+    player-unwatch-lore:
+      - '<yellow>點擊停止'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>第 %page% / %pages% 頁'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>相符檢舉: <white>%count%</white> 件'
+      - '<gray>第 <white>%page%</white> / %pages% 頁'
+      - ''
+      - '<yellow>點擊條目開啟'
+    scope-all: '所有相關檢舉'
+    scope-open: '未結檢舉'
+    scope-target: '作為目標'
+    scope-reporter: '作為檢舉者'
+    stats-title: '<dark_aqua>統計 <dark_gray>» <gray>即時數據'
+    stats-overview-name: '<aqua>總覽'
+    stats-overview-lore:
+      - '<gray>檢舉總計: <white>%total%'
+      - '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已接手 <white>%claimed%'
+      - '<gray>已關閉 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>平均處理時間: <white>%average%'
+    stats-status-name: '<yellow>依狀態'
+    stats-categories-name: '<gold>類別排行'
+    stats-targets-name: '<red>被檢舉最多'
+    stats-staff-name: '<green>管理組活躍度'
+    stats-overdue-name: '<red>逾期檢舉'
+    stats-overdue-lore:
+      - '<gray>目前逾期: <red>%overdue%</red>'
+      - '<yellow>點擊列出'
+    stats-avg-name: '<aqua>平均處理時間'
+    stats-avg-lore:
+      - '<gray>平均: <white>%average%'
+    stats-per-staff-name: '<aqua>人均處理量'
+    stats-per-staff-lore:
+      - '<gray>每名處理員平均結案: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>尚無數據'
+    watchlist-title: '<dark_aqua>監控清單 <dark_gray>» <gray>第 %page% / %pages% 頁'
+    watchlist-header-name: '<gold>監控清單 <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>監控中: <white>%count%</white> 名玩家'
+      - '<gray>上限: <white>%max%</white>'
+      - '<gray>第 <white>%page%</white> / %pages% 頁'
+      - ''
+      - '<yellow>點擊頭像停止監控'
+      - '<gray>使用右上角的綠寶石新增'
+    watchlist-add-name: '<green>加入清單'
+    watchlist-add-lore:
+      - '<yellow>點擊輸入玩家名'
+    watchlist-add-prompt: '<yellow>輸入要監控的玩家名，或輸入 <white>cancel</white>。'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>自: <white>%created%'
+      - '<yellow>點擊停止監控'
+    watchlist-empty: '<gray>你目前沒有監控任何玩家。'
+    watchlist-disabled: '<red>監控清單已停用（notifications.watchlist.enabled=false）。'
+    watchlist-already: '<gray>你已在監控 <white>%target%</white>。'
+    config-title: '<dark_aqua>遊戲內設定 <dark_gray>» <gray>選擇區塊'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% 項 <dark_gray>| <gray>%modified% 項已改'
+    config-section-lore:
+      - '<gray>此區塊含 <white>%count%</white> 項可編輯設定'
+      - '<gray><white>%modified%</white> 項與預設值不同'
+      - '<gray>編輯器: %ready%'
+      - '<gray>左鍵開啟'
+    config-keys-title: '<dark_aqua>遊戲內設定 <dark_gray>» <gray>%scope% <dark_gray>| <gray>第 %page%/%pages% 頁'
+    config-search-title: '<dark_aqua>遊戲內設定 <dark_gray>» <gray>搜尋 %query% <dark_gray>| <gray>第 %page%/%pages% 頁'
+    config-search-scope: '<gray>搜尋「%query%」'
+    config-search-empty: '<gray>沒有與「%query%」相符的設定。'
+    config-search-name: '<aqua>搜尋設定'
+    config-search-lore:
+      - '<gray>依名稱或目前值搜尋設定'
+      - '<gray>目前查詢: <white>%query%'
+      - '<yellow>點擊輸入關鍵字'
+    config-search-prompt: '<yellow>輸入設定關鍵字，或輸入 <white>cancel</white> 取消。'
+    config-filter-changed-name: '<aqua>僅顯示已修改 <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>只顯示與內建預設值不同的設定'
+      - '<gray>目前檢視已修改：<white>%modified%</white>'
+      - '<yellow>點擊切換此篩選'
+    config-filter-restart-name: '<gold>僅顯示需重啟 <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>只顯示需要重新啟動伺服器才能生效的設定'
+      - '<gray>目前檢視需重啟：<white>%restart%</white>'
+      - '<yellow>點擊切換此篩選'
+    config-filter-empty: '<gray>沒有符合目前篩選條件的設定。'
+    config-state-on: '<green>開'
+    config-state-off: '<gray>關'
+    config-list-header-name: '<gold>設定 <dark_gray>| <gray>%count% 項 <dark_gray>| <gray>%modified% 項已改'
+    config-list-header-lore:
+      - '<gray>此檢視含 <white>%count%</white> 項設定'
+      - '<gray>已修改: <white>%modified%</white>'
+      - '<gray>需重新啟動: <white>%restart%</white>'
+      - '<gray>編輯器: %ready%'
+      - ''
+      - '<yellow>左鍵: 切換 / 下一值 / 輸入值'
+      - '<yellow>Shift+左鍵: 精確調整'
+      - '<yellow>右鍵: 重置為預設值'
+    config-sections-header-name: '<gold>遊戲內設定 <dark_gray>| <gray>%count% 項'
+    config-sections-header-lore:
+      - '<gray>可編輯設定共 <white>%count%</white> 項'
+      - '<gray>已修改: <white>%modified%</white>'
+      - '<gray>需重新啟動: <white>%restart%</white>'
+      - '<gray>編輯器: %ready%'
+      - ''
+      - '<yellow>點擊區塊開啟'
+      - '<yellow>下方指南針可搜尋所有區塊'
+    config-ready: '<green>就緒'
+    config-not-ready: '<yellow>載入中'
+    config-changed-name: '<green>已修改設定 <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>檢視所有與預設值不同的設定'
+      - '<gray>需要重啟：<white>%restart%</white>'
+      - '<yellow>點擊開啟已修改設定清單'
+    config-scope-changed: '<gray>已修改的設定'
+    config-scope-restart: '<gray>需要重啟的設定'
+    config-scope-changed-restart: '<gray>需要重啟的已修改設定'
+    config-reload-name: '<green>重新載入設定'
+    config-reload-lore:
+      - '<gray>重新讀取 config.yml 與語言檔'
+      - '<yellow>點擊重新載入'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>目前: <white>%value%'
+      - '<gray>預設: <white>%default%'
+      - '<gray>型別: <white>%type%'
+    config-key-state-default: '<green>狀態: 預設值'
+    config-key-state-modified: '<yellow>狀態: 已修改'
+    config-key-hint-boolean: '<yellow>左鍵切換'
+    config-key-hint-choice: '<yellow>左鍵切換到下一選項'
+    config-key-hint-value: '<yellow>左鍵後輸入數值'
+    config-key-hint-shift: '<yellow>Shift+左鍵精確調整'
+    config-key-hint-reset: '<yellow>右鍵重置為預設值'
+    config-key-prompt: '<yellow>輸入 <white>%key%</white> 的新值（目前 %value%），或輸入 <white>cancel</white>。'
+    config-type: '<gray>型別: <white>%type%</white>'
+    config-value-true: '已啟用（true）'
+    config-value-false: '已停用（false）'
+    config-detail-title: '<dark_aqua>遊戲內設定 <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>目前: <white>%value%'
+      - '<gray>預設: <white>%default%'
+      - '<gray>型別: <white>%type%</white>'
+    config-detail-toggle-name: '<green>設為 <white>%next%</white>'
+    config-detail-toggle-lore:
+      - '<gray>目前: <white>%value%'
+      - '<yellow>點擊切換'
+    config-detail-next-name: '<aqua>下一值: <white>%next%</white>'
+    config-detail-next-lore:
+      - '<gray>目前: <white>%value%'
+      - '<yellow>點擊切到下一選項'
+    config-detail-exact-name: '<yellow>輸入精確值'
+    config-detail-exact-lore:
+      - '<gray>目前: <white>%value%'
+      - '<yellow>點擊後在聊天欄輸入數值'
+    config-detail-reset-name: '<red>重置為預設值'
+    config-detail-reset-lore:
+      - '<gray>預設: <white>%default%</white>'
+      - '<yellow>點擊重置'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>目前: <white>%value%'
+      - '<yellow>點擊將 <white>%key%</white> 調整 %amount%'
+    config-detail-adjust-failed: '<red>此設定無法以該步距調整。'
+    config-detail-adjust-preview: '<gray>調整後：<white>%after%</white>'
+    config-detail-number-hint: '<gray>目前值: <white>%value%</white>'
+    config-detail-back: '<gray>返回清單'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>可編輯項目 <white>%count%</white>'
+      - '<gray>已修改 <white>%modified%</white> <dark_gray>| <gray>重啟 <white>%restart%</white>'
+      - '<gray>編輯器 %ready%'
+      - '<gray>左鍵開啟此區塊'
+    config-entry-search-lore:
+      - '<gray>依標籤、路徑、說明或目前值搜尋設定'
+      - '<gray>目前查詢: <white>%query%'
+      - '<yellow>點擊輸入關鍵字'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>路徑 <gray>%key%</dark_gray>'
+      - '<gray>目前 <white>%value%</white>'
+      - '<gray>預設 <dark_gray>%default%</dark_gray>'
+      - '<gray>型別 <dark_gray>%type%</dark_gray>'
+    config-entry-prompt: '<yellow>輸入 <white>%label%</white> 的新值（目前 %value%），或輸入 <white>cancel</white>。'
+    config-entry-detail-title: '<dark_aqua>遊戲內設定 <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>路徑 <gray>%key%</dark_gray>'
+      - '<gray>目前 <white>%value%</white>'
+      - '<gray>預設 <dark_gray>%default%</dark_gray>'
+      - '<gray>型別 <dark_gray>%type%</dark_gray>'
+    config-entry-detail-adjust-lore:
+      - '<gray>目前 <white>%value%</white>'
+      - '<yellow>點擊將 <white>%label%</white> 調整 %amount%'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>選項 <dark_gray>%choices%</dark_gray>'
+    config-entry-current-name: '<white>目前 <dark_gray>| <green>%value%</green>'
+    config-entry-state-default: '<green>● 使用中為預設值'
+    config-entry-state-modified: '<yellow>● 已修改'
+    config-type-name:
+      boolean: '開關'
+      integer: '整數'
+      long: '長整數'
+      string: '文字'
+      choice: '選項'
+    section-desc:
+      language-detection: "按玩家客戶端語言自動偵測與回退。"
+      general: '伺服器名稱、介面語言與其他基本設定。'
+      storage: '檢舉資料儲存位置、自動備份與關機等待。'
+      limits: '提交時的冷卻、每日上限與重複偵測。'
+      reports: '分頁、自動關閉、保留期限、優先級與回覆。'
+      gui: '介面選項、音效與管理選單行為。'
+      notifications: '管理組提醒、檢舉者通知、監控清單與 webhook。'
+      evidence: '採集哪些證據與保存多久。'
+      punishments: '關閉檢舉時是否執行已設定的懲罰指令。'
+      audit: '稽核日誌選項、保留期限與分頁。'
+      security: '輸入長度限制、備註上限與玩家名校驗。'
+      config-editor: '線上設定編輯器的選項、備份與輸入上限。'
+      smart-priority: '可選的智慧評分：按多維度給檢舉打分、提升優先級並過濾垃圾檢舉。'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+按玩家語言
+"
+        detect-java: "
+偵測 Java 客戶端語言
+"
+      server-name: '伺服器名稱'
+      language: '介面語言'
+      storage:
+        directory: '資料目錄'
+        backup-on-save: '保存前備份'
+        max-backups: '最大備份數'
+        backup-interval-minutes: '備份間隔（分鐘）'
+        shutdown-timeout-seconds: '關機等待上限（秒）'
+        compact-after-entries: '寫入日誌壓縮門檻（筆數）'
+        compact-interval-minutes: '寫入日誌壓縮間隔（分鐘）'
+      limits:
+        command-cooldown-millis: '指令冷卻（ms）'
+        cooldown-seconds: '檢舉冷卻（秒）'
+        daily-limit: '每日檢舉上限'
+        same-target-interval-seconds: '同目標間隔（秒）'
+        duplicate-window-seconds: '重複判斷視窗（秒）'
+        max-open-per-target: '單目標未結上限'
+        min-account-age-minutes: '帳戶最小存在時間（分鐘）'
+        block-self-report: '禁止自我檢舉'
+        allow-offline-target: '允許離線目標'
+        require-target-online: '要求目標線上'
+        bypass-permission: '豁免權限'
+      reports:
+        text-page-size: '文字分頁大小'
+        gui-page-size: 'GUI 分頁大小'
+        auto-close-enabled: '自動關閉'
+        auto-close-days: '自動關閉天數'
+        retention-days: '檢舉保留天數'
+        maintenance-interval-minutes: '維護間隔（分鐘）'
+        stats-top-targets: '統計的目標排行數'
+        staff-stats-top: '統計的管理組排行數'
+        bulk-max: '批量操作上限'
+        stats-trend-days: '統計趨勢天數'
+        default-category: '預設類別'
+        priority:
+          enabled: '啟用優先級'
+          repeat-offender-threshold: '累犯門檻'
+          repeat-offender-level: '累犯優先級'
+          overdue-check-minutes: '逾期待辦檢查間隔（分鐘）'
+          overdue-alert-enabled: '逾期待辦提醒'
+          sla-hours:
+            urgent: '緊急期限（小時）'
+            high: '高優先級期限（小時）'
+            normal: '普通優先級期限（小時）'
+            low: '低優先級期限（小時）'
+        replies:
+          enabled: '啟用回覆'
+          allow-player-replies: '允許玩家回覆'
+          max-length: '回覆最大長度'
+          max-per-report: '單筆回覆上限'
+          notify: '回覆通知'
+        chat-report:
+          enabled: '啟用聊天檢舉'
+          category: '聊天檢舉類別'
+          max-selected: '最多選取訊息數'
+      gui:
+        enabled: '啟用 GUI'
+        fill-empty-slots: '填充空槽位'
+        close-on-action: '操作後關閉 GUI'
+        sounds:
+          enabled: '啟用 GUI 音效'
+          click: '點擊音'
+          success: '成功音'
+          error: '錯誤音'
+        admin:
+          enabled: '啟用管理組 GUI'
+          confirm-destructive: '破壞性操作需確認'
+      notifications:
+        assign-notify-enabled: '提醒被指派的管理員'
+        staff:
+          enabled: '管理組通知'
+          permission: '管理組權限'
+          sound-enabled: '管理組音效'
+          sound: '管理組音效類別'
+        reporter:
+          enabled: '檢舉者通知'
+          queue-offline: '離線時排隊'
+          max-queued: '離線排線上限'
+          queue-retention-days: '離線排線保留天數'
+        watchlist:
+          enabled: '啟用監控清單'
+          max-targets: '監控清線上限'
+          notify-on-report: '監控玩家被檢舉時提醒'
+        broadcast:
+          enabled: '廣播新檢舉'
+        webhook:
+          enabled: '啟用 Webhook'
+          url: 'Webhook URL'
+          timeout-seconds: 'Webhook 超時（秒）'
+          username: 'Webhook 使用者名稱'
+          avatar-url: 'Webhook 頭像 URL'
+          events:
+            created: '建立時觸發 Webhook'
+            claimed: '接手時觸發 Webhook'
+            closed: '關閉時觸發 Webhook'
+          retry-count: 'Webhook 重試次數'
+          retry-base-seconds: 'Webhook 重試基礎間隔'
+          failure-alert-enabled: 'Webhook 失敗時告警管理組'
+          secondary-url: '備用 Webhook URL'
+          sla-events-enabled: 'SLA 事件推送 Webhook'
+        sla:
+          weekly-enabled: 'SLA 週報'
+          interval-hours: 'SLA 週報間隔'
+      evidence:
+        enabled: '啟用證據採集'
+        capture-on-report: '檢舉時採集'
+        retention-days: '證據保留天數'
+        chat-log-size: '聊天日誌行數'
+        chat-max-length: '聊天行最大長度'
+        capture:
+          location: '記錄位置'
+          game-mode: '記錄遊戲模式'
+          health: '記錄血量'
+          inventory: '記錄背包'
+          inventory-max-items: '背包最大格數'
+          display-name-max-length: '顯示名稱最大長度'
+          chat-log: '記錄聊天日誌'
+          ping: '記錄延遲'
+        block-break:
+          enabled: '記錄方塊破壞'
+          max-per-player: '單玩家方塊破壞上限'
+        movement:
+          enabled: '記錄移動'
+          min-interval-ticks: '取樣間隔（tick）'
+          max-samples: '移動取樣上限'
+        auto-detect:
+          enabled: '啟用自動偵測'
+          check-interval-seconds: '檢查間隔（秒）'
+          window-seconds: '偵測視窗（秒）'
+          block-break-threshold: '方塊破壞門檻'
+          cooldown-seconds: '偵測冷卻（秒）'
+          create-report: '自動建立檢舉'
+          notify-staff: '偵測時通知管理組'
+          chat-spam-enabled: '偵測刷屏 / 廣告'
+          chat-spam-threshold: '刷屏閾值（窗口內訊息數）'
+      punishments:
+        enabled: '啟用處罰'
+      audit:
+        enabled: '啟用稽核日誌'
+        retention-days: '稽核保留天數'
+        page-size: '稽核分頁大小'
+        max-size-mb: '稽核檔案容量上限（MB）'
+      security:
+        admin-cooldown-millis: '管理組操作冷卻（ms）'
+        pending-timeout-seconds: '待輸入超時（秒）'
+        detail-min-length: '詳情最小長度'
+        detail-max-length: '詳情最大長度'
+        note-max-length: '備註最大長度'
+        max-notes-per-report: '單筆備註上限'
+        detail-required: '詳情必填'
+        allow-color-codes: '允許顏色碼'
+        player-name-pattern: '玩家名稱式'
+        ip-hash-enabled: '檢舉人 IP 雜湊'
+        ip-hash-salt: 'IP 雜湊鹽值'
+      config-editor:
+        enabled: '啟用線上設定編輯'
+        backup-on-save: '修改設定前備份'
+        max-backups: '設定備份上限'
+        max-value-length: '設定值最大長度'
+      smart-priority:
+        enabled: '啟用智慧優先級'
+        weights:
+          reporter-credibility: '檢舉人信譽權重'
+          target-history: '目標歷史權重'
+          detail-quality: '詳情質量權重'
+          chat-evidence: '聊天證據權重'
+          category-severity: '類別嚴重度權重'
+        thresholds:
+          urgent-score: '緊急分數閾值'
+          high-score: '高優先級分數閾值'
+          garbage-score: '垃圾檢舉分數閾值'
+        garbage-action: '垃圾檢舉處理'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+自動識別每位玩家的客戶端語言，並以該語言向其顯示。
+"
+        detect-java: "
+偵測 Java 客戶端的系統區域語言（盡力而為）。
+"
+      server-name: '顯示於外掛訊息與 GUI 的伺服器名稱。'
+      language: '外掛使用的語言代碼，例如 zh_CN、en_US、fr_FR、ja_JP。'
+      storage:
+        directory: '存放檢舉檔案的目錄，修改後需重新啟動。'
+        backup-on-save: '寫入前備份目前檔案，避免寫入失敗毀檔。'
+        max-backups: '每個檔案保留的備份數量。'
+        backup-interval-minutes: '自動備份頻率（分鐘）。'
+        shutdown-timeout-seconds: '關機時等待未完成寫入的上限時間。'
+        compact-after-entries: '寫入日誌累積到多少筆後合併進 reports.json。'
+        compact-interval-minutes: '兩次自動壓縮之間的最大間隔（分鐘）。'
+      limits:
+        command-cooldown-millis: '同一玩家兩次 /report 之間的最小間隔（毫秒）。'
+        cooldown-seconds: '玩家兩次檢舉之間需等待的秒數。'
+        daily-limit: '玩家每日可提交的檢舉上限。'
+        same-target-interval-seconds: '對同一玩家兩次檢舉的最小間隔（秒）。'
+        duplicate-window-seconds: '此視窗內的相同檢舉視為重複。'
+        max-open-per-target: '單一目標允許的未決檢舉數量。'
+        min-account-age-minutes: '玩家帳戶需存在滿多少分鐘才可檢舉。'
+        block-self-report: '啟用後玩家無法檢舉自己。'
+        allow-offline-target: '啟用後可檢舉離線玩家。'
+        require-target-online: '啟用後提交時目標必須線上。'
+        bypass-permission: '持有此權限的玩家將忽略冷卻與上限。'
+      reports:
+        text-page-size: '/reports list 等文字指令每頁顯示的檢舉數。'
+        gui-page-size: '管理組 GUI 清單每頁顯示的筆數。'
+        auto-close-enabled: '自動關閉長時間未結的檢舉。'
+        auto-close-days: '建立後經過幾天自動關閉。'
+        retention-days: '已關閉檢舉在儲存空間中保留的天數。'
+        maintenance-interval-minutes: '清理、備份與統計任務的頻率（分鐘）。'
+        stats-top-targets: '被檢舉排行榜顯示的玩家數。'
+        staff-stats-top: '統計中顯示的管理組成員數。'
+        bulk-max: '單次批量操作（關閉/匯出）最多能處理的投訴數，防止批量誤操作。'
+        stats-trend-days: '/reports stats 趨勢圖展示最近多少天的新建/結案走勢。'
+        default-category: '玩家未選擇時使用的類別。'
+        priority:
+          enabled: '依累犯與期限計算檢舉優先級。'
+          repeat-offender-threshold: '對單一目標多少次檢舉後視為累犯。'
+          repeat-offender-level: '達到累犯門檻時賦予的優先級。'
+          overdue-check-minutes: '期限檢查頻率（分鐘）。'
+          overdue-alert-enabled: '檢舉逾期時提醒線上的管理組。'
+          sla-hours:
+            urgent: '緊急檢舉的處理時限（小時）。'
+            high: '高優先級檢舉的處理時限（小時）。'
+            normal: '普通優先級檢舉的處理時限（小時）。'
+            low: '低優先級檢舉的處理時限（小時）。'
+        replies:
+          enabled: '允許玩家與管理組對檢舉新增回覆。'
+          allow-player-replies: '啟用後一般玩家可回覆自己的檢舉。'
+          max-length: '單則回覆允許的最大字元數。'
+          max-per-report: '單筆檢舉允許的最大回覆數。'
+          notify: '檢舉收到回覆時通知相關人員。'
+        chat-report:
+          enabled: '允許選取聊天訊息作為證據進行檢舉。'
+          category: '由聊天訊息建立的檢舉所屬類別。'
+          max-selected: '單筆檢舉最多可選取的聊天訊息數。'
+      gui:
+        enabled: '外掛的圖形介面是否啟用。'
+        fill-empty-slots: '以裝飾物品填滿 GUI 未使用的槽位。'
+        close-on-action: '執行操作後自動關閉目前選單。'
+        sounds:
+          enabled: '點擊 GUI 按鈕時播放音效。'
+          click: '點擊按鈕的音效。'
+          success: '操作成功的音效。'
+          error: '操作失敗的音效。'
+        admin:
+          enabled: '管理組可開啟完整管理介面。'
+          confirm-destructive: '刪除等破壞性操作前要求確認。'
+      notifications:
+        assign-notify-enabled: '指派或轉派投訴時單獨提醒被指派的管理員（僅在關閉 staff 廣播時補發；未擁有 staff 權限的管理員保持靜音）。'
+        staff:
+          enabled: '有新檢舉時通知線上的管理組。'
+          permission: '僅持有此權限的管理組成員可收到檢舉通知。'
+          sound-enabled: '管理組通知時播放音效。'
+          sound: '管理組通知的音效。'
+        reporter:
+          enabled: '檢舉狀態變化時通知檢舉者。'
+          queue-offline: '檢舉者離線時暫存通知，上線後交付。'
+          max-queued: '每位玩家的排線通知上限。'
+          queue-retention-days: '排線通知保留的天數。'
+        watchlist:
+          enabled: '管理組可監控特定玩家並接收其檢舉。'
+          max-targets: '每位管理組成員可監控的最大玩家數。'
+          notify-on-report: '清單中的玩家被檢舉時提醒管理組。'
+        broadcast:
+          enabled: '將新檢舉廣播給全伺服器。'
+        webhook:
+          enabled: '將檢舉事件傳送至外部 webhook。'
+          url: '接收檢舉事件的 webhook URL。'
+          timeout-seconds: '等待 webhook 請求回應的上限秒數。'
+          username: 'webhook 訊息顯示的使用者名稱。'
+          avatar-url: 'webhook 訊息使用的頭像 URL。'
+          events:
+            created: '建立檢舉時發送 webhook。'
+            claimed: '接手檢舉時發送 webhook。'
+            closed: '關閉檢舉時發送 webhook。'
+          retry-count: 'Webhook 發送失敗後的重試次數（指數退避），0 表示不重試。'
+          retry-base-seconds: 'Webhook 重試的基礎間隔（秒），實際間隔按 2 的冪次遞增。'
+          failure-alert-enabled: 'Webhook 重試耗盡後向線上管理組發一次站內告警。'
+          secondary-url: '可選的第二 Webhook 地址；設定後 SLA 超期摘要與失敗告警會發送到此地址。'
+          sla-events-enabled: '啟用後，SLA 超期摘要事件會傳送至已設定的 Webhook。'
+        sla:
+          weekly-enabled: '週期性把 SLA 超時摘要推送到 Webhook。預設關閉。'
+          interval-hours: 'SLA 摘要推送間隔（小時），168 即每週。'
+      evidence:
+        enabled: '提交檢舉時採集伺服器證據。'
+        capture-on-report: '提交後立即取得快照。'
+        retention-days: '證據檔案在儲存空間中保留的天數。'
+        chat-log-size: '納入證據的最近聊天訊息數量。'
+        chat-max-length: '單則聊天訊息保留的最大字元數。'
+        capture:
+          location: '記錄雙方玩家在檢舉時的座標。'
+          game-mode: '記錄雙方玩家在檢舉時的遊戲模式。'
+          health: '記錄雙方玩家在檢舉時的血量與飽食度。'
+          inventory: '記錄目標在檢舉時的背包。'
+          inventory-max-items: '作為證據保留的背包槽位上限。'
+          display-name-max-length: '玩家顯示名稱保留的最大字元數。'
+          chat-log: '將最近聊天訊息納入證據。'
+          ping: '記錄雙方的網路延遲。'
+        block-break:
+          enabled: '記錄方塊破壞作為證據（擴充層，預設停用）。'
+          max-per-player: '每位玩家保留的方塊破壞事件上限。'
+        movement:
+          enabled: '記錄玩家移動作為證據（擴充層，預設停用）。'
+          min-interval-ticks: '兩次移動取樣之間的最小遊戲 tick。'
+          max-samples: '每位玩家保留的移動取樣上限。'
+        auto-detect:
+          enabled: '依行為門檻建立可疑檢舉（擴充層，預設停用）。'
+          check-interval-seconds: '自動偵測任務的頻率（秒）。'
+          window-seconds: '用於統計行為的時間視窗（秒）。'
+          block-break-threshold: '視窗內破壞多少方塊觸發偵測。'
+          cooldown-seconds: '同一玩家兩次自動偵測之間的最小秒數。'
+          create-report: '偵測到可疑行為時自動建立檢舉。'
+          notify-staff: '偵測到可疑行為時通知線上管理組。'
+          chat-spam-enabled: '可選的高頻聊天偵測（增強層，預設關閉）。玩家在窗口內超過閾值時觸發。'
+          chat-spam-threshold: '自動偵測窗口內觸發刷屏偵測的聊天訊息數。'
+      punishments:
+        enabled: '關閉檢舉時可執行已設定的處罰指令。'
+      audit:
+        enabled: '記錄管理組操作與設定變更。'
+        retention-days: '稽核條目在儲存空間中保留的天數。'
+        page-size: '稽核檢視器每頁顯示的條目數。'
+        max-size-mb: '稽核日誌檔案的總大小上限（MB），超出時優先刪除最舊的檔案；0 表示僅依天數保留。'
+      security:
+        admin-cooldown-millis: '管理組兩次操作之間的最小毫秒數。'
+        pending-timeout-seconds: '等待未完成管理組輸入的時間（秒）。'
+        detail-min-length: '檢舉說明所需的最小字元數。'
+        detail-max-length: '檢舉說明允許的最大字元數。'
+        note-max-length: '管理組備註允許的最大字元數。'
+        max-notes-per-report: '單筆檢舉允許的最大備註數。'
+        detail-required: '提交檢舉時要求非空說明文字。'
+        allow-color-codes: '允許檢舉文字中使用顏色碼。'
+        player-name-pattern: '用於驗證目標玩家名稱的規則式。'
+        ip-hash-enabled: '採集檢舉人 IP 的加鹽 SHA-256 雜湊用於封鎖溯源，絕不落明文 IP。預設關閉。'
+        ip-hash-salt: 'IP 雜湊的鹽值；與封鎖清單工具共用鹽值可互相換算。'
+      config-editor:
+        enabled: '可透過指令與 GUI 編輯 config.yml。'
+        backup-on-save: '修改 config.yml 前建立備份。'
+        max-backups: '保留的 config.yml 備份數。'
+        max-value-length: '設定值允許的最大字元數。'
+      smart-priority:
+        enabled: '啟用智慧優先級評分層。關閉時提交流程不做任何額外計算。'
+        weights:
+          reporter-credibility: '檢舉人信譽因子的權重（0-100）。'
+          target-history: '目標歷史因子的權重（0-100）。'
+          detail-quality: '詳情質量因子的權重（0-100）。'
+          chat-evidence: '聊天證據因子的權重（0-100）。'
+          category-severity: '類別嚴重度因子的權重（0-100）。'
+        thresholds:
+          urgent-score: '達到該分數時提升為緊急優先級。'
+          high-score: '達到該分數時至少提升為高優先級。'
+          garbage-score: '低於等於該分數時按垃圾檢舉處理。'
+        garbage-action: '垃圾檢舉的處理方式：flag 僅標記 / demote 降為低優先級 / auto-close 自動關閉。'
+    misc-title: '<dark_aqua>其他工具 <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>外掛資訊'
+    misc-info-lore:
+      - '<gray>版本: <white>%version%'
+      - '<gray>語言: <white>%language%'
+      - '<gray>儲存: <white>%storage%'
+      - '<gray>線上玩家: <white>%online%'
+    misc-audit-name: '<gold>稽核日誌'
+    misc-audit-lore:
+      - '<gray>瀏覽管理員操作'
+      - '<yellow>點擊翻頁'
+    misc-export-name: '<aqua>匯出 CSV'
+    misc-export-lore:
+      - '<gray>非同步匯出全部檢舉'
+      - '<yellow>點擊匯出'
+    misc-maintenance-name: '<yellow>執行維護'
+    misc-maintenance-lore:
+      - '<gray>關閉逾期檢舉並清理舊資料'
+      - '<yellow>點擊執行'
+    misc-purge-name: '<red>清除舊資料'
+    misc-purge-lore:
+      - '<gray>刪除超過 %days% 天的檢舉與證據'
+      - '<yellow>點擊清除'
+    misc-reload-name: '<green>重新載入設定'
+    misc-reload-lore:
+      - '<gray>重新讀取 config.yml 與語言檔'
+      - '<yellow>點擊重新載入'
+    misc-help-name: '<white>指令說明'
+    misc-help-lore:
+      - '<gray>在聊天欄顯示完整指令說明'
+      - '<yellow>點擊查看'
+    misc-data-name: '<aqua>數據狀態'
+    misc-data-lore:
+      - '<gray>總數: <white>%total%'
+      - '<gray>未結: <white>%open%</white> <dark_gray>| <gray>已關閉: <white>%closed%'
+      - '<gray>逾期: <red>%overdue%</red>'
+      - '<gray>垃圾標記率: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>保留與稽核'
+    misc-retention-lore:
+      - '<gray>檢舉保留 <white>%retention-days%</white> 天'
+      - '<gray>稽核日誌保留 <white>%audit-retention-days%</white> 天'
+      - '<gray>自動關閉: %auto-close-state%<gray>（%auto-close-days% 天）'
+    misc-webhook-name: '<aqua>Webhook 測試'
+    misc-webhook-lore:
+      - '<gray>狀態: %webhook-state%'
+      - '<gray>頻道由 <white>notifications.webhook.url</white> 配置'
+      - '<yellow>點擊發送一條測試訊息'
+    misc-webhook-disabled: '<red>Webhook 未啟用或未設定 URL（notifications.webhook）。'
+    misc-webhook-sent: '<green>測試 Webhook 已發送，請查看 Discord 頻道。'
+    misc-webhook-failed: '<red>測試 Webhook 發送失敗，請檢查主控台日誌與 URL。'
+    maintenance-started: '<yellow>正在非同步執行維護…'
+    maintenance-done: '<green>維護完成：自動關閉 %auto% 件，刪除 %reports% 件檢舉、%evidence% 個證據檔與 %audit% 個稽核檔。'
+    confirm-title: '<dark_red>確認: %action%'
+    confirm-yes-name: '<red>確認'
+    confirm-yes-lore:
+      - '<gray>此操作無法復原'
+      - '<yellow>點擊繼續'
+    confirm-no-name: '<green>取消'
+    confirm-no-lore:
+      - '<gray>返回其他工具'
+    action-purge: '清除超過 %days% 天的資料'
+    action-maintenance: '立即執行維護'
+    audit-title: '<dark_aqua>稽核日誌 <dark_gray>» <gray>第 %page% / %pages% 頁'
+    audit-header-name: '<gold>稽核日誌 <dark_gray>| <gray>%count% 筆'
+    audit-header-lore:
+      - '<gray>此頁筆數: <white>%count%</white>'
+      - '<gray>第 <white>%page%</white> / %pages% 頁'
+      - ''
+      - '<gray>分頁大小為 audit.page-size 與 GUI 上限的較小值'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>時間: <white>%time%'
+      - '<gray>檢舉: <white>#%report%'
+    audit-disabled: '<red>稽核日誌已停用（audit.enabled=false）。'
+    audit-read-failed: '<red>無法讀取稽核日誌，請檢查主控台。'
+    quick-open-name: '<green>只看未結'
+    quick-open-lore:
+      - '<gray>切換到未處理的檢舉'
+      - '<yellow>點擊套用'
+    quick-overdue-name: '<red>只看逾期'
+    quick-overdue-lore:
+      - '<gray>僅顯示逾期的未結檢舉'
+      - '<yellow>點擊套用'
+    quick-mine-name: '<aqua>我接手的'
+    quick-mine-lore:
+      - '<gray>切換「我接手的」篩選'
+    quick-next-name: '<green>下一件待處理'
+    quick-next-lore:
+      - '<gray>跳到最舊的未處理檢舉'
+      - '<yellow>點擊開啟'
+    chat-review-name: '<gold>查看聊天記錄'
+    chat-review-lore:
+      - '<gray>檢舉者已選: <white>%count%</white> 則'
+      - '<gray>重看此玩家的全部截取的訊息'
+      - '<yellow>點擊開啟'
+    chat-title: '<dark_aqua>聊天記錄 <dark_gray>| <white>%target% <dark_gray>| <gray>第 %page% / %pages% 頁'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>訊息: <white>%message%'
+    chat-selected-lore:
+      - '<gray>訊息: <white>%message%'
+      - ''
+      - '<gray>檢舉者已標記此訊息'
+    chat-empty: '<gray>此檢舉沒有可用的聊天記錄。'
+    chat-summary-name: '<gold>聊天記錄摘要'
+    chat-summary-lore:
+      - '<gray>總計: <white>%total%</white>（第 %page% / %pages% 頁）'
+      - '<gray>檢舉者標記: <white>%selected%</white> 則'
+    section:
+      language-detection: "語言偵測"
+      config-editor: '設定編輯器'
+      general: '一般'
+      storage: '儲存'
+      limits: '上限與冷卻'
+      reports: '檢舉與分頁'
+      security: '安全與輸入'
+      notifications: '通知'
+      gui: '介面'
+      evidence: '證據'
+      punishments: '處罰'
+      audit: '稽核'
+
+      smart-priority: '智慧優先級'
+notify:
+  staff-new: '<gold>新檢舉 <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| 檢舉者 <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>接手了檢舉 <white>#%id%</white>（%target%）。'
+  staff-closed: '<gray>%staff% <gray>已將檢舉 <white>#%id%</white> 判定為 %verdict% 並關閉。'
+  staff-reopened: '<green>%staff% <gray>重新開啟了檢舉 <white>#%id%</white>。'
+  reporter-claimed: '<aqua>你的檢舉 <white>#%id%</white> 已由 <white>%staff%</white> 接手。'
+  reporter-closed: '<gray>你的檢舉 <white>#%id%</white> 已關閉：%verdict%<gray>。'
+  target-closed: '<gray>與你相關的檢舉 #%id% 已由 %staff% 處理為 %verdict%。'
+  reporter-reopened: '<yellow>你的檢舉 <white>#%id%</white> 已重新開啟。'
+  reporter-reply: '<aqua>管理組 <white>%author%</white> 回覆了你的檢舉 <white>#%id%</white><gray>：<white>%text%'
+  staff-reply: '<gold>%author% <gray>回覆了檢舉 <white>#%id%</white><gray>：<white>%text%'
+  staff-overdue: '<red>檢舉 <white>#%id%</white>（%target%）已逾期 <white>%overdue%</white><red>，請盡快處理。'
+  staff-watched: '<red>【監控】<white>%target%</white> 被檢舉 <white>#%id%</white> <gray>| %category% <gray>| 檢舉者 <white>%reporter%</white>'
+  broadcast-new: '<gray>【檢舉】<white>%target%</white> <gray>被檢舉（%category%），編號 <white>#%id%</white>。'
+  staff-assigned: '<gold>投訴 <white>#%id%</white> <gray>已指派給 <white>%staff%</white>。'
+  staff-transferred: '<gold>投訴 <white>#%id%</white> <gray>已轉派給 <white>%staff%</white>。'
+
+admin:
+  help-header: '<gold>===== ReportDesk 管理說明 ====='
+  help-list: '<gray>/reports list [狀態] [頁] [mine] [oldest] [newest] [priority] [overdue] [priority:<層級>] [cat:<類別>] <dark_gray>- <gray>文字清單'
+  help-search: '<gray>/reports search <關鍵字...> <dark_gray>- <gray>搜尋檢舉'
+  help-view: '<gray>/reports view <id> <dark_gray>- <gray>開啟詳情 GUI'
+  help-claim: '<gray>/reports claim <id> <dark_gray>- <gray>接手檢舉'
+  help-release: '<gray>/reports release <id> <dark_gray>- <gray>放棄接手'
+  help-close: '<gray>/reports close <id> <判定> [備註...] <dark_gray>- <gray>關閉檢舉'
+  help-reopen: '<gray>/reports reopen <id> <dark_gray>- <gray>重新開啟檢舉'
+  help-tp: '<gray>/reports tp <id> <dark_gray>- <gray>傳送至目標'
+  help-evidence: '<gray>/reports evidence <id> <dark_gray>- <gray>查看證據'
+  help-note: '<gray>/reports note <id> [文字...] <dark_gray>- <gray>新增管理組備註'
+  help-reply: '<gray>/reports reply <id> [文字...] <dark_gray>- <gray>回覆檢舉者'
+  help-replies: '<gray>/reports replies <id> [頁] <dark_gray>- <gray>讀取對話'
+  help-overdue: '<gray>/reports overdue [頁] <dark_gray>- <gray>列出逾期檢舉'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>處理時限（SLA）超期報表'
+  help-watch: '<gray>/reports watch <玩家> <dark_gray>- <gray>監控玩家並接收提醒'
+  help-unwatch: '<gray>/reports unwatch <玩家> <dark_gray>- <gray>停止監控玩家'
+  help-watching: '<gray>/reports watching [頁] <dark_gray>- <gray>列出監控中的玩家'
+  help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>刪除檢舉'
+  help-purge: '<gray>/reports purge [天數] <dark_gray>- <gray>清除舊資料'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>顯示統計'
+  help-export: '<gray>/reports export <dark_gray>- <gray>匯出 CSV'
+  help-audit: '<gray>/reports audit [頁] <dark_gray>- <gray>讀取稽核日誌'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>重新載入外掛'
+  help-update: '<gray>/reports update <dark_gray>- <gray>檢查插件更新'
+  help-config: '<gray>/reports config <list|get|set|reset> [鍵] [值...] <dark_gray>- <gray>在遊戲中查看與編輯設定'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>開啟管理 GUI'
+  watch-added: '<green>現在正在監控 <white>%target%</white>，被檢舉時將收到提醒。'
+  watch-removed: '<yellow>已停止監控 <white>%target%</white>。'
+  watch-limit: '<red>你的監控清單已滿（上限 %limit%），請先移除一員。'
+  watch-disabled: '<red>監控清單已停用（notifications.watchlist.enabled=false）。'
+  watch-not-found: '<yellow>你未監控 <white>%target%</white>。'
+  watching-header: '<gold>===== 監控中的玩家（%count% 名）====='
+  watching-empty: '<gray>你目前沒有監控任何玩家。'
+  watching-line: '<gray>%target% <dark_gray>| <gray>自 %created%'
+  claimed: '<green>你已接手檢舉 <white>#%id%</white>。'
+  already-claimed: '<yellow>檢舉 <white>#%id%</white> 已由 <white>%staff%</white> 接手。'
+  released: '<yellow>你已放棄接手檢舉 <white>#%id%</white>。'
+  not-claimed: '<red>檢舉 <white>#%id%</white> 未被接手。'
+  closed: '<green>檢舉 <white>#%id%</white> 已判定為 <white>%verdict%</white> 並關閉。'
+  already-closed: '<red>檢舉 <white>#%id%</white> 已關閉。'
+  reopened: '<green>檢舉 <white>#%id%</white> 已重新開啟。'
+  not-closed: '<red>檢舉 <white>#%id%</white> 未關閉。'
+  deleted: '<red>檢舉 <white>#%id%</white> 已刪除。'
+  note-added: '<green>已為檢舉 <white>#%id%</white> 新增備註。'
+  notes-full: '<red>此檢舉備註已達上限（%limit%）。'
+  reply-sent: '<green>你已回覆檢舉 <white>#%id%</white> 的檢舉者。'
+  reply-disabled: '<red>檢舉對話已停用（reports.replies.enabled=false）。'
+  reply-full: '<red>此檢舉回覆已達上限（%limit%）。'
+  replies-header: '<gold>===== 檢舉 #%id% 對話（%count% 則）====='
+  replies-empty: '<gray>此檢舉尚無對話。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green>已傳送至 <white>%target%</white>。'
+  target-not-online: '<red>目標不線上，傳送失敗。'
+  evidence-disabled: '<red>證據層已停用（evidence.enabled=false）。'
+  evidence-empty: '<gray>檢舉 <white>#%id%</white> 沒有證據。'
+  purged: '<green>清除完成：刪除 %reports% 件檢舉、%evidence% 個證據檔與 %audit% 個稽核檔。'
+  purge-none: '<gray>沒有需要清除的內容。'
+  export-started: '<yellow>正在非同步匯出 CSV…'
+  export-done: '<green>匯出完成：<white>%file%</white>'
+  export-failed: '<red>匯出失敗，請檢查主控台。'
+  audit-header: '<gold>===== 稽核日誌（第 %page% 頁）====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>稽核日誌無內容。'
+  stats-header: '<gold>===== ReportDesk 統計 ====='
+  stats-total: '<gray>檢舉總計：<white>%total%</white>'
+  stats-status: '<gray>未結 <white>%open%</white> <dark_gray>| <gray>已接手 <white>%claimed%</white> <dark_gray>| <gray>已關閉 <white>%closed%</white>'
+  stats-verdicts: '<gray>已確認 <white>%resolved%</white> <dark_gray>| <gray>已駁回 <white>%rejected%</white> <dark_gray>| <gray>重複 <white>%duplicate%</white>'
+  stats-avg: '<gray>平均處理時間：<white>%duration%</white>'
+  stats-category: '<gray>類別 <white>%category%</white>：<white>%count%</white>'
+  stats-top-target: '<gray>被檢舉最多：<white>%target%</white>（%count% 次）'
+  stats-staff: '<gray>處理最多：<white>%staff%</white>（%count% 次）'
+  list-header: '<gold>===== 檢舉（篩選 %filter%，共 %count% 件）====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>第 <white>%page%</white> / <white>%pages%</white> 頁 <dark_gray>| <gray>下一頁：/reports list %next%'
+  list-unknown-filter: '<red>未知篩選：<white>%value%</white>。可用：status、page、mine、oldest、newest、cat:<類別>'
+  info-header: '<gold>===== 檢舉 #%id% ====='
+  info-line: '<gray>%key%：<white>%value%</white>'
+  reloaded: '<green>ReportDesk 已重新載入。'
+  banned-word: '<red>輸入包含禁用詞：%word%。'
+  console-actor: '主控台'
+
+  sla-report-header: '<gold>===== 處理時限（SLA）報表 ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>：<white>%count% <dark_gray>（平均超時 %avg%）'
+  sla-report-empty: '<gray>所選時間範圍內沒有超期檢舉。'
+  assigned: '<green>已將投訴 <white>#%id%</white> 指派給 <white>%staff%</white>。'
+  already-assigned: '<yellow>投訴 <white>#%id%</white> 已由 <white>%staff%</white> 處理中，無需重複指派。'
+  assign-target-offline: '<red>管理員 <white>%admin%</white> 不線上，無法指派。'
+  assign-target-not-admin: '<red><white>%admin%</white> 沒有管理權限（reportdesk.admin）。'
+  transferred: '<green>已將投訴 <white>#%id%</white> 從 <white>%from%</white> 轉派給 <white>%staff%</white>。'
+  transfer-not-owner: '<red>只有目前處理人 <white>%staff%</white> 可轉派此投訴，或需 reportdesk.admin.close 權限覆蓋。'
+  stats-per-staff: '<gray>人均處理量: <white>%count%</white> 件/人（共 <white>%staff%</white> 名處理員）'
+  stats-trend-header: '<aqua>===== 趨勢（近 %days% 天）====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> 新建 <dark_gray>| <white>%closed%</white> 結案 <gray> %bar%'
+  stats-trend-empty: '<gray>該時間窗口內沒有投訴活動。'
+  stats-category-header: '<aqua>===== 分類佔比 ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <管理員> <dark_gray>- <gray>將投訴指派給線上管理員'
+  help-transfer: '<gray>/reports transfer <id> <管理員> <dark_gray>- <gray>將已認領的投訴轉派給其他管理員'
+  smart-disabled: '<gray>智慧優先級未開啟（smart-priority.enabled=false），沒有可複盤的數據。'
+  smart-review-header: '<gold>===== 智慧優先級複盤（%count% 條已評分結案）====='
+  smart-review-invalid-days: '<red>非法天數: %days%（使用 0-36500，0 表示全部）。</red>'
+  smart-review-empty: '<gray>窗口內沒有已評分的結案投訴。'
+  smart-review-scores: '<gray>已評分 <white>%scored%</white> <dark_gray>| <gray>已標記 <white>%flagged%</white> <dark_gray>| <gray>實為垃圾 <white>%garbage%</white> <dark_gray>| <gray>兩者皆是 <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>標記精確率: <white>%value%</white>（被標記中實為垃圾佔比）'
+  smart-review-recall: '<gray>垃圾召回率: <white>%value%</white>（真垃圾中被標記佔比）'
+  smart-review-flag-rate: '<gray>垃圾標記率: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [天數] <dark_gray>- <gray>智慧優先級複盤（精確率/召回率/分布）'
+  bulk-closed: '<green>批量結案 <white>%closed%</white> 條投訴（裁決：%verdict%；<white>%skipped%</white> 條已結案跳過，<white>%missing%</white> 條未找到）。'
+  bulk-empty: '<yellow>請至少提供一個投訴 ID 再批量結案。'
+  bulk-capped: '<yellow>批量已截斷到設定上限（<white>%capped%</white>），請分批操作。'
+  bulk-export-done: '<green>批量匯出完成: <white>%file%</white>（<white>%count%</white> 條）。'
+  help-bulk: '<gray>/reports bulk close <裁決> <id...> / bulk export [狀態] <dark_gray>- <gray>批量結案 / 匯出投訴（受 reports.bulk-max 上限約束）'
+config:
+  list-header: '<gold>===== 可編輯設定（%count% 項，第 %page%/%pages% 頁）====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>沒有相符的設定。'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>預設值：<white>%default%</white>'
+  restart: '<yellow>此設定需重新啟動伺服器後生效。'
+  applied: '<green>已更新 <white>%key%</white>：<gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green>已將 <white>%key%</white> 重設為預設值 <white>%new%</white>。'
+  rejected: '<red>設定未變更：<white>%reason%</white>'
+  disabled: '<red>線上設定編輯已停用（config-editor.enabled=false）。'
+  loading: '<yellow>設定編輯器仍在載入，請稍後再試。'
+  busy: '<yellow>上一次設定寫入尚未完成，請稍後再試。'
+  unknown: '<red>未知設定 <white>%key%</white>；請用 /reports config list 瀏覽。'
+  write-failed: '<red>config.yml 寫入失敗，變更已回滾：%reason%'
+
+evidence:
+  header: '<gold>===== 檢舉 #%id% 的證據 ====='
+  target: '<gray>目標：<white>%target%</white>（線上：%online%）'
+  captured-at: '<gray>採集時間：<white>%time%</white>'
+  location: '<gray>位置：<white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>遊戲模式：<white>%mode%</white>'
+  health: '<gray>血量：<white>%health%</white> <dark_gray>| <gray>飽食度：<white>%food%</white> <dark_gray>| <gray>等級：<white>%level%</white> <dark_gray>| <gray>延遲：<white>%ping%ms</white>'
+  inventory: '<gray>背包（%count%）：<white>%items%</white>'
+  armor: '<gray>防具：<white>%items%</white>'
+  chat: '<gray>近期聊天:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>：<white>%message%'
+  block-break: '<gray>方塊破壞取樣（%count%）:'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>移動取樣（%count%）:'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>目標在檢舉時離線，未採集即時快照。'
+  not-captured: '<gray>此檢舉未採集證據。'
+  inventory-empty: '<gray>（空）'
+  chat-empty: '<gray>（無聊天記錄）'
+  auto-report-detail: '自動偵測：%seconds% 秒內破壞 %count% 個方塊。'
+  auto-report-staff: '<gold>【自動偵測】<white>%target%</white> 在 %seconds% 秒內破壞了 %count% 個方塊，已建立檢舉 <white>#%id%</white>。'
+  chat-spam-detail: '自動偵測：%seconds% 秒內發送 %count% 條聊天訊息。'
+  chat-spam-staff: '<gold>【自動偵測】<white>%target%</white> <gray>在 %seconds% 秒內傳送了 %count% 條聊天訊息，已建立檢舉 <white>#%id%</white>。'
+
+webhook:
+  title-created: '新檢舉 #%id%'
+  title-claimed: '檢舉 #%id% 已接手'
+  title-closed: '檢舉 #%id% 已關閉'
+  field-target: '目標'
+  field-reporter: '檢舉者'
+  field-category: '類別'
+  field-status: '狀態'
+  field-staff: '管理組'
+  field-id: '編號'
+  field-detail: '詳情'
+  field-server: '伺服器'
+  content-created: '有新的檢舉被提交'
+  content-claimed: '有檢舉被接手'
+  content-closed: '有檢舉被關閉'
+  failure-alert: '<red>【ReportDesk】Webhook "%event%" 重試耗盡仍失敗，請檢查 URL 與伺服器日誌。'
+  test-title: 'ReportDesk Webhook 測試'
+  test-content: '這是一條來自 ReportDesk 的頻道測試訊息。'
+
+  title-sla-breach: 'SLA 超時摘要'
+  content-sla-breach: 'SLA 摘要——%overdue% 條超期，平均超時 %avg%。分布：%breakdown%'
+time:
+  now: '現在'
+  seconds-ago: '%value% 秒前'
+  minutes-ago: '%value% 分鐘前'
+  hours-ago: '%value% 小時前'
+  days-ago: '%value% 天前'
+  minute: '分鐘'
+  second: '秒'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # config.yml 內建類別的本地化名稱。
+  # config 中的 display 值僅為後備，這些名稱定義時優先。
+  cheating:
+    name: '<gold>作弊 / 外掛'
+    description: '<gray>飛行、加速、自動點擊、透視等。'
+  chat:
+    name: '<gold>聊天違規'
+    description: '<gray>辱罵、灌水、騷擾等。'
+  grief:
+    name: '<gold>破壞 / 竊盜'
+    description: '<gray>毀壞建築、偷取物品等。'
+  advertising:
+    name: '<gold>廣告'
+    description: '<gray>推廣其他伺服器、貼上外部連結等。'
+  bug:
+    name: '<gold>漏洞濫用'
+    description: '<gray>物品複製、卡位漏洞、機制濫用等。'
+  inappropriate:
+    name: '<gold>不當內容'
+    description: '<gray>不當皮膚、名稱或建築等。'
+  other:
+    name: '<gold>其他'
+    description: '<gray>其他需要管理組處理的問題。'
+
+bedrock:
+  report-title: '<dark_aqua>提交舉報'
+  report-content: '<gray>請選擇分類並填寫舉報詳情'
+  target-placeholder: '請輸入要舉報的玩家名'
+  detail-placeholder: '請輸入舉報詳情（發生了什麼）'
+  report-submitted: '<green>舉報已透過基岩版表單提交。'
+  history-title: '<dark_aqua>我的舉報'
+  history-content: '<gray>點選一筆舉報查看詳情'
+  admin-title: '<dark_aqua>舉報隊列'
+  admin-content: '<gray>第 %page% 頁 · 共 %total% 條'
+  admin-btn-claim: '受理'
+  admin-btn-release: '釋放'
+  admin-btn-reopen: '重開'
+  admin-btn-close: '關閉…'
+  admin-verdict-title: '選擇處理結果'
+  admin-done-title: '操作完成'
+  admin-btn-back-queue: '返回佇列'
+  admin-btn-view: '查看目前'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "網頁管理控制台"
+  "网页管理控制台 · 登录": "網頁管理控制台 · 登入"
+  "欢迎回来，管理员": "歡迎回來，管理員"
+  "使用服务器管理员账户登录控制台": "使用伺服器管理員帳號登入控制台"
+  "账户名": "帳號"
+  "请输入账户名": "請輸入帳號"
+  "密码": "密碼"
+  "请输入密码": "請輸入密碼"
+  "显示密码": "顯示密碼"
+  "账户名或密码错误，请重试": "帳號或密碼錯誤，請重試"
+  "登 录": "登 入"
+  "账号在服务器 config.yml 的": "帳號在伺服器的"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "；未設定時，首次啟動會在主控台列印臨時密碼。"
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · 網頁控制台與遊戲內管理台數據同源"
+  "网页管理控制台 v1.0.0": "網頁管理控制台 v1.0.0"
+  "总览": "總覽"
+  "仪表盘": "儀表盤"
+  "举报": "舉報"
+  "举报队列": "舉報隊列"
+  "管理": "管理"
+  "玩家档案": "玩家檔案"
+  "关注列表": "關注列表"
+  "统计报表": "統計報表"
+  "审计日志": "審計日誌"
+  "系统": "系統"
+  "配置中心": "設定中心"
+  "维护工具": "維護工具"
+  "账户设置": "帳戶設定"
+  "生存服 #1": "生存服 #1"
+  "在线 128 / 200 · 延迟 24ms": "線上 128 / 200 · 延遲 24ms"
+  "菜单": "選單"
+  "搜索举报编号 / 玩家 / 关键词…": "搜尋舉報編號 / 玩家 / 關鍵詞…"
+  "通知": "通知"
+  "待受理提醒": "待受理提醒"
+  "0 条": "0 條"
+  "查看全部待受理": "查看全部待受理"
+  "切换主题": "切換主題"
+  "超级管理员": "超級管理員"
+  "退出登录": "退出登入"
+  "举报队列、处理效率与超时风险的实时概览": "舉報隊列、處理效率與超時風險的即時概覽"
+  "下一条待受理": "下一條待受理"
+  "刷新数据": "重新整理資料"
+  "系统运行正常": "系統運行正常"
+  "举报队列处理及时，服务器秩序稳定": "舉報處理及時，伺服器秩序穩定"
+  "最近更新": "最近更新"
+  "近 7 日新建 / 结案": "近 7 日新建 / 結案"
+  "状态分布": "狀態分佈"
+  "实时统计": "即時統計"
+  "分类分布": "分類分佈"
+  "全部时间": "全部時間"
+  "处理人工作量": "處理人工作量"
+  "已受理举报": "已受理舉報"
+  "超时预警": "超時預警"
+  "SLA 报表": "SLA 報表"
+  "最新举报": "最新舉報"
+  "查看全部": "查看全部"
+  "编号": "編號"
+  "被举报玩家": "被舉報玩家"
+  "分类": "分類"
+  "优先级": "優先級"
+  "提交": "提交"
+  "状态": "狀態"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "篩選、搜尋並處理所有玩家舉報，操作與遊戲內一致"
+  "完全一致": "完全一致"
+  "导出 CSV": "匯出 CSV"
+  "全部分类": "全部分類"
+  "全部优先级": "全部優先級"
+  "紧急": "緊急"
+  "高": "高"
+  "普通": "普通"
+  "低": "低"
+  "最新提交": "最新提交"
+  "最早提交": "最早提交"
+  "SLA 剩余": "SLA 剩餘"
+  "全选": "全選"
+  "举报人": "舉報人"
+  "受理人": "受理人"
+  "提交时间": "提交時間"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "等價於管理台「玩家」頁：被舉報、舉報他人、未結與已結統計"
+  "导出名册": "匯出名冊"
+  "搜索玩家名…": "搜尋玩家名…"
+  "按被举报次数": "依被舉報次數"
+  "按未结数": "依未結數"
+  "按最近活动": "依最近活動"
+  "按名称 A→Z": "依名稱 A→Z"
+  "玩家": "玩家"
+  "在线": "在線"
+  "被举报": "被舉報"
+  "举报他人": "舉報他人"
+  "未结": "未結"
+  "已成立": "已成立"
+  "最近活动": "最近活動"
+  "等价于": "等價於"
+  "，被关注玩家收到新举报时提醒": "，被關注玩家收到新舉報時會通知你"
+  "关注一个玩家": "關注一個玩家"
+  "输入玩家名，被举报时会通知你": "輸入玩家名，被舉報時會通知你"
+  "添加关注": "添加關注"
+  "已关注玩家": "已關注玩家"
+  "关注时间": "關注時間"
+  "最近举报": "最近舉報"
+  "导出报表": "匯出報表"
+  "，记录全部管理操作": "，記錄全部管理操作"
+  "搜索操作人 / 详情…": "搜尋操作人 / 詳情…"
+  "全部动作": "全部動作"
+  "受理": "受理"
+  "结案": "結案"
+  "配置": "配置"
+  "删除": "刪除"
+  "时间": "時間"
+  "操作人": "操作人"
+  "动作": "動作"
+  "详情": "詳情"
+  "，共": ", 共"
+  "项可热更新配置": "項可熱更新配置"
+  "全部重置": "全部重置"
+  "保存并重载": "儲存並重載"
+  "搜索配置项（键名或说明）…": "搜尋設定項（鍵名或說明）…"
+  "等价于管理台「维护」页与": "等價於管理台「維護」頁與"
+  "重载配置": "重載配置"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "重新讀取 config.yml 與語言檔，不重啟伺服器。會清空未儲存的暫時修改。"
+  "执行重载": "執行重載"
+  "导出全部举报": "匯出全部舉報"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "依目前篩選匯出 CSV（UTF-8 BOM，Excel 可直接開啟）。"
+  "清理旧数据": "清理舊資料"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "刪除早於指定天數且已結案的舉報。預設使用 retention-days（"
+  "天）。": " 天）。"
+  "选择天数并清理": "選擇天數並清理"
+  "存储备份": "儲存備份"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "將目前 reports.json 備份到 backups 目錄，最多保留"
+  "份。": " 份。"
+  "立即备份": "立即備份"
+  "数据概览": "資料概覽"
+  "运行时": "執行時"
+  "危险操作": "危險操作"
+  "需二次确认": "需二次確認"
+  "清空全部已结案举报": "清空全部已結案舉報"
+  "清空全部举报数据": "清空全部舉報資料"
+  "不可撤销，操作会写入审计日志": "不可撤銷，操作會寫入審計日誌"
+  "控制台登录账户与权限说明": "控制台登入帳號與權限說明"
+  "权限节点": "權限節點"
+  "登录方式": "登入方式"
+  "本地账户": "本機帳號"
+  "连接状态": "連線狀態"
+  "已登录": "已登入"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "對應 plugin.yml 的 permission，與遊戲內判定一致"
+  "举报详情": "舉報詳情"
+  "关闭": "關閉"
+  "处理并结案": "處理並結案"
+  "选择裁决结果，备注会写入举报记录": "選擇裁決結果，備註會寫入舉報記錄"
+  "结案备注（可选）": "結案備註（選填）"
+  "例如：已核实外挂录像，处以 7 天封禁": "例如：已核實外掛錄影，處以 7 天封鎖"
+  "取消": "取消"
+  "确认结案": "確認結案"
+  "指派举报": "指派舉報"
+  "指派给在线管理员": "指派給線上管理員"
+  "目标管理员": "目標管理員"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "指派後舉報狀態變為「已受理」，並單獨提醒該管理員。"
+  "确认指派": "確認指派"
+  "确认操作": "確認操作"
+  "该操作不可撤销": "此操作不可撤銷"
+  "确认": "確認"
+  "已选": "已選"
+  "条": "條"
+  "批量结案": "批量結案"
+  "导出所选": "匯出所選"
+  "取消选择": "取消選擇"
+  "刚刚": "剛剛"
+  "分钟前": "分鐘前"
+  "小时前": "小時前"
+  "天前": "天前"
+  "个月前": "個月前"
+  "小时": "小時"
+  "分": "分"
+  "天": "天"
+  "待受理": "待受理"
+  "已受理": "已受理"
+  "已驳回": "已駁回"
+  "重复举报": "重複舉報"
+  "自动关闭": "自動關閉"
+  "成立": "成立"
+  "举报属实，已按规则处理": "檢舉屬實，已依規則處理"
+  "不成立": "不成立"
+  "举报内容不属实": "檢舉內容不屬實"
+  "重复": "重複"
+  "与已有举报重复": "與現有檢舉重複"
+  "证据不足": "證據不足"
+  "证据不足以判定": "證據不足以判定"
+  "人 · v": "人 · v"
+  "网页控制台与游戏内管理台数据同源": "網頁控制台與遊戲內管理台數據同源"
+  "（重启后生效）": "（重啟後生效）"
+  "加载服务器数据失败：": "載入伺服器資料失敗："
+  "队列中": "佇列中"
+  "处理中": "處理中"
+  "今日新增": "今日新增"
+  "平均处理": "平均處理"
+  "分钟": "分鐘"
+  "超时未处理": "超時未處理"
+  "有": "有"
+  "条举报已超时": "條檢舉已超時"
+  "条 · 已受理": "條 · 已受理"
+  "条，建议优先处理超时项": "，建議優先處理超時項目"
+  "举报队列待跟进": "檢舉隊列待跟進"
+  "当前": "當前"
+  "条待受理，处理时限内，暂无超时": "條待受理，皆在時限內且無超時"
+  "全部处理完毕": "全部處理完畢"
+  "当前没有待受理举报，服务器秩序良好": "當前沒有待受理檢舉，伺服器秩序良好"
+  "新建": "新建"
+  "总举报": "總舉報數"
+  "暂无受理记录": "暫無受理記錄"
+  "已超时": "已超時"
+  "没有超时举报": "沒有超時檢舉"
+  "全部": "全部"
+  "我受理的": "我受理的"
+  "没有符合条件的举报": "沒有符合條件的檢舉"
+  "选择": "選擇"
+  "未受理": "未受理"
+  "查看": "檢視"
+  "显示第": "顯示第"
+  "条，共": "條，共"
+  "共 0 条": "共 0 條"
+  "上一页": "上一頁"
+  "下一页": "下一頁"
+  "玩家总数": "玩家總數"
+  "被举报人数": "被舉報人數"
+  "未结举报涉及": "未結舉報涉及"
+  "平均信誉分": "平均信譽分"
+  "已关注": "已關注"
+  "高风险": "高風險"
+  "离线": "離線"
+  "档案": "檔案"
+  "关注": "關注"
+  "没有符合条件的玩家": "沒有符合條件的玩家"
+  "名，共": "名，共"
+  "名玩家": "名玩家"
+  "共 0 名玩家": "共 0 名玩家"
+  "位": "位"
+  "位玩家": "位玩家"
+  "取消关注": "取消關注"
+  "还没有关注任何玩家": "還沒有關注任何玩家"
+  "均": "均"
+  "暂无数据": "暫無資料"
+  "结案率": "結案率"
+  "召回": "召回"
+  "超时 · 按优先级": "超時 · 依優先級"
+  "超时 · 按分类": "超時 · 依分類"
+  "超时 · 按管理员": "超時 · 依管理員"
+  "举报总数": "檢舉總數"
+  "已结案": "已結案"
+  "平均处理时长": "平均處理時長"
+  "提交 → 结案": "提交 → 結案"
+  "当前超时": "當前超時"
+  "超出 SLA 时限": "超出 SLA 時限"
+  "智能分精确率": "智能分精確率"
+  "SLA 超时 · 按优先级": "SLA 超時 · 依優先級"
+  "已启用": "已啟用"
+  "未启用": "未啟用"
+  "SLA 超时 · 按分类": "SLA 超時 · 依分類"
+  "SLA 超时 · 按管理员": "SLA 超時 · 依管理員"
+  "智能优先级复盘": "智能優先級複盤"
+  "已评分": "已評分"
+  "判定为低质": "判定為低質"
+  "精确率": "精確率"
+  "召回率": "召回率"
+  "阈值：": "閾值："
+  "升为紧急，": "升為緊急，"
+  "升为高，": "升為高，"
+  "视为低质（当前动作：": "視為低質（當前動作："
+  "被举报最多的玩家": "被舉報最多的玩家"
+  "次": "次"
+  "当前超时清单": "當前超時清單"
+  "超时": "超時"
+  "没有匹配的审计记录": "沒有符合的稽核記錄"
+  "共": "共"
+  "条记录": "條記錄"
+  "基础信息": "基礎資訊"
+  "语言": "語言"
+  "语言检测": "語言偵測"
+  "存储": "儲存"
+  "举报限制": "舉報限制"
+  "举报流程": "舉報流程"
+  "图形界面": "圖形介面"
+  "证据采集": "證據採集"
+  "联动处罚": "連動處罰"
+  "结案后处理": "結案後處理"
+  "基岩版表单": "基岩版表單"
+  "智能优先级": "智能優先級"
+  "审计": "稽核"
+  "在线配置": "線上設定"
+  "安全": "安全"
+  "切换": "切換"
+  "结构项 · 需编辑 config.yml": "結構項目 · 需編輯 config.yml"
+  "已修改": "已修改"
+  "重置": "重置"
+  "没有匹配的配置项": "沒有符合的設定項"
+  "搜索到": "搜尋到"
+  "项": "項"
+  "项已修改（未保存）": "項已修改（未儲存）"
+  "永久": "永久"
+  "审计条目": "稽核條目"
+  "估算存储": "預估儲存"
+  "备份上限": "備份上限"
+  "释放": "釋放"
+  "暂无备注": "暫無備註"
+  "管理员": "管理員"
+  "还没有对话": "還沒有對話"
+  "该举报没有采集到证据快照": "此舉報沒有採集到證據快照"
+  "背包快照（": "背包快照（"
+  "坐标": "座標"
+  "世界": "世界"
+  "游戏模式": "遊戲模式"
+  "生命 / 饥饿": "生命 / 飢餓"
+  "延迟": "延遲"
+  "采集时间": "採集時間"
+  "聊天记录（": "聊天記錄（"
+  "件": "件"
+  "行为采样": "行為採樣"
+  "方块破坏样本": "方塊破壞樣本"
+  "轨迹采样": "軌跡採樣"
+  "护甲": "護甲"
+  "举报已提交": "檢舉已提交"
+  "提交举报 ·": "提交舉報 ·"
+  "管理员受理": "管理員已受理"
+  "接管该举报": "接管此舉報"
+  "举报已结案": "舉報已結案"
+  "裁决：": "裁決："
+  "添加": "新增"
+  "回复": "回覆"
+  "— 未受理": "— 未受理"
+  "处理时限": "處理時限"
+  "剩": "剩"
+  "智能分": "智能分"
+  "来源": "來源"
+  "系统自动检测": "系統自動偵測"
+  "玩家提交": "玩家提交"
+  "举报描述": "舉報描述"
+  "证据快照": "證據快照"
+  "管理员备注": "管理員備註"
+  "+ 添加": "+ 新增"
+  "举报对话": "舉報對話"
+  "+ 回复": "+ 回覆"
+  "处理时间线": "處理時間軸"
+  "备注": "備註"
+  "回复举报人": "回覆舉報人"
+  "操作失败：": "操作失敗："
+  "已受理 #": "已受理 #"
+  "已释放 #": "已釋放 #"
+  "转派": "轉派"
+  "指派": "指派"
+  "已将": "已將"
+  "给": "給"
+  "重新打开": "重新開啟"
+  "确认将": "確認將"
+  "恢复为待受理？": "恢復為待受理？"
+  "已重新打开": "已重新開啟"
+  "删除举报": "刪除舉報"
+  "确认删除": "確認刪除"
+  "该操作不可撤销。": "此操作不可撤銷。"
+  "已删除": "已刪除"
+  "备注已添加": "備註已新增"
+  "回复已发送给举报人": "回覆已傳送給舉報人"
+  "已更新对": "已更新對"
+  "的关注": "的關注"
+  "已取消关注": "已取消關注"
+  "你没有结案权限（reportdesk.admin.close）": "你沒有結案權限（reportdesk.admin.close）"
+  "结案 ·": "結案 ·"
+  "你没有结案权限": "你沒有結案權限"
+  "单次批量最多": "單次批次最多"
+  "批量结案 ·": "批量結案 ·"
+  "所选举报将统一使用同一裁决": "所選舉報將統一使用同一裁決"
+  "转派举报": "轉派舉報"
+  "· 离线": "· 離線"
+  "结案时间": "結案時間"
+  "裁决": "裁決"
+  "导出": "匯出"
+  "条举报（": "條舉報（"
+  "已导出": "已匯出"
+  "条举报": "條舉報"
+  "条待受理": "條待受理"
+  "暂无待受理举报": "暫無待受理舉報"
+  "完整管理权限": "完整管理權限"
+  "结案 / 驳回": "結案 / 駁回"
+  "指派 / 转派": "指派 / 轉派"
+  "查看证据快照": "檢視證據快照"
+  "关注列表管理": "關注列表管理"
+  "在线修改配置": "線上修改設定"
+  "接收举报通知": "接收舉報通知"
+  "导出 / 清理 / 备份": "匯出 / 清理 / 備份"
+  "已授权": "已授權"
+  "未授权": "未授權"
+  "请先完成下方人机验证": "請先完成下方人機驗證"
+  "操作员": "操作員"
+  "登录成功，欢迎回来": "登入成功，歡迎回來"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "帳號或密碼錯誤、人機驗證未通過，或登入嘗試過於頻繁"
+  "已安全退出登录": "已安全退出登入"
+  "所选": "所選"
+  "信誉分": "信譽分"
+  "已重置": "已重置"
+  "你没有配置编辑权限（reportdesk.config）": "你沒有設定編輯權限（reportdesk.config）"
+  "没有待保存的修改": "沒有待儲存的修改"
+  "配置已保存并重载（": "設定已儲存並重載（"
+  "项变更）": "項變更）"
+  "保存配置失败：": "儲存設定失敗："
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "將所有編輯框恢復為伺服器目前值？不會寫入 config.yml。"
+  "已恢复为服务器当前配置": "已恢復為伺服器目前設定"
+  "你没有配置权限": "你沒有設定權限"
+  "配置已重载": "設定已重載"
+  "你没有维护权限": "你沒有維護權限"
+  "已触发异步存储备份": "已觸發非同步儲存備份"
+  "清理多少天前已结案的举报？": "清理多少天前已結案的舉報？"
+  "天数不合法": "天數不合法"
+  "清理": "清理"
+  "天前的已结案举报？": "天前已結案的舉報？"
+  "已清理": "已清理"
+  "条旧举报": "條舊舉報"
+  "清空已结案举报": "清空已結案舉報"
+  "将删除全部已结案的举报记录，不可撤销。": "將刪除全部已結案舉報記錄，不可撤銷。"
+  "清空": "清空"
+  "已清空": "已清空"
+  "条已结案举报": "條已結案舉報"
+  "清空全部举报": "清空全部舉報"
+  "所有举报数据将被删除，且无法恢复。": "所有舉報資料將被刪除，無法復原。"
+  "全部清空": "全部清空"
+  "已批量结案": "已批量結案"
+  "数据已刷新": "資料已更新"
+  "当前没有待受理举报": "當前沒有待受理舉報"
+  "指标": "指標"
+  "数值": "數值"
+  "平均处理分钟": "平均處理分鐘"
+  "报表": "報表"
+  "报表已导出": "報表已匯出"
+  "队列": "佇列"
+  "已切换到浅色主题": "已切換至淺色主題"
+  "已切换到深色主题": "已切換至深色主題"
+  "添加管理员备注（最长": "新增管理員備註（最多"
+  "字）": "字）"
+  "备注过长": "備註過長"
+  "回复举报人（最长": "回覆舉報人（最多"
+  "回复过长": "回覆過長"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk 有新版本可用：<white>%latest%</white>（目前 <white>%current%</white>）<gray>，下載：<white>%url%</white>'
+  up-to-date: '<green>ReportDesk 已是最新版本（<white>%current%</white>）。'
+  checking: '<gray>正在檢查 ReportDesk 更新…'
+  check-failed: '<red>檢查更新失敗：<white>%reason%</white>'

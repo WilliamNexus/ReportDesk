@@ -1,0 +1,2038 @@
+# ReportDesk messages (Simplified Chinese)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>你没有权限执行此操作。'
+  player-only: '<red>此命令只能由玩家执行。'
+  unknown-command: '<red>未知子命令，使用 %command% help 查看帮助。'
+  usage: '<gray>用法：<white>%usage%'
+  loading: '<yellow>举报数据仍在加载，请稍后再试。'
+  reload-success: '<green>配置与消息已重载。'
+  reload-failed: '<red>重载失败，请查看控制台。'
+  invalid-input: '<red>输入不合法：%reason%'
+  player-not-found: '<red>找不到玩家 <white>%player%</white>。'
+  offline-target-disabled: '<red>本服不允许举报离线玩家。'
+  self-report: '<red>不能举报自己。'
+  cancelled: '<gray>已取消当前输入。'
+  page: '<gray>第 <white>%page%</white> / <white>%pages%</white> 页'
+  none: '<gray>无'
+  'yes': '是'
+  'no': '否'
+  back: '返回'
+  close: '关闭'
+  refresh: '刷新'
+  previous: '<gray>上一页'
+  previous-lore:
+    - '<yellow>点击查看上一页'
+  next: '<gray>下一页'
+  next-lore:
+    - '<yellow>点击查看下一页'
+  search: '搜索'
+  filter: '筛选'
+  stats: '统计'
+  confirm: '确认'
+  cancel: '取消'
+  enabled: '<green>开启'
+  disabled: '<red>关闭'
+  unknown-error: '<red>发生未知错误，请查看控制台。'
+  action-cooldown: '<yellow>操作过于频繁，请稍后再试。'
+  input-timeout: '<gray>输入已超时，操作已取消。'
+  target-offline: '<red>目标玩家当前不在线。'
+  report-not-found: '<red>找不到举报 <white>#%id%</white>。'
+  invalid-id: '<red>举报编号必须是数字。'
+  invalid-verdict: '<red>无效的处理结果，可用：resolved, rejected, duplicate, insufficient。'
+  category: '分类'
+  reporter: '举报人'
+  target: '目标'
+  status: '状态'
+  verdict: '处理结果'
+  created: '创建时间'
+  claimed-by: '受理人'
+  claimed-at: '受理时间'
+  closed-by: '处理人'
+  closed-at: '处理时间'
+  detail: '详情'
+  note: '备注'
+  notes: '备注记录'
+  evidence: '证据'
+  system: '系统'
+  close-note: '处理备注'
+  target-history: '目标历史'
+  target-history-value: '未处理 %open% 条 / 共 %total% 条'
+  no-open-reports: '<gray>当前没有其他待处理举报。'
+  priority: '优先级'
+  sla: '处理时限'
+  sla-none: '<gray>未设置'
+  sla-overdue: '<red>%time%（已超时）'
+  replies: '对话'
+  replies-value: '<white>%total%</white> 条（<red>%unread%</red> 条未读）'
+  unread: '未读'
+  last-reply: '最新回复'
+  overdue-label: '仅超时'
+  smart-score: '智能评分'
+  staff: '管理员'
+
+status:
+  open: '<yellow>待处理'
+  claimed: '<aqua>已受理'
+  resolved: '<green>已成立'
+  rejected: '<red>不成立'
+  duplicate: '<gray>重复举报'
+  auto-closed: '<dark_gray>自动关闭'
+  all: '<white>全部'
+
+verdict:
+  resolved: '成立'
+  rejected: '不成立'
+  duplicate: '重复举报'
+  insufficient: '证据不足'
+  auto-closed: '自动关闭'
+
+priority:
+  low: '<gray>低</gray>'
+  normal: '<white>普通</white>'
+  high: '<gold>高</gold>'
+  urgent: '<red>紧急</red>'
+
+report:
+  success: '<green>举报已提交，编号 <white>#%id%</white>，管理员会尽快处理。'
+  success-staff: '<gold>%reporter% <gray>举报了 <white>%target%</white><gray>（%category%），编号 <white>#%id%</white>。'
+  cooldown: '<yellow>举报冷却中，还需等待 <white>%seconds%</white> 秒。'
+  daily-limit: '<red>你今日的举报次数已达上限（%limit% 次）。'
+  same-target: '<yellow>你在 %seconds% 秒内已经举报过该玩家，请稍后再试。'
+  duplicate: '<yellow>你在短时间内已经提交过针对该玩家的未处理举报（#%id%）。'
+  max-open: '<yellow>该玩家已有 %limit% 条未处理举报，请等待管理员处理。'
+  account-too-young: '<red>你的账号注册时间不足 %minutes% 分钟，暂时无法举报。'
+  detail-short: '<red>举报详情至少需要 %min% 个字符。'
+  detail-long: '<red>举报详情不能超过 %max% 个字符。'
+  detail-blocked: '<red>举报详情包含禁止使用的词：%word%。'
+  detail-required: '<red>请填写举报详情。'
+  category-unknown: '<red>未知举报分类：%category%。'
+  category-disabled: '<red>该举报分类当前已关闭。'
+  target-required: '<red>请指定要举报的玩家。'
+  gui-disabled: '<red>本服已关闭举报 GUI，请使用 /report <玩家> <分类> <详情>。'
+  help-header: '<gold>===== ReportDesk 举报帮助 ====='
+  help-line-report: '<gray>/report <yellow>打开举报 GUI'
+  help-line-target: '<gray>/report <玩家> <yellow>选择分类举报'
+  help-line-direct: '<gray>/report <玩家> <分类> <详情...> <yellow>直接提交'
+  help-line-status: '<gray>/report status <yellow>查看自己的举报'
+  help-line-view: '<gray>/report view <编号> <yellow>查看自己的举报详情'
+  help-line-reply: '<gray>/report reply <编号> <内容...> <yellow>回复举报'
+  help-line-replies: '<gray>/report replies <编号> [页码] <yellow>查看举报对话'
+  help-line-history: '<gray>/report history [状态] [页码] <yellow>查看我的举报历史'
+  help-line-cancel: '<gray>/report cancel <yellow>取消聊天输入'
+  own-header: '<gold>===== 我的举报（%count% 条）====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>你还没有提交过举报。'
+  own-info-header: '<gold>===== 我的举报 #%id% ====='
+  own-info-line: '<gray>%key%：<white>%value%</white>'
+  history-header: '<gold>===== 我的举报历史（%filter% · 共 %count% 条）====='
+  history-stats: '<gray>未处理 <white>%open%</white> <dark_gray>| <gray>已处理 <white>%closed%</white> <dark_gray>| <gray>未读回复 <white>%unread%</white>'
+  history-hint: '<gray>输入 <white>/report view <编号></white> 查看单条详情，<white>/report replies <编号></white> 查看对话。'
+  history-unknown-filter: '<red>未知筛选状态 %filter%。可用：all / open / claimed / resolved / rejected / duplicate / auto-closed。'
+  menu-title-players: '<dark_aqua>举报中心 <dark_gray>» <gray>选择玩家'
+  menu-title-categories: '<dark_aqua>举报中心 <dark_gray>» <gray>选择分类'
+  menu-title-confirm: '<dark_aqua>举报中心 <dark_gray>» <gray>确认举报'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>点击举报该玩家'
+    - '<dark_gray>在线人数：%online%'
+  confirm-target: '<gray>目标：<white>%target%'
+  confirm-category: '<gray>分类：<white>%category%'
+  confirm-detail-empty: '<gray>详情：<dark_gray>（未填写）'
+  confirm-detail: '<gray>详情：<white>%detail%'
+  confirm-submit: '<green>提交举报'
+  confirm-edit: '<yellow>填写 / 修改详情'
+  confirm-cancel: '<red>取消'
+  search-prompt: '<yellow>请在聊天中输入要举报的玩家名，输入 <white>cancel</white> 取消。'
+  detail-prompt: '<yellow>请在聊天中输入举报详情，输入 <white>cancel</white> 取消。'
+  reply-disabled: '<red>本服已关闭举报对话功能。'
+  reply-not-allowed: '<red>管理员已关闭玩家回复功能。'
+  reply-sent: '<green>回复已发送。'
+  reply-full: '<red>该举报的回复数量已达上限（%limit% 条）。'
+  replies-header: '<gold>===== 举报 #%id% 的对话（%count% 条）====='
+  replies-empty: '<gray>还没有回复。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>：<white>%text%'
+  detail-saved: '<green>详情已保存。'
+  submitted-broadcast: '<gray>[举报] <white>%target%</white> <gray>被举报（%category%），编号 <white>#%id%</white>。'
+  chat-title: '<dark_aqua>选择聊天记录 <dark_gray>| <gray>%target% <dark_gray>| <gray>第 %page% 页'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>内容：<white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ 已勾选（点击取消）'
+  chat-state-unselected: '<yellow>点击勾选这条发言'
+  chat-empty: '<yellow>暂时没有捕获到该玩家的聊天记录，将按普通举报流程继续。'
+  chat-select-none: '<red>请至少勾选一条聊天记录。'
+  chat-limit: '<red>一次最多勾选 %limit% 条聊天记录。'
+  chat-continue: '<green>继续举报（已选 %count% 条）'
+  chat-continue-lore:
+    - '<gray>最多可勾选 %max% 条'
+    - '<yellow>点击进入确认页面'
+  chat-clear-name: '<red>清空已选'
+  chat-clear-lore:
+    - '<gray>取消所有已勾选的聊天记录'
+  confirm-chat-name: '<yellow>已勾选聊天记录：%count% 条'
+  confirm-chat-lore:
+    - '<gray>管理员将重点查看以下发言：'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>未勾选聊天记录'
+  confirm-chat-edit-name: '<yellow>重新选择聊天记录'
+  confirm-chat-edit-lore:
+    - '<gray>返回聊天记录多选页面'
+
+gui:
+  list-title: '<dark_aqua>举报管理 <dark_gray>» <gray>第 %page% 页'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>状态：%status%'
+    - '<gray>分类：<white>%category%'
+    - '<gray>优先级：%priority% <dark_gray>| <gray>时限：%sla%'
+    - '<gray>举报人：<white>%reporter%'
+    - '<gray>受理人：<white>%claimed%'
+    - '<gray>时间：<white>%created%'
+    - '<gray>对话：<white>%replies%</white> 条 <dark_gray>| <gray>未读：<red>%unread%</red>'
+    - ''
+    - '<yellow>点击查看详情'
+  filter-name: '<yellow>筛选 / 搜索'
+  filter-lore:
+    - '<gray>当前：%status%'
+    - '<yellow>点击打开筛选菜单'
+  filter-menu-title: '<dark_aqua>举报管理 <dark_gray>» <gray>筛选'
+  filter-status-lore:
+    - '<gray>点击按此状态筛选'
+  filter-category-name: '<yellow>分类：%category%'
+  filter-category-lore:
+    - '<gray>点击循环切换分类'
+    - '<gray>选择“全部分类”可取消分类筛选'
+  filter-mine-name: '<yellow>只看我受理的：%state%'
+  filter-mine-lore:
+    - '<gray>只显示由你受理的举报'
+    - '<yellow>点击切换'
+  filter-sort-name: '<yellow>排序：%sort%'
+  filter-sort-lore:
+    - '<gray>按创建时间排序'
+    - '<yellow>点击切换'
+  filter-reset-name: '<red>重置筛选'
+  filter-reset-lore:
+    - '<gray>恢复为全部举报、最新优先'
+  filter-selected: '<green>当前已选择'
+  filter-mine-label: '只看我受理的'
+  filter-query-label: '关键词 %query%'
+  filter-all-categories: '<white>全部分类'
+  filter-sort-newest: '最新优先'
+  filter-sort-oldest: '最早优先'
+  filter-sort-priority: '优先级优先'
+  filter-sort-smart: '<aqua>按智能分'
+  filter-priority-name: '<yellow>优先级：%priority%'
+  filter-priority-lore:
+    - '<gray>点击循环切换优先级筛选'
+    - '<gray>选择“全部优先级”可取消筛选'
+  filter-all-priorities: '<white>全部优先级'
+  filter-overdue-name: '<red>只看超时：%state%'
+  filter-overdue-lore:
+    - '<gray>只显示超过处理时限的未结束举报'
+    - '<yellow>点击切换'
+  filter-overdue-label: '仅超时'
+  stats-name: '<aqua>举报统计'
+  stats-lore:
+    - '<gray>总数：<white>%total%'
+    - '<gray>待处理：<white>%open%'
+    - '<gray>已受理：<white>%claimed%'
+    - '<gray>已结束：<white>%closed%'
+    - ''
+    - '<yellow>点击查看完整统计'
+  search-name: '<yellow>搜索'
+  search-lore:
+    - '<gray>按举报编号、玩家名或关键词搜索'
+    - '<yellow>点击输入'
+  page-name: '<white>第 %page% / %pages% 页'
+  empty: '<gray>没有符合条件的举报。'
+  detail-title: '<dark_aqua>举报 <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>举报 #%id%'
+  detail-info-lore:
+    - '<gray>目标：<white>%target%'
+    - '<gray>举报人：<white>%reporter%'
+    - '<gray>分类：<white>%category%'
+    - '<gray>状态：%status%'
+    - '<gray>优先级：%priority% <dark_gray>| <gray>时限：%sla%'
+    - '<gray>对话：<white>%replies%</white> 条'
+    - '<gray>时间：<white>%created%'
+    - '<gray>受理人：<white>%claimed%'
+    - '<gray>处理人：<white>%closed%'
+    - '<gray>结果：<white>%verdict%'
+    - '<gray>目标历史：<white>未处理 %targetOpen% 条 / 共 %targetTotal% 条'
+  detail-detail-name: '<white>举报详情'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>当前举报状态下不可用'
+  detail-claim-name: '<aqua>受理举报'
+  detail-claim-lore:
+    - '<gray>将举报标记为已受理'
+    - '<yellow>点击受理'
+  detail-release-name: '<yellow>释放受理'
+  detail-release-lore:
+    - '<gray>取消自己的受理状态'
+  detail-teleport-name: '<light_purple>传送到目标'
+  detail-teleport-lore:
+    - '<gray>目标当前在线时可用'
+  detail-close-name: '<red>处理举报'
+  detail-close-lore:
+    - '<gray>选择处理结果并关闭举报'
+  detail-evidence-name: '<gold>查看证据'
+  detail-evidence-lore:
+    - '<gray>证据层：%state%'
+    - '<yellow>点击异步加载'
+  detail-notes-name: '<yellow>管理备注'
+  detail-notes-lore:
+    - '<gray>已有 %count% 条备注'
+    - '<yellow>点击查看'
+  detail-replies-name: '<yellow>举报对话（%count% 条）'
+  detail-replies-lore:
+    - '<gray>与举报人互相回复'
+    - '<gray>未读回复：<red>%unread%</red>'
+    - '<yellow>点击查看对话'
+  detail-reopen-name: '<green>重新打开'
+  detail-reopen-lore:
+    - '<gray>仅已结束的举报可用'
+  detail-delete-name: '<dark_red>删除举报'
+  detail-delete-lore:
+    - '<gray>删除后不可恢复'
+  detail-close-note-name: '<yellow>处理备注'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>下一个待处理'
+  detail-next-lore:
+    - '<gray>当前共有 %count% 条未处理举报'
+    - '<yellow>点击跳转最早的一条'
+  history-title: '<dark_aqua>我的举报历史 <dark_gray>» <gray>第 %page% / %pages% 页 <dark_gray>（%total% 条）'
+  history-entry-name: '<white>我的举报历史'
+  history-entry-lore:
+    - '<gray>查看我提交过的全部举报'
+    - '<dark_gray>包括状态、处理结果与对话记录'
+  history-header-name: '<white>我的举报历史'
+  history-header-lore:
+    - '<gray>符合条件 <white>%total%</white> 条'
+    - '<gray>未处理 <white>%open%</white> <dark_gray>| <gray>已处理 <white>%closed%</white>'
+    - '<gray>未读回复 <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>提交于 %time%'
+    - '<gray>结果：%verdict%'
+    - '<gray>对话 %replies% 条（%unread% 条未读）'
+    - '<yellow>点击查看完整详情'
+  history-filter-title: '<dark_aqua>我的举报历史 <dark_gray>» <gray>筛选'
+  history-detail-title: '<dark_aqua>我的举报 <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>举报 #%id%'
+  history-info-lore:
+    - '<gray>状态：%status%'
+    - '<gray>分类：%category%'
+    - '<gray>目标：%target%'
+    - '<gray>提交于：%created%'
+    - '<gray>优先级：%priority% <dark_gray>| <gray>时限：%sla%'
+  history-result-name: '<white>处理结果'
+  history-result-verdict: '<gray>结果：%verdict%'
+  history-result-claimed: '<gray>受理人：%claimedBy% <dark_gray>（%claimedAt%）'
+  history-result-pending: '<gray>等待处理 <dark_gray>（优先级 %priority%，时限 %sla%）'
+  history-result-closed-by: '<gray>处理人：%closedBy% <dark_gray>（%closedAt%）'
+  history-result-note: '<gray>处理备注：%note%'
+  history-result-target: '<gray>同一目标：%open% 条未处理 <dark_gray>/ 历史共 %total% 条'
+  history-evidence-name: '<white>证据快照'
+  history-evidence-lore:
+    - '<gray>状态：%state%'
+    - '<gray>详情：%summary%'
+  history-replies-name: '<yellow>举报对话（%count% 条）'
+  history-replies-lore:
+    - '<gray>未读 %unread% 条'
+    - '<gray>最新：%lastReply%'
+    - '<yellow>点击查看完整对话'
+  history-reply-name: '<green>回复此举报'
+  history-reply-lore:
+    - '<gray>向处理人员补充说明'
+    - '<yellow>点击后在聊天中输入内容'
+  history-reply-disabled: '<gray>管理员已关闭玩家回复，或此举报不允许回复。'
+  history-reply-prompt: '<yellow>请在聊天中输入回复内容，输入 <white>cancel</white> 取消。'
+  history-replies-title: '<dark_aqua>举报 #%id% <dark_gray>» <gray>我的对话'
+  delete-title: '<dark_red>确认删除 #%id%？'
+  delete-yes-name: '<red>确认删除'
+  delete-yes-lore:
+    - '<gray>将同时删除证据文件'
+  delete-no-name: '<green>取消'
+  delete-no-lore:
+    - '<gray>返回详情'
+  verdict-title: '<dark_aqua>处理举报 #%id%'
+  verdict-resolved-name: '<green>举报成立'
+  verdict-resolved-lore:
+    - '<gray>标记为已成立并关闭'
+  verdict-rejected-name: '<red>举报不成立'
+  verdict-rejected-lore:
+    - '<gray>标记为不成立并关闭'
+  verdict-duplicate-name: '<gray>重复举报'
+  verdict-duplicate-lore:
+    - '<gray>标记为重复举报并关闭'
+  verdict-insufficient-name: '<yellow>证据不足'
+  verdict-insufficient-lore:
+    - '<gray>标记为证据不足并关闭'
+  # 处理完成后的「一键处罚 / 奖励」操作面板（P2#21，增强层，默认关闭）。
+  post-process-title: '<dark_aqua>结案 #%id% <dark_gray>» <gray>处罚 / 奖励'
+  post-process-info-name: '<white>举报 #%id%'
+  post-process-info-lore:
+    - '<gray>被举报玩家：<white>%target%'
+    - '<gray>举报人：<white>%reporter%'
+    - '<gray>对下方模板一键执行，或跳过'
+  post-process-punish-label: '<red>» 处罚目标 <white>%target%'
+  post-process-punish-name: '<red>处罚'
+  post-process-punish-lore:
+    - '<gray>对 <white>%target%</white> 执行'
+  post-process-punish-all-name: '<red>一键处罚全部'
+  post-process-punish-all-lore:
+    - '<gray>依次执行全部处罚模板'
+  post-process-reward-label: '<gold>» 奖励举报人 <white>%reporter%'
+  post-process-reward-name: '<gold>奖励'
+  post-process-reward-lore:
+    - '<gray>对 <white>%reporter%</white> 执行'
+  post-process-reward-all-name: '<gold>一键奖励全部'
+  post-process-reward-all-lore:
+    - '<gray>依次执行全部奖励模板'
+  post-process-command-line: '<gray>命令：<dark_gray>%text%'
+  post-process-command-more: '<gray>另有 %count% 条，将全部执行'
+  post-process-skip-name: '<dark_gray>跳过'
+  post-process-skip-lore:
+    - '<gray>不执行任何处罚或奖励，返回'
+  post-process-skipped: '<gray>已跳过举报 #%id% 的处罚 / 奖励。'
+  post-process-punish-done: '<green>已对 #%id% 触发 %count% 条处罚。'
+  post-process-reward-done: '<green>已为 #%id% 的举报人触发 %count% 条奖励。'
+  post-process-already-executed: '<gray>已执行，请勿重复点击。'
+  notes-title: '<dark_aqua>举报 #%id% <dark_gray>» <gray>备注'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>还没有管理员备注。'
+  notes-add-name: '<green>添加备注'
+  notes-add-lore:
+    - '<gray>在聊天中输入备注内容'
+  notes-add-prompt: '<yellow>请在聊天中输入备注内容，输入 <white>cancel</white> 取消。'
+  replies-title: '<dark_aqua>举报 #%id% <dark_gray>» <gray>对话'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>身份：<white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>还没有对话记录。'
+  replies-add-name: '<green>回复举报人'
+  replies-add-lore:
+    - '<gray>在聊天中输入回复内容'
+    - '<gray>举报人会在游戏内收到通知'
+  replies-add-prompt: '<yellow>请在聊天中输入回复内容，输入 <white>cancel</white> 取消。'
+  search-prompt: '<yellow>请输入举报编号、玩家名或关键词，输入 <white>cancel</white> 取消。'
+  loading: '<yellow>正在加载…'
+  evidence-loading: '<yellow>正在异步加载证据…'
+  admin:
+    hub-title: '<dark_aqua>管理台 <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk 管理台'
+    hub-info-lore:
+      - '<gray>服务器：<white>%server%'
+      - '<gray>举报总数：<white>%total%'
+      - '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%'
+      - '<gray>已结束 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>你关注的玩家：<white>%watching%'
+      - ''
+      - '<gray>点击各张卡片进入对应功能'
+    hub-reports-name: '<aqua>举报队列'
+    hub-reports-lore:
+      - '<gray>筛选、搜索、查看全部举报'
+      - '<yellow>点击打开'
+    hub-next-name: '<green>下一个待处理'
+    hub-next-lore:
+      - '<gray>自动跳到最早的未处理举报'
+      - '<yellow>点击处理'
+    hub-players-name: '<yellow>玩家目录'
+    hub-players-lore:
+      - '<gray>按玩家查看举报、传送、关注'
+      - '<yellow>点击打开'
+    hub-stats-name: '<aqua>统计面板'
+    hub-stats-lore:
+      - '<gray>状态分布、热门分类、活跃目标与管理员'
+      - '<yellow>点击查看'
+    hub-watch-name: '<red>关注列表'
+    hub-watch-lore:
+      - '<gray>管理你关注的玩家'
+      - '<yellow>点击打开'
+    hub-config-name: '<yellow>在线配置'
+    hub-config-lore:
+      - '<gray>在游戏内浏览并修改配置项'
+      - '<yellow>点击打开'
+    hub-audit-name: '<gold>审计日志'
+    hub-audit-lore:
+      - '<gray>查看管理员操作记录'
+      - '<yellow>点击浏览'
+    hub-misc-name: '<gray>其他工具'
+    hub-misc-lore:
+      - '<gray>状态、数据工具、审计、Webhook 测试与帮助'
+      - '<yellow>点击打开'
+    queue-title: '<dark_aqua>举报队列 <dark_gray>» <gray>第 %page% / %pages% 页'
+    queue-header-name: '<gold>举报队列 <dark_gray>| <gray>共 %total% 条'
+    queue-header-lore:
+      - '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%'
+      - '<gray>已结束 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>当前筛选：<white>%filter%'
+      - '<gray>当前搜索：<white>%query%'
+      - ''
+      - '<yellow>点击举报条目查看详情'
+      - '<gray>顶部：0 筛选 / 1 逾期 / 2 统计 / 6 搜索 / 8 下一个待处理'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · 逾期</red>'
+
+    queue-item-quick-claim: '<yellow>右键快速接手</yellow>'
+
+    filter-header-name: '<gold>筛选与搜索 <dark_gray>| <gray>共 %total% 条举报'
+    filter-header-lore:
+      - '<gray>当前筛选：<white>%filter%'
+      - '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%'
+      - '<gray>逾期 <red>%overdue%'
+      - ''
+      - '<yellow>点击 10–16 的状态图标切换筛选'
+      - '<gray>下方可切换分类、只看我、排序与优先级'
+    refresh-name: '<green>刷新'
+    refresh-lore:
+      - '<yellow>点击重新加载此页面'
+    back: '<gray>返回'
+    hub-back: '<gray>返回管理台'
+    disabled: '<red>管理员管理台当前已关闭（gui.admin.enabled=false）。'
+    online: '<green>在线'
+    offline: '<gray>离线'
+    no-open: '<gray>当前没有待处理的举报。'
+    players-title: '<dark_aqua>玩家目录 <dark_gray>» <gray>第 %page% / %pages% 页'
+    players-header-name: '<gold>玩家目录 <dark_gray>| <gray>%count% 名玩家'
+    players-header-lore:
+      - '<gray>当前搜索：<white>%query%'
+      - '<gray>当前在线：<white>%online%'
+      - '<gray>第 <white>%page%</white> / %pages% 页'
+      - ''
+      - '<yellow>点击玩家头像查看档案'
+      - '<gray>右上角绿宝石可搜索玩家'
+    players-search-name: '<yellow>搜索玩家'
+    players-search-lore:
+      - '<gray>当前搜索：<white>%query%'
+      - '<yellow>点击输入关键词'
+    players-search-prompt: '<yellow>请输入要搜索的玩家名，输入 <white>cancel</white> 取消。'
+    players-empty: '<gray>没有找到匹配的玩家。'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>被举报：<white>%target%</white> 次 <dark_gray>| <gray>未处理 <red>%open%'
+      - '<gray>作为举报人：<white>%reporter%</white> 次'
+      - '<gray>已成立：<white>%resolved%</white> 次'
+      - '<gray>最近动态：<white>%last%'
+      - ''
+      - '<yellow>点击查看玩家档案'
+    player-title: '<dark_aqua>玩家 <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID：<white>%uuid%'
+      - '<gray>被举报：<white>%target%</white> 次（未处理 <red>%open%</red>）'
+      - '<gray>作为举报人：<white>%reporter%</white> 次'
+      - '<gray>已成立：<white>%resolved%</white> 次'
+      - '<gray>最近动态：<white>%last%'
+      - '<gray>关注中：<white>%watching%'
+    player-open-name: '<green>查看未处理举报'
+    player-open-lore:
+      - '<gray>只看该玩家未结束的举报'
+      - '<yellow>点击打开'
+    player-all-name: '<aqua>查看全部相关举报'
+    player-all-lore:
+      - '<gray>作为目标或举报人的全部举报'
+      - '<yellow>点击打开'
+    player-verdict-name: '<gold>查看已处理举报'
+    player-verdict-lore:
+      - '<gray>作为目标的全部历史举报'
+      - '<yellow>点击打开'
+    player-reporter-name: '<yellow>查看其提交的举报'
+    player-reporter-lore:
+      - '<gray>该玩家作为举报人提交的举报'
+      - '<yellow>点击打开'
+    player-tp-name: '<light_purple>传送到玩家'
+    player-tp-lore:
+      - '<gray>仅在线时可用'
+      - '<yellow>点击传送'
+    player-watch-name: '<red>关注该玩家'
+    player-watch-lore:
+      - '<gray>该玩家被举报时会提醒你'
+      - '<yellow>点击关注'
+    player-unwatch-name: '<gray>取消关注'
+    player-unwatch-lore:
+      - '<yellow>点击取消关注'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>第 %page% / %pages% 页'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>匹配举报：<white>%count%</white> 条'
+      - '<gray>第 <white>%page%</white> / %pages% 页'
+      - ''
+      - '<yellow>点击条目查看详情'
+    scope-all: '全部相关举报'
+    scope-open: '未处理举报'
+    scope-target: '作为目标'
+    scope-reporter: '作为举报人'
+    stats-title: '<dark_aqua>统计面板 <dark_gray>» <gray>实时数据'
+    stats-overview-name: '<aqua>总览'
+    stats-overview-lore:
+      - '<gray>举报总数：<white>%total%'
+      - '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%'
+      - '<gray>已结束 <white>%closed%</white> <dark_gray>| <gray>逾期 <red>%overdue%'
+      - '<gray>平均处理时长：<white>%average%'
+    stats-status-name: '<yellow>按状态'
+    stats-categories-name: '<gold>热门分类'
+    stats-targets-name: '<red>被举报最多'
+    stats-staff-name: '<green>处理最多'
+    stats-overdue-name: '<red>逾期举报'
+    stats-overdue-lore:
+      - '<gray>当前逾期：<red>%overdue%</red> 条'
+      - '<yellow>点击查看逾期列表'
+    stats-avg-name: '<aqua>平均处理时长'
+    stats-avg-lore:
+      - '<gray>平均：<white>%average%'
+    stats-per-staff-name: '<aqua>人均处理量'
+    stats-per-staff-lore:
+      - '<gray>每名处理员平均结案: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%：<white>%value%'
+    stats-none: '<gray>暂无数据'
+    watchlist-title: '<dark_aqua>关注列表 <dark_gray>» <gray>第 %page% / %pages% 页'
+    watchlist-header-name: '<gold>关注列表 <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>已关注：<white>%count%</white> 名玩家'
+      - '<gray>关注上限：<white>%max%</white>'
+      - '<gray>第 <white>%page%</white> / %pages% 页'
+      - ''
+      - '<yellow>点击头像取消关注'
+      - '<gray>右上角绿宝石可添加关注'
+    watchlist-add-name: '<green>添加关注'
+    watchlist-add-lore:
+      - '<yellow>点击输入要关注的玩家名'
+    watchlist-add-prompt: '<yellow>请输入要关注的玩家名，输入 <white>cancel</white> 取消。'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>关注于：<white>%created%'
+      - '<yellow>点击取消关注'
+    watchlist-empty: '<gray>你还没有关注任何玩家。'
+    watchlist-disabled: '<red>关注功能当前已关闭（notifications.watchlist.enabled=false）。'
+    watchlist-already: '<yellow>你已经在关注 <white>%target%</white>。'
+    config-title: '<dark_aqua>在线配置 <dark_gray>» <gray>选择分类'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% 项 <dark_gray>| <gray>已改 %modified%'
+    config-section-lore:
+      - '<gray>该分类下共有 <white>%count%</white> 个可编辑项'
+      - '<gray>其中 <white>%modified%</white> 项已偏离默认值'
+      - '<gray>配置状态：%ready%'
+      - '<yellow>左键点击查看'
+    config-keys-title: '<dark_aqua>在线配置 <dark_gray>» <gray>%scope% <dark_gray>| <gray>第 %page%/%pages% 页'
+    config-search-title: '<dark_aqua>在线配置 <dark_gray>» <gray>搜索 %query% <dark_gray>| <gray>第 %page%/%pages% 页'
+    config-search-scope: '<gray>搜索“%query%”'
+    config-search-empty: '<gray>没有匹配“%query%”的配置项。'
+    config-search-name: '<aqua>搜索配置'
+    config-search-lore:
+      - '<gray>按名称或当前值查找配置项'
+      - '<gray>当前搜索：<white>%query%'
+      - '<yellow>点击输入关键词'
+    config-search-prompt: '<yellow>请输入配置关键词，输入 <white>cancel</white> 取消。'
+    config-filter-changed-name: '<aqua>仅显示已修改 <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>只显示与内置默认值不同的设置'
+      - '<gray>当前视图已修改：<white>%modified%</white>'
+      - '<yellow>点击切换此筛选'
+    config-filter-restart-name: '<gold>仅显示需重启 <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>只显示需要重启服务器才能生效的设置'
+      - '<gray>当前视图需重启：<white>%restart%</white>'
+      - '<yellow>点击切换此筛选'
+    config-filter-empty: '<gray>没有符合当前筛选条件的设置。'
+    config-state-on: '<green>开'
+    config-state-off: '<gray>关'
+    config-list-header-name: '<gold>配置项 <dark_gray>| <gray>%count% 项 <dark_gray>| <gray>已改 %modified%'
+    config-list-header-lore:
+      - '<gray>共有 <white>%count%</white> 个配置项'
+      - '<gray>已修改：<white>%modified%</white>'
+      - '<gray>需重启：<white>%restart%</white>'
+      - '<gray>配置状态：%ready%'
+      - ''
+      - '<yellow>左键切换/循环/输入新值'
+      - '<yellow>Shift+左键打开精确调整'
+      - '<yellow>右键恢复默认'
+    config-sections-header-name: '<gold>在线配置 <dark_gray>| <gray>%count% 项'
+    config-sections-header-lore:
+      - '<gray>共 <white>%count%</white> 个可编辑配置项'
+      - '<gray>已修改：<white>%modified%</white>'
+      - '<gray>需重启：<white>%restart%</white>'
+      - '<gray>配置状态：%ready%'
+      - ''
+      - '<yellow>点击分类进入'
+      - '<yellow>底部指南针可跨分类搜索'
+    config-ready: '<green>已加载'
+    config-not-ready: '<yellow>加载中'
+    config-changed-name: '<green>已修改设置 <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>查看所有与默认值不同的设置'
+      - '<gray>需要重启：<white>%restart%</white>'
+      - '<yellow>点击打开已修改设置列表'
+    config-scope-changed: '<gray>已修改的设置'
+    config-scope-restart: '<gray>需要重启的设置'
+    config-scope-changed-restart: '<gray>需要重启的已修改设置'
+    config-reload-name: '<green>重载配置'
+    config-reload-lore:
+      - '<gray>重新读取 config.yml 与语言文件'
+      - '<yellow>点击重载'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>当前：<white>%value%'
+      - '<gray>默认：<white>%default%'
+      - '<gray>类型：<white>%type%'
+    config-key-state-default: '<green>状态：默认值'
+    config-key-state-modified: '<yellow>状态：已修改'
+    config-key-hint-boolean: '<yellow>左键点击切换开关'
+    config-key-hint-choice: '<yellow>左键点击循环可选值'
+    config-key-hint-value: '<yellow>左键点击输入新值'
+    config-key-hint-shift: '<yellow>Shift+左键打开精确调整'
+    config-key-hint-reset: '<yellow>右键点击恢复默认'
+    config-key-prompt: '<yellow>请输入 <white>%key%</white> 的新值（当前 %value%），输入 <white>cancel</white> 取消。'
+    config-type: '<gray>类型：<white>%type%'
+    config-value-true: '已启用（true）'
+    config-value-false: '已禁用（false）'
+    config-detail-title: '<dark_aqua>在线配置 <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>当前：<white>%value%'
+      - '<gray>默认：<white>%default%'
+      - '<gray>类型：<white>%type%'
+    config-detail-toggle-name: '<green>切换为 <white>%next%'
+    config-detail-toggle-lore:
+      - '<gray>当前：<white>%value%'
+      - '<yellow>点击切换'
+    config-detail-next-name: '<aqua>下一个值：<white>%next%'
+    config-detail-next-lore:
+      - '<gray>当前：<white>%value%'
+      - '<yellow>点击循环到下一个可选值'
+    config-detail-exact-name: '<yellow>输入精确值'
+    config-detail-exact-lore:
+      - '<gray>当前：<white>%value%'
+      - '<yellow>点击后在聊天栏输入新值'
+    config-detail-reset-name: '<red>恢复默认值'
+    config-detail-reset-lore:
+      - '<gray>默认：<white>%default%'
+      - '<yellow>点击恢复'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>当前：<white>%value%'
+      - '<yellow>点击将 <white>%key%</white> 调整 %amount%'
+    config-detail-adjust-failed: '<red>无法按该步长调整此配置项。'
+    config-detail-adjust-preview: '<gray>调整后：<white>%after%</white>'
+    config-detail-number-hint: '<gray>当前值：<white>%value%'
+    config-detail-back: '<gray>返回列表'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>可编辑项 <white>%count%</white>'
+      - '<gray>已修改 <white>%modified%</white> <dark_gray>| <gray>需重启 <white>%restart%</white>'
+      - '<gray>配置状态 %ready%'
+      - '<yellow>左键点击进入该分类'
+    config-entry-search-lore:
+      - '<gray>按中文名称、配置路径、说明或当前值查找'
+      - '<gray>当前搜索：<white>%query%'
+      - '<yellow>点击输入关键词'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>配置路径 <gray>%key%'
+      - '<gray>当前值 <white>%value%'
+      - '<gray>默认值 <dark_gray>%default%'
+      - '<gray>类型 <dark_gray>%type%'
+    config-entry-prompt: '<yellow>请输入 <white>%label%</white> 的新值（当前 %value%），输入 <white>cancel</white> 取消。'
+    config-entry-detail-title: '<dark_aqua>在线配置 <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>配置路径 <gray>%key%'
+      - '<gray>当前值 <white>%value%'
+      - '<gray>默认值 <dark_gray>%default%'
+      - '<gray>类型 <dark_gray>%type%'
+    config-entry-detail-adjust-lore:
+      - '<gray>当前值 <white>%value%'
+      - '<yellow>点击将 <white>%label%</white> 调整 %amount%'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>可选值 <dark_gray>%choices%'
+    config-entry-current-name: '<white>当前值 <dark_gray>| <green>%value%'
+    config-entry-state-default: '<green>● 当前为默认值'
+    config-entry-state-modified: '<yellow>● 已修改'
+    config-type-name:
+      boolean: '布尔开关'
+      integer: '整数'
+      long: '长整数'
+      string: '文本'
+      choice: '可选值'
+    section-desc:
+      language-detection: "按玩家客户端语言自动检测与回退。"
+      general: '服务器名称、界面语言等基础设置。'
+      storage: '举报数据的保存位置、自动备份和关闭等待。'
+      limits: '提交举报的冷却、每日上限和重复判定规则。'
+      reports: '分页、自动关闭、保留时间、优先级与回复设置。'
+      gui: '界面开关、音效以及管理界面的行为。'
+      notifications: '管理员提醒、举报人通知、关注列表和 Webhook。'
+      evidence: '举报证据的采集范围、保留时间和自动检测。'
+      punishments: '举报结案后的联动处罚开关。'
+      post-process: '举报结案（核实成立）后弹出的一键处罚 / 奖励操作面板（增强层，默认关闭）。'
+      bedrock-forms: '基岩版原生表单适配（需 Geyser + Floodgate + Cumulus，增强层，默认关闭）。'
+      audit: '管理操作审计日志的开关、保留与分页。'
+      security: '输入长度、备注上限和玩家名校验。'
+      config-editor: '在线修改 config.yml 的开关、备份与输入限制。'
+      web-api: '浏览器管理后台的开关、端口、会话与实时推送设置。'
+      metrics: 'bStats 匿名遥测的开关与插件 ID（不含玩家名、IP 或举报内容）。'
+      update-check: '开服自动检查更新的开关、版本信息来源、超时与管理员提醒。'
+      smart-priority: '可选的智能评分：按多维度给举报打分、提升优先级并过滤垃圾举报。'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+按玩家语言
+"
+        detect-java: "
+检测 Java 客户端语言
+"
+      server-name: '服务器名称'
+      language: '界面语言'
+      storage:
+        directory: '数据存储目录'
+        backup-on-save: '保存前自动备份'
+        max-backups: '最大备份数量'
+        backup-interval-minutes: '备份间隔（分钟）'
+        shutdown-timeout-seconds: '关闭超时（秒）'
+        compact-after-entries: '写入日志合并阈值（条）'
+        compact-interval-minutes: '写入日志合并间隔（分钟）'
+      limits:
+        command-cooldown-millis: '命令冷却（毫秒）'
+        cooldown-seconds: '举报冷却（秒）'
+        daily-limit: '每日举报上限'
+        same-target-interval-seconds: '同目标举报间隔（秒）'
+        duplicate-window-seconds: '重复举报判定窗口（秒）'
+        max-open-per-target: '单目标未结案上限'
+        min-account-age-minutes: '最低账号年龄（分钟）'
+        block-self-report: '禁止举报自己'
+        allow-offline-target: '允许举报离线玩家'
+        require-target-online: '要求目标在线'
+        bypass-permission: '绕过限制的权限'
+      reports:
+        text-page-size: '文字列表每页数量'
+        gui-page-size: 'GUI 每页数量'
+        auto-close-enabled: '自动关闭举报'
+        auto-close-days: '自动关闭天数'
+        retention-days: '举报保留天数'
+        maintenance-interval-minutes: '维护间隔（分钟）'
+        stats-top-targets: '统计显示目标数'
+        staff-stats-top: '管理员统计数量'
+        bulk-max: '批量操作上限'
+        stats-trend-days: '统计趋势天数'
+        default-category: '默认举报分类'
+        priority:
+          enabled: '启用优先级'
+          repeat-offender-threshold: '重复违规阈值'
+          repeat-offender-level: '重复违规优先级'
+          overdue-check-minutes: '逾期检查间隔（分钟）'
+          overdue-alert-enabled: '逾期提醒'
+          sla-hours:
+            urgent: '紧急处理时限（小时）'
+            high: '高优先级处理时限（小时）'
+            normal: '普通处理时限（小时）'
+            low: '低优先级处理时限（小时）'
+        replies:
+          enabled: '启用回复功能'
+          allow-player-replies: '允许玩家回复'
+          max-length: '回复最大长度'
+          max-per-report: '单举报回复上限'
+          notify: '回复通知'
+        chat-report:
+          enabled: '启用聊天记录举报'
+          category: '聊天举报分类'
+          max-selected: '聊天举报最多选择'
+      gui:
+        enabled: '启用 GUI'
+        fill-empty-slots: '填充空槽位'
+        close-on-action: '操作后关闭 GUI'
+        frame-border-material: '界面边框材质'
+        frame-panel-material: '内部背景材质'
+        frame-corner-material: '四角高光材质'
+        sounds:
+          enabled: '启用界面音效'
+          click: '点击音效'
+          success: '成功音效'
+          error: '错误音效'
+        admin:
+          enabled: '启用管理 GUI'
+          confirm-destructive: '危险操作二次确认'
+      notifications:
+        assign-notify-enabled: '提醒被指派的管理员'
+        staff:
+          enabled: '管理员通知'
+          permission: '接收通知的权限'
+          sound-enabled: '管理员提示音'
+          sound: '管理员提示音音效'
+        reporter:
+          enabled: '举报人通知'
+          queue-offline: '离线时排队通知'
+          max-queued: '离线通知队列上限'
+          queue-retention-days: '离线通知保留天数'
+          notify-target-on-close: '通知被举报者结案'
+        watchlist:
+          enabled: '启用关注列表'
+          max-targets: '关注数量上限'
+          notify-on-report: '关注目标举报提醒'
+        broadcast:
+          enabled: '全服广播'
+        webhook:
+          enabled: '启用 Webhook'
+          url: 'Webhook 地址'
+          timeout-seconds: 'Webhook 超时（秒）'
+          username: 'Webhook 用户名'
+          avatar-url: 'Webhook 头像地址'
+          events:
+            created: '推送新举报事件'
+            claimed: '推送受理事件'
+            closed: '推送结案事件'
+          retry-count: 'Webhook 重试次数'
+          retry-base-seconds: 'Webhook 重试基础间隔'
+          failure-alert-enabled: 'Webhook 失败时告警管理组'
+          secondary-url: '备用 Webhook URL'
+          sla-events-enabled: 'SLA 事件推送 Webhook'
+        sla:
+          weekly-enabled: 'SLA 周报'
+          interval-hours: 'SLA 周报间隔'
+      evidence:
+        enabled: '启用证据采集'
+        capture-on-report: '提交时自动采集'
+        retention-days: '证据保留天数'
+        chat-log-size: '聊天记录条数'
+        chat-max-length: '聊天消息最大长度'
+        capture:
+          location: '采集位置'
+          game-mode: '采集游戏模式'
+          health: '采集生命值'
+          inventory: '采集背包'
+          inventory-max-items: '背包最多采集格数'
+          display-name-max-length: '显示名最大长度'
+          chat-log: '采集聊天记录'
+          ping: '采集延迟'
+        block-break:
+          enabled: '采集方块破坏'
+          max-per-player: '玩家方块记录上限'
+        movement:
+          enabled: '采集移动轨迹'
+          min-interval-ticks: '轨迹采样间隔（刻）'
+          max-samples: '轨迹最大采样数'
+        auto-detect:
+          enabled: '启用自动检测'
+          check-interval-seconds: '自动检测间隔（秒）'
+          window-seconds: '检测时间窗口（秒）'
+          block-break-threshold: '方块破坏阈值'
+          cooldown-seconds: '自动检测冷却（秒）'
+          create-report: '自动创建举报'
+          notify-staff: '通知管理员'
+          chat-spam-enabled: '检测刷屏 / 广告'
+          chat-spam-threshold: '刷屏阈值（窗口内消息数）'
+      punishments:
+        enabled: '启用联动处罚'
+      post-process:
+        enabled: '启用结案后一键处罚 / 奖励面板'
+        max-per-command: '单条模板最大长度'
+      bedrock-forms:
+        enabled: '启用基岩版表单'
+      audit:
+        enabled: '启用审计日志'
+        retention-days: '审计保留天数'
+        page-size: '审计每页数量'
+        max-size-mb: '审计文件容量上限（MB）'
+      security:
+        admin-cooldown-millis: '管理操作冷却（毫秒）'
+        pending-timeout-seconds: '待处理超时（秒）'
+        detail-min-length: '举报详情最小长度'
+        detail-max-length: '举报详情最大长度'
+        note-max-length: '备注最大长度'
+        max-notes-per-report: '单举报备注上限'
+        detail-required: '必须填写详情'
+        allow-color-codes: '允许颜色代码'
+        player-name-pattern: '玩家名匹配规则'
+        ip-hash-enabled: '举报人 IP 哈希'
+        ip-hash-salt: 'IP 哈希盐值'
+      config-editor:
+        enabled: '启用在线配置编辑'
+        backup-on-save: '保存前备份配置'
+        max-backups: '配置备份数量'
+        max-value-length: '配置值最大长度'
+      web-api:
+        enabled: '启用网页管理后台'
+        port: '网页后台端口'
+        sse-enabled: '启用实时推送'
+        sse-heartbeat-seconds: '推送心跳间隔（秒）'
+        max-sse-clients: '实时推送连接上限'
+        token-ttl-minutes: '登录有效期（分钟）'
+        rate-limit-per-minute: '每分钟请求上限'
+        login-limit-per-minute: '每分钟登录失败上限'
+        max-body-bytes: '请求体最大字节数'
+        page-size: '接口默认分页大小'
+        snapshot-limit: '快照最大举报数'
+      metrics:
+        enabled: '启用 bStats 遥测'
+        service-id: 'bStats 插件 ID'
+      update-check:
+        enabled: '启用开服检查更新'
+        endpoint: '版本信息来源地址'
+        timeout-seconds: '检查超时（秒）'
+        notify-admins: '进服提醒管理员'
+      smart-priority:
+        enabled: '启用智能优先级'
+        weights:
+          reporter-credibility: '举报人信誉权重'
+          target-history: '目标历史权重'
+          detail-quality: '详情质量权重'
+          chat-evidence: '聊天证据权重'
+          category-severity: '类别严重度权重'
+        thresholds:
+          urgent-score: '紧急分数阈值'
+          high-score: '高优先级分数阈值'
+          garbage-score: '垃圾举报分数阈值'
+        garbage-action: '垃圾举报处理'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+自动识别每位玩家的客户端语言，并以该语言向其显示。
+"
+        detect-java: "
+探测 Java 客户端的系统区域语言（尽力而为）。
+"
+      server-name: '显示在插件消息和 GUI 中的服务器名称。'
+      language: '插件使用的语言代码，例如 zh_CN 或 en_US。'
+      storage:
+        directory: '举报数据文件的保存目录，修改后需要重启服务器。'
+        backup-on-save: '写入数据前先复制一份现有存储文件，降低损坏风险。'
+        max-backups: '每个存储文件最多保留的备份份数。'
+        backup-interval-minutes: '自动备份存储文件的时间间隔（分钟）。'
+        shutdown-timeout-seconds: '服务器关闭时等待数据写入完成的最长秒数。'
+        compact-after-entries: '写入日志累计多少条后自动合并进 reports.json。'
+        compact-interval-minutes: '两次自动合并写入日志之间的最大间隔（分钟）。'
+      limits:
+        command-cooldown-millis: '同一玩家两次 /report 命令之间至少间隔的毫秒数。'
+        cooldown-seconds: '同一玩家两次提交举报之间需要等待的秒数。'
+        daily-limit: '每名玩家每天最多可以提交的举报数量。'
+        same-target-interval-seconds: '对同一玩家重复提交举报所需的最小间隔秒数。'
+        duplicate-window-seconds: '在该时间窗口内提交相同内容会被视为重复举报。'
+        max-open-per-target: '同一目标最多允许同时存在的未结案举报数量。'
+        min-account-age-minutes: '玩家账号需要存在多少分钟后才能提交举报。'
+        block-self-report: '开启后玩家不能把自己作为举报目标。'
+        allow-offline-target: '开启后可以选择当前不在线的玩家作为举报目标。'
+        require-target-online: '开启后目标必须在线才能提交举报。'
+        bypass-permission: '拥有该权限的玩家不受举报冷却和数量限制。'
+      reports:
+        text-page-size: '/reports list 等文字输出每页显示的举报条数。'
+        gui-page-size: '管理 GUI 列表每页显示的条目数量。'
+        auto-close-enabled: '开启后超过设定天数仍未处理的举报会被自动关闭。'
+        auto-close-days: '举报创建多少天后自动关闭。'
+        retention-days: '已结案举报在存储中保留的天数。'
+        maintenance-interval-minutes: '后台清理、备份和统计任务的执行间隔（分钟）。'
+        stats-top-targets: '统计页面显示的被举报玩家排行榜数量。'
+        staff-stats-top: '管理员统计页面显示的管理员数量。'
+        bulk-max: '单次批量操作（关闭/导出）最多能处理的举报数，防止批量误操作。'
+        stats-trend-days: '/reports stats 趋势图展示最近多少天的新建/结案走势。'
+        default-category: '玩家未指定分类时使用的默认举报类型。'
+        priority:
+          enabled: '根据重复违规和逾期规则为举报计算优先级。'
+          repeat-offender-threshold: '目标被举报多少次后标记为重复违规。'
+          repeat-offender-level: '达到重复违规阈值后使用的优先级。'
+          overdue-check-minutes: '检查举报是否超过处理时限的间隔（分钟）。'
+          overdue-alert-enabled: '举报超过处理时限时提醒在线管理员。'
+          sla-hours:
+            urgent: '紧急优先级举报需要在多少小时内处理。'
+            high: '高优先级举报需要在多少小时内处理。'
+            normal: '普通优先级举报需要在多少小时内处理。'
+            low: '低优先级举报需要在多少小时内处理。'
+        replies:
+          enabled: '允许玩家和管理员在举报下追加回复。'
+          allow-player-replies: '开启后普通玩家也可以回复自己的举报。'
+          max-length: '单条回复允许输入的最大字符数。'
+          max-per-report: '每个举报最多允许的回复条数。'
+          notify: '举报有新回复时通知相关玩家。'
+        chat-report:
+          enabled: '允许从聊天记录中选择消息作为举报证据。'
+          category: '聊天记录举报使用的分类名称。'
+          max-selected: '一次聊天记录举报最多可以选择的消息条数。'
+      gui:
+        enabled: '是否启用插件的图形界面。'
+        fill-empty-slots: '用装饰物品填充 GUI 中的空白槽位。'
+        close-on-action: '执行操作后自动关闭当前界面。'
+        frame-border-material: '界面外圈边框用的玻璃方块材质名，与品牌色呼应形成卡片边框。'
+        frame-panel-material: '内容区之外的内部背景材质名，与边框形成双色层次。'
+        frame-corner-material: '四个外角斜切高光用的材质名，作为最亮层让卡片四角更精致。'
+        sounds:
+          enabled: '点击 GUI 按钮时播放音效。'
+          click: '点击按钮时播放的音效名称。'
+          success: '操作成功时播放的音效名称。'
+          error: '操作失败时播放的音效名称。'
+        admin:
+          enabled: '允许管理员打开完整的管理界面。'
+          confirm-destructive: '删除等危险操作前要求再次确认。'
+      notifications:
+        assign-notify-enabled: '指派或转派举报时单独提醒被指派的管理员（仅在关闭 staff 广播时补发；未拥有 staff 权限的管理员保持静音）。'
+        staff:
+          enabled: '有新举报时通知在线管理员。'
+          permission: '只有拥有该权限的管理员才会收到举报通知。'
+          sound-enabled: '通知管理员时播放提示音。'
+          sound: '通知管理员时播放的音效名称。'
+        reporter:
+          enabled: '举报状态发生变化时通知举报人。'
+          queue-offline: '举报人离线时暂存通知，上线后补发。'
+          max-queued: '每名玩家最多暂存的离线通知数量。'
+          queue-retention-days: '离线通知最多保留的天数。'
+          notify-target-on-close: '举报结案时通知被举报的玩家其举报已处理（不泄露举报人身份）。'
+        watchlist:
+          enabled: '允许管理员关注特定玩家并接收其举报。'
+          max-targets: '每名管理员最多可以关注的玩家数量。'
+          notify-on-report: '关注列表中的玩家被举报时提醒管理员。'
+        broadcast:
+          enabled: '新举报提交时向全服广播。'
+        webhook:
+          enabled: '将举报事件推送到外部 Webhook。'
+          url: '接收举报事件的 Webhook 地址。'
+          timeout-seconds: '请求 Webhook 时的最长等待秒数。'
+          username: 'Webhook 消息中显示的用户名。'
+          avatar-url: 'Webhook 消息使用的头像图片地址。'
+          events:
+            created: '举报创建时发送 Webhook。'
+            claimed: '举报被受理时发送 Webhook。'
+            closed: '举报结案时发送 Webhook。'
+          retry-count: 'Webhook 发送失败后的重试次数（指数退避），0 表示不重试。'
+          retry-base-seconds: 'Webhook 重试的基础间隔（秒），实际间隔按 2 的幂次递增。'
+          failure-alert-enabled: 'Webhook 重试耗尽后向在线管理组发一次站内告警。'
+          secondary-url: '可选的第二 Webhook 地址；配置后 SLA 超期摘要与失败告警将发送到此地址。'
+          sla-events-enabled: '启用后，SLA 超期摘要事件会发送到已配置的 Webhook。'
+        sla:
+          weekly-enabled: '周期性把 SLA 逾期摘要推送到 Webhook。默认关闭。'
+          interval-hours: 'SLA 摘要推送间隔（小时），168 即每周。'
+      evidence:
+        enabled: '提交举报时采集服务器证据。'
+        capture-on-report: '举报提交后立即采集证据。'
+        retention-days: '证据文件在存储中保留的天数。'
+        chat-log-size: '采集证据时附带的最近聊天消息数量。'
+        chat-max-length: '单条聊天消息保存时的最大字符数。'
+        capture:
+          location: '记录举报时双方的位置坐标。'
+          game-mode: '记录举报时双方的游戏模式。'
+          health: '记录举报时双方的生命值和饥饿值。'
+          inventory: '记录举报时目标的背包内容。'
+          inventory-max-items: '背包证据最多保存的物品格数。'
+          display-name-max-length: '保存玩家显示名时的最大字符数。'
+          chat-log: '在证据中包含最近的聊天消息。'
+          ping: '记录举报时双方的网络延迟。'
+        block-break:
+          enabled: '记录玩家破坏方块的行为作为证据（增强功能，默认关闭）。'
+          max-per-player: '每名玩家最多保留的方块破坏记录数。'
+        movement:
+          enabled: '记录玩家移动轨迹作为证据（增强功能，默认关闭）。'
+          min-interval-ticks: '两次移动采样之间至少间隔的游戏刻数。'
+          max-samples: '每名玩家最多保留的移动采样点数量。'
+        auto-detect:
+          enabled: '根据行为阈值自动生成可疑举报（增强功能，默认关闭）。'
+          check-interval-seconds: '后台自动检测任务的执行间隔（秒）。'
+          window-seconds: '统计行为数据时使用的时间窗口（秒）。'
+          block-break-threshold: '时间窗口内破坏多少方块会触发检测。'
+          cooldown-seconds: '同一玩家两次自动检测之间的最小间隔（秒）。'
+          create-report: '检测到异常行为时自动创建举报记录。'
+          notify-staff: '检测到异常行为时通知在线管理员。'
+          chat-spam-enabled: '可选的高频聊天检测（增强层，默认关闭）。玩家在窗口内超过阈值时触发。'
+          chat-spam-threshold: '自动检测窗口内触发刷屏检测的聊天消息数。'
+      punishments:
+        enabled: '举报结案时允许执行配置的处罚命令。'
+      post-process:
+        enabled: '举报被核实成立后，弹出可一键执行预设处罚（对被举报玩家）与奖励（对举报人）模板的操作面板；也可跳过。增强层，默认关闭。'
+        max-per-command: '结案后一键处罚 / 奖励模板中，单条命令的最大长度（字符），超出部分被截断；非法值回退默认 200，上限 2000。'
+      bedrock-forms:
+        enabled: '启用基岩版原生表单适配（需服务器安装 Geyser + Floodgate + Cumulus），让基岩端玩家用原生表单提交 / 查看举报；Java 端不受影响。增强层，默认关闭。'
+      audit:
+        enabled: '记录管理操作和配置修改。'
+        retention-days: '审计日志在存储中保留的天数。'
+        page-size: '审计查看界面每页显示的记录数量。'
+        max-size-mb: '审计日志文件的总大小上限（MB），超出时优先删除最旧的文件；0 表示仅按天数保留。'
+      security:
+        admin-cooldown-millis: '同一管理员两次管理操作之间至少间隔的毫秒数。'
+        pending-timeout-seconds: '等待管理员输入操作内容的最长秒数。'
+        detail-min-length: '举报描述至少需要输入的字符数。'
+        detail-max-length: '举报描述允许输入的最大字符数。'
+        note-max-length: '管理备注允许输入的最大字符数。'
+        max-notes-per-report: '每个举报最多允许添加的备注数量。'
+        detail-required: '提交举报时必须填写文字说明。'
+        allow-color-codes: '允许在举报文本中使用颜色代码。'
+        player-name-pattern: '校验举报目标玩家名使用的正则表达式。'
+        ip-hash-enabled: '采集举报人 IP 的加盐 SHA-256 哈希用于封禁溯源，绝不落明文 IP。默认关闭。'
+        ip-hash-salt: 'IP 哈希的盐值；与封禁列表工具共用盐值可互相换算。'
+      config-editor:
+        enabled: '允许通过命令和 GUI 修改 config.yml。'
+        backup-on-save: '修改 config.yml 前先创建一份备份。'
+        max-backups: 'config.yml 最多保留的备份份数。'
+        max-value-length: '单个配置值允许输入的最大字符数。'
+      web-api:
+        enabled: '是否启动内置网页管理后台。修改后立即重建监听，从网页关闭自己后可用游戏内命令重新开启。'
+        port: '网页后台监听端口，修改后立即重建监听（1-65535）。'
+        sse-enabled: '是否开启 SSE 实时推送，举报变化时浏览器自动刷新。'
+        sse-heartbeat-seconds: 'SSE 心跳间隔（秒），用于穿透反向代理空闲超时。'
+        max-sse-clients: '同时保持的 SSE 连接上限，防止单个账号耗尽工作线程。'
+        token-ttl-minutes: '登录 token 有效期（分钟）。'
+        rate-limit-per-minute: '单个会话每分钟允许的请求数。'
+        login-limit-per-minute: '单个来源 IP 每分钟允许的登录失败次数。'
+        max-body-bytes: '单个请求体允许的最大字节数。'
+        page-size: '接口默认分页大小。'
+        snapshot-limit: '仪表盘一次性拉取的最大举报数。'
+      metrics:
+        enabled: '是否向 bStats 发送匿名汇总数据。关闭后不创建客户端、不产生网络请求。'
+        service-id: 'bStats 插件 ID；在 bstats.org 注册插件后获得。0 表示尚未注册，此时不上报。'
+      update-check:
+        enabled: '每次开服在后台线程访问一次版本来源地址并比较版本；关闭后不产生任何网络请求。'
+        endpoint: '版本信息来源，需为 http/https 绝对地址。支持 GitHub Release 接口，或返回 JSON（含 version 字段）/ 纯文本版本号的地址。'
+        timeout-seconds: '单次请求超时（秒），超时只影响后台线程，不影响服务器启动。'
+        notify-admins: '发现新版本后，拥有 reportdesk.admin 权限的玩家进服时在聊天栏提醒一次。'
+      smart-priority:
+        enabled: '启用智能优先级评分层。关闭时提交流程不做任何额外计算。'
+        weights:
+          reporter-credibility: '举报人信誉因子的权重（0-100）。'
+          target-history: '目标历史因子的权重（0-100）。'
+          detail-quality: '详情质量因子的权重（0-100）。'
+          chat-evidence: '聊天证据因子的权重（0-100）。'
+          category-severity: '类别严重度因子的权重（0-100）。'
+        thresholds:
+          urgent-score: '达到该分数时提升为紧急优先级。'
+          high-score: '达到该分数时至少提升为高优先级。'
+          garbage-score: '小于等于该分数时按垃圾举报处理。'
+        garbage-action: '垃圾举报的处理方式：flag 仅标记 / demote 降为低优先级 / auto-close 自动关闭。'
+    misc-title: '<dark_aqua>其他工具 <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>插件信息'
+    misc-info-lore:
+      - '<gray>版本：<white>%version%'
+      - '<gray>语言：<white>%language%'
+      - '<gray>存储：<white>%storage%'
+      - '<gray>在线玩家：<white>%online%'
+    misc-audit-name: '<gold>审计日志'
+    misc-audit-lore:
+      - '<gray>查看管理员操作记录'
+      - '<yellow>点击浏览'
+    misc-export-name: '<aqua>导出 CSV'
+    misc-export-lore:
+      - '<gray>异步导出全部举报数据'
+      - '<yellow>点击导出'
+    misc-maintenance-name: '<yellow>立即维护'
+    misc-maintenance-lore:
+      - '<gray>自动关闭逾期举报并清理过期数据'
+      - '<yellow>点击运行'
+    misc-purge-name: '<red>清理旧数据'
+    misc-purge-lore:
+      - '<gray>删除超过 %days% 天的举报与证据'
+      - '<yellow>点击清理'
+    misc-reload-name: '<green>重载配置'
+    misc-reload-lore:
+      - '<gray>重新读取 config.yml 与语言文件'
+      - '<yellow>点击重载'
+    misc-help-name: '<white>命令帮助'
+    misc-help-lore:
+      - '<gray>在聊天中输出完整命令帮助'
+      - '<yellow>点击查看'
+    misc-data-name: '<aqua>数据状态'
+    misc-data-lore:
+      - '<gray>总数：<white>%total%'
+      - '<gray>待处理：<white>%open%</white> <dark_gray>| <gray>已关闭：<white>%closed%'
+      - '<gray>逾期：<red>%overdue%</red>'
+      - '<gray>垃圾标记率: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>保留与审计'
+    misc-retention-lore:
+      - '<gray>举报保留 <white>%retention-days%</white> 天'
+      - '<gray>审计日志保留 <white>%audit-retention-days%</white> 天'
+      - '<gray>自动关闭：%auto-close-state%<gray>（%auto-close-days% 天）'
+    misc-webhook-name: '<aqua>Webhook 测试'
+    misc-webhook-lore:
+      - '<gray>状态：%webhook-state%'
+      - '<gray>频道由 <white>notifications.webhook.url</white> 配置'
+      - '<yellow>点击发送一条测试消息'
+    misc-webhook-disabled: '<red>Webhook 未启用或未配置 URL（notifications.webhook）。'
+    misc-webhook-sent: '<green>测试 Webhook 已发送，请查看 Discord 频道。'
+    misc-webhook-failed: '<red>测试 Webhook 发送失败，请检查控制台日志与 URL。'
+    maintenance-started: '<yellow>正在异步执行维护…'
+    maintenance-done: '<green>维护完成：自动关闭 %auto% 条，删除 %reports% 条举报、%evidence% 份证据、%audit% 个审计文件。'
+    confirm-title: '<dark_red>确认执行：%action%'
+    confirm-yes-name: '<red>确认执行'
+    confirm-yes-lore:
+      - '<gray>该操作不可撤销'
+      - '<yellow>点击继续'
+    confirm-no-name: '<green>取消'
+    confirm-no-lore:
+      - '<gray>返回其他工具'
+    action-purge: '清理超过 %days% 天的旧数据'
+    action-maintenance: '立即维护'
+    audit-title: '<dark_aqua>审计日志 <dark_gray>» <gray>第 %page% / %pages% 页'
+    audit-header-name: '<gold>审计日志 <dark_gray>| <gray>%count% 条记录'
+    audit-header-lore:
+      - '<gray>当前页记录：<white>%count%</white>'
+      - '<gray>第 <white>%page%</white> / %pages% 页'
+      - ''
+      - '<gray>每页容量取 audit.page-size 与 GUI 上限的较小值'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>时间：<white>%time%'
+      - '<gray>举报：<white>#%report%'
+    audit-disabled: '<red>审计日志当前已关闭（audit.enabled=false）。'
+    audit-read-failed: '<red>读取审计日志失败，请查看控制台。'
+    quick-open-name: '<green>只看未处理'
+    quick-open-lore:
+      - '<gray>快速切换到待处理举报'
+      - '<yellow>点击应用'
+    quick-overdue-name: '<red>只看逾期'
+    quick-overdue-lore:
+      - '<gray>只看超过处理时限的举报'
+      - '<yellow>点击应用'
+    quick-mine-name: '<aqua>只看我受理的'
+    quick-mine-lore:
+      - '<gray>点击切换“只看我受理的”筛选'
+    quick-next-name: '<green>下一个待处理'
+    quick-next-lore:
+      - '<gray>跳到最早的未处理举报'
+      - '<yellow>点击打开'
+    chat-review-name: '<gold>查看聊天记录'
+    chat-review-lore:
+      - '<gray>举报人重点勾选：<white>%count%</white> 条'
+      - '<gray>查看该玩家的全部聊天记录'
+      - '<yellow>点击打开'
+    chat-title: '<dark_aqua>聊天记录 <dark_gray>| <white>%target% <dark_gray>| <gray>第 %page% / %pages% 页'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>内容：<white>%message%'
+    chat-selected-lore:
+      - '<gray>内容：<white>%message%'
+      - ''
+      - '<green>举报人重点勾选了这条发言'
+    chat-empty: '<gray>该举报没有可查看的聊天记录。'
+    chat-summary-name: '<gold>聊天记录概览'
+    chat-summary-lore:
+      - '<gray>共 <white>%total%</white> 条（第 %page% / %pages% 页）'
+      - '<gray>举报人重点勾选：<white>%selected%</white> 条'
+    section:
+      language-detection: "语言检测"
+      config-editor: '配置编辑器'
+      web-api: '网页管理后台'
+      metrics: 'bStats 遥测'
+      update-check: '检查更新'
+      general: '基础设置'
+      storage: '存储'
+      limits: '限制与冷却'
+      reports: '举报与分页'
+      security: '安全与输入'
+      notifications: '通知'
+      gui: '界面'
+      evidence: '证据采集'
+      punishments: '联动处罚'
+      post-process: '结案后一键处罚 / 奖励'
+      bedrock-forms: '基岩版表单'
+      audit: '审计'
+      smart-priority: '智能优先级'
+
+notify:
+  staff-new: '<gold>新举报 <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| 举报人 <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>受理了举报 <white>#%id%</white>（%target%）。'
+  staff-closed: '<gray>%staff% <gray>将举报 <white>#%id%</white> 处理为 %verdict%<gray>。'
+  staff-reopened: '<green>%staff% <gray>重新打开了举报 <white>#%id%</white>。'
+  reporter-claimed: '<aqua>你的举报 <white>#%id%</white> 已被 <white>%staff%</white> 受理。'
+  reporter-closed: '<gray>你的举报 <white>#%id%</white> 已处理：%verdict%<gray>。'
+  target-closed: '<gray>与你相关的举报 #%id% 已由 %staff% 处理为 %verdict%。'
+  reporter-reopened: '<yellow>你的举报 <white>#%id%</white> 已被重新打开。'
+  reporter-reply: '<aqua>管理员 <white>%author%</white> 回复了你的举报 <white>#%id%</white><gray>：<white>%text%'
+  staff-reply: '<gold>%author% <gray>回复了举报 <white>#%id%</white><gray>：<white>%text%'
+  staff-overdue: '<red>举报 <white>#%id%</white>（%target%）已超时 <white>%overdue%</white><red>，请尽快处理。'
+  staff-watched: '<red>[关注] <white>%target%</white> 收到新举报 <white>#%id%</white> <gray>| %category% <gray>| 举报人 <white>%reporter%</white>'
+  broadcast-new: '<gray>[举报] <white>%target%</white> <gray>被举报（%category%），编号 <white>#%id%</white>。'
+  staff-assigned: '<gold>举报 <white>#%id%</white> <gray>已指派给 <white>%staff%</white>。'
+  staff-transferred: '<gold>举报 <white>#%id%</white> <gray>已转派给 <white>%staff%</white>。'
+
+admin:
+  help-header: '<gold>===== ReportDesk 管理帮助 ====='
+  help-list: '<gray>/reports list [状态] [页码] [mine] [oldest] [newest] [priority] [overdue] [priority:<等级>] [cat:<分类>] <dark_gray>- <gray>文本列表'
+  help-search: '<gray>/reports search <关键词...> <dark_gray>- <gray>搜索举报'
+  help-view: '<gray>/reports view <编号> <dark_gray>- <gray>打开详情 GUI'
+  help-claim: '<gray>/reports claim <编号> <dark_gray>- <gray>受理举报'
+  help-release: '<gray>/reports release <编号> <dark_gray>- <gray>释放受理'
+  help-close: '<gray>/reports close <编号> <结果> [备注...] <dark_gray>- <gray>处理并关闭'
+  help-reopen: '<gray>/reports reopen <编号> <dark_gray>- <gray>重新打开'
+  help-tp: '<gray>/reports tp <编号> <dark_gray>- <gray>传送到目标'
+  help-evidence: '<gray>/reports evidence <编号> <dark_gray>- <gray>查看证据'
+  help-note: '<gray>/reports note <编号> <内容...> <dark_gray>- <gray>添加备注'
+  help-reply: '<gray>/reports reply <编号> <内容...> <dark_gray>- <gray>回复举报人'
+  help-replies: '<gray>/reports replies <编号> [页码] <dark_gray>- <gray>查看举报对话'
+  help-overdue: '<gray>/reports overdue [页码] <dark_gray>- <gray>查看超时举报'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>处理时限（SLA）超期报表'
+  help-watch: '<gray>/reports watch <玩家> <dark_gray>- <gray>关注玩家，被举报时提醒'
+  help-unwatch: '<gray>/reports unwatch <玩家> <dark_gray>- <gray>取消关注'
+  help-watching: '<gray>/reports watching [页码] <dark_gray>- <gray>查看关注列表'
+  help-delete: '<gray>/reports delete <编号> <dark_gray>- <gray>删除举报'
+  help-purge: '<gray>/reports purge [天数] <dark_gray>- <gray>清理旧数据'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>查看统计'
+  help-export: '<gray>/reports export <dark_gray>- <gray>导出 CSV'
+  help-audit: '<gray>/reports audit [页码] <dark_gray>- <gray>查看审计日志'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>重载配置'
+  help-update: '<gray>/reports update <dark_gray>- <gray>检查插件更新'
+  help-config: '<gray>/reports config <list|get|set|reset> [键] [值...] <dark_gray>- <gray>在线查看与修改配置'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>打开管理员图形界面'
+  watch-added: '<green>已关注 <white>%target%</white>，该玩家被举报时会提醒你。'
+  watch-removed: '<yellow>已取消关注 <white>%target%</white>。'
+  watch-limit: '<red>关注列表已满（最多 %limit% 人），请先取消部分关注。'
+  watch-disabled: '<red>关注功能当前已关闭（notifications.watchlist.enabled=false）。'
+  watch-not-found: '<yellow>你还没有关注 <white>%target%</white>。'
+  watching-header: '<gold>===== 你关注的玩家（%count% 人）====='
+  watching-empty: '<gray>你还没有关注任何玩家。'
+  watching-line: '<gray>%target% <dark_gray>| <gray>关注于 %created%'
+  claimed: '<green>你已受理举报 <white>#%id%</white>。'
+  already-claimed: '<yellow>举报 <white>#%id%</white> 已被 <white>%staff%</white> 受理。'
+  released: '<yellow>已释放对举报 <white>#%id%</white> 的受理。'
+  not-claimed: '<red>举报 <white>#%id%</white> 尚未被受理。'
+  closed: '<green>举报 <white>#%id%</white> 已处理为 <white>%verdict%</white>。'
+  already-closed: '<red>举报 <white>#%id%</white> 已经结束。'
+  reopened: '<green>举报 <white>#%id%</white> 已重新打开。'
+  not-closed: '<red>举报 <white>#%id%</white> 尚未结束，无需重新打开。'
+  deleted: '<red>举报 <white>#%id%</white> 已删除。'
+  note-added: '<green>已为举报 <white>#%id%</white> 添加备注。'
+  notes-full: '<red>该举报的备注数量已达上限（%limit% 条）。'
+  reply-sent: '<green>已回复举报 <white>#%id%</white> 的举报人。'
+  reply-disabled: '<red>举报对话功能当前已关闭（reports.replies.enabled=false）。'
+  reply-full: '<red>该举报的回复数量已达上限（%limit% 条）。'
+  replies-header: '<gold>===== 举报 #%id% 的对话（%count% 条）====='
+  replies-empty: '<gray>该举报还没有对话记录。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>：<white>%text%'
+  teleported: '<green>已传送到 <white>%target%</white>。'
+  target-not-online: '<red>目标玩家不在线，无法传送。'
+  evidence-disabled: '<red>证据层当前未启用（evidence.enabled=false）。'
+  evidence-empty: '<gray>举报 <white>#%id%</white> 没有证据记录。'
+  purged: '<green>清理完成：删除 %reports% 条举报、%evidence% 份证据、%audit% 个审计文件。'
+  purge-none: '<gray>没有需要清理的数据。'
+  export-started: '<yellow>正在异步导出 CSV…'
+  export-done: '<green>导出完成：<white>%file%</white>'
+  export-failed: '<red>导出失败，请查看控制台。'
+  audit-header: '<gold>===== 审计日志（第 %page% 页）====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>没有审计记录。'
+  stats-header: '<gold>===== ReportDesk 统计 ====='
+  stats-total: '<gray>举报总数：<white>%total%</white>'
+  stats-status: '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%</white> <dark_gray>| <gray>已结束 <white>%closed%</white>'
+  stats-verdicts: '<gray>成立 <white>%resolved%</white> <dark_gray>| <gray>不成立 <white>%rejected%</white> <dark_gray>| <gray>重复 <white>%duplicate%</white>'
+  stats-avg: '<gray>平均处理时长：<white>%duration%</white>'
+  stats-category: '<gray>分类 <white>%category%</white>：<white>%count%</white>'
+  stats-top-target: '<gray>被举报最多：<white>%target%</white>（%count% 次）'
+  stats-staff: '<gray>处理最多：<white>%staff%</white>（%count% 次）'
+  list-header: '<gold>===== 举报列表（%filter%，共 %count% 条）====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>第 <white>%page%</white> / <white>%pages%</white> 页 <dark_gray>| <gray>使用 /reports list %next% 查看下一页'
+  list-unknown-filter: '<red>无法识别的筛选条件：<white>%value%</white>。可用：状态、页码、mine、oldest、newest、cat:<分类>'
+  info-header: '<gold>===== 举报 #%id% ====='
+  info-line: '<gray>%key%：<white>%value%</white>'
+  reloaded: '<green>ReportDesk 已重载。'
+  banned-word: '<red>输入包含禁止使用的词：%word%。'
+  console-actor: '控制台'
+
+  sla-report-header: '<gold>===== 处理时限（SLA）报表 ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>：<white>%count% <dark_gray>（平均超时 %avg%）'
+  sla-report-empty: '<gray>所选时间范围内没有超期举报。'
+  assigned: '<green>已将举报 <white>#%id%</white> 指派给 <white>%staff%</white>。'
+  already-assigned: '<yellow>举报 <white>#%id%</white> 已由 <white>%staff%</white> 处理中，无需重复指派。'
+  assign-target-offline: '<red>管理员 <white>%admin%</white> 不在线，无法指派。'
+  assign-target-not-admin: '<red><white>%admin%</white> 没有管理权限（reportdesk.admin）。'
+  transferred: '<green>已将举报 <white>#%id%</white> 从 <white>%from%</white> 转派给 <white>%staff%</white>。'
+  transfer-not-owner: '<red>只有当前处理人 <white>%staff%</white> 可转派此举报，或需 reportdesk.admin.close 权限覆盖。'
+  stats-per-staff: '<gray>人均处理量: <white>%count%</white> 条/人（共 <white>%staff%</white> 名处理员）'
+  stats-trend-header: '<aqua>===== 趋势（近 %days% 天）====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> 新建 <dark_gray>| <white>%closed%</white> 结案 <gray> %bar%'
+  stats-trend-empty: '<gray>该时间窗口内没有举报活动。'
+  stats-category-header: '<aqua>===== 分类占比 ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <管理员> <dark_gray>- <gray>将举报指派给在线管理员'
+  help-transfer: '<gray>/reports transfer <id> <管理员> <dark_gray>- <gray>将已认领的举报转派给其他管理员'
+  smart-disabled: '<gray>智能优先级未开启（smart-priority.enabled=false），没有可复盘的数据。'
+  smart-review-header: '<gold>===== 智能优先级复盘（%count% 条已评分结案）====='
+  smart-review-invalid-days: '<red>非法天数: %days%（使用 0-36500，0 表示全部）。</red>'
+  smart-review-empty: '<gray>窗口内没有已评分的结案举报。'
+  smart-review-scores: '<gray>已评分 <white>%scored%</white> <dark_gray>| <gray>已标记 <white>%flagged%</white> <dark_gray>| <gray>实为垃圾 <white>%garbage%</white> <dark_gray>| <gray>两者皆是 <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>标记精确率: <white>%value%</white>（被标记中实为垃圾占比）'
+  smart-review-recall: '<gray>垃圾召回率: <white>%value%</white>（真垃圾中被标记占比）'
+  smart-review-flag-rate: '<gray>垃圾标记率: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [天数] <dark_gray>- <gray>智能优先级复盘（精确率/召回率/分布）'
+  bulk-closed: '<green>批量结案 <white>%closed%</white> 条举报（裁决：%verdict%；<white>%skipped%</white> 条已结案跳过，<white>%missing%</white> 条未找到）。'
+  bulk-empty: '<yellow>请至少提供一个举报 ID 再批量结案。'
+  bulk-capped: '<yellow>批量已截断到配置上限（<white>%capped%</white>），请分批操作。'
+  bulk-export-done: '<green>批量导出完成: <white>%file%</white>（<white>%count%</white> 条）。'
+  help-bulk: '<gray>/reports bulk close <裁决> <id...> / bulk export [状态] <dark_gray>- <gray>批量结案 / 导出举报（受 reports.bulk-max 上限约束）'
+config:
+  list-header: '<gold>===== 可在线修改的配置（%count% 项，第 %page%/%pages% 页）====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>没有匹配的配置项。'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>默认值：<white>%default%</white>'
+  restart: '<yellow>此配置需要重启服务器后生效。'
+  applied: '<green>已更新 <white>%key%</white>：<gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green>已重置 <white>%key%</white> 为默认值 <white>%new%</white>。'
+  rejected: '<red>配置未修改：<white>%reason%</white>'
+  disabled: '<red>在线配置修改已关闭（config-editor.enabled=false）。'
+  loading: '<yellow>配置编辑器仍在加载，请稍后再试。'
+  busy: '<yellow>上一次配置写入尚未完成，请稍后再试。'
+  unknown: '<red>未知配置项 <white>%key%</white>，使用 /reports config list 查看可修改项。'
+  write-failed: '<red>写入 config.yml 失败，已回滚：%reason%'
+
+evidence:
+  header: '<gold>===== 举报 #%id% 证据 ====='
+  target: '<gray>目标：<white>%target%</white>（在线：%online%）'
+  captured-at: '<gray>采集时间：<white>%time%</white>'
+  location: '<gray>位置：<white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>游戏模式：<white>%mode%</white>'
+  health: '<gray>生命：<white>%health%</white> <dark_gray>| <gray>饥饿：<white>%food%</white> <dark_gray>| <gray>等级：<white>%level%</white> <dark_gray>| <gray>延迟：<white>%ping%ms</white>'
+  inventory: '<gray>物品栏（%count%）：<white>%items%</white>'
+  armor: '<gray>盔甲：<white>%items%</white>'
+  chat: '<gray>最近聊天：'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>方块破坏样本（%count%）：'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>轨迹样本（%count%）：'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>目标在举报时不在线，没有实时快照。'
+  not-captured: '<gray>该举报没有采集证据。'
+  inventory-empty: '<gray>（空）'
+  chat-empty: '<gray>（无聊天记录）'
+  auto-report-detail: '自动检测：%seconds% 秒内破坏 %count% 个方块。'
+  auto-report-staff: '<gold>[自动检测] <white>%target%</white> <gray>在 %seconds% 秒内破坏 %count% 个方块，已生成举报 <white>#%id%</white>。'
+  chat-spam-detail: '自动检测：%seconds% 秒内发送 %count% 条聊天消息。'
+  chat-spam-staff: '<gold>【自动检测】<white>%target%</white> <gray>在 %seconds% 秒内发送了 %count% 条聊天消息，已创建举报 <white>#%id%</white>。'
+
+webhook:
+  title-created: '新举报 #%id%'
+  title-claimed: '举报 #%id% 已受理'
+  title-closed: '举报 #%id% 已处理'
+  field-target: '目标'
+  field-reporter: '举报人'
+  field-category: '分类'
+  field-status: '状态'
+  field-staff: '管理员'
+  field-id: '编号'
+  field-detail: '详情'
+  field-server: '服务器'
+  content-created: '收到一条新举报'
+  content-claimed: '举报已被受理'
+  content-closed: '举报已处理'
+  failure-alert: '<red>【ReportDesk】Webhook "%event%" 重试耗尽仍失败，请检查 URL 与服务器日志。'
+  test-title: 'ReportDesk Webhook 测试'
+  test-content: '这是一条来自 ReportDesk 的通道测试消息。'
+
+  title-sla-breach: 'SLA 超时摘要'
+  content-sla-breach: 'SLA 摘要——%overdue% 条超期，平均超时 %avg%。分布：%breakdown%'
+time:
+  now: '刚刚'
+  seconds-ago: '%value% 秒前'
+  minutes-ago: '%value% 分钟前'
+  hours-ago: '%value% 小时前'
+  days-ago: '%value% 天前'
+  minute: '分钟'
+  second: '秒'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+bedrock:
+  # 基岩版原生表单（Geyser + Floodgate + Cumulus），仅当 bedrock-forms.enabled=true 时启用。
+  report-title: '<dark_aqua>提交举报'
+  report-content: '<gray>请选择分类并填写举报详情'
+  target-placeholder: '请输入要举报的玩家名'
+  detail-placeholder: '请输入举报详情（发生了什么）'
+  report-submitted: '<green>举报已通过基岩版表单提交。'
+  history-title: '<dark_aqua>我的举报'
+  history-content: '<gray>点击一条举报查看详情'
+  admin-title: '<dark_aqua>举报队列'
+  admin-content: '<gray>第 %page% 页 · 共 %total% 条'
+  admin-btn-claim: '受理'
+  admin-btn-release: '释放'
+  admin-btn-reopen: '重开'
+  admin-btn-close: '关闭…'
+  admin-verdict-title: '选择处理结果'
+  admin-done-title: '操作完成'
+  admin-btn-back-queue: '返回队列'
+  admin-btn-view: '查看当前'
+
+categories:
+  # 内置分类的本地化名称。config.yml 里的 display 只是兜底，这里优先。
+  cheating:
+    name: '<gold>作弊 / 外挂'
+    description: '<gray>飞行、加速、自动点击、透视等'
+  chat:
+    name: '<gold>聊天违规'
+    description: '<gray>辱骂、刷屏、骚扰等'
+  grief:
+    name: '<gold>破坏 / 偷窃'
+    description: '<gray>破坏建筑、偷取物品等'
+  advertising:
+    name: '<gold>广告 / 引流'
+    description: '<gray>宣传其他服务器、发布外部链接等'
+  bug:
+    name: '<gold>利用漏洞'
+    description: '<gray>复制物品、卡服、利用机制漏洞等'
+  inappropriate:
+    name: '<gold>不当内容'
+    description: '<gray>不文明皮肤、昵称或建筑等'
+  other:
+    name: '<gold>其他'
+    description: '<gray>其他需要管理员处理的问题'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "ReportDesk · 网页管理控制台"
+  "网页管理控制台 · 登录": "网页管理控制台 · 登录"
+  "欢迎回来，管理员": "欢迎回来，管理员"
+  "使用服务器管理员账户登录控制台": "使用服务器管理员账户登录控制台"
+  "账户名": "账户名"
+  "请输入账户名": "请输入账户名"
+  "密码": "密码"
+  "请输入密码": "请输入密码"
+  "显示密码": "显示密码"
+  "账户名或密码错误，请重试": "账户名或密码错误，请重试"
+  "登 录": "登 录"
+  "账号在服务器 config.yml 的": "账号在服务器 config.yml 的"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "中配置；未配置时首次启动会在控制台打印临时密码。"
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源"
+  "网页管理控制台 v1.0.0": "网页管理控制台 v1.0.0"
+  "总览": "总览"
+  "仪表盘": "仪表盘"
+  "举报": "举报"
+  "举报队列": "举报队列"
+  "管理": "管理"
+  "玩家档案": "玩家档案"
+  "关注列表": "关注列表"
+  "统计报表": "统计报表"
+  "审计日志": "审计日志"
+  "系统": "系统"
+  "配置中心": "配置中心"
+  "维护工具": "维护工具"
+  "账户设置": "账户设置"
+  "生存服 #1": "生存服 #1"
+  "在线 128 / 200 · 延迟 24ms": "在线 128 / 200 · 延迟 24ms"
+  "菜单": "菜单"
+  "搜索举报编号 / 玩家 / 关键词…": "搜索举报编号 / 玩家 / 关键词…"
+  "通知": "通知"
+  "待受理提醒": "待受理提醒"
+  "0 条": "0 条"
+  "查看全部待受理": "查看全部待受理"
+  "切换主题": "切换主题"
+  "超级管理员": "超级管理员"
+  "退出登录": "退出登录"
+  "举报队列、处理效率与超时风险的实时概览": "举报队列、处理效率与超时风险的实时概览"
+  "下一条待受理": "下一条待受理"
+  "刷新数据": "刷新数据"
+  "系统运行正常": "系统运行正常"
+  "举报队列处理及时，服务器秩序稳定": "举报队列处理及时，服务器秩序稳定"
+  "最近更新": "最近更新"
+  "近 7 日新建 / 结案": "近 7 日新建 / 结案"
+  "状态分布": "状态分布"
+  "实时统计": "实时统计"
+  "分类分布": "分类分布"
+  "全部时间": "全部时间"
+  "处理人工作量": "处理人工作量"
+  "已受理举报": "已受理举报"
+  "超时预警": "超时预警"
+  "SLA 报表": "SLA 报表"
+  "最新举报": "最新举报"
+  "查看全部": "查看全部"
+  "编号": "编号"
+  "被举报玩家": "被举报玩家"
+  "分类": "分类"
+  "优先级": "优先级"
+  "提交": "提交"
+  "状态": "状态"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "筛选、检索并处理全部玩家举报，操作与游戏内"
+  "完全一致": "完全一致"
+  "导出 CSV": "导出 CSV"
+  "全部分类": "全部分类"
+  "全部优先级": "全部优先级"
+  "紧急": "紧急"
+  "高": "高"
+  "普通": "普通"
+  "低": "低"
+  "最新提交": "最新提交"
+  "最早提交": "最早提交"
+  "SLA 剩余": "SLA 剩余"
+  "全选": "全选"
+  "举报人": "举报人"
+  "受理人": "受理人"
+  "提交时间": "提交时间"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计"
+  "导出名册": "导出名册"
+  "搜索玩家名…": "搜索玩家名…"
+  "按被举报次数": "按被举报次数"
+  "按未结数": "按未结数"
+  "按最近活动": "按最近活动"
+  "按名称 A→Z": "按名称 A→Z"
+  "玩家": "玩家"
+  "在线": "在线"
+  "被举报": "被举报"
+  "举报他人": "举报他人"
+  "未结": "未结"
+  "已成立": "已成立"
+  "最近活动": "最近活动"
+  "等价于": "等价于"
+  "，被关注玩家收到新举报时提醒": "，被关注玩家收到新举报时提醒"
+  "关注一个玩家": "关注一个玩家"
+  "输入玩家名，被举报时会通知你": "输入玩家名，被举报时会通知你"
+  "添加关注": "添加关注"
+  "已关注玩家": "已关注玩家"
+  "关注时间": "关注时间"
+  "最近举报": "最近举报"
+  "导出报表": "导出报表"
+  "，记录全部管理操作": "，记录全部管理操作"
+  "搜索操作人 / 详情…": "搜索操作人 / 详情…"
+  "全部动作": "全部动作"
+  "受理": "受理"
+  "结案": "结案"
+  "配置": "配置"
+  "删除": "删除"
+  "时间": "时间"
+  "操作人": "操作人"
+  "动作": "动作"
+  "详情": "详情"
+  "，共": "，共"
+  "项可热更新配置": "项可热更新配置"
+  "全部重置": "全部重置"
+  "保存并重载": "保存并重载"
+  "搜索配置项（键名或说明）…": "搜索配置项（键名或说明）…"
+  "等价于管理台「维护」页与": "等价于管理台「维护」页与"
+  "重载配置": "重载配置"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。"
+  "执行重载": "执行重载"
+  "导出全部举报": "导出全部举报"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。"
+  "清理旧数据": "清理旧数据"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "删除早于指定天数、且已结案的举报。默认使用 retention-days（"
+  "天）。": "天）。"
+  "选择天数并清理": "选择天数并清理"
+  "存储备份": "存储备份"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "把当前 reports.json 备份到 backups 目录，最多保留"
+  "份。": "份。"
+  "立即备份": "立即备份"
+  "数据概览": "数据概览"
+  "运行时": "运行时"
+  "危险操作": "危险操作"
+  "需二次确认": "需二次确认"
+  "清空全部已结案举报": "清空全部已结案举报"
+  "清空全部举报数据": "清空全部举报数据"
+  "不可撤销，操作会写入审计日志": "不可撤销，操作会写入审计日志"
+  "控制台登录账户与权限说明": "控制台登录账户与权限说明"
+  "权限节点": "权限节点"
+  "登录方式": "登录方式"
+  "本地账户": "本地账户"
+  "连接状态": "连接状态"
+  "已登录": "已登录"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "对应 plugin.yml 的 permission，与游戏内判定一致"
+  "举报详情": "举报详情"
+  "关闭": "关闭"
+  "处理并结案": "处理并结案"
+  "选择裁决结果，备注会写入举报记录": "选择裁决结果，备注会写入举报记录"
+  "结案备注（可选）": "结案备注（可选）"
+  "例如：已核实外挂录像，处以 7 天封禁": "例如：已核实外挂录像，处以 7 天封禁"
+  "取消": "取消"
+  "确认结案": "确认结案"
+  "指派举报": "指派举报"
+  "指派给在线管理员": "指派给在线管理员"
+  "目标管理员": "目标管理员"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "指派后举报状态变为「已受理」，并单独提醒该管理员。"
+  "确认指派": "确认指派"
+  "确认操作": "确认操作"
+  "该操作不可撤销": "该操作不可撤销"
+  "确认": "确认"
+  "已选": "已选"
+  "条": "条"
+  "批量结案": "批量结案"
+  "导出所选": "导出所选"
+  "取消选择": "取消选择"
+  "刚刚": "刚刚"
+  "分钟前": "分钟前"
+  "小时前": "小时前"
+  "天前": "天前"
+  "个月前": "个月前"
+  "小时": "小时"
+  "分": "分"
+  "天": "天"
+  "待受理": "待受理"
+  "已受理": "已受理"
+  "已驳回": "已驳回"
+  "重复举报": "重复举报"
+  "自动关闭": "自动关闭"
+  "成立": "成立"
+  "举报属实，已按规则处理": "举报属实，已按规则处理"
+  "不成立": "不成立"
+  "举报内容不属实": "举报内容不属实"
+  "重复": "重复"
+  "与已有举报重复": "与已有举报重复"
+  "证据不足": "证据不足"
+  "证据不足以判定": "证据不足以判定"
+  "人 · v": "人 · v"
+  "网页控制台与游戏内管理台数据同源": "网页控制台与游戏内管理台数据同源"
+  "（重启后生效）": "（重启后生效）"
+  "加载服务器数据失败：": "加载服务器数据失败："
+  "队列中": "队列中"
+  "处理中": "处理中"
+  "今日新增": "今日新增"
+  "平均处理": "平均处理"
+  "分钟": "分钟"
+  "超时未处理": "超时未处理"
+  "有": "有"
+  "条举报已超时": "条举报已超时"
+  "条 · 已受理": "条 · 已受理"
+  "条，建议优先处理超时项": "条，建议优先处理超时项"
+  "举报队列待跟进": "举报队列待跟进"
+  "当前": "当前"
+  "条待受理，处理时限内，暂无超时": "条待受理，处理时限内，暂无超时"
+  "全部处理完毕": "全部处理完毕"
+  "当前没有待受理举报，服务器秩序良好": "当前没有待受理举报，服务器秩序良好"
+  "新建": "新建"
+  "总举报": "总举报"
+  "暂无受理记录": "暂无受理记录"
+  "已超时": "已超时"
+  "没有超时举报": "没有超时举报"
+  "全部": "全部"
+  "我受理的": "我受理的"
+  "没有符合条件的举报": "没有符合条件的举报"
+  "选择": "选择"
+  "未受理": "未受理"
+  "查看": "查看"
+  "显示第": "显示第"
+  "条，共": "条，共"
+  "共 0 条": "共 0 条"
+  "上一页": "上一页"
+  "下一页": "下一页"
+  "玩家总数": "玩家总数"
+  "被举报人数": "被举报人数"
+  "未结举报涉及": "未结举报涉及"
+  "平均信誉分": "平均信誉分"
+  "已关注": "已关注"
+  "高风险": "高风险"
+  "离线": "离线"
+  "档案": "档案"
+  "关注": "关注"
+  "没有符合条件的玩家": "没有符合条件的玩家"
+  "名，共": "名，共"
+  "名玩家": "名玩家"
+  "共 0 名玩家": "共 0 名玩家"
+  "位": "位"
+  "位玩家": "位玩家"
+  "取消关注": "取消关注"
+  "还没有关注任何玩家": "还没有关注任何玩家"
+  "均": "均"
+  "暂无数据": "暂无数据"
+  "结案率": "结案率"
+  "召回": "召回"
+  "超时 · 按优先级": "超时 · 按优先级"
+  "超时 · 按分类": "超时 · 按分类"
+  "超时 · 按管理员": "超时 · 按管理员"
+  "举报总数": "举报总数"
+  "已结案": "已结案"
+  "平均处理时长": "平均处理时长"
+  "提交 → 结案": "提交 → 结案"
+  "当前超时": "当前超时"
+  "超出 SLA 时限": "超出 SLA 时限"
+  "智能分精确率": "智能分精确率"
+  "SLA 超时 · 按优先级": "SLA 超时 · 按优先级"
+  "已启用": "已启用"
+  "未启用": "未启用"
+  "SLA 超时 · 按分类": "SLA 超时 · 按分类"
+  "SLA 超时 · 按管理员": "SLA 超时 · 按管理员"
+  "智能优先级复盘": "智能优先级复盘"
+  "已评分": "已评分"
+  "判定为低质": "判定为低质"
+  "精确率": "精确率"
+  "召回率": "召回率"
+  "阈值：": "阈值："
+  "升为紧急，": "升为紧急，"
+  "升为高，": "升为高，"
+  "视为低质（当前动作：": "视为低质（当前动作："
+  "被举报最多的玩家": "被举报最多的玩家"
+  "次": "次"
+  "当前超时清单": "当前超时清单"
+  "超时": "超时"
+  "没有匹配的审计记录": "没有匹配的审计记录"
+  "共": "共"
+  "条记录": "条记录"
+  "基础信息": "基础信息"
+  "语言": "语言"
+  "语言检测": "语言检测"
+  "存储": "存储"
+  "举报限制": "举报限制"
+  "举报流程": "举报流程"
+  "图形界面": "图形界面"
+  "证据采集": "证据采集"
+  "联动处罚": "联动处罚"
+  "结案后处理": "结案后处理"
+  "基岩版表单": "基岩版表单"
+  "智能优先级": "智能优先级"
+  "审计": "审计"
+  "在线配置": "在线配置"
+  "安全": "安全"
+  "切换": "切换"
+  "结构项 · 需编辑 config.yml": "结构项 · 需编辑 config.yml"
+  "已修改": "已修改"
+  "重置": "重置"
+  "没有匹配的配置项": "没有匹配的配置项"
+  "搜索到": "搜索到"
+  "项": "项"
+  "项已修改（未保存）": "项已修改（未保存）"
+  "永久": "永久"
+  "审计条目": "审计条目"
+  "估算存储": "估算存储"
+  "备份上限": "备份上限"
+  "释放": "释放"
+  "暂无备注": "暂无备注"
+  "管理员": "管理员"
+  "还没有对话": "还没有对话"
+  "该举报没有采集到证据快照": "该举报没有采集到证据快照"
+  "背包快照（": "背包快照（"
+  "坐标": "坐标"
+  "世界": "世界"
+  "游戏模式": "游戏模式"
+  "生命 / 饥饿": "生命 / 饥饿"
+  "延迟": "延迟"
+  "采集时间": "采集时间"
+  "聊天记录（": "聊天记录（"
+  "件": "件"
+  "行为采样": "行为采样"
+  "方块破坏样本": "方块破坏样本"
+  "轨迹采样": "轨迹采样"
+  "护甲": "护甲"
+  "举报已提交": "举报已提交"
+  "提交举报 ·": "提交举报 ·"
+  "管理员受理": "管理员受理"
+  "接管该举报": "接管该举报"
+  "举报已结案": "举报已结案"
+  "裁决：": "裁决："
+  "添加": "添加"
+  "回复": "回复"
+  "— 未受理": "— 未受理"
+  "处理时限": "处理时限"
+  "剩": "剩"
+  "智能分": "智能分"
+  "来源": "来源"
+  "系统自动检测": "系统自动检测"
+  "玩家提交": "玩家提交"
+  "举报描述": "举报描述"
+  "证据快照": "证据快照"
+  "管理员备注": "管理员备注"
+  "+ 添加": "+ 添加"
+  "举报对话": "举报对话"
+  "+ 回复": "+ 回复"
+  "处理时间线": "处理时间线"
+  "备注": "备注"
+  "回复举报人": "回复举报人"
+  "操作失败：": "操作失败："
+  "已受理 #": "已受理 #"
+  "已释放 #": "已释放 #"
+  "转派": "转派"
+  "指派": "指派"
+  "已将": "已将"
+  "给": "给"
+  "重新打开": "重新打开"
+  "确认将": "确认将"
+  "恢复为待受理？": "恢复为待受理？"
+  "已重新打开": "已重新打开"
+  "删除举报": "删除举报"
+  "确认删除": "确认删除"
+  "该操作不可撤销。": "该操作不可撤销。"
+  "已删除": "已删除"
+  "备注已添加": "备注已添加"
+  "回复已发送给举报人": "回复已发送给举报人"
+  "已更新对": "已更新对"
+  "的关注": "的关注"
+  "已取消关注": "已取消关注"
+  "你没有结案权限（reportdesk.admin.close）": "你没有结案权限（reportdesk.admin.close）"
+  "结案 ·": "结案 ·"
+  "你没有结案权限": "你没有结案权限"
+  "单次批量最多": "单次批量最多"
+  "批量结案 ·": "批量结案 ·"
+  "所选举报将统一使用同一裁决": "所选举报将统一使用同一裁决"
+  "转派举报": "转派举报"
+  "· 离线": "· 离线"
+  "结案时间": "结案时间"
+  "裁决": "裁决"
+  "导出": "导出"
+  "条举报（": "条举报（"
+  "已导出": "已导出"
+  "条举报": "条举报"
+  "条待受理": "条待受理"
+  "暂无待受理举报": "暂无待受理举报"
+  "完整管理权限": "完整管理权限"
+  "结案 / 驳回": "结案 / 驳回"
+  "指派 / 转派": "指派 / 转派"
+  "查看证据快照": "查看证据快照"
+  "关注列表管理": "关注列表管理"
+  "在线修改配置": "在线修改配置"
+  "接收举报通知": "接收举报通知"
+  "导出 / 清理 / 备份": "导出 / 清理 / 备份"
+  "已授权": "已授权"
+  "未授权": "未授权"
+  "请先完成下方人机验证": "请先完成下方人机验证"
+  "操作员": "操作员"
+  "登录成功，欢迎回来": "登录成功，欢迎回来"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁"
+  "已安全退出登录": "已安全退出登录"
+  "所选": "所选"
+  "信誉分": "信誉分"
+  "已重置": "已重置"
+  "你没有配置编辑权限（reportdesk.config）": "你没有配置编辑权限（reportdesk.config）"
+  "没有待保存的修改": "没有待保存的修改"
+  "配置已保存并重载（": "配置已保存并重载（"
+  "项变更）": "项变更）"
+  "保存配置失败：": "保存配置失败："
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "将所有编辑框恢复为服务器当前值？不会写入 config.yml。"
+  "已恢复为服务器当前配置": "已恢复为服务器当前配置"
+  "你没有配置权限": "你没有配置权限"
+  "配置已重载": "配置已重载"
+  "你没有维护权限": "你没有维护权限"
+  "已触发异步存储备份": "已触发异步存储备份"
+  "清理多少天前已结案的举报？": "清理多少天前已结案的举报？"
+  "天数不合法": "天数不合法"
+  "清理": "清理"
+  "天前的已结案举报？": "天前的已结案举报？"
+  "已清理": "已清理"
+  "条旧举报": "条旧举报"
+  "清空已结案举报": "清空已结案举报"
+  "将删除全部已结案的举报记录，不可撤销。": "将删除全部已结案的举报记录，不可撤销。"
+  "清空": "清空"
+  "已清空": "已清空"
+  "条已结案举报": "条已结案举报"
+  "清空全部举报": "清空全部举报"
+  "所有举报数据将被删除，且无法恢复。": "所有举报数据将被删除，且无法恢复。"
+  "全部清空": "全部清空"
+  "已批量结案": "已批量结案"
+  "数据已刷新": "数据已刷新"
+  "当前没有待受理举报": "当前没有待受理举报"
+  "指标": "指标"
+  "数值": "数值"
+  "平均处理分钟": "平均处理分钟"
+  "报表": "报表"
+  "报表已导出": "报表已导出"
+  "队列": "队列"
+  "已切换到浅色主题": "已切换到浅色主题"
+  "已切换到深色主题": "已切换到深色主题"
+  "添加管理员备注（最长": "添加管理员备注（最长"
+  "字）": "字）"
+  "备注过长": "备注过长"
+  "回复举报人（最长": "回复举报人（最长"
+  "回复过长": "回复过长"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk 有新版本可用：<white>%latest%</white>（当前 <white>%current%</white>）<gray>，下载：<white>%url%</white>'
+  up-to-date: '<green>ReportDesk 已是最新版本（<white>%current%</white>）。'
+  checking: '<gray>正在检查 ReportDesk 更新…'
+  check-failed: '<red>检查更新失败：<white>%reason%</white>'

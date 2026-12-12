@@ -1,0 +1,135 @@
+# 08 · Web 控制台与 HTTP API
+
+`web` 包实现一个基于 JDK 内置 `com.sun.net.httpserver.HttpServer` 的浏览器控制台，单 Jar 分发，静态页面来自 `web/index.html`。仅当 `web-api.enabled=true` 时创建服务器；关闭时零线程、零 socket、零监听器。
+
+## 8.1 启用与登录
+
+1. 默认 `web-api.enabled=true`、`bind=127.0.0.1`、`port=8888`，启动后访问 `http://localhost:8888/`。
+2. 若 `accounts` 为空，自动生成临时管理员并在控制台横幅、游戏内提醒与 `web-console-credentials.txt` 中提示密码。
+3. 登录：`POST /api/login`（用户名 + 密码，可选 Turnstile token），返回 Bearer token；后续请求带 `Authorization: Bearer <token>`。
+4. `token-ttl-minutes`（默认 480）控制有效期；`POST /api/logout` 登出。
+
+> 浏览器 `EventSource` 不能自定义请求头，SSE 使用短期只读 stream token（`POST /api/stream-token` 换取，通过查询串传递），完整会话 token 不会进入 URL。
+
+## 8.2 界面功能
+
+单页应用（无需额外部署），侧栏分区：
+
+| 分区 | 功能 | 所需权限 |
+| --- | --- | --- |
+| 总览 | 实时数据、待处理数量；SSE 推送新举报与状态变化 | 依账号可见范围 |
+| 举报队列 | 筛选、认领/释放、指派/转派、结案、对话、证据、批量操作 | 视操作而定 |
+| 玩家目录 | 按玩家聚合的举报与被举报记录 | 基础可见 |
+| 关注列表 | 管理关注中的玩家 | `watch` |
+| 数据分析 | 统计、趋势与 SLA 概览 | 基础可见 |
+| 审计 | 管理操作记录 | `admin` |
+| 配置 | 可视化在线编辑与热重载、搜索、备份 | `config` |
+| 维护 | 清理、备份、导出 | `maintenance` |
+| 账号 | 查看当前会话与权限 | 基础 |
+
+界面支持浅色/深色主题与多语言；语言字典由服务端 `WebI18n` 下发（见 [10 国际化](10-internationalization.md)）。受限账号登录时，无权接口返回 403，界面自动降级而不阻断控制台。
+
+## 8.3 账号与权限
+
+在 `web-api.accounts` 配置永久账号，密码为 SHA-256 摘要（64 位小写十六进制）：
+
+```yaml
+web-api:
+  accounts:
+    admin:
+      password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
+      permissions: [admin, close, assign, delete, config, watch, evidence, maintenance]
+```
+
+可用权限：`admin`、`close`、`assign`、`delete`、`config`、`watch`、`evidence`、`maintenance`。
+
+- 生成 SHA-256 摘要（PowerShell）：
+
+  ```powershell
+  [System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes('你的密码'))).Replace('-','').ToLower()
+  ```
+
+- 无效账号（用户名空、摘要非 64 位 hex、权限为空）被忽略；权限只接受白名单内的键。
+- 重载时 `WebAuth.syncAccounts()` 应用新账号但保留活动会话；切换为固定账号时撤销临时全权会话。
+- 会话在监听器重建间复用；统一在插件关闭时 `invalidateAll()`。
+
+**公网部署建议**
+
+1. 先把 `bind` 改为 `0.0.0.0` 之前配置固定账号并删除临时凭据文件；
+2. 反向代理 + HTTPS，限制来源 IP；
+3. 开启 `turnstile-enabled: true` 并填 site-key / secret-key（校验 fail-closed：secret 为空或网络异常一律拒绝）；
+4. 关注 `rate-limit-per-minute`、`login-limit-per-minute`、`max-body-bytes`、`max-sse-clients` 限流项。
+
+## 8.4 HTTP API 端点清单
+
+路径前缀 `/api`。鉴权：除登录/健康检查/语言端点外均需 Bearer token。以下为主要路由：
+
+**认证与运维**
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/login` | 登录，返回 token / 用户名 / 权限 |
+| POST | `/api/logout` | 登出 |
+| GET | `/api/me` | 当前会话信息 |
+| POST | `/api/stream-token` | 换取 SSE 短期 token |
+| GET | `/api/turnstile` | 是否启用人机校验与 site key（登录前可用） |
+| GET | `/api/health` | 健康检查（含版本），无需鉴权 |
+| GET | `/api/i18n/languages` | 语言列表（登录前可用） |
+| GET | `/api/i18n/{code}` | 指定语言字典（登录前可用，校验 code 防目录穿越） |
+
+**数据读取**
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | `/api/bootstrap` | 控制台初始化数据 |
+| GET | `/api/snapshot` | 仪表盘快照（受 `snapshot-limit` 限制） |
+| GET | `/api/reports` | 举报列表（筛选/分页） |
+| GET | `/api/reports/{id}` | 单条详情；有 `evidence` 权限时附带证据摘要 |
+| GET | `/api/reports/{id}/full-evidence` | 完整证据（需 `evidence`） |
+| GET | `/api/players` | 玩家目录 |
+| GET | `/api/audit` | 审计日志（需 `admin`） |
+| GET | `/api/export` | 全量举报 CSV（需 `maintenance`） |
+
+**举报操作**（均为 POST，按操作需不同权限）
+
+| 路径 | 说明 | 权限 |
+| --- | --- | --- |
+| `/api/reports/{id}/claim` | 认领 | `admin` |
+| `/api/reports/{id}/release` | 释放 | `admin` |
+| `/api/reports/{id}/reopen` | 重开 | `close` |
+| `/api/reports/{id}/delete` | 删除 | `delete` |
+| `/api/reports/{id}/close` | 结案（body: `verdict`、`note`） | `close` |
+| `/api/reports/{id}/assign` | 指派（body: `staff`） | `assign` |
+| `/api/reports/{id}/transfer` | 转派（body: `staff`） | `assign` |
+| `/api/reports/{id}/note` | 备注（body: `text`） | `admin` |
+| `/api/reports/{id}/reply` | 管理员回复（body: `text`） | `admin` |
+| `/api/reports/bulk-close` | 批量结案 | `close` |
+
+**管理**
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET / POST / DELETE | `/api/watchlist` | 关注列表管理 |
+| GET / POST | `/api/config*` | 配置的读取与在线编辑 |
+| POST | `/api/maintenance/*` | 清理、备份等维护操作 |
+| GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`） |
+
+> HTTP 接口面向控制台自身，可能随 UI 演进调整。跨插件集成请使用稳定的 Java API（见 [09 开发者 API](09-api-events-extensions.md)）。
+
+## 8.5 实时推送 SSE
+
+- `/api/events` 保持长连接推送新举报、状态变化等事件，浏览器自动刷新。
+- `sse-heartbeat-seconds`（默认 25）发送心跳穿透反向代理空闲超时。
+- `max-sse-clients`（默认 25）限制并发连接，防止单账号耗尽 HTTP 工作线程。
+- SSE 写入串行化到单独线程池，慢浏览器不会卡住服务器主线程。
+- 关闭时 `WebSseHub.close()` 断开所有连接。
+
+## 8.6 安全机制与线程模型
+
+- **鉴权**：Bearer token；按权限逐端点校验（`require(session, permission)`）；审计、导出等高敏端点要求更高权限。
+- **限流**：单会话请求数、单 IP 登录失败数、请求体大小上限。
+- **输入校验**：id 解析、语言 code 防目录穿越、请求体大小、结论枚举校验。
+- **并发正确性**：写路由在 `callOnMain` 内**重新读取**举报当前状态（`currentReport`），避免用 HTTP worker 上已过期的快照覆盖并发的 claim/close/reply。
+- **线程隔离**：HTTP worker 不直接访问 Bukkit 状态或做文件 IO——状态写通过 `callOnMain`，存储读通过 future。
+- **Turnstile**：fail-closed 人机校验，仅在开启时执行；使用独立 HttpClient（连接超时 5s）。
+- **重载安全**：`WebAuth` 在监听器重建间复用，会话/临时密码不失效；凭据文件只在首次生成临时账号时写入。

@@ -1,0 +1,28 @@
+# Gradle
+build/
+.gradle/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+out/
+
+# Local assistant workspace data
+.workbuddy-ai/
+
+# Agnes local working directory
+.agnes/
+build-out.txt
+mt.txt

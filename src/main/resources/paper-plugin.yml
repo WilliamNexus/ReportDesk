@@ -1,0 +1,14 @@
+# Authoritative descriptor for the Paper-family cores: Paper, Folia, Purpur and
+# Leaves all load from this file. (Spigot uses plugin.yml instead, shipped too.)
+#
+# Leaves (LeavesMC, a Paper fork that restores vanilla mechanics) uses an optional
+# first-class descriptor, leaves-plugin.json; when it is absent the loader falls
+# back to this paper-plugin.yml, so ReportDesk runs on Leaves without any extra
+# descriptor. folia-supported is kept true so Folia loads it.
+name: ReportDesk
+version: '1.0.0'
+main: com.reportdesk.ReportDeskPlugin
+api-version: '1.20'
+description: 'A full-featured player reporting desk: report GUI, admin workflow, async storage, audit log and optional evidence layer.'
+authors: [ReportDesk]
+folia-supported: true

@@ -1,0 +1,252 @@
+# Changelog
+
+> **ReportDesk 更新日志**  
+> 格式遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) · 版本遵循 [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
+
+本文件记录 ReportDesk 的全部重要变更。它于 **2026-12-12** 依据仓库内当前源码、`config.yml`、`docs/`、插件描述符与 12 个语言包**从零重建**，未参考旧版变更日志；仓库提交历史已按要求清除，因此版本时间线以当前快照为准。
+
+This file documents all notable changes to ReportDesk. It was rebuilt from scratch on **2026-12-12** using only the current source tree, `config.yml`, `docs/`, plugin descriptors and the 12 bundled language files. The old changelog was not used, and the repository history was reset as requested, so the timeline reflects the current snapshot.
+
+---
+
+## 阅读指引
+
+| 分类 | 含义 |
+| --- | --- |
+| `Added` | 本次基线新引入的能力、模块、命令、接口或文档 |
+| `Changed` | 既有行为的调整、架构演进、默认值或实现策略变化 |
+| `Fixed` | 已确认并修复的缺陷、兼容性问题与异常路径 |
+| `Security` | 权限、限流、输入校验、隐私与数据保护相关加固 |
+
+## 版本速览
+
+| 版本 | 日期 | 状态 | 主题 |
+| --- | --- | --- | --- |
+| [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.0.0] | 2026-12-12 | 基线版本 | 单 Jar 完整举报中心 |
+
+## 关键规模
+
+| 项目 | 数量 / 范围 |
+| --- | --- |
+| 内置语言 | 12 种 |
+| 内置举报分类 | 7 类 |
+| 生命周期事件 | 12 个 |
+| 扩展点 SPI | 6 类 |
+| 技术文档 | `docs/` 13 篇（含索引） |
+| 测试类 | 约 70 个 |
+| 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
+| 运行要求 | Java 17+ |
+
+---
+
+## [Unreleased]
+
+**文档变更 / Documentation only**
+
+本次未发布变更仅涉及项目文档：变更日志按语义化版本 2.0.0 与 Keep a Changelog 1.1.0 标准格式重建；`ROADMAP.md` 同步按当前 v1.0.0 交付现状重写。
+
+The only unreleased changes are documentation: the changelog was rebuilt in strict Semantic Versioning 2.0.0 and Keep a Changelog 1.1.0 format, and `ROADMAP.md` was rewritten against the delivered v1.0.0 baseline.
+
+### Added
+
+- **变更日志重建**
+  - 采用方括号版本标题 `[1.0.0] - YYYY-MM-DD`、标准分类 `### Added / Changed / Fixed / Security` 与底部链接引用。
+  - 所有条目均以当前源码、配置、文档、描述符与语言包为唯一素材，未从旧文件派生。
+  - 保留 `Unreleased` 区段，用于记录本次尚未随版本发布的文档调整。
+
+### Changed
+
+- **路线图重写**
+  - `ROADMAP.md` 以当前源码、描述符、README、`docs/` 与变更日志为唯一素材重写，版本基准对齐 `v1.0.0`。
+  - 把已交付的指派转派、SLA 报表、审计检索、趋势统计、Web 控制台等内容移出待办，删除「不做网页管理面板」「BStats 默认关闭」等与现状不符的表述。
+  - 新增版本策略、分优先级条目与验收标准、技术债、明确不做边界、风险缓解、里程碑出口条件与维护约定，并为每项保留可查证的实现入口。
+
+### 平台发布文案（Publishing copy）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-12**
+
+新增面向 Modrinth 与 Hangar 的发布文案，按服主可读性整理核心卖点，提供中英文长短两版与发布页填写建议；文案仅描述当前源码与配置已实现的能力，不引入新的行为。
+
+Added publishing copy for Modrinth and Hangar, with Chinese and English summary/long-form versions and submission-field suggestions. The copy describes only capabilities already implemented in the current source and configuration and introduces no behavioral changes.
+
+#### Added
+
+- **发布平台文案**
+  - 新增 `PLATFORM_DESCRIPTION.md`：中文与英文摘要栏短版、可直接粘贴的长简介各一份，覆盖零配置上手、举报闭环、异步存储与审计、默认关闭的增强层、内置 Web 控制台、12 种语言、兼容性与开发者 API。
+  - 附发布页填写建议（类别、加载器、游戏版本、运行环境、源码与 Issues 链接、许可证），并保留单服、文件存储、人工裁决与 GPL-3.0-only 的边界说明。
+  - 在「防刷与权限」卖点中补充可选智能判分模型的实际能力：五维加权 0–100 分、高分提升优先级 / 低分标记或按配置降级与自动关闭、`/reports smart review` 以管理员裁决校准精确率与召回率；描述与 `SmartPriorityPolicy` / `SmartReviewStats` 实现一致，且强调默认关闭、只排序不处罚。
+  - 文案措辞升级为「分层治理 / 可解释、可校准的排序层」，中英文摘要同步加入「可校准智能判分」；新增 SLA 快速通道、新玩家中性起点、十个分数段与审计留痕等表述，均可在源码与默认配置中逐项查证。
+  - 中英文长简介全文改写为更凝练的发布文案：标题改为「让每一条举报，都有可追溯的结局 / Every Report Reaches a Traceable Verdict」，章节改为「服主能直接感受到的几点 / What server owners get」与「上线路径 / From download to first case」；所有卖点重新措辞，但仅使用源码、默认配置与技术文档中可查证的事实。
+  - 按可读性把智能判分卖点整段压缩为一段短文案，标题恢复为「分层治理：硬规则拦截噪音，智能判分完成精排 / Layered governance: hard guards first, explainable ranking next」；保留五维评分、0–100 分、高低分处理与 `/reports smart review` 复盘校准，删去权重数值与次要细节。
+  - 新增「基岩版原生表单」卖点：开启 `bedrock-forms.enabled` 且安装 Geyser + Floodgate 后，基岩玩家用原生表单提交举报、查看历史、管理队列，Java 玩家保留 Inventory GUI；后端缺失时降级为 `unavailable` 并空操作，默认关闭。描述与 `docs/11` 及 `BedrockFormBridge` 行为一致。
+  - 强化「12 语言原生内置，五大核心全覆盖」卖点：强调语言包随 Jar 交付、逐玩家渲染（中文客户端看到中文界面、英文客户端看到英文界面）、Web 控制台共用字典，以及 Spigot / Paper / Purpur / Leaves / Folia 1.20+ 原生适配；未使用无法验证的「100%」「所有小版本」表述。
+  - 新增「一份配置，四处可改」卖点：约 170 项标量键可在 `config.yml`、游戏内管理 GUI、`/reports config` 指令与 Web 配置面板修改，写入前备份、保留注释、多数热重载；结构性配置仍以文件为准。措辞未采用无法验证的「所有配置」绝对表述。
+  - 新增「几乎没有不能调的地方」卖点：基于 `config.yml` 实测 559 行 / 17 个分区 / 约 250 个键，列举分类、冷却、GUI 材质音效、通知 Webhook、证据采样、处罚模板、判分权重、审计保留、Web 权限与限流等可调范围，并说明非法值回退默认与告警；同时清理英文段落中误入的空表格行。
+  - 发布文案定稿为纯英文单语版本：移除中文长/短版，仅保留 `Short Summary`、`Long Description` 与 `Publishing checklist`；长简介按「Core workflow / Monitoring & alerts / Compatibility & extension」三组重排卖点，并新增面向 tagline 字段的一句话标语（One-Liner）。
+  - 文案中补充高优先级卖点：Discord Webhook 推送、SLA 跟踪与周报、玩家关注列表与玩家目录、结案重开（reopen）；并降低技术黑话密度、弱化对竞品的贬低表述，使普通服主更易读。
+
+---
+
+## [1.0.0] - 2026-12-12
+
+ReportDesk 1.0.0 是一个单 Jar 分发的 Minecraft 举报中心，把**玩家举报、管理员受理、异步持久化、审计追踪、可选证据采集、浏览器管理后台、公开 Java API 与 12 种语言**整合进同一份产物。基础流程不注册高频事件，所有增强功能默认关闭，所有业务阈值集中在 `config.yml`，兼容 Java 17+ 与 1.20+ 的 Spigot、Paper、Purpur、Leaves、Folia 服务端。
+
+ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining the player reporting flow, staff workflow, asynchronous persistence, audit trail, optional evidence layer, browser console, public Java API and 12 bundled languages. The core flow registers no high-frequency events, every enhancement is off by default, all business thresholds live in `config.yml`, and the plugin targets Java 17+ and Minecraft 1.20+ on Spigot, Paper, Purpur, Leaves and Folia.
+
+### Added
+
+- **玩家举报工作流**
+  - `/report`（别名 `/rdreport`、`/jb`）提供 GUI 打开、快捷提交 `/report <玩家> <分类> <详情...>`、状态查询、分页历史、单条详情、对话回复与聊天输入取消。
+  - GUI 流程覆盖目标选择、分类选择、详情填写与提交确认；聊天输入具备取消与超时机制；命令与 GUI 均提供 Tab 补全。
+  - 玩家可查看自身举报的 `OPEN / CLAIMED / RESOLVED / REJECTED / DUPLICATE / AUTO_CLOSED` 状态，并按状态筛选历史。
+  - 校验覆盖命令冷却 `limits.command-cooldown-millis`、举报冷却 `limits.cooldown-seconds`、每日上限 `limits.daily-limit`、同目标间隔 `limits.same-target-interval-seconds`、重复窗口 `limits.duplicate-window-seconds`、单目标未结上限 `limits.max-open-per-target`、账号年龄 `limits.min-account-age-minutes`、禁止自报与离线目标策略。
+  - 详情校验由 `security.*` 驱动：最短/最长长度、是否必填、颜色代码开关、屏蔽词与玩家名正则 `security.player-name-pattern`。
+
+- **管理员受理与协作**
+  - `/reports`（别名 `/reportdesk`、`/rd`）提供 `help / menu / list / search / view / claim / release / assign / transfer / close / reopen / tp / evidence / note / reply / delete / purge / overdue / sla / smart review / bulk close / bulk export / stats / export / audit / reload / update / config / watch` 等子命令。
+  - 指派与转派由纯核心 `ReportAssignmentService` 约束幂等、冲突与终态拒绝；转派保留原 `claimedAt`，SLA 时间线不中断；被指派者收到定向提醒。
+  - 结案结论支持 `resolved / rejected / duplicate / insufficient`，对应状态映射为 `RESOLVED / REJECTED / DUPLICATE / AUTO_CLOSED`，支持重开与删除。
+  - `reportdesk.admin.close / assign / delete / config / reload / watch / evidence / notify` 等权限节点在 `plugin.yml` 声明，并由运行时注册兜底。
+  - 管理操作限流 `security.admin-cooldown-millis` 与统一输入校验对所有子命令生效；管理操作写异步审计日志。
+
+- **领域模型与状态机**
+  - `Report` 为不可变 record，字段覆盖身份、分类、详情、状态、结论、认领与结案信息、对话、备注、证据、聊天多选、优先级/SLA、智能分、系统生成标记与溯源字段。
+  - 提供 `withStatus / withClaim / withRelease / withTransfer / withClosed / withReopened / withNote / withEvidence / withPriority / withSlaAlerted / withReply / withChatSelections / withSmartScore` 等副本方法。
+  - `ReportRepository` 使用 `ConcurrentHashMap` 维护主键、按目标未结/总数索引、未结计数与小写检索字段缓存，命令、GUI、Web 与 API 的读取均命中内存。
+  - `ReportSubmissionService` 按固定顺序校验目标、分类、自报、在线状态、账号年龄、详情、限流与重复窗口，并以 `SubmitReason` 返回明确失败原因。
+  - `PriorityPolicy` 根据分类严重度与目标未结数解析优先级及 SLA 截止时间；超时提醒每条举报只触发一次。
+
+- **存储、审计与数据管理**
+  - `FileStorage` 采用 `reports.log` 写前日志 + `reports.json` 全量快照：单条修改只追加一行，达到 `storage.compact-after-entries`（默认 50）或 `storage.compact-interval-minutes`（默认 360）后合并。
+  - 快照写入使用临时文件 + `ATOMIC_MOVE`，损坏条目跳过、WAL 尾部截断行丢弃；关闭时排队最终合并并等待 `storage.shutdown-timeout-seconds`。
+  - `reports.json` 使用 schema v2，兼容 v1 旧文件；新增字段按缺省值回读，不破坏既有数据。
+  - `AuditStorage` 按天写入 `audit/audit-YYYY-MM-DD.log`，支持分页、关键字搜索、CSV 导出、按 `audit.retention-days` 与 `audit.max-size-mb` 清理。
+  - 备份与轮转覆盖快照 `storage.max-backups`、备份间隔 `storage.backup-interval-minutes` 与配置备份 `config-editor.max-backups`。
+  - 离线通知 `pending-notices.json`、关注列表 `watchlist.json`、证据快照 `data/evidence/evidence-<id>.json` 与 CSV 导出 `data/export/` 均在异步存储执行器上完成。
+  - CSV 导出带 UTF-8 BOM，列为 `id,created_at,status,category,target,reporter,claimed_by,closed_by,verdict,detail,notes,reported_from,ip_hash`。
+
+- **统计、报表与运维**
+  - `/reports stats [天数 1-90]` 汇总总量、状态分布、热门目标、处理量 Top、新建/结案趋势与分类占比；趋势聚合带 TTL 缓存。
+  - `/reports sla [天数]` 按优先级、分类、管理员维度统计超时数量与平均超时时长；管理首页与队列显示逾期徽章。
+  - `/reports smart review [天数]` 在增强层开启时输出智能分精确率、召回率、垃圾标记率与十分档分布。
+  - `/reports bulk close <裁决> <id...>` 与 `/reports bulk export [状态|overdue]` 受 `reports.bulk-max`（默认 50）限制，并写合并审计。
+  - `/reports config list|get|set|reset` 覆盖约 170 个标量键，复用文件加载校验，保留 YAML 注释并在写入前备份；结构性配置仍通过文件编辑。
+  - 更新检查在后台执行只读 GET，仅比较版本信息，不下载、不安装、不阻塞主线程；`/reports update` 可手动触发。
+
+- **通知与 Webhook**
+  - 新举报通知在线管理员（权限 `reportdesk.notify`，可配提示音），举报人状态变更支持离线暂存 `notifications.reporter.queue-offline` 与上线补发。
+  - `/reports watch <玩家>` 关注目标，新举报时提醒关注者；结案可通知被举报人；指派/转派定向提醒由 `notifications.assign-notify-enabled` 控制。
+  - Discord Webhook 异步发送，支持 `created / claimed / closed` 事件、指数退避重试 `notifications.webhook.retry-count`、失败告警与第二地址 `secondary-url` 分流。
+  - SLA 周报由 `notifications.sla.weekly-enabled` 控制（默认关闭），周期推送超时统计摘要。
+
+- **Web 控制台与 HTTP API**
+  - 内置基于 JDK `HttpServer` 的单页应用，默认 `web-api.enabled: true`、`bind: 127.0.0.1`、`port: 8888`，无需额外部署。
+  - 界面分区：总览、举报队列、玩家目录、关注列表、数据分析、审计、配置、维护、账号；支持浅色/深色主题与多语言。
+  - SSE 实时推送新举报与状态变化，心跳 `sse-heartbeat-seconds` 穿透代理，连接上限 `max-sse-clients`。
+  - HTTP API 使用 Bearer token 鉴权，覆盖登录/登出/会话、举报查询与操作、批量关闭、关注列表、配置、维护、审计、导出、i18n 与健康检查。
+  - Web 权限模型独立于游戏内：`admin / close / assign / delete / config / watch / evidence / maintenance`。
+
+- **开发者 API、事件与扩展**
+  - `com.reportdesk.api` 契约版本 `1.0`，可通过 `ReportDeskAPIProvider.get()` 或 Bukkit `ServicesManager` 获取，未安装时返回空而不抛异常。
+  - `queries()` 基于内存索引、任意线程安全、返回不可变快照；`actions()` 返回 `CompletableFuture`，主线程内联执行、其它线程调度回主线程，并复用既有校验、限流、审计与事件。
+  - `ActionResult` 提供稳定 `ActionStatus`、本地化消息、原始 i18n key 与占位符；`SubmitReason` 映射为 `SUCCESS / RATE_LIMITED / DUPLICATE / DETAIL_PROBLEM / CANCELLED` 等稳定结果码。
+  - 6 类 SPI：`SubmitInterceptor`、`CategoryProvider`、`EvidenceProvider`、`VerdictAdvisor`、`NotificationChannel`、`PunishmentChannel`；按 `id()` 去重，异常 provider 被记录并跳过。
+  - 12 个生命周期事件：`ReportPreSubmitEvent`、`ReportSubmittedEvent`、`ReportClaimedEvent`、`ReportStatusChangedEvent`、`ReportPreCloseEvent`、`ReportClosedEvent`、`ReportReopenedEvent`、`ReportDeletedEvent`、`ReportNoteAddedEvent`、`ReportReplyAddedEvent`、`ReportEvidenceCapturedEvent`、`ReportBulkClosedEvent`；前两者可取消。
+
+- **国际化**
+  - 内置 `zh_CN / zh_TW / en_US / pt_BR / es_ES / ru_RU / de_DE / fr_FR / tr_TR / pl_PL / ja_JP / ko_KR` 12 种语言，基于 Adventure MiniMessage 渲染。
+  - `PlayerLanguageResolver` 按 Floodgate locale、`Player#getLocale()`、反射探测的顺序探测客户端语言，映射为纯函数；繁体中文变体 `TW/HK/MO/HANT` 映射到 `zh_TW`。
+  - 所有语言在后台线程预热，玩家首次操作不触发文件 IO；Web 控制台通过 `WebI18n` 复用同一套语言字典。
+
+- **增强功能层（全部默认关闭）**
+  - `evidence.enabled`：提交时采集在线目标快照（位置、模式、血量、物品栏、聊天、Ping），字段由 `evidence.capture.*` 独立开关控制。
+  - `evidence.block-break.enabled` / `evidence.movement.enabled`：仅开启后分别注册 `BlockBreakEvent` / `PlayerMoveEvent`，监听器内只做轻量采集与入队。
+  - `evidence.auto-detect.enabled`：窗口内高频破坏或聊天刷屏检测，只生成系统举报或提醒，绝不自动处罚；子策略 `chat-spam-enabled` 独立开关。
+  - `punishments.enabled`：结案为成立/不成立时执行命令，占位符 `%player% %reason% %id% %staff% %verdict%`。
+  - `post-process.enabled`：结案为成立后弹出人工确认面板，分别对被举报玩家和举报人执行处罚/奖励模板，支持 `%reporter% %category%`。
+  - `smart-priority.enabled`：五维加权评分（举报人信誉、目标历史、详情质量、聊天证据、分类严重度），阈值与垃圾处理方式由 `smart-priority.*` 控制。
+  - `bedrock-forms.enabled`：Geyser + Floodgate 玩家使用原生表单，Java 玩家继续使用 Inventory GUI；后端缺失时自动降级。
+  - `reports.chat-report.enabled`：聊天违规多选举报，与证据层的聊天记录采集联动。
+  - `security.ip-hash-enabled`：加盐 SHA-256 IP 哈希，只存哈希、不落明文 IP。
+
+- **兼容性、构建与文档**
+  - Java 17+，`api-version: '1.20'`，Spigot 1.20.1 API 仅编译期依赖；Folia 通过反射探测区域调度器，无编译期依赖。
+  - Shadow 将 Adventure、Gson、bStats 重定位到 `com.reportdesk.libs.*` 并打入单个 shaded jar，普通 jar 被禁用。
+  - `GuiBinaryCompatibilityTest` 守护 Paper 1.21 的 `InventoryView` 接口变更；`ApiSurfaceGuardTest` 守护 API 表面。
+  - `docs/` 下 13 篇技术手册与 README、AGENTS.md 覆盖架构、领域模型、命令权限、配置、存储、Web、API、i18n、增强层与开发约束。
+
+### Changed
+
+- **架构与调用链**
+  - 系统分层为「交互层 → 服务编排层 → 纯领域层 → 异步存储层」；所有写操作统一经过 `ReportService`，使命令、GUI、Web 与 API 的冷却、校验、审计、通知和事件行为一致。
+  - 可脱离 Bukkit 的判定（校验、限流、评分、状态转换）下沉到 `core` 纯 Java 层，配合可注入 `Clock` 做确定性测试。
+  - `ReportRepository` 增加按目标未结/总数索引、未结计数与查询字段缓存，`snapshot()` 为统计与维护提供无排序副本。
+  - `RateLimiter` 定期 `prune()` 清理过期冷却与每日计数，避免长时间运行后内存无限增长。
+
+- **存储与数据兼容**
+  - 举报持久化由整文件重写改为 WAL 追加 + 阈值/时间合并；新增字段按缺省值回读，旧 `reports.json` 可直接加载。
+  - 报告模型改为 `Record` + `with*` 副本；转派保留原 `claimedAt`，优先级与 SLA 截止时间随举报一起持久化，配置变化不会造成排序漂移。
+
+- **配置与增强层策略**
+  - 所有业务阈值集中到 `config.yml`，`ConfigLoader` 提供默认值、非法值回退与控制台告警；`ConfigKeys` 注册可在线查看/编辑的标量键并标记需重启项。
+  - 增强层统一默认 `false`，关闭时入口一次开关判断直接返回，不读配置、不调度异步任务、不注册高频监听器。
+  - 基础功能只注册 `ChatInputListener`、`PlayerSessionListener`、`GuiClickListener`，不注册 `BlockBreakEvent` 或 `PlayerMoveEvent`。
+
+- **Web 与运行时行为**
+  - `WebApiConfig` 将端口、token 有效期、请求体、SSE 客户端数等钳制到安全范围；损坏配置不会打开无界端口或接受无限请求。
+  - Web 重载复用 `WebAuth`，HTTP 监听器延后 20 tick 重建，配置变更不再使已登录会话失效；写路由在 `callOnMain` 内重新读取举报，避免过期快照覆盖并发操作。
+  - 语言渲染由服务器单一语言改为按玩家客户端语言逐人渲染；探测结果按玩家缓存并节流 2 秒，玩家切换语言后下一次界面或命令即纠正。
+  - 更新检查运行在独立守护线程并带硬超时；404、超时与畸形响应降级为单条日志；仅在配置实际变化时重载后才重新检查。
+
+### Fixed
+
+- **GUI 与客户端渲染**
+  - 统一使用 `InventoryEvent#getInventory()`，避免 Paper 1.21 将 `InventoryView` 从抽象类改为接口后调用 `getView().getTopInventory()` 导致的二进制兼容问题。
+  - 发光效果按 enchantment key 解析，不再读取 1.21 中已移除的静态字段，避免举报流程在更新后的服务端上中断。
+  - 语言包前缀由 Java 客户端不支持的 `light_blue` 标签改为 `aqua`，客户端显示颜色而不是字面标签。
+  - 玩家切换客户端语言或 locale 晚到时，缓存会自我纠正并回退到受支持语言，不再长期使用过期语言。
+
+- **Web 控制台**
+  - 内置页面资源路径改为 `web/index.html`（无前导 `/`），匹配插件类加载器的资源查找规则。
+  - 配置重载保留浏览器会话与临时管理员密码；只有切换为固定账号时才撤销临时全权会话并删除明文凭据文件。
+  - 写路由在回到主线程后重新读取举报当前状态，避免 HTTP worker 上的过期快照覆盖并发认领、结案或回复。
+  - 受限账号访问无权限接口时界面自动降级，不会因 403 阻断整个控制台。
+
+- **存储与配置**
+  - 缺失或损坏的证据快照返回空 Optional，证据页与命令不再抛出空指针；WAL 尾部截断行被丢弃，损坏条目跳过且不影响整体加载。
+  - 在线配置写入保留带引号 key 的行尾注释、Windows 行尾与配置分区顺序，避免重载后出现顺序漂移或注释丢失。
+  - 新增 `Report` 字段时旧文件读为 `null` 由构造器收敛为安全默认值，避免 Gson 回放异常。
+  - bStats 类被正确重定位，避免未重定位时拒绝启动或与其它插件的 bStats 冲突。
+
+- **限流、兼容与异常路径**
+  - `RateLimiter` 清理过期冷却与每日计数；控制台等非玩家发送者不受每玩家冷却限制；`/report reply` 与 `/report` 使用互不阻塞的独立命令冷却。
+  - Folia 调度器方法选择优先匹配 `Runnable` 参数签名，避免误选 `Callable` 重载导致整条 Folia 路径静默降级。
+  - Geyser 或 Floodgate 未安装时，基岩表单桥接通过反射探测降级为 `unavailable`，所有调用为空操作，不影响 Java 玩家，也不会导致插件加载失败。
+  - 更新检查遇到 404、DNS/TLS 失败、超时或无法解析的响应体时只记录一条信息日志并降级，不再向管理员展示异常结果；普通重载不会重复请求同一配置。
+  - 事件监听器异常被隔离，单个监听器抛错不会影响举报提交、结案等主流程。
+
+### Security
+
+- **Web 访问控制**
+  - Web 控制台默认仅绑定 `127.0.0.1`；暴露到局域网或公网必须显式修改 `web-api.bind` 并配置固定账号。
+  - Web 账号只保存 SHA-256 摘要；临时管理员账号随机生成密码并通过控制台横幅、游戏内提醒与异步文件提示，配置固定账号后临时会话被撤销、明文凭据文件被删除。
+  - Bearer token 与逐端点权限白名单共同控制访问；会话请求数 `rate-limit-per-minute`、单 IP 登录失败数 `login-limit-per-minute`、请求体 `max-body-bytes` 与 SSE 连接数 `max-sse-clients` 均有上限。
+  - SSE 使用短期只读 stream token，登出即撤销；完整会话 token 不会进入 URL。
+  - Cloudflare Turnstile 可选且 fail-closed：开启后 secret 为空、复核失败或网络异常都会拒绝登录。
+
+- **输入与路径校验**
+  - 玩家名正则、详情长度与屏蔽词、颜色码开关、备注长度、举报 id/页码均做校验；语言 code 禁止包含 `/`、`\` 与 `..`，防止目录穿越。
+  - 存储目录配置拒绝绝对路径与 `..`，非法值回退到默认相对目录。
+  - 语言包中的玩家可控占位符以未解析文本插入，举报内容无法注入 MiniMessage 标签。
+
+- **数据保护与审计**
+  - CSV 导出对以 `=`、`+`、`-`、`@` 或 tab 开头的单元格前置单引号并压平 CR/LF，防止电子表格公式注入。
+  - 管理操作必须有权限并写异步审计日志；审计支持按天与按总大小清理，审计、导出等高敏端点要求更高权限。
+  - IP 哈希默认关闭；开启后只保存加盐 SHA-256 哈希，绝不落明文 IP，且完整证据/导出接口需更高 Web 权限。
+  - 举报限流覆盖命令冷却、举报冷却、每日上限、同目标间隔、重复窗口与单目标未结上限，降低刷屏和重复举报风险。
+
+---
+
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0

@@ -1,0 +1,559 @@
+# ============================================================
+# ReportDesk 举报中心
+# ------------------------------------------------------------
+# 所有业务阈值都在本文件中。代码不会硬编码这些值；缺失或非法
+# 的值会自动回退到默认值并在控制台给出警告。
+#
+# 增强层（证据采集 / 轨迹 / 自动检测 / 联动处罚）默认全部关闭，
+# 关闭时不会注册高频事件监听器，也不会产生额外主线程开销。
+# ============================================================
+
+# 服务器名称，仅用于展示、审计与 Webhook。
+server-name: 'A Minecraft Server'
+
+# ------------------------------------------------------------
+# bStats 匿名遥测（https://bstats.org）
+# 插件会定期向 bStats 发送匿名汇总数据：服务端核心与版本、在线人数、
+# 插件版本、Java 版本、操作系统、国家/地区等。绝不包含玩家名、IP、
+# 举报内容或任何服务器业务数据。数据仅用于作者了解插件的使用情况。
+# 关闭后不初始化 bStats 客户端，不产生任何网络请求，也不影响任何功能。
+# 服务器管理员也可以在 plugins/bStats/config.yml 中全局关闭所有插件。
+# ------------------------------------------------------------
+metrics:
+  # 总开关。false 时完全不创建 bStats 客户端。
+  enabled: true
+  # bStats 插件 ID。在 https://bstats.org 用 GitHub 登录后提交本插件（Add Plugin）
+  # 即可获得；网站上的插件页面地址里也带着这个数字。
+  # 0 表示尚未注册：此时即使 enabled=true 也不会上报，控制台会提示一次。
+  service-id: 0
+
+# ------------------------------------------------------------
+# 开服自动检查更新
+# 每次开服在后台线程访问一次下面的地址，把远端版本与本地插件版本比较；
+# 只做一次轻量 GET，不会下载或安装任何文件，也不会阻塞主线程。
+# 关闭后不产生任何网络请求。
+# ------------------------------------------------------------
+update-check:
+  # 总开关。
+  enabled: true
+  # 版本信息来源。默认是 GitHub 的「最新 Release」接口，返回的 tag_name 作为远端版本。
+  # 也可以填任意返回 JSON（含 version 字段）或纯文本版本号的地址。
+  endpoint: 'https://api.github.com/repos/WilliamNexus/ReportDesk/releases/latest'
+  # 单次请求超时（秒）。网络不通时最多阻塞后台线程这么久，不影响服务器启动。
+  timeout-seconds: 5
+  # 发现新版本后，管理员（reportdesk.admin）进服时在聊天栏提醒一次。
+  notify-admins: true
+
+# 默认消息语言（玩家语言无法识别或不受支持时回退到此值）：
+# zh_CN / zh_TW / en_US / pt_BR / es_ES / ru_RU / de_DE / fr_FR / tr_TR / pl_PL / ja_JP / ko_KR。
+language: zh_CN
+
+# 按玩家客户端语言自动切换插件显示语言（增强层，默认开启；不影响控制台与其它插件）。
+# 玩家进服时探测其客户端语言，映射到上面 12 种支持语言之一；无法识别/不受支持则回退到默认 language。
+language-detection:
+  # 总开关。false 时所有玩家一律用默认 language（完全回到此前行为）。
+  per-player-enabled: true
+  # 是否探测 Java 端玩家的客户端语言：优先使用 Bukkit 的 Player#getLocale()，
+  # API 返回空值时才回退到反射探测（best-effort；失败安全回退到默认语言）。
+  # Bedrock（Floodgate）玩家的语言始终探测，不受此开关影响。
+  detect-java: true
+
+storage:
+  # 数据目录（相对插件数据目录）。修改后需要重启服务器。
+  directory: data
+  # 每次保存前是否备份 reports.json。
+  backup-on-save: true
+  # 最多保留的备份数量。
+  max-backups: 5
+  # 两次备份之间的最小间隔（分钟）。
+  backup-interval-minutes: 60
+  # 关闭服务器时等待异步写入完成的最长时间（秒）。
+  shutdown-timeout-seconds: 5
+  # 写入日志累计多少条后自动合并（压缩）进 reports.json。
+  # 日常保存只追加到 reports.log（每行一条），达到该条数或下面的时间间隔时
+  # 才全量重写一次 reports.json，避免每次操作都整文件序列化。
+  compact-after-entries: 50
+  # 两次自动合并之间的最大间隔（分钟）。0 表示不按时间合并，只按条数。
+  compact-interval-minutes: 360
+
+limits:
+  # 同一个玩家两次执行 /report 的最小间隔（毫秒）。
+  command-cooldown-millis: 1000
+  # 举报冷却（秒）。0 表示关闭。
+  cooldown-seconds: 60
+  # 每日举报上限。0 表示不限制。
+  daily-limit: 10
+  # 对同一目标重复举报的间隔（秒）。0 表示关闭。
+  same-target-interval-seconds: 300
+  # 同一举报人+目标在多少秒内视为重复举报。0 表示关闭。
+  duplicate-window-seconds: 600
+  # 同一目标最多同时存在多少条未处理举报。0 表示不限制。
+  max-open-per-target: 3
+  # 举报人账号最低注册时长（分钟）。0 表示关闭。
+  min-account-age-minutes: 0
+  # 是否禁止举报自己。
+  block-self-report: true
+  # 是否允许举报离线玩家。
+  allow-offline-target: true
+  # 是否强制要求目标在线（优先于 allow-offline-target）。
+  require-target-online: false
+  # 拥有此权限的玩家不受冷却、每日上限、重复间隔限制。
+  bypass-permission: 'reportdesk.bypass.limits'
+
+reports:
+  # 文本列表每页条数。
+  text-page-size: 10
+  # 管理 GUI 每页条数（最多 28，推荐 28）。
+  gui-page-size: 28
+  # 是否自动关闭长时间未处理的举报。
+  auto-close-enabled: true
+  # 超过多少天未处理自动关闭。
+  auto-close-days: 14
+  # 已结束举报保留天数。0 表示永久保留。
+  retention-days: 90
+  # 后台维护任务间隔（分钟）。
+  maintenance-interval-minutes: 30
+  # /reports stats 展示的被举报最多的目标数量。
+  stats-top-targets: 3
+  # /reports stats 展示的处理量最高的管理员数量。
+  staff-stats-top: 5
+  # 默认分类 ID。
+  default-category: 'other'
+
+  # 单次批量操作（/reports bulk close / bulk export）最多处理的举报数，防止误操作。
+  bulk-max: 50
+
+  # /reports stats 趋势图展示最近多少天的新建/结案走势。
+  stats-trend-days: 7
+
+  # 举报优先级与处理时限（SLA）。
+  priority:
+    # 是否启用优先级与超时提醒。关闭后所有举报使用分类默认优先级。
+    enabled: true
+    # 目标已有多少条未处理举报时提升优先级。0 表示关闭。
+    repeat-offender-threshold: 3
+    # 达到阈值时提升到的优先级：low / normal / high / urgent。
+    repeat-offender-level: high
+    # 超时检查间隔（分钟）。
+    overdue-check-minutes: 15
+    # 超时后是否提醒在线管理员（每 条举报只提醒一次）。
+    overdue-alert-enabled: true
+    # 各优先级的处理时限（小时）。0 表示不追踪超时。
+    sla-hours:
+      urgent: 2
+      high: 6
+      normal: 24
+      low: 72
+
+  # 举报对话：玩家与管理员可在举报下互相回复。
+  replies:
+    enabled: true
+    # 是否允许举报人回复自己的举报。
+    allow-player-replies: true
+    # 单条回复最大长度。
+    max-length: 300
+    # 每条举报最多保留的回复数量。
+    max-per-report: 50
+    # 新回复时是否通知对方。
+    notify: true
+
+  # 聊天违规多选举报。需要同时开启 evidence.enabled、evidence.capture-on-report 与 evidence.capture.chat-log。
+  chat-report:
+    # 是否启用聊天记录多选举报（默认关闭）。
+    enabled: false
+    # 使用哪个举报分类来触发聊天记录选择（填写分类 ID 或别名）。
+    category: 'chat'
+    # 一次举报最多勾选多少条聊天记录。
+    max-selected: 5
+
+  # 举报分类。键名即分类 ID，可自行增删。
+  # display: 显示名称兜底。lang/en_US.yml 或 lang/zh_CN.yml 里的
+  # categories.<分类ID>.name 优先于本值（语言跟随所选 language 切换）。
+  # icon: Bukkit Material 名称
+  # aliases: 命令别名（/report <玩家> <别名>）
+  # priority: 越大越靠前，仅用于展示
+  categories:
+    cheating:
+      display: 'Cheating / Hacking'
+      icon: DIAMOND_SWORD
+      aliases: [cheat, hack, xray, wai_gua]
+      enabled: true
+      priority: 100
+      severity: high
+      description:
+        - 'Flying, speed, auto-click, x-ray, etc.'
+    chat:
+      display: 'Chat Violation'
+      icon: PAPER
+      aliases: [chat, insult, spam, ma_ren]
+      enabled: true
+      priority: 90
+      severity: normal
+      description:
+        - 'Insults, spam, harassment, etc.'
+    grief:
+      display: 'Griefing / Stealing'
+      icon: IRON_PICKAXE
+      aliases: [grief, steal, po_hui]
+      enabled: true
+      priority: 80
+      severity: high
+      description:
+        - 'Destroying builds, stealing items, etc.'
+    advertising:
+      display: 'Advertising / Shilling'
+      icon: MAP
+      aliases: [ad, advertise, guang_gao]
+      enabled: true
+      priority: 70
+      severity: normal
+      description:
+        - 'Promoting other servers, posting external links, etc.'
+    bug:
+      display: 'Exploit'
+      icon: REDSTONE
+      aliases: [bug, exploit, lou_dong]
+      enabled: true
+      priority: 60
+      severity: normal
+      description:
+        - 'Duping, lag exploitation, abusing game mechanics, etc.'
+    inappropriate:
+      display: 'Inappropriate Content'
+      icon: BOOK
+      aliases: [skin, name, building]
+      enabled: true
+      priority: 50
+      severity: low
+      description:
+        - 'Inappropriate skins, names or builds, etc.'
+    other:
+      display: 'Other'
+      icon: WRITABLE_BOOK
+      aliases: [other, misc]
+      enabled: true
+      priority: 10
+      severity: low
+      description:
+        - 'Other issues that need staff attention.'
+
+gui:
+  # 是否启用 GUI。关闭后只能使用命令。
+  enabled: true
+  # 是否填充空白槽位。
+  fill-empty-slots: true
+  # 管理操作后是否自动关闭 GUI。
+  close-on-action: false
+  # 界面边框（外圈）用的玻璃方块材质名。与品牌色（ReportDesk 前缀的
+  # 青蓝渐变）呼应，默认浅蓝玻璃，让整块面板像一个带边框的卡片。
+  # 填无效材质名会在启动时告警并回退到默认浅蓝玻璃。
+  frame-border-material: 'LIGHT_BLUE_STAINED_GLASS_PANE'
+  # 内部背景（内容区之外的填充位）材质名。默认浅灰玻璃，与边框形成双色
+  # 层次，避免旧版整块深灰玻璃的"一片灰"观感。
+  frame-panel-material: 'LIGHT_GRAY_STAINED_GLASS_PANE'
+  # 四个外角（斜切/倒角）用的材质名。默认白色玻璃，作为最亮的一层，
+  # 让卡片四角像被高光斜切，整体更精致。填无效材质名会在启动时告警并回退。
+  frame-corner-material: 'WHITE_STAINED_GLASS_PANE'
+  sounds:
+    enabled: true
+    click: 'ui.button.click'
+    success: 'entity.player.levelup'
+    error: 'entity.villager.no'
+  admin:
+    # 是否启用管理员管理台（/reports 无参数时打开，也可用 /reports menu）。
+    enabled: true
+    # 清理、维护等破坏性操作是否需要在 GUI 内二次确认。
+    confirm-destructive: true
+
+notifications:
+  staff:
+    # 新举报时通知在线管理员。
+    enabled: true
+    permission: 'reportdesk.notify'
+    sound-enabled: true
+    sound: 'block.note_block.pling'
+  reporter:
+    # 举报状态变化时通知举报人。
+    enabled: true
+    # 举报人离线时暂存通知，上线后补发。
+    queue-offline: true
+    # 每位玩家最多暂存多少条通知（超出时丢弃最旧的）。
+    max-queued: 20
+    # 暂存通知保留天数。0 表示永久保留。
+    queue-retention-days: 30
+    notify-target-on-close: true
+  watchlist:
+    # 管理员可使用 /reports watch <玩家> 关注玩家。
+    enabled: true
+    # 每位管理员最多关注多少玩家。
+    max-targets: 20
+    # 被关注玩家收到新举报时是否立即提醒关注者。
+    notify-on-report: true
+  # 指派/转派举报时是否单独提醒被指派的管理员。
+  # 仅当上面的 staff 广播关闭时才补发这条定向提醒；被指派者没有
+  # notifications.staff.permission 权限时视为静音，收不到提醒。
+  assign-notify-enabled: true
+  broadcast:
+    # 是否向全服广播新举报（默认关闭，避免刷屏）。
+    enabled: false
+  webhook:
+    # Discord Webhook（异步发送，默认关闭）。
+    enabled: false
+    url: ''
+    timeout-seconds: 5
+    username: 'ReportDesk'
+    avatar-url: ''
+    events:
+      created: true
+      claimed: true
+      closed: true
+    # 发送失败时的重试次数（指数退避：间隔 = retry-base-seconds × 2^n）。0 表示不重试。
+    retry-count: 2
+    # 重试基础间隔（秒）。
+    retry-base-seconds: 5
+    # 重试耗尽后向在线管理员发一次站内告警。
+    failure-alert-enabled: true
+    # 可选的第二 Webhook 地址；配置后 SLA 超期摘要与失败告警将发送到此地址（分流）。
+    secondary-url: ''
+    # 启用后将 SLA 超期摘要事件发送到 Webhook 通道。
+    sla-events-enabled: true
+  # SLA 周报（增强层，默认关闭）：周期性把超时统计摘要推送到 Webhook。
+  sla:
+    weekly-enabled: false
+    # 推送间隔（小时），默认 168 即每周。
+    interval-hours: 168
+
+evidence:
+  # 证据层总开关。默认 false。
+  enabled: false
+  # 提交举报时自动采集在线目标的快照。
+  capture-on-report: true
+  # 证据保留天数。0 表示永久保留。
+  retention-days: 30
+  # 每个玩家保留的聊天条数。
+  chat-log-size: 20
+  # 单条聊天样本的最大字符数。
+  chat-max-length: 256
+  capture:
+    location: true
+    game-mode: true
+    health: true
+    inventory: true
+    # 最多记录多少个物品栏槽位。
+    inventory-max-items: 41
+    # 物品显示名最多保留的字符数。
+    display-name-max-length: 80
+    chat-log: true
+    ping: true
+  block-break:
+    # 仅采集方块破坏样本，默认 false。启用后才注册 BlockBreakEvent。
+    enabled: false
+    # 每个玩家在内存中最多保留的样本数。
+    max-per-player: 100
+  movement:
+    # 轨迹采样，默认 false。启用后才注册 PlayerMoveEvent。
+    enabled: false
+    # 采样最小间隔（tick）。
+    min-interval-ticks: 20
+    # 每个玩家最多保留的样本数。
+    max-samples: 60
+  auto-detect:
+    # 自动检测默认 false。只生成报告/通知，不会处罚。
+    enabled: false
+    # 检测任务间隔（秒）。
+    check-interval-seconds: 5
+    # 统计窗口（秒）。
+    window-seconds: 10
+    # 窗口内方块破坏次数达到多少触发。
+    block-break-threshold: 40
+    # 同一目标两次自动报告的最小间隔（秒）。
+    cooldown-seconds: 300
+    # 是否生成系统举报（false 时只通知管理员）。
+    create-report: true
+    # 是否通知在线管理员。
+    notify-staff: true
+    # 可选的高频聊天（刷屏/广告）检测，默认 false（增强层）。
+    chat-spam-enabled: false
+    # 窗口内一条玩家的消息数达到多少触发刷屏检测。
+    chat-spam-threshold: 60
+
+punishments:
+  # 联动处罚默认 false。关闭时不会执行任何命令。
+  enabled: false
+  # 举报被判定为成立时执行的命令（不含前导 /）。
+  # 可用占位符：%player% %reason% %id% %staff% %verdict%
+  resolved-commands: []
+  # 举报被判定为不成立时执行的命令。
+  rejected-commands: []
+
+# ------------------------------------------------------------
+# 结案后一键「处罚 / 奖励」操作面板（P2#21，增强层，默认关闭）。
+# 管理员把某条举报判定为「成立（RESOLVED）」后，会弹出该面板：
+#   - 处罚区：对「被举报玩家」一键执行预设处罚模板；
+#   - 奖励区：对「举报玩家」一键执行预设奖励模板；
+#   - 也可直接跳过（不执行任何命令）。
+# 与上面的 punishments（自动联动处罚）相互独立：那是「关单即自动执行」，
+# 这里是「关单后人工一键确认」。
+# 可用占位符：%player% %reporter% %reason% %id% %staff% %verdict% %category%
+# 命令列表是结构项（不逐条进在线配置编辑器），只有总开关可热切换。
+# ------------------------------------------------------------
+post-process:
+  # 总开关。默认 false（关闭时关单后不弹面板，行为与旧版完全一致）。
+  enabled: false
+  # 对被举报玩家 %player% 执行的处罚模板（仅 RESOLVED 时展示）。
+  punishment-commands: []
+  # 对举报玩家 %reporter% 执行的奖励模板。
+  reward-commands: []
+  # 单条模板最大长度（字符），超出部分截断；非法值回退默认 200。
+  max-per-command: 200
+
+# ------------------------------------------------------------
+# 基岩版原生表单适配（增强层，默认关闭）。
+# 开启后，通过 Geyser + Floodgate 跨玩的基岩版客户端可以使用基岩版
+# 原生表单（GeyserMC Cumulus 表单库）来提交举报、查看自己的举报历史
+# 以及管理员的举报队列；Java 版玩家不受影响，继续使用 Inventory GUI。
+#
+# 依赖：服务器需安装 GeyserMC（跨玩）与 Floodgate（基岩登录），
+# 插件在启动时反射探测后端；未安装时该层自动降级为不可用，
+# 不会影响 Java 版玩家，也不会让插件加载失败。
+# ------------------------------------------------------------
+bedrock-forms:
+  # 基岩版表单适配总开关。默认 false。
+  enabled: false
+
+# ------------------------------------------------------------
+# 智能优先级评分（增强层，默认关闭）。
+# 启用后，每条举报提交时会按五个维度加权计算 0-100 的智能分：
+#   举报人信誉（历史举报被确认的比例）
+#   目标历史（该目标的历史确认数与未结数）
+#   详情质量（长度与内容丰富度，打击纯灌水）
+#   聊天证据（举报时选中的聊天消息数）
+#   类别严重度（类别配置里的 severity）
+# 分数与阈值的关系：
+#   分数 >= urgent-score      提升为紧急优先级
+#   分数 >= high-score        至少提升到高优先级
+#   分数 <= garbage-score     按 garbage-action 处理垃圾举报
+# 该功能默认关闭；关闭时提交流程不做任何额外计算。
+# ------------------------------------------------------------
+smart-priority:
+  enabled: false
+  # 各维度权重（0-100；为 0 表示该维度不参与评分）。
+  weights:
+    reporter-credibility: 30
+    target-history: 20
+    detail-quality: 25
+    chat-evidence: 10
+    category-severity: 15
+  # 分数阈值（0-100）。加载时强制 garbage <= high <= urgent。
+  thresholds:
+    urgent-score: 90
+    high-score: 70
+    garbage-score: 30
+  # 垃圾举报（分数 <= garbage-score）的处理方式：
+  #   flag       只标记分数（队列与详情页可见），不改变优先级
+  #   demote     强制降为低优先级
+  #   auto-close 自动按"证据不足"关闭，并写审计日志
+  garbage-action: flag
+
+audit:
+  # 是否记录管理操作审计日志（异步写入）。
+  enabled: true
+  # 审计日志保留天数。
+  retention-days: 180
+  # /reports audit 每页条数。
+  page-size: 10
+  # 审计日志总大小上限（MB），超过则从最旧文件清理。0 表示不限（只按天数保留）。
+  max-size-mb: 0
+
+config-editor:
+  # 是否允许管理员在游戏内通过 /reports config set 修改配置。
+  # 关闭后 /reports config list 与 get 仍可查看，但不能修改。
+  enabled: true
+  # 写入 config.yml 前是否先备份（备份到数据目录的 backups 文件夹）。
+  backup-on-save: true
+  # 最多保留的 config.yml 备份数量。
+  max-backups: 5
+  # 单个配置值允许的最大字符数，防止误粘贴超长内容。
+  max-value-length: 256
+
+security:
+  # 管理操作限流（毫秒）。
+  admin-cooldown-millis: 300
+  # GUI 聊天输入等待超时（秒）。
+  pending-timeout-seconds: 120
+  # 举报详情最短长度。
+  detail-min-length: 2
+  # 举报详情最长长度。
+  detail-max-length: 200
+  # 管理员备注最长长度。
+  note-max-length: 500
+  # 每条举报最多保留的管理员备注数量。
+  max-notes-per-report: 20
+  # 是否强制填写举报详情。
+  detail-required: false
+  # 是否允许 § 颜色代码。
+  allow-color-codes: false
+  # 玩家名校验正则。
+  player-name-pattern: '^[A-Za-z0-9_]{3,16}$'
+  # 举报详情中禁止出现的词（不区分大小写）。
+  blocked-words: []
+  # 采集举报人 IP 的加盐哈希用于封禁溯源。只存哈希，绝不落明文 IP。默认关闭。
+  ip-hash-enabled: false
+  # IP 哈希的盐值（与封禁列表工具共用盐值可互相换算）。修改后新举报的哈希随之变化。
+  ip-hash-salt: ''
+
+# ------------------------------------------------------------
+# 浏览器管理后台（插件内置 HTTP API + 自带网页）
+# 默认绑定 127.0.0.1:8888，插件启动后浏览器访问 http://localhost:8888 即可。
+# 首次启动若 accounts 为空，会在控制台打印一次随机生成的临时管理员密码。
+# 需要局域网/公网访问时把 bind 改成 0.0.0.0 并放行 8888 端口，务必先配置账号密码。
+# 账号密码只保存 SHA-256 摘要，不保存明文。可用命令生成：
+#   powershell -Command "[System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes('你的密码'))).Replace('-','').ToLower()"
+# ------------------------------------------------------------
+web-api:
+  enabled: true
+  # 127.0.0.1=仅本机；0.0.0.0=监听所有网卡（局域网/公网，需自行配置防火墙与反向代理）。
+  bind: 127.0.0.1
+  port: 8888
+  # SSE 实时推送开关：举报新增、状态变化时浏览器自动刷新。
+  sse-enabled: true
+  # SSE 心跳间隔（秒），用于穿透反向代理的空闲连接超时。
+  sse-heartbeat-seconds: 25
+  # 同时保持的 SSE 连接上限，防止单个账号耗尽 HTTP 工作线程。
+  max-sse-clients: 25
+  # 登录 token 有效期（分钟）。
+  token-ttl-minutes: 480
+  # 单个会话每分钟允许的请求数。
+  rate-limit-per-minute: 120
+  # 单个来源 IP 每分钟允许的登录失败次数。
+  login-limit-per-minute: 10
+  # 单个请求体最大字节数。
+  max-body-bytes: 65536
+  # 接口默认分页大小。
+  page-size: 20
+  # 仪表盘/统计一次性拉取的最大举报数（防止大服一次性传输过多数据）。
+  snapshot-limit: 1000
+
+  # ------------------------------------------------------------
+  # Cloudflare Turnstile 登录人机验证（默认关闭，增强层安全护栏）。
+  # 仅在面向公网/局域网、且需要防机器撞库时开启。开启后：
+  #   - 前端登录页动态渲染 Turnstile 小部件；
+  #   - 登录提交必须附带有效的人机验证 token；
+  #   - 服务端向 Cloudflare 复核，复核失败/网络异常一律拒绝（fail-closed）。
+  # 需要到 Cloudflare 控制台创建一个 Turnstile 站点获取 site-key / secret-key。
+  # 默认 127.0.0.1 回环部署建议保持关闭。
+  # ------------------------------------------------------------
+  turnstile-enabled: false
+  # 公开的 site key（浏览器渲染小部件用）。
+  turnstile-site-key: ''
+  # 私有 secret key（仅服务端校验 token 用，切勿外泄；开启后若留空，登录会 fail-closed 拒绝）。
+  turnstile-secret-key: ''
+
+  # 浏览器账号。留空时自动生成临时管理员并打印到控制台。
+  # 权限可选：admin, close, assign, delete, config, watch, evidence, maintenance
+  accounts: {}
+  # 示例（密码为 "admin123" 的 SHA-256 摘要，仅限测试，请勿在生产使用）：
+  # accounts:
+  #   admin:
+  #     password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
+  #     permissions: [admin, close, assign, delete, config, watch, evidence, maintenance]

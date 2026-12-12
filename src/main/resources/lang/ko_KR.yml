@@ -1,0 +1,1969 @@
+# ReportDesk 메시지 (한국어)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>이 작업을 수행할 권한이 없습니다.'
+  player-only: '<red>이 명령은 플레이어가 사용할 수 있습니다.'
+  unknown-command: '<red>알 수 없는 하위 명령입니다. %command% help를 사용하세요.'
+  usage: '<gray>사용법: <white>%usage%'
+  loading: '<yellow>신고 데이터가 아직 로딩 중입니다. 잠시 후 다시 시도하세요.'
+  reload-success: '<green>구성 및 메시지가 다시 로드되었습니다.'
+  reload-failed: '<red>다시 로드하지 못했습니다. 콘솔을 확인하세요.'
+  invalid-input: '<red>잘못된 입력: %reason%'
+  player-not-found: '<red>플레이어 <white>%player%</white>를(를) 찾을 수 없습니다.'
+  offline-target-disabled: '<red>이 서버에서는 오프라인 플레이어 신고가 비활성화되어 있습니다.'
+  self-report: '<red>스스로를 신고할 수 없습니다.'
+  cancelled: '<gray>입력이 취소되었습니다.'
+  page: '<gray>페이지 <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>없음'
+  'yes': '예'
+  'no': '아니오'
+  back: '뒤로'
+  close: '닫기'
+  refresh: '새로고침'
+  previous: '<gray>이전'
+  previous-lore:
+    - '<yellow>이전 페이지로 이동'
+  next: '<gray>다음'
+  next-lore:
+    - '<yellow>다음 페이지로 이동'
+  search: '검색'
+  filter: '필터'
+  stats: '통계'
+  confirm: '확인'
+  cancel: '취소'
+  enabled: '<green>사용'
+  disabled: '<red>사용 안 함'
+  unknown-error: '<red>알 수 없는 오류가 발생했습니다. 콘솔을 확인하세요.'
+  action-cooldown: '<yellow>너무 많은 작업입니다. 잠시 대기하세요.'
+  input-timeout: '<gray>입력 대기 시간 초과. 작업이 취소되었습니다.'
+  target-offline: '<red>대상 플레이어가 오프라인입니다.'
+  report-not-found: '<red>신고 <white>#%id%</white>를(를) 찾을 수 없습니다.'
+  invalid-id: '<red>신고 ID는 숫자여야 합니다.'
+  invalid-verdict: '<red>잘못된 판단입니다. 사용 가능한 판단: resolved, rejected, duplicate, insufficient.'
+  category: '분류'
+  reporter: '신고자'
+  target: '대상'
+  status: '상태'
+  verdict: '판단'
+  created: '생성'
+  claimed-by: '담당'
+  claimed-at: '담당 시작'
+  closed-by: '종료한 사람'
+  closed-at: '종료 일시'
+  detail: '상세'
+  note: '메모'
+  notes: '메모'
+  evidence: '증거'
+  system: '시스템'
+  close-note: '종료 메모'
+  target-history: '대상 이력'
+  target-history-value: '미종료 %open% / 전체 %total%'
+  no-open-reports: '<gray>현재 다른 미처리 신고가 없습니다.'
+  priority: '우선순위'
+  sla: '기한'
+  sla-none: '<gray>모니터링 없음'
+  sla-overdue: '<red>%time% (기한 초과)'
+  replies: '대화'
+  replies-value: '<white>%total%</white>개 메시지, <red>%unread%</red>개 읽지 않음'
+  unread: '읽지 않음'
+  last-reply: '최근 응답'
+  overdue-label: '기한 초과만'
+  smart-score: '스마트 점수'
+  staff: '운영진'
+
+status:
+  open: '<yellow>대기'
+  claimed: '<aqua>담당'
+  resolved: '<green>확인'
+  rejected: '<red>기각'
+  duplicate: '<gray>중복'
+  auto-closed: '<dark_gray>자동 종료'
+  all: '<white>전체'
+
+verdict:
+  resolved: '확인'
+  rejected: '기각'
+  duplicate: '중복'
+  insufficient: '증거 부족'
+  auto-closed: '자동 종료'
+
+priority:
+  low: '<gray>낮음</gray>'
+  normal: '<white>보통</white>'
+  high: '<gold>높음</gold>'
+  urgent: '<red>긴급</red>'
+
+report:
+  success: '<green>신고가 <white>#%id%</white>로 접수되었습니다. 운영진이 곧 검토합니다.'
+  success-staff: '<gold>%reporter% <gray>님이 <white>%target%</white>를(를) 신고했습니다 (%category%), ID <white>#%id%</white>.'
+  cooldown: '<yellow>신고 쿨타임: <white>%seconds%</white>초 후 다시 시도하세요.'
+  daily-limit: '<red>일일 신고 한도(%limit%)에 도달했습니다.'
+  same-target: '<yellow>이미 이 플레이어를 신고했습니다. %seconds%초 후 다시 시도하세요.'
+  duplicate: '<yellow>이미 이 플레이어에 대한 미종료 신고(#%id%)가 있습니다.'
+  max-open: '<yellow>이 플레이어는 이미 %limit%개의 미종료 신고가 있습니다. 운영진의 처리를 기다려 주세요.'
+  account-too-young: '<red>신고하려면 계정이 %minutes%분 이상 경과해야 합니다.'
+  detail-short: '<red>신고 상세는 %min%자 이상이어야 합니다.'
+  detail-long: '<red>신고 상세는 %max%자를 초과할 수 없습니다.'
+  detail-blocked: '<red>신고 상세에 금지 단어가 포함되었습니다: %word%.'
+  detail-required: '<red>신고 내용을 입력해 주세요.'
+  category-unknown: '<red>알 수 없는 신고 분류: %category%.'
+  category-disabled: '<red>해당 신고 분류는 비활성화되어 있습니다.'
+  target-required: '<red>신고할 플레이어를 지정해 주세요.'
+  gui-disabled: '<red>신고 GUI가 비활성화되어 있습니다. /report <플레이어> <분류> <상세>를 사용하세요.'
+  help-header: '<gold>===== ReportDesk 도움말 ====='
+  help-line-report: '<gray>/report <yellow>신고 GUI 열기'
+  help-line-target: '<gray>/report <플레이어> <yellow>분류 선택'
+  help-line-direct: '<gray>/report <플레이어> <분류> <상세...> <yellow>즉시 전송'
+  help-line-status: '<gray>/report status <yellow>내 신고 보기'
+  help-line-view: '<gray>/report view <id> <yellow>내 신고 보기'
+  help-line-reply: '<gray>/report reply <id> <메시지...> <yellow>신고에 응답'
+  help-line-replies: '<gray>/report replies <id> [페이지] <yellow>신고 대화 보기'
+  help-line-history: '<gray>/report history [상태] [페이지] <yellow>내 신고 기록 보기'
+  help-line-cancel: '<gray>/report cancel <yellow>채팅 입력 취소'
+  own-header: '<gold>===== 내 신고 (%count%건) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>아직 신고한 내역이 없습니다.'
+  own-info-header: '<gold>===== 신고 #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== 내 신고 기록 (%filter% · 전체 %count%건)====='
+  history-stats: '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>처리됨 <white>%closed%</white> <dark_gray>| <gray>읽지 않은 응답 <white>%unread%</white>'
+  history-hint: '<gray>상세는 <white>/report view <id></white>, 대화는 <white>/report replies <id></white>를 사용하세요.'
+  history-unknown-filter: '<red>알 수 없는 상태 필터 %filter%. 사용 가능: all / open / claimed / resolved / rejected / duplicate / auto-closed.'
+  menu-title-players: '<dark_aqua>신고 데스크 <dark_gray>» <gray>플레이어 선택'
+  menu-title-categories: '<dark_aqua>신고 데스크 <dark_gray>» <gray>분류 선택'
+  menu-title-confirm: '<dark_aqua>신고 데스크 <dark_gray>» <gray>신고 확인'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>클릭하여 이 플레이어를 신고'
+    - '<dark_gray>온라인: %online%'
+  confirm-target: '<gray>대상: <white>%target%'
+  confirm-category: '<gray>분류: <white>%category%'
+  confirm-detail-empty: '<gray>상세: <dark_gray>(비어 있음)'
+  confirm-detail: '<gray>상세: <white>%detail%'
+  confirm-submit: '<green>신고 전송'
+  confirm-edit: '<yellow>상세 추가 / 수정'
+  confirm-cancel: '<red>취소'
+  search-prompt: '<yellow>채팅에 플레이어 이름을 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+  detail-prompt: '<yellow>채팅에 신고 내용을 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+  reply-disabled: '<red>이 서버에서는 신고 대화가 비활성화되어 있습니다.'
+  reply-not-allowed: '<red>운영진에서 플레이어 응답이 비활성화되어 있습니다.'
+  reply-sent: '<green>응답이 전송되었습니다.'
+  reply-full: '<red>이 신고의 응답 한도(%limit%)에 도달했습니다.'
+  replies-header: '<gold>===== 신고 #%id% 대화 (%count%건) ====='
+  replies-empty: '<gray>아직 응답이 없습니다.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>상세가 저장되었습니다.'
+  submitted-broadcast: '<gray>[신고] <white>%target%</white>가 신고되었습니다 (%category%), ID <white>#%id%</white>.'
+  chat-title: '<dark_aqua>채팅 선택 <dark_gray>| <gray>%target% <dark_gray>| <gray>페이지 %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>메시지: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ 선택됨 (클릭하여 해제)'
+  chat-state-unselected: '<yellow>클릭하여 이 메시지 선택'
+  chat-empty: '<yellow>이 플레이어의 채팅 기록이 없습니다. 일반 신고 진행을 계속합니다.'
+  chat-select-none: '<red>채팅 메시지를 하나 이상 선택하세요.'
+  chat-limit: '<gray>신고당 최대 %limit%개의 채팅 메시지를 선택할 수 있습니다.'
+  chat-continue: '<green>계속 (%count%개 선택됨)'
+  chat-continue-lore:
+    - '<gray>최대: %max%개 메시지'
+    - '<yellow>클릭하여 확인 페이지로 이동'
+  chat-clear-name: '<red>선택 해제'
+  chat-clear-lore:
+    - '<gray>선택한 채팅 메시지 모두 제거'
+  confirm-chat-name: '<yellow>선택한 채팅 메시지: %count%개'
+  confirm-chat-lore:
+    - '<gray>운영진이 이 메시지에 주목합니다:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>선택된 채팅 메시지가 없습니다'
+  confirm-chat-edit-name: '<yellow>채팅 메시지 재선택'
+  confirm-chat-edit-lore:
+    - '<gray>다중 선택 페이지로 돌아가기'
+
+gui:
+  list-title: '<dark_aqua>신고 <dark_gray>» <gray>페이지 %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>상태: %status%'
+    - '<gray>분류: <white>%category%'
+    - '<gray>우선순위: %priority% <dark_gray>| <gray>기한: %sla%'
+    - '<gray>신고자: <white>%reporter%'
+    - '<gray>담당: <white>%claimed%'
+    - '<gray>생성: <white>%created%'
+    - '<gray>대화: <white>%replies%</white> <dark_gray>| <gray>읽지 않음: <red>%unread%</red>'
+    - ''
+    - '<yellow>클릭하여 상세 보기'
+  filter-name: '<yellow>필터 / 검색'
+  filter-lore:
+    - '<gray>현재: %status%'
+    - '<yellow>클릭하여 필터 메뉴 열기'
+  filter-menu-title: '<dark_aqua>신고 <dark_gray>» <gray>필터'
+  filter-status-lore:
+    - '<gray>클릭하여 이 상태로 필터링'
+  filter-category-name: '<gray>분류: %category%'
+  filter-category-lore:
+    - '<gray>클릭하여 분류 전환'
+    - '<gray>«모든 분류»를 선택하면 이 필터가 해제됩니다'
+  filter-mine-name: '<yellow>내 담당만: %state%'
+  filter-mine-lore:
+    - '<gray>내가 담당한 신고만 표시'
+    - '<yellow>클릭하여 전환'
+  filter-sort-name: '<yellow>정렬: %sort%'
+  filter-sort-lore:
+    - '<gray>생성 시각 기준 정렬'
+    - '<yellow>클릭하여 전환'
+  filter-reset-name: '<red>필터 초기화'
+  filter-reset-lore:
+    - '<gray>모든 신고 표시, 최신순'
+  filter-selected: '<green>현재 선택됨'
+  filter-mine-label: '내 담당만'
+  filter-query-label: '키워드 %query%'
+  filter-all-categories: '<white>모든 분류'
+  filter-sort-newest: '최신순'
+  filter-sort-oldest: '오래된순'
+  filter-sort-priority: '우선순위순'
+  filter-sort-smart: '<aqua>스마트 점수순'
+  filter-priority-name: '<yellow>우선순위: %priority%'
+  filter-priority-lore:
+    - '<gray>클릭하여 우선순위 필터 전환'
+    - '<gray>«모든 우선순위»를 선택하면 이 필터가 해제됩니다'
+  filter-all-priorities: '<white>모든 우선순위'
+  filter-overdue-name: '<red>기한 초과만: %state%'
+  filter-overdue-lore:
+    - '<gray>기한을 넘긴 미종료 신고만 표시'
+    - '<yellow>클릭하여 전환'
+  filter-overdue-label: '기한 초과만'
+  stats-name: '<aqua>신고 통계'
+  stats-lore:
+    - '<gray>전체: <white>%total%'
+    - '<gray>미종료: <white>%open%'
+    - '<gray>담당: <white>%claimed%'
+    - '<gray>종료: <white>%closed%'
+    - ''
+    - '<yellow>클릭하여 전체 통계 보기'
+  search-name: '<yellow>검색'
+  search-lore:
+    - '<gray>ID, 플레이어 이름, 키워드로 검색'
+    - '<yellow>클릭하여 입력'
+  page-name: '<white>페이지 %page% / %pages%'
+  empty: '<gray>현재 필터와 일치하는 신고가 없습니다.'
+  detail-title: '<dark_aqua>신고 <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>신고 #%id%'
+  detail-info-lore:
+    - '<gray>대상: <white>%target%'
+    - '<gray>신고자: <white>%reporter%'
+    - '<gray>분류: <white>%category%'
+    - '<gray>상태: %status%'
+    - '<gray>우선순위: %priority% <dark_gray>| <gray>기한: %sla%'
+    - '<gray>대화: <white>%replies%</white>'
+    - '<gray>생성: <white>%created%'
+    - '<gray>담당: <white>%claimed%'
+    - '<gray>종료: <white>%closed%'
+    - '<gray>판단: <white>%verdict%'
+    - '<gray>대상 이력: 미종료 %targetOpen% / 전체 %targetTotal%'
+  detail-detail-name: '<white>상세'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>현재 신고 상태에서는 사용할 수 없습니다'
+  detail-claim-name: '<aqua>신고 담당하기'
+  detail-claim-lore:
+    - '<gray>이 신고를 담당으로 표시'
+    - '<yellow>클릭하여 담당'
+  detail-release-name: '<yellow>담당 해제'
+  detail-release-lore:
+    - '<gray>내 담당에서 해제'
+  detail-teleport-name: '<light_purple>대상으로 이동'
+  detail-teleport-lore:
+    - '<gray>대상이 온라인 상태일 때만 작동'
+  detail-close-name: '<red>신고 처리'
+  detail-close-lore:
+    - '<gray>판단을 선택하고 종료'
+  detail-evidence-name: '<gold>증거 보기'
+  detail-evidence-lore:
+    - '<gray>증거 레이어: %state%'
+    - '<yellow>클릭하여 비동기 로딩'
+  detail-notes-name: '<yellow>운영진 메모'
+  detail-notes-lore:
+    - '<gray>%count%개'
+    - '<yellow>클릭하여 보기'
+  detail-replies-name: '<yellow>대화 (%count%건)'
+  detail-replies-lore:
+    - '<gray>신고자와 소통'
+    - '<gray>읽지 않음: <red>%unread%</red>'
+    - '<yellow>클릭하여 열기'
+  detail-reopen-name: '<green>신고 재개'
+  detail-reopen-lore:
+    - '<gray>종료된 신고만 재개할 수 있습니다'
+  detail-delete-name: '<dark_red>신고 삭제'
+  detail-delete-lore:
+    - '<gray>이 작업은 되돌릴 수 없습니다'
+  detail-close-note-name: '<yellow>종료 메모'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>다음 미종료 신고'
+  detail-next-lore:
+    - '<gray>미종료 신고 전체 %count%건'
+    - '<yellow>클릭하여 가장 오래된 신고로 이동'
+  history-title: '<dark_aqua>내 신고 기록 <dark_gray>» <gray>페이지 %page% / %pages% <dark_gray>(%total%건)'
+  history-entry-name: '<white>내 신고 기록'
+  history-entry-lore:
+    - '<gray>내가 보낸 모든 신고'
+    - '<dark_gray>상태, 결과, 대화 포함'
+  history-header-name: '<white>내 신고 기록'
+  history-header-lore:
+    - '<gray><white>%total%</white>건 일치'
+    - '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>처리됨 <white>%closed%</white>'
+    - '<gray>읽지 않은 응답 <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>신고 %time%'
+    - '<gray>결과: %verdict%'
+    - '<gray>응답 %replies%건 (읽지 않음 %unread%건)'
+    - '<yellow>클릭하여 상세 보기'
+  history-filter-title: '<dark_aqua>내 신고 기록 <dark_gray>» <gray>필터'
+  history-detail-title: '<dark_aqua>내 신고 <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>신고 #%id%'
+  history-info-lore:
+    - '<gray>상태: %status%'
+    - '<gray>분류: %category%'
+    - '<gray>대상: %target%'
+    - '<gray>신고: %created%'
+    - '<gray>우선순위: %priority% <dark_gray>| <gray>기한: %sla%'
+  history-result-name: '<white>결과'
+  history-result-verdict: '<gray>판단: %verdict%'
+  history-result-claimed: '<gray>%claimedBy%님이 담당 <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>대기 중 <dark_gray>(우선순위 %priority%, 기한 %sla%)'
+  history-result-closed-by: '<gray>%closedBy%님이 종료 <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>종료 메모: %note%'
+  history-result-target: '<gray>같은 대상: 미종료 %open%건 <dark_gray>/ 전체 %total%건'
+  history-evidence-name: '<white>증거 스냅샷'
+  history-evidence-lore:
+    - '<gray>상태: %state%'
+    - '<gray>요약: %summary%'
+  history-replies-name: '<yellow>신고 대화 (%count%건)'
+  history-replies-lore:
+    - '<gray>%unread%건 읽지 않음'
+    - '<gray>최근: %lastReply%'
+    - '<yellow>클릭하여 전체 대화 보기'
+  history-reply-name: '<green>이 신고에 응답'
+  history-reply-lore:
+    - '<gray>운영진에게 코멘트 추가'
+    - '<yellow>이어서 채팅에 입력'
+  history-reply-disabled: '<gray>운영진이 플레이어 응답을 비활성화했거나, 이 신고는 응답을 받지 않습니다.'
+  history-reply-prompt: '<yellow>채팅에 응답을 입력하거나 <white>cancel</white>로 중단하세요.'
+  history-replies-title: '<dark_aqua>신고 #%id% <dark_gray>» <gray>내 대화'
+  delete-title: '<dark_red>#%id%을(를) 삭제할까요?'
+  delete-yes-name: '<red>영구 삭제'
+  delete-yes-lore:
+    - '<gray>증거 파일도 삭제됩니다'
+  delete-no-name: '<green>취소'
+  delete-no-lore:
+    - '<gray>상세로 돌아가기'
+  verdict-title: '<dark_aqua>신고 #%id% 처리'
+  verdict-resolved-name: '<green>확인'
+  verdict-resolved-lore:
+    - '<gray>확인으로 표시하고 종료'
+  verdict-rejected-name: '<red>기각'
+  verdict-rejected-lore:
+    - '<gray>기각으로 표시하고 종료'
+  verdict-duplicate-name: '<gray>중복'
+  verdict-duplicate-lore:
+    - '<gray>중복으로 표시하고 종료'
+  verdict-insufficient-name: '<yellow>증거 부족'
+  verdict-insufficient-lore:
+    - '<gray>증거 부족으로 표시하고 종료'
+  post-process-title: '<dark_aqua>사건 #%id% <dark_gray>» <gray>처벌 / 보상'
+  post-process-info-name: '<white>신고 #%id%'
+  post-process-info-lore:
+    - '<gray>신고 대상: <white>%target%'
+    - '<gray>신고자: <white>%reporter%'
+    - '<gray>아래 템플릿을 한 번에 실행하거나 건너뛰기'
+  post-process-punish-label: '<red>» <white>%target% 처벌'
+  post-process-punish-name: '<red>처벌'
+  post-process-punish-lore:
+    - '<gray><white>%target% 대상 실행'
+  post-process-punish-all-name: '<red>모든 처벌 실행'
+  post-process-punish-all-lore:
+    - '<gray>모든 처벌 템플릿 실행'
+  post-process-reward-label: '<gold>» <white>%reporter% 보상'
+  post-process-reward-name: '<gold>보상'
+  post-process-reward-lore:
+    - '<gray><white>%reporter% 대상 실행'
+  post-process-reward-all-name: '<gold>모든 보상 실행'
+  post-process-reward-all-lore:
+    - '<gray>모든 보상 템플릿 실행'
+  post-process-command-line: '<gray>명령어: <dark_gray>%text%'
+  post-process-command-more: '<gray>나머지 %count% 개도 모두 실행됩니다'
+  post-process-skip-name: '<dark_gray>건너뛰기'
+  post-process-skip-lore:
+    - '<gray>아무것도 실행하지 않고 돌아가기'
+  post-process-skipped: '<gray>신고 #%id% 의 처벌 / 보상을 건너뛰었습니다.'
+  post-process-punish-done: '<green>#%id% 에 %count% 건의 처벌을 실행했습니다.'
+  post-process-reward-done: '<green>#%id% 신고자에게 %count% 건의 보상을 실행했습니다.'
+  post-process-already-executed: '<gray>실행됨입니다. 중복 클릭하지 마세요.'
+  notes-title: '<dark_aqua>신고 #%id% <dark_gray>» <gray>메모'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>아직 운영진 메모가 없습니다.'
+  notes-add-name: '<green>메모 추가'
+  notes-add-lore:
+    - '<gray>채팅에 메모 입력'
+  notes-add-prompt: '<yellow>채팅에 운영진 메모를 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+  replies-title: '<dark_aqua>신고 #%id% <dark_gray>» <gray>대화'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>역할: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>이 신고의 대화가 아직 없습니다.'
+  replies-add-name: '<green>신고자에게 응답'
+  replies-add-lore:
+    - '<gray>채팅에 응답 입력'
+    - '<gray>신고자에게 게임 내 알림이 전송됩니다'
+  replies-add-prompt: '<yellow>채팅에 응답을 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+  search-prompt: '<yellow>신고 ID, 플레이어 이름, 키워드를 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+  loading: '<yellow>로딩 중…'
+  evidence-loading: '<yellow>증거를 비동기로 로딩 중…'
+  admin:
+    hub-title: '<dark_aqua>관리 데스크 <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk 관리 데스크'
+    hub-info-lore:
+      - '<gray>서버: <white>%server%'
+      - '<gray>신고 전체: <white>%total%'
+      - '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>담당 <white>%claimed%'
+      - '<gray>종료 <white>%closed%</white> <dark_gray>| <gray>기한 초과 <red>%overdue%'
+      - '<gray>감시 중: <white>%watching%'
+      - ''
+      - '<gray>카드를 클릭하여 도구 열기'
+    hub-reports-name: '<aqua>신고 대기열'
+    hub-reports-lore:
+      - '<gray>모든 신고를 필터링, 검색, 열람'
+      - '<yellow>클릭하여 열기'
+    hub-next-name: '<green>다음 대기 신고'
+    hub-next-lore:
+      - '<gray>가장 오래된 미처리 신고로 이동'
+      - '<yellow>클릭하여 처리 시작'
+    hub-players-name: '<yellow>플레이어 목록'
+    hub-players-lore:
+      - '<gray>플레이어별 신고, 텔레포트, 감시'
+      - '<yellow>클릭하여 열기'
+    hub-stats-name: '<aqua>통계'
+    hub-stats-lore:
+      - '<gray>상태, 상위 분류, 대상, 운영진'
+      - '<yellow>클릭하여 보기'
+    hub-watch-name: '<red>감시 목록'
+    hub-watch-lore:
+      - '<gray>감시 중인 플레이어 관리'
+      - '<yellow>클릭하여 열기'
+    hub-config-name: '<yellow>게임 내 설정'
+    hub-config-lore:
+      - '<gray>설정을 게임 내에서 확인 및 편집'
+      - '<yellow>클릭하여 열기'
+    hub-audit-name: '<gold>감사 로그'
+    hub-audit-lore:
+      - '<gray>관리자 작업 확인'
+      - '<yellow>클릭하여 탐색'
+    hub-misc-name: '<gray>기타 도구'
+    hub-misc-lore:
+      - '<gray>상태, 데이터 도구, 감사, 웹훅 테스트와 도움말'
+      - '<yellow>클릭하여 열기'
+    queue-title: '<dark_aqua>신고 대기열 <dark_gray>» <gray>페이지 %page% / %pages%'
+    queue-header-name: '<gold>신고 대기열 <dark_gray>| <gray>전체 %total%건'
+    queue-header-lore:
+      - '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>담당 <white>%claimed%'
+      - '<gray>종료 <white>%closed%</white> <dark_gray>| <gray>기한 초과 <red>%overdue%'
+      - '<gray>필터: <white>%filter%'
+      - '<gray>검색: <white>%query%'
+      - ''
+      - '<yellow>신고를 클릭하여 상세 열기'
+      - '<gray>상단 행: 0 필터 / 1 기한 초과 / 2 통계 / 6 검색 / 8 다음'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · 기한 초과</red>'
+
+    queue-item-quick-claim: '<yellow>오른쪽 클릭으로 담당</yellow>'
+
+    filter-header-name: '<gold>필터 및 검색 <dark_gray>| <gray>%total%건'
+    filter-header-lore:
+      - '<gray>현재 필터: <white>%filter%'
+      - '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>담당 <white>%claimed%'
+      - '<gray>기한 초과 <red>%overdue%'
+      - ''
+      - '<yellow>10-16번 상태 슬롯을 클릭하여 전환'
+      - '<gray>하단 버튼으로 분류, 내 담당, 정렬, 우선순위 설정'
+    refresh-name: '<green>새로고침'
+    refresh-lore:
+      - '<yellow>클릭하여 이 페이지 다시 로딩'
+    back: '<gray>뒤로'
+    hub-back: '<gray>관리 데스크로 돌아가기'
+    disabled: '<red>관리 데스크가 비활성화되어 있습니다 (gui.admin.enabled=false).'
+    online: '<green>온라인'
+    offline: '<gray>오프라인'
+    no-open: '<gray>현재 대기 중인 신고가 없습니다.'
+    players-title: '<dark_aqua>플레이어 목록 <dark_gray>» <gray>페이지 %page% / %pages%'
+    players-header-name: '<gold>플레이어 목록 <dark_gray>| <gray>%count%명'
+    players-header-lore:
+      - '<gray>검색: <white>%query%'
+      - '<gray>현재 온라인: <white>%online%'
+      - '<gray>페이지 <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>클릭하여 플레이어 탭 열기'
+      - '<gray>우측 상단의 보석으로 검색'
+    players-search-name: '<yellow>플레이어 검색'
+    players-search-lore:
+      - '<gray>현재 검색: <white>%query%'
+      - '<yellow>클릭하여 키워드 입력'
+    players-search-prompt: '<yellow>검색할 플레이어 이름을 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+    players-empty: '<gray>일치하는 플레이어가 없습니다.'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>대상으로: <white>%target%</white>건 <dark_gray>| <gray>미종료 <red>%open%</red>'
+      - '<gray>신고자로: <white>%reporter%</white>건'
+      - '<gray>확인됨: <white>%resolved%</white>건'
+      - '<gray>최근 활동: <white>%last%'
+      - ''
+      - '<yellow>클릭하여 플레이어 탭 열기'
+    player-title: '<dark_aqua>플레이어 <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>대상으로: <white>%target%</white>건 (미종료 <red>%open%</red>건)'
+      - '<gray>신고자로: <white>%reporter%</white>건'
+      - '<gray>확인됨: <white>%resolved%</white>건'
+      - '<gray>최근 활동: <white>%last%'
+      - '<gray>감시 중: <white>%watching%'
+    player-open-name: '<green>미종료 신고'
+    player-open-lore:
+      - '<gray>이 플레이어에 대한 미종료 신고만'
+      - '<yellow>클릭하여 열기'
+    player-all-name: '<aqua>관련 신고 전체'
+    player-all-lore:
+      - '<gray>대상 또는 신고자로 모든 신고'
+      - '<yellow>클릭하여 열기'
+    player-verdict-name: '<gold>처리된 신고'
+    player-verdict-lore:
+      - '<gray>대상으로서 전체 이력'
+      - '<yellow>클릭하여 열기'
+    player-reporter-name: '<yellow>보낸 신고'
+    player-reporter-lore:
+      - '<gray>이 플레이어가 보낸 신고'
+      - '<yellow>클릭하여 열기'
+    player-tp-name: '<light_purple>플레이어로 이동'
+    player-tp-lore:
+      - '<gray>플레이어가 온라인 상태일 때만 작동'
+      - '<yellow>클릭하여 텔레포트'
+    player-watch-name: '<red>플레이어 감시'
+    player-watch-lore:
+      - '<gray>신고되면 알림을 받습니다'
+      - '<yellow>클릭하여 감시 시작'
+    player-unwatch-name: '<gray>감시 해제'
+    player-unwatch-lore:
+      - '<yellow>클릭하여 해제'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>페이지 %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>일치하는 신고: <white>%count%</white>건'
+      - '<gray>페이지 <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>항목을 클릭하여 열기'
+    scope-all: '관련 신고 전체'
+    scope-open: '미종료 신고'
+    scope-target: '대상으로'
+    scope-reporter: '신고자로'
+    stats-title: '<dark_aqua>통계 <dark_gray>» <gray>실시간 데이터'
+    stats-overview-name: '<aqua>개요'
+    stats-overview-lore:
+      - '<gray>신고 전체: <white>%total%'
+      - '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>담당 <white>%claimed%'
+      - '<gray>종료 <white>%closed%</white> <dark_gray>| <gray>기한 초과 <red>%overdue%'
+      - '<gray>평균 처리 시간: <white>%average%'
+    stats-status-name: '<yellow>상태별'
+    stats-categories-name: '<gold>상위 분류'
+    stats-targets-name: '<red>최다 신고 대상'
+    stats-staff-name: '<green>운영진 활동'
+    stats-overdue-name: '<red>기한 초과 신고'
+    stats-overdue-lore:
+      - '<gray>현재 기한 초과: <red>%overdue%</red>'
+      - '<yellow>클릭하여 목록 보기'
+    stats-avg-name: '<aqua>평균 처리 시간'
+    stats-avg-lore:
+      - '<gray>평균: <white>%average%'
+    stats-per-staff-name: '<aqua>1인당 처리량'
+    stats-per-staff-lore:
+      - '<gray>담당자 1인당 평균 종료 건수: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>아직 데이터가 없습니다'
+    watchlist-title: '<dark_aqua>감시 목록 <dark_gray>» <gray>페이지 %page% / %pages%'
+    watchlist-header-name: '<gold>감시 목록 <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>감시 중: <white>%count%</white>명'
+      - '<gray>한도: <white>%max%</white>'
+      - '<gray>페이지 <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>클릭하여 감시 해제'
+      - '<gray>우측 상단의 보석으로 플레이어 추가'
+    watchlist-add-name: '<green>목록에 추가'
+    watchlist-add-lore:
+      - '<yellow>클릭하여 플레이어 이름 입력'
+    watchlist-add-prompt: '<yellow>감시할 플레이어 이름을 입력하거나 <white>cancel</white>을(를) 입력하세요.'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>시작: <white>%created%'
+      - '<yellow>클릭하여 감시 해제'
+    watchlist-empty: '<gray>현재 감시하는 플레이어가 없습니다.'
+    watchlist-disabled: '<red>감시 목록이 비활성화되어 있습니다 (notifications.watchlist.enabled=false).'
+    watchlist-already: '<gray><white>%target%</white>은(는) 이미 감시 중입니다.'
+    config-title: '<dark_aqua>게임 내 설정 <dark_gray>» <gray>섹션 선택'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count%개 항목 <dark_gray>| <gray>%modified%개 수정됨'
+    config-section-lore:
+      - '<gray>이 섹션에는 <white>%count%</white>개 편집 가능한 항목'
+      - '<gray><white>%modified%</white>개가 기본값과 다릅니다'
+      - '<gray>편집기: %ready%'
+      - '<gray>클릭하여 열기'
+    config-keys-title: '<dark_aqua>게임 내 설정 <dark_gray>» <gray>%scope% <dark_gray>| <gray>페이지 %page%/%pages%'
+    config-search-title: '<dark_aqua>게임 내 설정 <dark_gray>» <gray>검색 %query% <dark_gray>| <gray>페이지 %page%/%pages%'
+    config-search-scope: '<gray>«%query%» 검색'
+    config-search-empty: '<gray>«%query%»와(과) 일치하는 설정이 없습니다.'
+    config-search-name: '<aqua>설정 검색'
+    config-search-lore:
+      - '<gray>이름 또는 현재 값으로 설정 찾기'
+      - '<gray>현재 검색: <white>%query%'
+      - '<yellow>클릭하여 키워드 입력'
+    config-search-prompt: '<yellow>설정 키워드를 입력하거나 <white>cancel</white>로 중단하세요.'
+    config-filter-changed-name: '<aqua>변경된 항목만 <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>기본값과 다른 설정만 표시합니다'
+      - '<gray>이 보기에서 변경됨: <white>%modified%</white>'
+      - '<yellow>클릭하여 이 필터 전환'
+    config-filter-restart-name: '<gold>재시작 필요 <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>서버 재시작이 필요한 설정만 표시합니다'
+      - '<gray>이 보기에서 재시작 필요: <white>%restart%</white>'
+      - '<yellow>클릭하여 이 필터 전환'
+    config-filter-empty: '<gray>활성 필터와 일치하는 설정이 없습니다.'
+    config-state-on: '<green>켜짐'
+    config-state-off: '<gray>꺼짐'
+    config-list-header-name: '<gold>설정 <dark_gray>| <gray>%count%개 항목 <dark_gray>| <gray>%modified%개 수정됨'
+    config-list-header-lore:
+      - '<gray>이 뷰에 <white>%count%</white>개 설정'
+      - '<gray>수정됨: <white>%modified%</white>'
+      - '<gray>재시작 필요: <white>%restart%</white>'
+      - '<gray>편집기: %ready%'
+      - ''
+      - '<yellow>클릭: 전환 / 다음 / 값 입력'
+      - '<yellow>Shift+클릭: 세부 편집'
+      - '<yellow>우클릭: 기본값으로 복원'
+    config-sections-header-name: '<gold>게임 내 설정 <dark_gray>| <gray>%count%개 항목'
+    config-sections-header-lore:
+      - '<gray><white>%count%</white>개 편집 가능한 설정'
+      - '<gray>수정됨: <white>%modified%</white>'
+      - '<gray>재시작 필요: <white>%restart%</white>'
+      - '<gray>편집기: %ready%'
+      - ''
+      - '<yellow>섹션을 클릭하여 열기'
+      - '<yellow>하단 나침반으로 모든 섹션 검색'
+    config-ready: '<green>준비됨'
+    config-not-ready: '<yellow>로딩 중'
+    config-changed-name: '<green>변경된 설정 <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>기본값과 다른 모든 설정을 검토합니다'
+      - '<gray>재시작 필요: <white>%restart%</white>'
+      - '<yellow>클릭하여 변경된 설정 보기 열기'
+    config-scope-changed: '<gray>변경된 설정'
+    config-scope-restart: '<gray>재시작이 필요한 설정'
+    config-scope-changed-restart: '<gray>재시작이 필요한 변경된 설정'
+    config-reload-name: '<green>설정 다시 로드'
+    config-reload-lore:
+      - '<gray>config.yml과 언어 파일 다시 읽기'
+      - '<yellow>클릭하여 다시 로드'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>현재: <white>%value%'
+      - '<gray>기본값: <white>%default%'
+      - '<gray>형식: <white>%type%'
+    config-key-state-default: '<green>상태: 기본값'
+    config-key-state-modified: '<yellow>상태: 수정됨'
+    config-key-hint-boolean: '<yellow>클릭하여 전환'
+    config-key-hint-choice: '<yellow>클릭하여 다음 옵션으로'
+    config-key-hint-value: '<yellow>클릭하여 값 입력'
+    config-key-hint-shift: '<yellow>Shift+클릭하여 세부 편집'
+    config-key-hint-reset: '<yellow>우클릭하여 기본값으로 복원'
+    config-key-prompt: '<yellow><white>%key%</white>의 새 값을 입력하세요 (현재 %value%), 또는 <white>cancel</white>을(를) 입력하세요.'
+    config-type: '<gray>형식: <white>%type%</white>'
+    config-value-true: '사용 (true)'
+    config-value-false: '사용 안 함 (false)'
+    config-detail-title: '<dark_aqua>게임 내 설정 <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>현재: <white>%value%'
+      - '<gray>기본값: <white>%default%'
+      - '<gray>형식: <white>%type%</white>'
+    config-detail-toggle-name: '<green><white>%next%</white>(으)로 설정'
+    config-detail-toggle-lore:
+      - '<gray>현재: <white>%value%'
+      - '<yellow>클릭하여 전환'
+    config-detail-next-name: '<aqua>다음 값: <white>%next%</white>'
+    config-detail-next-lore:
+      - '<gray>현재: <white>%value%'
+      - '<yellow>클릭하여 다음 옵션으로'
+    config-detail-exact-name: '<yellow>정확한 값 입력'
+    config-detail-exact-lore:
+      - '<gray>현재: <white>%value%'
+      - '<yellow>클릭 후 채팅에 값 입력'
+    config-detail-reset-name: '<red>기본값으로 복원'
+    config-detail-reset-lore:
+      - '<gray>기본값: <white>%default%</white>'
+      - '<yellow>클릭하여 복원'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>현재: <white>%value%'
+      - '<yellow>클릭하여 <white>%key%</white>을(를) %amount% 조정'
+    config-detail-adjust-failed: '<red>이 설정은 해당 단위로 조정할 수 없습니다.'
+    config-detail-adjust-preview: '<gray>결과: <white>%after%</white>'
+    config-detail-number-hint: '<gray>현재 값: <white>%value%</white>'
+    config-detail-back: '<gray>목록으로 돌아가기'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>편집 가능한 항목 <white>%count%</white>'
+      - '<gray>수정됨 <white>%modified%</white> <dark_gray>| <gray>재시작 <white>%restart%</white>'
+      - '<gray>편집기 %ready%'
+      - '<gray>클릭하여 이 섹션 열기'
+    config-entry-search-lore:
+      - '<gray>라벨, 경로, 설명, 현재 값으로 설정 찾기'
+      - '<gray>현재 검색: <white>%query%'
+      - '<yellow>클릭하여 키워드 입력'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>경로 <gray>%key%</dark_gray>'
+      - '<gray>현재 <white>%value%</white>'
+      - '<gray>기본값 <dark_gray>%default%</dark_gray>'
+      - '<gray>형식 <dark_gray>%type%</dark_gray>'
+    config-entry-prompt: '<yellow><white>%label%</white>의 새 값을 입력하세요 (현재 %value%), 또는 <white>cancel</white>을(를) 입력하세요.'
+    config-entry-detail-title: '<dark_aqua>게임 내 설정 <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>경로 <gray>%key%</dark_gray>'
+      - '<gray>현재 <white>%value%</white>'
+      - '<gray>기본값 <dark_gray>%default%</dark_gray>'
+      - '<gray>형식 <dark_gray>%type%</dark_gray>'
+    config-entry-detail-adjust-lore:
+      - '<gray>현재 <white>%value%</white>'
+      - '<yellow>클릭하여 <white>%label%</white>을(를) %amount% 조정'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>옵션 <dark_gray>%choices%</dark_gray>'
+    config-entry-current-name: '<white>현재 <dark_gray>| <green>%value%</green>'
+    config-entry-state-default: '<green>● 기본값 사용 중'
+    config-entry-state-modified: '<yellow>● 수정됨'
+    config-type-name:
+      boolean: '스위치'
+      integer: '정수'
+      long: '긴 정수'
+      string: '텍스트'
+      choice: '선택지'
+    section-desc:
+      language-detection: "플레이어 클라이언트 언어 자동 감지와 폴백."
+      general: '서버 이름, 인터페이스 언어 및 기타 기본 설정.'
+      storage: '신고 데이터 저장 위치, 자동 백업, 종료 대기.'
+      limits: '전송 시 쿨타임, 일일 한도, 중복 감지.'
+      reports: '페이지네이션, 자동 종료, 보관, 우선순위, 응답.'
+      gui: '인터페이스 옵션, 사운드, 관리 메뉴 동작.'
+      notifications: '운영진 알림, 신고자 알림, 감시 목록, 웹훅.'
+      evidence: '수집할 증거 종류와 보관 기간.'
+      punishments: '종료 시 구성된 징계 명령 실행 여부.'
+      audit: '감사 로그 옵션, 보관, 페이지네이션.'
+      security: '입력 길이 제한, 메모 한도, 이름 검증.'
+      config-editor: '온라인 설정 편집기 옵션, 백업, 입력 제한.'
+      smart-priority: '제보를 순위 매기고 쓰레기 제보를 걸러내는 선택형 스마트 점수화입니다.'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+플레이어별 언어
+"
+        detect-java: "
+Java 클라이언트 언어 감지
+"
+      server-name: '서버 이름'
+      language: '인터페이스 언어'
+      storage:
+        directory: '데이터 디렉터리'
+        backup-on-save: '저장 전 백업'
+        max-backups: '최대 백업 수'
+        backup-interval-minutes: '백업 간격 (분)'
+        shutdown-timeout-seconds: '종료 대기 한도 (초)'
+        compact-after-entries: 'WAL 압축 임계값 (항목 수)'
+        compact-interval-minutes: 'WAL 압축 간격 (분)'
+      limits:
+        command-cooldown-millis: '명령 쿨타임 (ms)'
+        cooldown-seconds: '신고 쿨타임 (초)'
+        daily-limit: '일일 신고 한도'
+        same-target-interval-seconds: '동일 대상 간격 (초)'
+        duplicate-window-seconds: '중복 판정 구간 (초)'
+        max-open-per-target: '대상별 미종료 한도'
+        min-account-age-minutes: '최소 계정 경과 (분)'
+        block-self-report: '자기 신고 차단'
+        allow-offline-target: '오프라인 대상 허용'
+        require-target-online: '대상 온라인 필수'
+        bypass-permission: '예외 권한'
+      reports:
+        text-page-size: '텍스트 페이지 크기'
+        gui-page-size: 'GUI 페이지 크기'
+        auto-close-enabled: '자동 종료'
+        auto-close-days: '자동 종료일 (일)'
+        retention-days: '신고 보관 기간 (일)'
+        maintenance-interval-minutes: '유지보수 간격 (분)'
+        stats-top-targets: '통계 상위 대상 수'
+        staff-stats-top: '통계 운영진 상위 수'
+        bulk-max: '일괄 처리 한도'
+        stats-trend-days: '통계 추세 일수'
+        default-category: '기본 분류'
+        priority:
+          enabled: '우선순위 사용'
+          repeat-offender-threshold: '범법자 임계값'
+          repeat-offender-level: '범법자 우선순위'
+          overdue-check-minutes: '기한 초과 확인 간격 (분)'
+          overdue-alert-enabled: '기한 초과 알림'
+          sla-hours:
+            urgent: '긴급 기한 (시간)'
+            high: '높음 우선순위 기한 (시간)'
+            normal: '보통 우선순위 기한 (시간)'
+            low: '낮음 우선순위 기한 (시간)'
+        replies:
+          enabled: '응답 사용'
+          allow-player-replies: '플레이어 응답 허용'
+          max-length: '응답 최대 길이'
+          max-per-report: '신고별 응답 한도'
+          notify: '응답 알림'
+        chat-report:
+          enabled: '채팅 신고 사용'
+          category: '채팅 신고 분류'
+          max-selected: '선택 메시지 한도'
+      gui:
+        enabled: 'GUI 사용'
+        fill-empty-slots: '비어 있는 슬롯 채우기'
+        close-on-action: '작업 후 GUI 닫기'
+        sounds:
+          enabled: 'GUI 사운드 사용'
+          click: '클릭 사운드'
+          success: '성공 사운드'
+          error: '오류 사운드'
+        admin:
+          enabled: '운영진 GUI 사용'
+          confirm-destructive: '파괴적 작업 확인'
+      notifications:
+        assign-notify-enabled: '배정받은 관리자 알림'
+        staff:
+          enabled: '운영진 알림'
+          permission: '운영진 권한'
+          sound-enabled: '운영진 사운드'
+          sound: '운영진 사운드 효과'
+        reporter:
+          enabled: '신고자 알림'
+          queue-offline: '오프라인 시 대기열'
+          max-queued: '오프라인 대기열 한도'
+          queue-retention-days: '오프라인 대기열 보관 (일)'
+        watchlist:
+          enabled: '감시 목록 사용'
+          max-targets: '감시 목록 한도'
+          notify-on-report: '목록 신고 알림'
+        broadcast:
+          enabled: '새 신고 방송'
+        webhook:
+          enabled: '웹훅 사용'
+          url: '웹훅 URL'
+          timeout-seconds: '웹훅 타임아웃 (초)'
+          username: '웹훅 사용자 이름'
+          avatar-url: '웹훅 아바타 URL'
+          events:
+            created: '생성 시 웹훅'
+            claimed: '담당 시 웹훅'
+            closed: '종료 시 웹훅'
+          retry-count: '웹훅 재시도 횟수'
+          retry-base-seconds: '웹훅 재시도 기본 간격'
+          failure-alert-enabled: '웹훅 실패 시 스태프 알림'
+          secondary-url: '보조 Webhook URL'
+          sla-events-enabled: 'SLA 이벤트를 Webhook으로 전송'
+        sla:
+          weekly-enabled: 'SLA 주간 보고서'
+          interval-hours: 'SLA 보고서 간격'
+      evidence:
+        enabled: '증거 수집 사용'
+        capture-on-report: '신고 시 수집'
+        retention-days: '증거 보관 기간 (일)'
+        chat-log-size: '채팅 로그 라인'
+        chat-max-length: '채팅 라인 최대 길이'
+        capture:
+          location: '위치 수집'
+          game-mode: '게임 모드 수집'
+          health: '체력 수집'
+          inventory: '인벤토리 수집'
+          inventory-max-items: '인벤토리 최대 슬롯'
+          display-name-max-length: '표시 이름 최대 길이'
+          chat-log: '채팅 로그 수집'
+          ping: '핑 수집'
+        block-break:
+          enabled: '블록 파괴 수집'
+          max-per-player: '플레이어별 블록 파괴 한도'
+        movement:
+          enabled: '이동 수집'
+          min-interval-ticks: '샘플링 간격 (틱)'
+          max-samples: '이동 샘플 한도'
+        auto-detect:
+          enabled: '자동 감지 사용'
+          check-interval-seconds: '확인 간격 (초)'
+          window-seconds: '감지 구간 (초)'
+          block-break-threshold: '블록 파괴 임계값'
+          cooldown-seconds: '감지 쿨타임 (초)'
+          create-report: '신고 자동 생성'
+          notify-staff: '감지 시 운영진 알림'
+          chat-spam-enabled: '채팅 스팸/광고 감지'
+          chat-spam-threshold: '스팸 임계값(시간당 메시지 수)'
+      punishments:
+        enabled: '징계 사용'
+      audit:
+        enabled: '감사 로그 사용'
+        retention-days: '감사 보관 기간 (일)'
+        page-size: '감사 페이지 크기'
+        max-size-mb: '감사 파일 크기 제한 (MB)'
+      security:
+        admin-cooldown-millis: '운영진 작업 쿨타임 (ms)'
+        pending-timeout-seconds: '입력 대기 타임아웃 (초)'
+        detail-min-length: '상세 최소 길이'
+        detail-max-length: '상세 최대 길이'
+        note-max-length: '메모 최대 길이'
+        max-notes-per-report: '신고별 메모 한도'
+        detail-required: '상세 필수'
+        allow-color-codes: '색 코드 허용'
+        player-name-pattern: '플레이어 이름 패턴'
+        ip-hash-enabled: '제보자 IP 해시'
+        ip-hash-salt: 'IP 해시 솔트'
+      config-editor:
+        enabled: '온라인 설정 편집기 사용'
+        backup-on-save: '설정 저장 전 백업'
+        max-backups: '설정 백업 한도'
+        max-value-length: '설정 값 최대 길이'
+      smart-priority:
+        enabled: '스마트 우선순위 활성화'
+        weights:
+          reporter-credibility: '제보자 신용도 가중치'
+          target-history: '대상 이력 가중치'
+          detail-quality: '상세 품질 가중치'
+          chat-evidence: '채팅 증거 가중치'
+          category-severity: '카테고리 중대도 가중치'
+        thresholds:
+          urgent-score: '긴급 임계값'
+          high-score: '높음 임계값'
+          garbage-score: '쓰레기 임계값'
+        garbage-action: '쓰레기 처리'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+각 플레이어의 클라이언트 언어를 자동 감지해 그 언어로 표시합니다.
+"
+        detect-java: "
+Java 클라이언트의 시스템 지역 언어를 추정합니다(최선 처리).
+"
+      server-name: '플러그인 메시지 및 GUI에 표시되는 서버 이름.'
+      language: '플러그인이 사용하는 언어 코드, 예: zh_CN, en_US, fr_FR, ja_JP.'
+      storage:
+        directory: '신고 파일을 저장하는 디렉터리. 변경 후 재시작 필요.'
+        backup-on-save: '쓰기 전에 현재 파일을 복사하여 실패 시 파손을 방지합니다.'
+        max-backups: '파일별 유지할 백업 수.'
+        backup-interval-minutes: '자동 백업 주기 (분).'
+        shutdown-timeout-seconds: '종료 시 대기 작업 완료 대기 시간.'
+        compact-after-entries: 'reports.json으로 압축 전 축적되는 WAL 항목 수.'
+        compact-interval-minutes: '자동 WAL 압축 간 최대 분.'
+      limits:
+        command-cooldown-millis: '같은 플레이어의 /report 두 명령 사이 최소 밀리초.'
+        cooldown-seconds: '플레이어가 신고 사이 대기해야 하는 초.'
+        daily-limit: '플레이어가 하루에 보낼 수 있는 최대 신고 수.'
+        same-target-interval-seconds: '같은 플레이어에 대한 신고 사이 최소 초.'
+        duplicate-window-seconds: '이 구간 안의 동일한 신고는 중복으로 처리됩니다.'
+        max-open-per-target: '대상별 허용되는 미해결 신고 수.'
+        min-account-age-minutes: '신고 가능 최소 계정 경과 시간 (분).'
+        block-self-report: '활성 시 플레이어가 자신을 신고할 수 없습니다.'
+        allow-offline-target: '활성 시 오프라인 플레이어도 신고할 수 있습니다.'
+        require-target-online: '활성 시 전송 시 대상이 온라인 상태여야 합니다.'
+        bypass-permission: '이 권한이 있는 플레이어는 쿨타임과 한도를 무시합니다.'
+      reports:
+        text-page-size: '/reports list 같은 텍스트 명령의 페이지당 신고 수.'
+        gui-page-size: '운영진 GUI 목록의 페이지당 항목 수.'
+        auto-close-enabled: '오래 미종료된 신고를 자동으로 종료합니다.'
+        auto-close-days: '생성 후 자동 종료까지의 일수.'
+        retention-days: '종료된 신고가 저장소에 보관되는 일수.'
+        maintenance-interval-minutes: '정리, 백업, 통계 작업 주기 (분).'
+        stats-top-targets: '최다 신고 랭킹에 표시할 플레이어 수.'
+        staff-stats-top: '통계에 표시할 운영진 멤버 수.'
+        bulk-max: '일괄 작업(종료/내보내기) 한 번에 처리할 수 있는 최대 제보 수. 대량 실수를 방지합니다.'
+        stats-trend-days: '/reports stats 추세 그래프에 표시할 일수(하루 신규/종료 건수).'
+        default-category: '플레이어가 선택하지 않았을 때의 분류.'
+        priority:
+          enabled: '범법 이력과 기한으로부터 신고 우선순위를 계산합니다.'
+          repeat-offender-threshold: '대상을 범법자로 만드는 신고 건수.'
+          repeat-offender-level: '범법 임계치 달성 시 부여되는 우선순위.'
+          overdue-check-minutes: '기한 확인 주기 (분).'
+          overdue-alert-enabled: '신고가 기한을 넘으면 온라인 운영진에게 경고합니다.'
+          sla-hours:
+            urgent: '긴급 신고 처리 허용 시간.'
+            high: '높음 우선순위 신고 처리 허용 시간.'
+            normal: '보통 우선순위 신고 처리 허용 시간.'
+            low: '낮음 우선순위 신고 처리 허용 시간.'
+        replies:
+          enabled: '플레이어와 운영진이 신고에 응답할 수 있습니다.'
+          allow-player-replies: '활성 시 일반 플레이어가 자신의 신고에 응답할 수 있습니다.'
+          max-length: '응답당 허용 최대 글자 수.'
+          max-per-report: '신고당 허용 최대 응답 수.'
+          notify: '신고에 응답이 오면 관련자에게 알립니다.'
+        chat-report:
+          enabled: '신고 시 채팅 메시지를 증거로 선택할 수 있습니다.'
+          category: '채팅 메시지에서 생성된 신고의 분류.'
+          max-selected: '신고당 선택 가능한 채팅 메시지 최대 수.'
+      gui:
+        enabled: '플러그인 그래픽 인터페이스가 활성화되어 있는지.'
+        fill-empty-slots: 'GUI의 사용되지 않은 슬롯을 장식 아이템으로 채웁니다.'
+        close-on-action: '작업 후 현재 메뉴를 자동으로 닫습니다.'
+        sounds:
+          enabled: 'GUI 버튼 클릭 시 사운드를 재생합니다.'
+          click: '버튼 클릭 사운드.'
+          success: '작업 성공 시 사운드.'
+          error: '작업 실패 시 사운드.'
+        admin:
+          enabled: '운영진이 전체 관리 인터페이스를 열 수 있습니다.'
+          confirm-destructive: '삭제 등 파괴적 작업 전에 확인을 요구합니다.'
+      notifications:
+        assign-notify-enabled: '제보 배정/이관 시 담당 관리자에게 개별 알림을 보냅니다(스태프 브로드캐스트가 꺼져 있을 때만 추가 발송. 스태프 권한이 없는 관리자는 알림을 받지 않습니다).'
+        staff:
+          enabled: '새 신고가 도착하면 온라인 운영진에게 알림합니다.'
+          permission: '이 권한이 있는 운영진만 신고 알림을 받습니다.'
+          sound-enabled: '운영진 알림 시 사운드를 재생합니다.'
+          sound: '운영진 알림 사운드 효과.'
+        reporter:
+          enabled: '신고 상태가 변경되면 신고자에게 알림합니다.'
+          queue-offline: '신고자가 오프라인이면 알림을 대기열에 넣고 복귀 시 전달합니다.'
+          max-queued: '플레이어별 대기열 알림 최대 수.'
+          queue-retention-days: '대기열 알림 보관 일수.'
+        watchlist:
+          enabled: '운영진이 특정 플레이어를 감시하고 그 신고를 받을 수 있습니다.'
+          max-targets: '운영진 멤버가 감시할 수 있는 최대 플레이어 수.'
+          notify-on-report: '목록의 플레이어가 신고되면 운영진에게 경고합니다.'
+        broadcast:
+          enabled: '새 신고를 서버 전체에 방송합니다.'
+        webhook:
+          enabled: '신고 이벤트를 외부 웹훅으로 전송합니다.'
+          url: '신고 이벤트를 받는 웹훅 URL.'
+          timeout-seconds: '웹훅 요청 대기 최대 초.'
+          username: '웹훅 메시지에 표시되는 사용자 이름.'
+          avatar-url: '웹훅 메시지 아바타 URL.'
+          events:
+            created: '신고가 생성되면 웹훅 전송.'
+            claimed: '신고가 담당되면 웹훅 전송.'
+            closed: '신고가 종료되면 웹훅 전송.'
+          retry-count: '웹훅 전송 실패 후 재시도 횟수 (지수 백오프). 0이면 재시도 없음.'
+          retry-base-seconds: '웹훅 재시도 기본 간격(초). 2의 거듭제곱으로 증가합니다.'
+          failure-alert-enabled: '웹훅이 모든 재시도 후 실패하면 온라인 스태프에게 게임 내 알림을 보냅니다.'
+          secondary-url: '선택적인 두 번째 Webhook URL. 설정 시 SLA 초과 요약 및 실패 알림이 이 주소로 전송됩니다.'
+          sla-events-enabled: '활성화 시 SLA 초과 요약 이벤트가 Webhook으로 전송됩니다.'
+        sla:
+          weekly-enabled: 'SLA 요약을 매주 웹훅으로 전송합니다. 기본 꺼짐.'
+          interval-hours: 'SLA 요약 전송 간격(시간). 168은 주 1회.'
+      evidence:
+        enabled: '신고 전송 시 서버 증거를 수집합니다.'
+        capture-on-report: '전송 직후 스냅샷을 캡처합니다.'
+        retention-days: '증거 파일이 저장소에 보관되는 일수.'
+        chat-log-size: '증거에 포함되는 최근 채팅 메시지 수.'
+        chat-max-length: '채팅 메시지당 유지되는 최대 글자 수.'
+        capture:
+          location: '신고 시점 양쪽 플레이어 좌표를 기록합니다.'
+          game-mode: '신고 시점 양쪽 플레이어 게임 모드를 기록합니다.'
+          health: '신고 시점 양쪽 플레이어 체력과 포만감을 기록합니다.'
+          inventory: '신고 시점 대상의 인벤토리를 기록합니다.'
+          inventory-max-items: '증거로 저장되는 인벤토리 슬롯 최대 수.'
+          display-name-max-length: '플레이어 표시 이름으로 유지되는 최대 글자 수.'
+          chat-log: '최근 채팅 메시지를 증거에 포함합니다.'
+          ping: '양쪽 플레이어의 네트워크 지연을 기록합니다.'
+        block-break:
+          enabled: '블록 파괴를 증거로 기록 (확장 레이어, 기본 비활성).'
+          max-per-player: '플레이어별 유지되는 최대 블록 파괴 이벤트.'
+        movement:
+          enabled: '플레이어 이동을 증거로 기록 (확장 레이어, 기본 비활성).'
+          min-interval-ticks: '이동 샘플 사이 최소 게임 틱.'
+          max-samples: '플레이어별 유지되는 최대 이동 샘플.'
+        auto-detect:
+          enabled: '행동 임계값에서 의심 신고를 생성 (확장 레이어, 기본 비활성).'
+          check-interval-seconds: '자동 감지 작업 주기 (초).'
+          window-seconds: '행동 카운트에 사용되는 시간 구간 (초).'
+          block-break-threshold: '구간 내 감지를 트리거하는 블록 파괴 수.'
+          cooldown-seconds: '같은 플레이어의 두 자동 감지 사이 최소 초.'
+          create-report: '의심 동작이 감지되면 신고를 자동 생성합니다.'
+          notify-staff: '의심 동작이 감지되면 온라인 운영진에게 알림합니다.'
+          chat-spam-enabled: '선택적 고빈도 채팅 감지(확장 레이어, 기본적으로 꺼짐). 플레이어가 윈도우에서 임계값을 초과하면 발동됩니다.'
+          chat-spam-threshold: '자동 감지 윈도우 내에서 채팅 스팸 감지를 트리거하는 메시지 수.'
+      punishments:
+        enabled: '신고 종료 시 구성된 징계 명령을 실행할 수 있습니다.'
+      audit:
+        enabled: '운영진 작업 및 설정 변경을 기록합니다.'
+        retention-days: '감사 항목이 저장소에 보관되는 일수.'
+        page-size: '뷰어에서 페이지당 표시되는 감사 항목 수.'
+        max-size-mb: '감사 로그 파일의 최대 총 크기(MB)입니다. 오래된 파일부터 삭제되며, 0이면 일수 기준 보존만 적용됩니다.'
+      security:
+        admin-cooldown-millis: '운영진 두 작업 사이 최소 밀리초.'
+        pending-timeout-seconds: '대기 중인 운영진 입력 대기 시간 (초).'
+        detail-min-length: '신고 설명에 필요한 최소 글자 수.'
+        detail-max-length: '신고 설명에 허용되는 최대 글자 수.'
+        note-max-length: '운영진 메모에 허용되는 최대 글자 수.'
+        max-notes-per-report: '신고당 허용되는 메모 최대 수.'
+        detail-required: '신고 전송 시 설명 텍스트를 요구합니다.'
+        allow-color-codes: '신고 텍스트에 색 코드를 허용합니다.'
+        player-name-pattern: '대상 플레이어 이름을 검증하는 정규식.'
+        ip-hash-enabled: 'BAN 추적용 제보자 IP의 소금 섞음 SHA-256 해시를 수집합니다. 평문 IP는 절대 저장되지 않습니다. 기본 꺼짐.'
+        ip-hash-salt: 'IP 해시 솔트. BAN 리스트 도구와 공유하면 서로 계산할 수 있습니다.'
+      config-editor:
+        enabled: '명령과 GUI로 config.yml을 편집할 수 있습니다.'
+        backup-on-save: 'config.yml 수정 전에 백업을 생성합니다.'
+        max-backups: '유지하는 config.yml 백업 수.'
+        max-value-length: '설정 값에 허용되는 최대 글자 수.'
+      smart-priority:
+        enabled: '스마트 우선순위 점수화 계층을 활성화합니다. 꺼져 있으면 제보 제출에 추가 비용이 들지 않습니다.'
+        weights:
+          reporter-credibility: '제보자 이력 요소의 가중치 (0-100).'
+          target-history: '대상 이력 요소의 가중치 (0-100).'
+          detail-quality: '설명 품질 요소의 가중치 (0-100).'
+          chat-evidence: '선택된 채팅 증거 요소의 가중치 (0-100).'
+          category-severity: '카테고리 중대도 요소의 가중치 (0-100).'
+        thresholds:
+          urgent-score: '이 점수 이상이면 긴급 우선순위로 격상됩니다.'
+          high-score: '이 점수 이상이면 최소 높음 우선순위로 격상됩니다.'
+          garbage-score: '이 점수 이하에서 쓰레기 처리가 적용됩니다.'
+        garbage-action: '쓰레기 밴드 제보에 대한 처리: 플래그, 강등 또는 자동 폐기.'
+    misc-title: '<dark_aqua>기타 도구 <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>플러그인 정보'
+    misc-info-lore:
+      - '<gray>버전: <white>%version%'
+      - '<gray>언어: <white>%language%'
+      - '<gray>저장: <white>%storage%'
+      - '<gray>온라인 플레이어: <white>%online%'
+    misc-audit-name: '<gold>감사 로그'
+    misc-audit-lore:
+      - '<gray>관리자 작업 확인'
+      - '<yellow>클릭하여 탐색'
+    misc-export-name: '<aqua>CSV 내보내기'
+    misc-export-lore:
+      - '<gray>모든 신고를 비동기로 내보내기'
+      - '<yellow>클릭하여 내보내기'
+    misc-maintenance-name: '<yellow>유지보수 실행'
+    misc-maintenance-lore:
+      - '<gray>기한 초과 종료 및 오래된 데이터 정리'
+      - '<yellow>클릭하여 실행'
+    misc-purge-name: '<red>오래된 데이터 삭제'
+    misc-purge-lore:
+      - '<gray>%days%일 이상 된 신고와 증거 삭제'
+      - '<yellow>클릭하여 정리'
+    misc-reload-name: '<green>설정 다시 로드'
+    misc-reload-lore:
+      - '<gray>config.yml과 언어 파일 다시 읽기'
+      - '<yellow>클릭하여 다시 로드'
+    misc-help-name: '<white>명령 도움말'
+    misc-help-lore:
+      - '<gray>채팅에 전체 명령 도움말 출력'
+      - '<yellow>클릭하여 보기'
+    misc-data-name: '<aqua>데이터 상태'
+    misc-data-lore:
+      - '<gray>총수: <white>%total%'
+      - '<gray>미처리: <white>%open%</white> <dark_gray>| <gray>종료됨: <white>%closed%'
+      - '<gray>기한 초과: <red>%overdue%</red>'
+      - '<gray>스팸 표시율: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>보관 및 감사'
+    misc-retention-lore:
+      - '<gray>제보 <white>%retention-days%</white>일 보관'
+      - '<gray>감사 로그 <white>%audit-retention-days%</white>일 보관'
+      - '<gray>자동 폐기: %auto-close-state% <gray>(%auto-close-days%일)'
+    misc-webhook-name: '<aqua>웹훅 테스트'
+    misc-webhook-lore:
+      - '<gray>상태: %webhook-state%'
+      - '<gray>채널은 <white>notifications.webhook.url</white>에서 설정'
+      - '<yellow>클릭하여 테스트 메시지 전송'
+    misc-webhook-disabled: '<red>웹훅이 비활성화되었거나 URL이 설정되지 않았습니다 (notifications.webhook).'
+    misc-webhook-sent: '<green>테스트 웹훅을 전송했습니다. Discord 채널을 확인하세요.'
+    misc-webhook-failed: '<red>테스트 웹훅 전송에 실패했습니다. 콘솔 로그와 URL을 확인하세요.'
+    maintenance-started: '<yellow>유지보수를 비동기로 실행 중…'
+    maintenance-done: '<green>유지보수 완료: %auto%건 자동 종료, %reports%건 신고, %evidence%개 증거 파일, %audit%개 감사 파일 삭제.'
+    confirm-title: '<dark_red>확인: %action%'
+    confirm-yes-name: '<red>확인'
+    confirm-yes-lore:
+      - '<gray>이 작업은 되돌릴 수 없습니다'
+      - '<yellow>클릭하여 계속'
+    confirm-no-name: '<green>취소'
+    confirm-no-lore:
+      - '<gray>기타 도구로 돌아가기'
+    action-purge: '%days%일 이상 된 데이터 삭제'
+    action-maintenance: '즉시 유지보수 실행'
+    audit-title: '<dark_aqua>감사 로그 <dark_gray>» <gray>페이지 %page% / %pages%'
+    audit-header-name: '<gold>감사 로그 <dark_gray>| <gray>%count%개 항목'
+    audit-header-lore:
+      - '<gray>이 페이지 항목: <white>%count%</white>'
+      - '<gray>페이지 <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>페이지 크기는 audit.page-size와 GUI 한도의 작은 값'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>시각: <white>%time%'
+      - '<gray>신고: <white>#%report%'
+    audit-disabled: '<red>감사 로그가 비활성화되어 있습니다 (audit.enabled=false).'
+    audit-read-failed: '<red>감사 로그를 읽지 못했습니다. 콘솔을 확인하세요.'
+    quick-open-name: '<green>미종료만'
+    quick-open-lore:
+      - '<gray>대기 중인 신고로 전환'
+      - '<yellow>클릭하여 적용'
+    quick-overdue-name: '<red>기한 초과만'
+    quick-overdue-lore:
+      - '<gray>처리 기한을 넘긴 신고만'
+      - '<yellow>클릭하여 적용'
+    quick-mine-name: '<aqua>내 담당'
+    quick-mine-lore:
+      - '<gray>«내 담당» 필터 전환'
+    quick-next-name: '<green>다음 대기'
+    quick-next-lore:
+      - '<gray>가장 오래된 미처리 신고로 이동'
+      - '<yellow>클릭하여 열기'
+    chat-review-name: '<gold>채팅 로그 검토'
+    chat-review-lore:
+      - '<gray>신고자 선택: <white>%count%</white>개 메시지'
+      - '<gray>이 플레이어의 모든 캡처된 메시지 검토'
+      - '<yellow>클릭하여 열기'
+    chat-title: '<dark_aqua>채팅 로그 <dark_gray>| <white>%target% <dark_gray>| <gray>페이지 %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>메시지: <white>%message%'
+    chat-selected-lore:
+      - '<gray>메시지: <white>%message%'
+      - ''
+      - '<gray>신고자가 이 메시지를 표시했습니다'
+    chat-empty: '<gray>이 신고의 채팅 로그가 없습니다.'
+    chat-summary-name: '<gold>채팅 로그 요약'
+    chat-summary-lore:
+      - '<gray>전체: <white>%total%</white> (페이지 %page% / %pages%)'
+      - '<gray>신고자 표시: <white>%selected%</white>개 메시지'
+    section:
+      language-detection: "언어 감지"
+      config-editor: '설정 편집기'
+      general: '일반'
+      storage: '저장소'
+      limits: '한도와 쿨타임'
+      reports: '신고 및 페이지네이션'
+      security: '보안 및 입력'
+      notifications: '알림'
+      gui: '인터페이스'
+      evidence: '증거'
+      punishments: '징계'
+      audit: '감사'
+
+      smart-priority: '스마트 우선순위'
+notify:
+  staff-new: '<gold>새 신고 <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| 신고자 <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% 님이 신고 <white>#%id%</white> (%target%)을(를) 담당했습니다.'
+  staff-closed: '<gray>%staff% 님이 신고 <white>#%id%</white>을(를) %verdict%으로(로) 종료했습니다.'
+  staff-reopened: '<green>%staff% 님이 신고 <white>#%id%</white>을(를) 다시 열었습니다.'
+  reporter-claimed: '<aqua>내 신고 <white>#%id%</white>을(를) <white>%staff%</white> 님이 담당했습니다.'
+  reporter-closed: '<gray>내 신고 <white>#%id%</white>이(가) 종료되었습니다: %verdict%<gray>.'
+  target-closed: '<gray>당신과 관련된 신고(#%id%)가 %staff%에 의해 처리되었습니다: %verdict%.'
+  reporter-reopened: '<yellow>내 신고 <white>#%id%</white>이(가) 다시 열렸습니다.'
+  reporter-reply: '<aqua>운영진 <white>%author%</white> 님이 내 신고 <white>#%id%</white>에 응답<gray>: <white>%text%'
+  staff-reply: '<gold>%author% 님이 신고 <white>#%id%</white>에 응답<gray>: <white>%text%'
+  staff-overdue: '<red>신고 <white>#%id%</white> (%target%)이(가) <white>%overdue%</white><red> 기한 초과되었습니다. 처리해 주세요.'
+  staff-watched: '<red>[감시] <white>%target%</white>가 신고되었습니다 <white>#%id%</white> <gray>| %category% <gray>| 신고자 <white>%reporter%</white>'
+  broadcast-new: '<gray>[신고] <white>%target%</white>가 신고되었습니다 (%category%), ID <white>#%id%</white>.'
+  staff-assigned: '<gold>제보 <white>#%id%</white>이(가) <white>%staff%</white>에게 배정되었습니다.'
+  staff-transferred: '<gold>제보 <white>#%id%</white>이(가) <white>%staff%</white>에게 이관되었습니다.'
+
+admin:
+  help-header: '<gold>===== ReportDesk 관리 도움말 ====='
+  help-list: '<gray>/reports list [상태] [페이지] [mine] [oldest] [newest] [priority] [overdue] [priority:<수준>] [cat:<분류>] <dark_gray>- <gray>텍스트 목록'
+  help-search: '<gray>/reports search <키워드...> <dark_gray>- <gray>신고 검색'
+  help-view: '<gray>/reports view <id> <dark_gray>- <gray>상세 GUI 열기'
+  help-claim: '<gray>/reports claim <id> <dark_gray>- <gray>신고 담당'
+  help-release: '<gray>/reports release <id> <dark_gray>- <gray>담당 해제'
+  help-close: '<gray>/reports close <id> <판단> [메모...] <dark_gray>- <gray>신고 종료'
+  help-reopen: '<gray>/reports reopen <id> <dark_gray>- <gray>신고 재개'
+  help-tp: '<gray>/reports tp <id> <dark_gray>- <gray>대상으로 이동'
+  help-evidence: '<gray>/reports evidence <id> <dark_gray>- <gray>증거 보기'
+  help-note: '<gray>/reports note <id> [텍스트...] <dark_gray>- <gray>운영진 메모 추가'
+  help-reply: '<gray>/reports reply <id> [텍스트...] <dark_gray>- <gray>신고자에게 응답'
+  help-replies: '<gray>/reports replies <id> [페이지] <dark_gray>- <gray>대화 보기'
+  help-overdue: '<gray>/reports overdue [페이지] <dark_gray>- <gray>기한 초과 목록'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>SLA 초과 보고서'
+  help-watch: '<gray>/reports watch <플레이어> <dark_gray>- <gray>플레이어 감시 및 알림'
+  help-unwatch: '<gray>/reports unwatch <플레이어> <dark_gray>- <gray>플레이어 감시 해제'
+  help-watching: '<gray>/reports watching [페이지] <dark_gray>- <gray>감시 중인 플레이어 목록'
+  help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>신고 삭제'
+  help-purge: '<gray>/reports purge [일수] <dark_gray>- <gray>오래된 데이터 삭제'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>통계 보기'
+  help-export: '<gray>/reports export <dark_gray>- <gray>CSV 내보내기'
+  help-audit: '<gray>/reports audit [페이지] <dark_gray>- <gray>감사 로그 보기'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>플러그인 다시 로드'
+  help-update: '<gray>/reports update <dark_gray>- <gray>플러그인 업데이트 확인'
+  help-config: '<gray>/reports config <list|get|set|reset> [키] [값...] <dark_gray>- <gray>게임 내 설정 확인 및 편집'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>관리 GUI 열기'
+  watch-added: '<green>이제 <white>%target%</white>을(를) 감시합니다. 신고되면 알림을 받습니다.'
+  watch-removed: '<yellow><white>%target%</white> 감시를 해제했습니다.'
+  watch-limit: '<red>감시 목록이 가득 찼습니다 (최대 %limit%명). 먼저 한 명을 제거하세요.'
+  watch-disabled: '<red>감시 목록이 비활성화되어 있습니다 (notifications.watchlist.enabled=false).'
+  watch-not-found: '<yellow><white>%target%</white>을(를) 감시하지 않고 있습니다.'
+  watching-header: '<gold>===== 감시 중인 플레이어 (%count%명) ====='
+  watching-empty: '<gray>현재 감시 중인 플레이어가 없습니다.'
+  watching-line: '<gray>%target% <dark_gray>| <gray>%created%부터'
+  claimed: '<green>신고 <white>#%id%</white>을(를) 담당했습니다.'
+  already-claimed: '<yellow>신고 <white>#%id%</white>은(는) 이미 <white>%staff%</white> 님이 담당하고 있습니다.'
+  released: '<yellow>신고 <white>#%id%</white> 담당을 해제했습니다.'
+  not-claimed: '<red>신고 <white>#%id%</white>은(는) 담당되지 않았습니다.'
+  closed: '<green>신고 <white>#%id%</white>을(를) <white>%verdict%</white>(으)로 종료했습니다.'
+  already-closed: '<red>신고 <white>#%id%</white>은(는) 이미 종료되었습니다.'
+  reopened: '<green>신고 <white>#%id%</white>을(를) 다시 열었습니다.'
+  not-closed: '<red>신고 <white>#%id%</white>은(는) 종료되지 않았습니다.'
+  deleted: '<red>신고 <white>#%id%</white>을(를) 삭제했습니다.'
+  note-added: '<green>신고 <white>#%id%</white>에 메모를 추가했습니다.'
+  notes-full: '<red>이 신고의 메모가 이미 한도(%limit%건)에 도달했습니다.'
+  reply-sent: '<green>신고 <white>#%id%</white>의 신고자에게 응답했습니다.'
+  reply-disabled: '<red>신고 대화가 비활성화되어 있습니다 (reports.replies.enabled=false).'
+  reply-full: '<red>이 신고의 응답 한도(%limit%건)에 도달했습니다.'
+  replies-header: '<gold>===== 신고 #%id% 대화 (%count%건) ====='
+  replies-empty: '<gray>이 신고에는 아직 대화가 없습니다.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green><white>%target%</white>(으)로 이동했습니다.'
+  target-not-online: '<red>대상이 오프라인입니다. 텔레포트 실패.'
+  evidence-disabled: '<red>증거 레이어가 비활성화되어 있습니다 (evidence.enabled=false).'
+  evidence-empty: '<gray>신고 <white>#%id%</white>에 증거가 없습니다.'
+  purged: '<green>정리 완료: 신고 %reports%건, 증거 파일 %evidence%개, 감사 파일 %audit%개 삭제.'
+  purge-none: '<gray>정리할 항목이 없습니다.'
+  export-started: '<yellow>CSV를 비동기로 내보내는 중…'
+  export-done: '<green>내보내기 완료: <white>%file%</white>'
+  export-failed: '<red>내보내기에 실패했습니다. 콘솔을 확인하세요.'
+  audit-header: '<gold>===== 감사 로그 (페이지 %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>감사 로그 항목이 없습니다.'
+  stats-header: '<gold>===== ReportDesk 통계 ====='
+  stats-total: '<gray>신고 전체: <white>%total%</white>'
+  stats-status: '<gray>미종료 <white>%open%</white> <dark_gray>| <gray>담당 <white>%claimed%</white> <dark_gray>| <gray>종료 <white>%closed%</white>'
+  stats-verdicts: '<gray>확인 <white>%resolved%</white> <dark_gray>| <gray>기각 <white>%rejected%</white> <dark_gray>| <gray>중복 <white>%duplicate%</white>'
+  stats-avg: '<gray>평균 처리 시간: <white>%duration%</white>'
+  stats-category: '<gray>분류 <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>최다 신고 대상: <white>%target%</white> (%count%회)'
+  stats-staff: '<gray>최다 처리: <white>%staff%</white> (%count%회)'
+  list-header: '<gold>===== 신고 (%filter% 필터, 전체 %count%건) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>페이지 <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>다음 페이지는 /reports list %next%'
+  list-unknown-filter: '<red>알 수 없는 필터: <white>%value%</white>. 사용 가능: status, page, mine, oldest, newest, cat:<분류>'
+  info-header: '<gold>===== 신고 #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk를 다시 로드했습니다.'
+  banned-word: '<red>입력에 금지 단어가 포함되어 있습니다: %word%.'
+  console-actor: '콘솔'
+
+  sla-report-header: '<gold>===== SLA 보고서 ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>: <white>%count% <dark_gray>(평균 초과 %avg%)'
+  sla-report-empty: '<gray>선택된 기간에 기한 초과 보고가 없습니다.'
+  assigned: '<green>제보 <white>#%id%</white>을(를) <white>%staff%</white>에게 배정했습니다.'
+  already-assigned: '<yellow>제보 <white>#%id%</white>은(는) 이미 <white>%staff%</white>가 처리 중이라 변경된 것이 없습니다.'
+  assign-target-offline: '<red>관리자 <white>%admin%</white>가 오프라인이라 배정할 수 없습니다.'
+  assign-target-not-admin: '<red><white>%admin%</white>에게 관리자 권한(reportdesk.admin)이 없습니다.'
+  transferred: '<green>제보 <white>#%id%</white>을(를) <white>%from%</white>에서 <white>%staff%</white>(으)로 이관했습니다.'
+  transfer-not-owner: '<red>현재 담당자 <white>%staff%</white>만이 이관을 할 수 있습니다(reportdesk.admin.close 권한으로 우회 가능).'
+  stats-per-staff: '<gray>1인당 처리량: <white>%count%</white>건/명 (담당 <white>%staff%</white>명)'
+  stats-trend-header: '<aqua>===== 추세 (최근 %days%일) ====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> 신규 <dark_gray>| <white>%closed%</white> 종료 <gray> %bar%'
+  stats-trend-empty: '<gray>해당 기간에 제보 활동이 없습니다.'
+  stats-category-header: '<aqua>===== 카테고리 비중 ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <관리자> <dark_gray>- <gray>온라인 관리자에게 제보를 배정합니다'
+  help-transfer: '<gray>/reports transfer <id> <관리자> <dark_gray>- <gray>담당 중인 제보를 다른 관리자에게 이관합니다'
+  smart-disabled: '<gray>스마트 우선순위가 꺼져 있습니다(smart-priority.enabled=false). 검토할 데이터가 없습니다.'
+  smart-review-header: '<gold>===== 스마트 우선순위 검토 (평가된 종료 건 %count%건) ====='
+  smart-review-invalid-days: '<red>잘못된 일수: %days% (0-36500 사용, 0은 전체).</red>'
+  smart-review-empty: '<gray>해당 기간에 평가된 종료 제보가 없습니다.'
+  smart-review-scores: '<gray>평가됨 <white>%scored%</white> <dark_gray>| <gray>표시됨 <white>%flagged%</white> <dark_gray>| <gray>실제 스팸 <white>%garbage%</white> <dark_gray>| <gray>양쪽 해당 <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>표시 정확률: <white>%value%</white> (표시된 것 중 실제 스팸 비율)'
+  smart-review-recall: '<gray>스팸 재현률: <white>%value%</white> (실제 스팸 중 표시된 비율)'
+  smart-review-flag-rate: '<gray>스팸 표시율: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [일수] <dark_gray>- <gray>스마트 우선순위 정밀도/재현율 검토'
+  bulk-closed: '<green>제보 <white>%closed%</white>건을 %verdict%로 일괄 종료했습니다(<white>%skipped%</white>건 이미 종료, <white>%missing%</white>건 찾지 못함).'
+  bulk-empty: '<yellow>일괄 종료를 위해 제보 ID를 최소 1개 이상 입력하세요.'
+  bulk-capped: '<yellow>배치는 설정한 한도(<white>%capped%</white>)까지 잘렸습니다. 더 작은 배치로 나누세요.'
+  bulk-export-done: '<green>일괄 내보내기 완료: <white>%file%</white>(<white>%count%</white>건).'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>제보 일괄 종료 / 내보내기(reports.bulk-max 한도)'
+config:
+  list-header: '<gold>===== 편집 가능한 설정 (%count%개 키, 페이지 %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>일치하는 설정이 없습니다.'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>기본값: <white>%default%</white>'
+  restart: '<yellow>이 설정은 서버 재시작 후에 적용됩니다.'
+  applied: '<green><white>%key%</white> 업데이트: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green><white>%key%</white>을(를) 기본값 <white>%new%</white>(으)로 복원했습니다.'
+  rejected: '<red>설정이 변경되지 않았습니다: <white>%reason%</white>'
+  disabled: '<red>온라인 설정 편집이 비활성화되어 있습니다 (config-editor.enabled=false).'
+  loading: '<yellow>설정 편집기가 아직 로딩 중입니다. 잠시 후 다시 시도하세요.'
+  busy: '<yellow>이전 설정 저장 작업이 진행 중입니다. 잠시 후 다시 시도하세요.'
+  unknown: '<red>알 수 없는 설정 <white>%key%</white>. /reports config list로 탐색하세요.'
+  write-failed: '<red>config.yml 저장에 실패하여 변경이 되돌려졌습니다: %reason%'
+
+evidence:
+  header: '<gold>===== 신고 #%id% 증거 ====='
+  target: '<gray>대상: <white>%target%</white> (온라인: %online%)'
+  captured-at: '<gray>수집 시각: <white>%time%</white>'
+  location: '<gray>위치: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>게임 모드: <white>%mode%</white>'
+  health: '<gray>체력: <white>%health%</white> <dark_gray>| <gray>포만감: <white>%food%</white> <dark_gray>| <gray>레벨: <white>%level%</white> <dark_gray>| <gray>핑: <white>%ping%ms</white>'
+  inventory: '<gray>인벤토리 (%count%): <white>%items%</white>'
+  armor: '<gray>방어구: <white>%items%</white>'
+  chat: '<gray>최근 채팅:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>블록 파괴 샘플 (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>이동 샘플 (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>신고 시 대상이 오프라인이었습니다. 실시간 스냅샷이 수집되지 않았습니다.'
+  not-captured: '<gray>이 신고에 수집된 증거가 없습니다.'
+  inventory-empty: '<gray>(비어 있음)'
+  chat-empty: '<gray>(채팅 로그 없음)'
+  auto-report-detail: '자동 감지: %seconds%초 동안 %count%개 블록 파괴.'
+  auto-report-staff: '<gold>[자동 감지] <white>%target%</white>가(이) %seconds%초 동안 %count%개 블록을 파괴했습니다. 신고 <white>#%id%</white> 생성됨.'
+  chat-spam-detail: '자동 감지: %seconds%초 동안 %count%개 채팅 메시지.'
+  chat-spam-staff: '<gold>[자동 감지] <white>%target%</white> <gray>가 %seconds%초 동안 %count%개 채팅을 보냈습니다. 신고 <white>#%id%</white> 생성.'
+
+webhook:
+  title-created: '새 신고 #%id%'
+  title-claimed: '신고 #%id% 담당됨'
+  title-closed: '신고 #%id% 종료됨'
+  field-target: '대상'
+  field-reporter: '신고자'
+  field-category: '분류'
+  field-status: '상태'
+  field-staff: '운영진'
+  field-id: 'ID'
+  field-detail: '상세'
+  field-server: '서버'
+  content-created: '새 신고가 접수되었습니다'
+  content-claimed: '신고가 담당되었습니다'
+  content-closed: '신고가 종료되었습니다'
+  failure-alert: '<red>[ReportDesk] 웹훅 "%event%"이(가) 모든 재시도 후 실패했습니다. URL과 서버 로그를 확인하세요.'
+  test-title: 'ReportDesk 웹훅 테스트'
+  test-content: '이것은 ReportDesk의 채널 테스트입니다.'
+
+  title-sla-breach: 'SLA 초과 요약'
+  content-sla-breach: 'SLA 요약 — %overdue%건 초과, 평균 초과 %avg%. 구성: %breakdown%'
+time:
+  now: '방금'
+  seconds-ago: '%value%초 전'
+  minutes-ago: '%value%분 전'
+  hours-ago: '%value%시간 전'
+  days-ago: '%value%일 전'
+  minute: '분'
+  second: '초'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # config.yml의 기본 분류에 대한 지역화된 이름.
+  # config의 display 값은 폴백일 뿐이며, 정의되어 있으면 이 값이 우선합니다.
+  cheating:
+    name: '<gold>해킹 / 치트'
+    description: '<gray>플라이, 스피드, 오토클릭, X-Ray 등.'
+  chat:
+    name: '<gold>채팅 위반'
+    description: '<gray>욕설, 스팸, 괴롭힘 등.'
+  grief:
+    name: '<gold>철거 / 도둑'
+    description: '<gray>건물 훼손, 아이템 도난 등.'
+  advertising:
+    name: '<gold>광고'
+    description: '<gray>다른 서버 홍보, 외부 링크 배포 등.'
+  bug:
+    name: '<gold>악용'
+    description: '<gray>듀플, 버그 악용, 기믹 남용 등.'
+  inappropriate:
+    name: '<gold>부적절한 내용'
+    description: '<gray>부적절한 스킨, 이름, 건물 등.'
+  other:
+    name: '<gold>기타'
+    description: '<gray>운영진 대응이 필요한 기타 문제.'
+
+bedrock:
+  report-title: '<dark_aqua>제보하기'
+  report-content: '<gray>분류를 선택하고 문제점을 입력하세요'
+  target-placeholder: '제보할 플레이어를 입력하세요'
+  detail-placeholder: '상황을 입력하세요'
+  report-submitted: '<green>Bedrock 양식을 통해 제보가 제출되었습니다.'
+  history-title: '<dark_aqua>내 제보'
+  history-content: '<gray>제보를 탭하여 상세보기'
+  admin-title: '<dark_aqua>제보 대기열'
+  admin-content: '<gray>%page% 페이지 · 총 %total% 건'
+  admin-btn-claim: '접수'
+  admin-btn-release: '해제'
+  admin-btn-reopen: '재개'
+  admin-btn-close: '닫기…'
+  admin-verdict-title: '결과 선택'
+  admin-done-title: '완료'
+  admin-btn-back-queue: '큐로 돌아가기'
+  admin-btn-view: '이 신고 보기'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "웹 관리 콘솔"
+  "网页管理控制台 · 登录": "웹 콘솔 · 로그인"
+  "欢迎回来，管理员": "다시 오신 것을 환영합니다, 관리자"
+  "使用服务器管理员账户登录控制台": "서버 관리자 계정으로 로그인하세요"
+  "账户名": "사용자 이름"
+  "请输入账户名": "사용자 이름 입력"
+  "密码": "비밀번호"
+  "请输入密码": "비밀번호 입력"
+  "显示密码": "비밀번호 표시"
+  "账户名或密码错误，请重试": "아이디 또는 비밀번호가 틀렸습니다"
+  "登 录": "로그인"
+  "账号在服务器 config.yml 的": "계정은 다음에서 설정됩니다"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; 계정이 설정되지 않으면 첫 시작 시 콘솔에 임시 비밀번호가 출력됩니다."
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · 웹 콘솔은 게임 내 관리 패널과 데이터를 공유합니다"
+  "网页管理控制台 v1.0.0": "웹 관리 콘솔 v1.0.0"
+  "总览": "개요"
+  "仪表盘": "대시보드"
+  "举报": "신고"
+  "举报队列": "신고 대기열"
+  "管理": "관리"
+  "玩家档案": "플레이어 프로필"
+  "关注列表": "관심 목록"
+  "统计报表": "통계"
+  "审计日志": "감사 로그"
+  "系统": "시스템"
+  "配置中心": "설정 센터"
+  "维护工具": "유지보수"
+  "账户设置": "계정 설정"
+  "生存服 #1": "생존 서버 #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 접속 중 · 지연 24ms"
+  "菜单": "메뉴"
+  "搜索举报编号 / 玩家 / 关键词…": "신고 ID / 플레이어 / 키워드 검색…"
+  "通知": "알림"
+  "待受理提醒": "미처리 신고 알림"
+  "0 条": "0건"
+  "查看全部待受理": "미처리 전체 보기"
+  "切换主题": "테마 전환"
+  "超级管理员": "최고 관리자"
+  "退出登录": "로그아웃"
+  "举报队列、处理效率与超时风险的实时概览": "신고 대기열, 처리 효율 및 SLA 위험 실시간 개요"
+  "下一条待受理": "다음 미처리 신고"
+  "刷新数据": "데이터 새로고침"
+  "系统运行正常": "시스템이 정상적으로 작동 중"
+  "举报队列处理及时，服务器秩序稳定": "신고가 제때 처리되어 서버가 안정적입니다"
+  "最近更新": "마지막 업데이트"
+  "近 7 日新建 / 结案": "최근 7일 신규 / 종료"
+  "状态分布": "상태 분포"
+  "实时统计": "실시간 통계"
+  "分类分布": "카테고리 분포"
+  "全部时间": "전체 기간"
+  "处理人工作量": "스태프 작업량"
+  "已受理举报": "처리된 신고"
+  "超时预警": "SLA 경고"
+  "SLA 报表": "SLA 보고서"
+  "最新举报": "최신 신고"
+  "查看全部": "전체 보기"
+  "编号": "ID"
+  "被举报玩家": "신고된 플레이어"
+  "分类": "카테고리"
+  "优先级": "우선순위"
+  "提交": "제출"
+  "状态": "상태"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "모든 신고를 필터링, 검색, 처리 — 게임 내와 동일한 작업"
+  "完全一致": "완전히 일치"
+  "导出 CSV": "CSV 내보내기"
+  "全部分类": "모든 카테고리"
+  "全部优先级": "모든 우선순위"
+  "紧急": "긴급"
+  "高": "높음"
+  "普通": "보통"
+  "低": "낮음"
+  "最新提交": "최신순"
+  "最早提交": "오래된순"
+  "SLA 剩余": "SLA 남은 시간"
+  "全选": "전체 선택"
+  "举报人": "신고자"
+  "受理人": "담당자"
+  "提交时间": "제출 시각"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "게임 내 관리 패널의 \"플레이어\" 페이지와 동일: 신고당함, 신고함, 미처리, 종료 통계"
+  "导出名册": "명단 내보내기"
+  "搜索玩家名…": "플레이어 이름 검색…"
+  "按被举报次数": "신고 횟수순"
+  "按未结数": "미처리 건수순"
+  "按最近活动": "최근 활동순"
+  "按名称 A→Z": "이름순 A→Z"
+  "玩家": "플레이어"
+  "在线": "온라인"
+  "被举报": "신고당함"
+  "举报他人": "타인 신고"
+  "未结": "미처리"
+  "已成立": "성립"
+  "最近活动": "최근 활동"
+  "等价于": "동일"
+  "，被关注玩家收到新举报时提醒": ", 관심 플레이어가 새 신고를 받으면 알림"
+  "关注一个玩家": "플레이어 관심 등록"
+  "输入玩家名，被举报时会通知你": "플레이어 이름 입력, 신고되면 알림"
+  "添加关注": "관심 등록"
+  "已关注玩家": "관심 플레이어"
+  "关注时间": "관심 등록 시각"
+  "最近举报": "최근 신고"
+  "导出报表": "보고서 내보내기"
+  "，记录全部管理操作": ", 모든 관리 작업을 기록"
+  "搜索操作人 / 详情…": "운영자 / 상세 검색…"
+  "全部动作": "모든 작업"
+  "受理": "처리 시작"
+  "结案": "종료"
+  "配置": "설정"
+  "删除": "삭제"
+  "时间": "시각"
+  "操作人": "운영자"
+  "动作": "작업"
+  "详情": "상세"
+  "，共": ", 총"
+  "项可热更新配置": "핫 리로드 가능한 설정"
+  "全部重置": "모두 초기화"
+  "保存并重载": "저장하고 다시 불러오기"
+  "搜索配置项（键名或说明）…": "설정 키 또는 설명 검색…"
+  "等价于管理台「维护」页与": "관리 패널의 \"유지보수\" 페이지 및"
+  "重载配置": "설정 다시 불러오기"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "재시작 없이 config.yml과 언어 파일을 다시 읽습니다. 저장되지 않은 임시 변경은 폐기됩니다."
+  "执行重载": "다시 불러오기 실행"
+  "导出全部举报": "모든 신고 내보내기"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "현재 필터로 CSV 내보내기 (UTF-8 BOM, Excel에서 바로 열림)."
+  "清理旧数据": "오래된 데이터 정리"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "지정된 일수보다 오래된 종료 신고를 삭제합니다. 기본값은 retention-days("
+  "天）。": " 일)."
+  "选择天数并清理": "일수 선택 후 정리"
+  "存储备份": "저장소 백업"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "현재 reports.json을 backups 폴더에 백업, 최대"
+  "份。": "개 보관."
+  "立即备份": "지금 백업"
+  "数据概览": "데이터 개요"
+  "运行时": "런타임"
+  "危险操作": "위험한 작업"
+  "需二次确认": "확인 필요"
+  "清空全部已结案举报": "모든 종료 신고 삭제"
+  "清空全部举报数据": "모든 신고 데이터 삭제"
+  "不可撤销，操作会写入审计日志": "되돌릴 수 없습니다. 작업은 감사 로그에 기록됩니다"
+  "控制台登录账户与权限说明": "콘솔 로그인 계정 및 권한"
+  "权限节点": "권한 노드"
+  "登录方式": "로그인 방식"
+  "本地账户": "로컬 계정"
+  "连接状态": "연결 상태"
+  "已登录": "로그인됨"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "plugin.yml의 권한 및 게임 내 판단과 동일"
+  "举报详情": "신고 상세"
+  "关闭": "닫기"
+  "处理并结案": "처리하고 종료"
+  "选择裁决结果，备注会写入举报记录": "판결을 선택하세요. 메모는 신고 기록에 저장됩니다"
+  "结案备注（可选）": "종료 메모 (선택)"
+  "例如：已核实外挂录像，处以 7 天封禁": "예: 치트 영상 확인, 7일 정지 처분"
+  "取消": "취소"
+  "确认结案": "종료 확인"
+  "指派举报": "신고 할당"
+  "指派给在线管理员": "온라인 관리자에게 할당"
+  "目标管理员": "대상 관리자"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "할당 후 신고는 \"처리 중\"이 되며 담당자에게 별도로 알림이 전송됩니다."
+  "确认指派": "할당 확인"
+  "确认操作": "작업 확인"
+  "该操作不可撤销": "이 작업은 되돌릴 수 없습니다"
+  "确认": "확인"
+  "已选": "선택됨"
+  "条": "건"
+  "批量结案": "일괄 종료"
+  "导出所选": "선택 항목 내보내기"
+  "取消选择": "선택 해제"
+  "刚刚": "방금"
+  "分钟前": "분 전"
+  "小时前": "시간 전"
+  "天前": "일 전"
+  "个月前": "개월 전"
+  "小时": "시간"
+  "分": "분"
+  "天": "일"
+  "待受理": "미처리"
+  "已受理": "처리 중"
+  "已驳回": "기각"
+  "重复举报": "중복"
+  "自动关闭": "자동 종료"
+  "成立": "성립"
+  "举报属实，已按规则处理": "신고가 사실로 확인되어 규칙에 따라 처리됨"
+  "不成立": "성립 안 됨"
+  "举报内容不属实": "신고 내용이 사실이 아님"
+  "重复": "중복"
+  "与已有举报重复": "기존 신고와 중복"
+  "证据不足": "증거 부족"
+  "证据不足以判定": "판단할 증거가 부족합니다"
+  "人 · v": "명 · v"
+  "网页控制台与游戏内管理台数据同源": "웹 콘솔은 게임 내 관리 패널과 데이터를 공유"
+  "（重启后生效）": "(재시작 후 적용)"
+  "加载服务器数据失败：": "서버 데이터를 불러오지 못했습니다:"
+  "队列中": "대기 중"
+  "处理中": "처리 중"
+  "今日新增": "오늘 신규"
+  "平均处理": "평균 처리"
+  "分钟": "분"
+  "超时未处理": "기한 초과 미처리"
+  "有": "있습니다"
+  "条举报已超时": "건의 신고가 기한 초과"
+  "条 · 已受理": "건 · 처리 중"
+  "条，建议优先处理超时项": ", 기한 초과 항목을 우선 처리하세요"
+  "举报队列待跟进": "신고 대기열 확인 필요"
+  "当前": "현재"
+  "条待受理，处理时限内，暂无超时": "건의 미처리 신고, 모두 기한 내이며 초과 없음"
+  "全部处理完毕": "모두 처리됨"
+  "当前没有待受理举报，服务器秩序良好": "미처리 신고가 없습니다. 서버가 안정적입니다"
+  "新建": "신규 생성"
+  "总举报": "신고 총계"
+  "暂无受理记录": "처리 기록이 없습니다"
+  "已超时": "기한 초과"
+  "没有超时举报": "기한 초과 신고가 없습니다"
+  "全部": "전체"
+  "我受理的": "내가 처리한"
+  "没有符合条件的举报": "필터에 맞는 신고가 없습니다"
+  "选择": "선택"
+  "未受理": "미처리"
+  "查看": "보기"
+  "显示第": "표시"
+  "条，共": "건 중 전체"
+  "共 0 条": "신고 없음"
+  "上一页": "이전 페이지"
+  "下一页": "다음 페이지"
+  "玩家总数": "플레이어 총계"
+  "被举报人数": "신고당한 플레이어 수"
+  "未结举报涉及": "미처리 신고 관련 플레이어"
+  "平均信誉分": "평균 신뢰 점수"
+  "已关注": "관심 등록됨"
+  "高风险": "고위험"
+  "离线": "오프라인"
+  "档案": "프로필"
+  "关注": "관심 등록"
+  "没有符合条件的玩家": "필터에 맞는 플레이어가 없습니다"
+  "名，共": "명 발견, 총"
+  "名玩家": "명의 플레이어"
+  "共 0 名玩家": "플레이어 없음"
+  "位": "명"
+  "位玩家": "명의 플레이어"
+  "取消关注": "관심 해제"
+  "还没有关注任何玩家": "아직 관심 등록된 플레이어가 없습니다"
+  "均": "평균"
+  "暂无数据": "데이터가 없습니다"
+  "结案率": "종료율"
+  "召回": "재현율"
+  "超时 · 按优先级": "우선순위별 기한 초과"
+  "超时 · 按分类": "카테고리별 기한 초과"
+  "超时 · 按管理员": "운영자별 기한 초과"
+  "举报总数": "신고 총계"
+  "已结案": "종료됨"
+  "平均处理时长": "평균 처리 시간"
+  "提交 → 结案": "제출 → 종료"
+  "当前超时": "현재 기한 초과"
+  "超出 SLA 时限": "SLA 한도 초과"
+  "智能分精确率": "스마트 점수 정확도"
+  "SLA 超时 · 按优先级": "SLA 기한 초과 (우선순위별)"
+  "已启用": "활성화됨"
+  "未启用": "비활성화됨"
+  "SLA 超时 · 按分类": "SLA 기한 초과 (카테고리별)"
+  "SLA 超时 · 按管理员": "SLA 기한 초과 (운영자별)"
+  "智能优先级复盘": "스마트 우선순위 검토"
+  "已评分": "점수 매김"
+  "判定为低质": "저품질로 표시"
+  "精确率": "정확도"
+  "召回率": "재현율"
+  "阈值：": "임계값:"
+  "升为紧急，": "긴급으로 승격,"
+  "升为高，": "높음으로 승격,"
+  "视为低质（当前动作：": "저품질로 간주 (현재 동작:"
+  "被举报最多的玩家": "가장 많이 신고된 플레이어"
+  "次": "회"
+  "当前超时清单": "현재 기한 초과 목록"
+  "超时": "기한 초과"
+  "没有匹配的审计记录": "일치하는 감사 기록이 없습니다"
+  "共": "총"
+  "条记录": "건의 기록"
+  "基础信息": "기본 정보"
+  "语言": "언어"
+  "语言检测": "언어 감지"
+  "存储": "저장소"
+  "举报限制": "신고 제한"
+  "举报流程": "신고 흐름"
+  "图形界面": "그래픽 인터페이스"
+  "证据采集": "증거 수집"
+  "联动处罚": "처분 연동"
+  "结案后处理": "종료 후 처리"
+  "基岩版表单": "Bedrock 양식"
+  "智能优先级": "스마트 우선순위"
+  "审计": "감사"
+  "在线配置": "온라인 설정"
+  "安全": "보안"
+  "切换": "전환"
+  "结构项 · 需编辑 config.yml": "구조 항목 · config.yml 편집 필요"
+  "已修改": "수정됨"
+  "重置": "초기화"
+  "没有匹配的配置项": "일치하는 설정 항목이 없습니다"
+  "搜索到": "발견"
+  "项": "건"
+  "项已修改（未保存）": "건 수정됨 (저장 안 됨)"
+  "永久": "영구"
+  "审计条目": "감사 항목"
+  "估算存储": "예상 저장소"
+  "备份上限": "백업 제한"
+  "释放": "해제"
+  "暂无备注": "아직 메모가 없습니다"
+  "管理员": "관리자"
+  "还没有对话": "아직 대화가 없습니다"
+  "该举报没有采集到证据快照": "이 신고에는 증거 스냅샷이 없습니다"
+  "背包快照（": "인벤토리 스냅샷 ("
+  "坐标": "좌표"
+  "世界": "월드"
+  "游戏模式": "게임 모드"
+  "生命 / 饥饿": "체력 / 허기"
+  "延迟": "지연"
+  "采集时间": "수집 시각"
+  "聊天记录（": "채팅 기록 ("
+  "件": "건"
+  "行为采样": "행동 샘플"
+  "方块破坏样本": "블록 파괴 샘플"
+  "轨迹采样": "이동 샘플"
+  "护甲": "방어구"
+  "举报已提交": "신고가 제출됨"
+  "提交举报 ·": "제출된 신고 ·"
+  "管理员受理": "관리자가 처리 시작"
+  "接管该举报": "이 신고를 처리하기"
+  "举报已结案": "신고가 종료됨"
+  "裁决：": "판결:"
+  "添加": "추가"
+  "回复": "답글"
+  "— 未受理": "— 미처리"
+  "处理时限": "SLA 기한"
+  "剩": "남음"
+  "智能分": "스마트 점수"
+  "来源": "출처"
+  "系统自动检测": "자동 감지"
+  "玩家提交": "플레이어 제출"
+  "举报描述": "신고 내용"
+  "证据快照": "증거 스냅샷"
+  "管理员备注": "관리자 메모"
+  "+ 添加": "+ 추가"
+  "举报对话": "신고 대화"
+  "+ 回复": "+ 답글"
+  "处理时间线": "처리 타임라인"
+  "备注": "메모"
+  "回复举报人": "신고자에게 답글"
+  "操作失败：": "작업 실패:"
+  "已受理 #": "처리 시작 #"
+  "已释放 #": "해제됨 #"
+  "转派": "재할당"
+  "指派": "할당"
+  "已将": "전달함"
+  "给": "에게"
+  "重新打开": "다시 열기"
+  "确认将": "변경 확인"
+  "恢复为待受理？": "미처리로 되돌리시겠습니까?"
+  "已重新打开": "다시 열림"
+  "删除举报": "신고 삭제"
+  "确认删除": "삭제 확인"
+  "该操作不可撤销。": "이 작업은 되돌릴 수 없습니다."
+  "已删除": "삭제됨"
+  "备注已添加": "메모가 추가되었습니다"
+  "回复已发送给举报人": "신고자에게 답글을 보냈습니다"
+  "已更新对": "관심 등록이 업데이트되었습니다:"
+  "的关注": "관심"
+  "已取消关注": "관심 해제됨"
+  "你没有结案权限（reportdesk.admin.close）": "종료 권한이 없습니다 (reportdesk.admin.close)"
+  "结案 ·": "종료 ·"
+  "你没有结案权限": "종료 권한이 없습니다"
+  "单次批量最多": "일괄 작업당 최대"
+  "批量结案 ·": "일괄 종료 ·"
+  "所选举报将统一使用同一裁决": "선택된 모든 신고에 동일한 판결이 적용됩니다"
+  "转派举报": "신고 재할당"
+  "· 离线": "· 오프라인"
+  "结案时间": "종료 시각"
+  "裁决": "판결"
+  "导出": "내보내기"
+  "条举报（": "건의 신고 ("
+  "已导出": "내보냄"
+  "条举报": "건의 신고"
+  "条待受理": "건의 미처리 신고"
+  "暂无待受理举报": "미처리 신고가 없습니다"
+  "完整管理权限": "전체 관리 권한"
+  "结案 / 驳回": "종료 / 기각"
+  "指派 / 转派": "할당 / 재할당"
+  "查看证据快照": "증거 스냅샷 보기"
+  "关注列表管理": "관심 목록 관리"
+  "在线修改配置": "온라인으로 설정 편집"
+  "接收举报通知": "신고 알림 받기"
+  "导出 / 清理 / 备份": "내보내기 / 정리 / 백업"
+  "已授权": "허용됨"
+  "未授权": "허용 안 됨"
+  "请先完成下方人机验证": "아래 인증을 완료해 주세요"
+  "操作员": "운영자"
+  "登录成功，欢迎回来": "로그인 성공, 다시 오신 것을 환영합니다"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "아이디/비밀번호 오류, 인증 실패 또는 로그인 시도 과다"
+  "已安全退出登录": "안전하게 로그아웃되었습니다"
+  "所选": "선택됨"
+  "信誉分": "신뢰 점수"
+  "已重置": "초기화됨"
+  "你没有配置编辑权限（reportdesk.config）": "설정 편집 권한이 없습니다 (reportdesk.config)"
+  "没有待保存的修改": "저장할 변경 사항이 없습니다"
+  "配置已保存并重载（": "설정이 저장되고 다시 불러와짐 ("
+  "项变更）": "개 변경)"
+  "保存配置失败：": "설정 저장 실패:"
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "모든 입력란을 서버의 현재 값으로 복원하시겠습니까? config.yml에는 기록되지 않습니다."
+  "已恢复为服务器当前配置": "서버의 현재 설정으로 복원됨"
+  "你没有配置权限": "설정 권한이 없습니다"
+  "配置已重载": "설정이 다시 불러와짐"
+  "你没有维护权限": "유지보수 권한이 없습니다"
+  "已触发异步存储备份": "비동기 저장소 백업이 시작되었습니다"
+  "清理多少天前已结案的举报？": "며칠 이전의 종료 신고를 정리할까요?"
+  "天数不合法": "일수가 올바르지 않습니다"
+  "清理": "정리"
+  "天前的已结案举报？": "일 이전의 종료 신고를"
+  "已清理": "정리됨"
+  "条旧举报": "건의 오래된 신고"
+  "清空已结案举报": "종료 신고 삭제"
+  "将删除全部已结案的举报记录，不可撤销。": "모든 종료 신고 기록을 삭제하며 되돌릴 수 없습니다."
+  "清空": "삭제"
+  "已清空": "삭제됨"
+  "条已结案举报": "건의 종료 신고"
+  "清空全部举报": "모든 신고 삭제"
+  "所有举报数据将被删除，且无法恢复。": "모든 신고 데이터가 삭제되며 복구할 수 없습니다."
+  "全部清空": "모두 삭제"
+  "已批量结案": "일괄 종료됨"
+  "数据已刷新": "데이터가 새로고침되었습니다"
+  "当前没有待受理举报": "미처리 신고가 없습니다"
+  "指标": "지표"
+  "数值": "값"
+  "平均处理分钟": "평균 처리 분"
+  "报表": "보고서"
+  "报表已导出": "보고서가 내보내어졌습니다"
+  "队列": "대기열"
+  "已切换到浅色主题": "라이트 테마로 전환되었습니다"
+  "已切换到深色主题": "다크 테마로 전환되었습니다"
+  "添加管理员备注（最长": "관리자 메모 추가 (최대"
+  "字）": "자)"
+  "备注过长": "메모가 너무 깁니다"
+  "回复举报人（最长": "신고자에게 답글 (최대"
+  "回复过长": "답글이 너무 깁니다"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk <white>%latest%</white> 버전을 사용할 수 있습니다 (현재 <white>%current%</white>).<gray> 다운로드: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk 는 최신 버전입니다 (<white>%current%</white>).'
+  checking: '<gray>ReportDesk 업데이트를 확인하는 중 ...'
+  check-failed: '<red>업데이트 확인 실패: <white>%reason%</white>'

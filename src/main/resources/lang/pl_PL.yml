@@ -1,0 +1,1969 @@
+# ReportDesk komunikaty (Polski)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>Nie masz uprawnień do tego działania.'
+  player-only: '<red>Polecenie jest przeznaczone wyłącznie dla graczy.'
+  unknown-command: '<red>Nieznane polecenie podrzędne. Użyj %command% help.'
+  usage: '<gray>Użycie: <white>%usage%'
+  loading: '<yellow>Dane zgłoszeń są jeszcze ładowane. Spróbuj za chwilę.'
+  reload-success: '<green>Konfiguracja i komunikaty zostały przeładowane.'
+  reload-failed: '<red>Przeładowanie nie powiodło się. Sprawdź konsolę.'
+  invalid-input: '<red>Nieprawidłowe dane wejściowe: %reason%'
+  player-not-found: '<red>Gracza <white>%player%</white> nie znaleziono.'
+  offline-target-disabled: '<red>Zgłaszanie graczy offline jest wyłączone na tym serwerze.'
+  self-report: '<red>Nie możesz zgłaszać samego siebie.'
+  cancelled: '<gray>Wejście anulowane.'
+  page: '<gray>Strona <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>brak'
+  'yes': 'Tak'
+  'no': 'Nie'
+  back: 'Wstecz'
+  close: 'Zamknij'
+  refresh: 'Odśwież'
+  previous: '<gray>Poprzednia'
+  previous-lore:
+    - '<yellow>Kliknij, aby przejść do poprzedniej strony'
+  next: '<gray>Następna'
+  next-lore:
+    - '<yellow>Kliknij, aby przejść do następnej strony'
+  search: 'Szukaj'
+  filter: 'Filtr'
+  stats: 'Statystyki'
+  confirm: 'Potwierdź'
+  cancel: 'Anuluj'
+  enabled: '<green>wł.'
+  disabled: '<red>wył.'
+  unknown-error: '<red>Wystąpił nieznany błąd. Sprawdź konsolę.'
+  action-cooldown: '<yellow>Za dużo akcji. Poczekaj chwilę.'
+  input-timeout: '<gray>Przekroczono czas oczekiwania na wejście; akcja anulowana.'
+  target-offline: '<red>Gracz docelowy jest offline.'
+  report-not-found: '<red>Zgłoszenia <white>#%id%</white> nie znaleziono.'
+  invalid-id: '<red>Identyfikator zgłoszenia musi być liczbą.'
+  invalid-verdict: '<red>Nieprawidłowy werdykt. Dostępne: resolved, rejected, duplicate, insufficient.'
+  category: 'Kategoria'
+  reporter: 'Zgłaszający'
+  target: 'Cel'
+  status: 'Status'
+  verdict: 'Werdykt'
+  created: 'Utworzone'
+  claimed-by: 'Przejęte przez'
+  claimed-at: 'Przejęte'
+  closed-by: 'Zamknięte przez'
+  closed-at: 'Zamknięte'
+  detail: 'Szczegóły'
+  note: 'Notatka'
+  notes: 'Notatki'
+  evidence: 'Dowody'
+  system: 'System'
+  close-note: 'Notatka o zamknięciu'
+  target-history: 'Historia celu'
+  target-history-value: '%open% otwartych / %total% w sumie'
+  no-open-reports: '<gray>Nie ma innych otwartych zgłoszeń.'
+  priority: 'Priorytet'
+  sla: 'Termin'
+  sla-none: '<gray>bez kontroli'
+  sla-overdue: '<red>%time% (przeterminowane)'
+  replies: 'Konwersacja'
+  replies-value: '<white>%total%</white> wiadomości, <red>%unread%</red> nieprzeczytanych'
+  unread: 'Nieprzeczytane'
+  last-reply: 'Ostatnia odpowiedź'
+  overdue-label: 'tylko przeterminowane'
+  smart-score: 'Inteligentny wynik'
+  staff: 'Zespół'
+
+status:
+  open: '<yellow>Otwarte'
+  claimed: '<aqua>Przejęte'
+  resolved: '<green>Rozstrzygnięte'
+  rejected: '<red>Odrzucone'
+  duplicate: '<gray>Zduplikowane'
+  auto-closed: '<dark_gray>Zamknięte automatycznie'
+  all: '<white>Wszystkie'
+
+verdict:
+  resolved: 'Potwierdzone'
+  rejected: 'Odrzucone'
+  duplicate: 'Zduplikowane'
+  insufficient: 'Niewystarczające dowody'
+  auto-closed: 'Zamknięte automatycznie'
+
+priority:
+  low: '<gray>Niski</gray>'
+  normal: '<white>Normalny</white>'
+  high: '<gold>Wysoki</gold>'
+  urgent: '<red>Pilny</red>'
+
+report:
+  success: '<green>Zgłoszenie wysłane jako <white>#%id%</white>. Zespół wkrótce je sprawdzi.'
+  success-staff: '<gold>%reporter% <gray>zgłosił(a) <white>%target%</white><gray> (%category%), id <white>#%id%</white>.'
+  cooldown: '<yellow>Chłodnia zgłoszeń: pozostało <white>%seconds%</white> s.'
+  daily-limit: '<red>Osiągnięto dzienne limit zgłoszeń (%limit%).'
+  same-target: '<yellow>Zgłaszałeś(aś) już tego gracza. Spróbuj ponownie za %seconds% s.'
+  duplicate: '<yellow>Masz już otwarte zgłoszenie na tego gracza (#%id%).'
+  max-open: '<yellow>Ten gracz ma już %limit% otwartych zgłoszeń. Poczekaj na zespół.'
+  account-too-young: '<red>Konto musi istnieć co najmniej %minutes% minut, aby zgłaszać.'
+  detail-short: '<red>Szczegóły zgłoszenia muszą mieć co najmniej %min% znaków.</red>'
+  detail-long: '<red>Szczegóły zgłoszenia nie mogą przekraczać %max% znaków.</red>'
+  detail-blocked: '<red>Szczegóły zgłoszenia zawierają zabronione słowo: %word%.</red>'
+  detail-required: '<red>Podaj szczegóły zgłoszenia.</red>'
+  category-unknown: '<red>Nieznana kategoria zgłoszenia: %category%.</red>'
+  category-disabled: '<red>Ta kategoria zgłoszeń jest wyłączona.</red>'
+  target-required: '<red>Wskaż gracza, którego chcesz zgłosić.</red>'
+  gui-disabled: '<red>GUI zgłoszeń jest wyłączone. Użyj /report <gracz> <kategoria> <szczegóły>.'
+  help-header: '<gold>===== Pomoc ReportDesk ====='
+  help-line-report: '<gray>/report <yellow>otwiera GUI zgłoszenia'
+  help-line-target: '<gray>/report <gracz> <yellow>wybiera kategorię'
+  help-line-direct: '<gray>/report <gracz> <kategoria> <szczegóły...> <yellow>wysyła bezpośrednio'
+  help-line-status: '<gray>/report status <yellow>twój status zgłoszeń'
+  help-line-view: '<gray>/report view <id> <yellow>podgląd własnego zgłoszenia'
+  help-line-reply: '<gray>/report reply <id> <wiadomość...> <yellow>odpowiedź na zgłoszenie'
+  help-line-replies: '<gray>/report replies <id> [strona] <yellow>odczyt konwersacji zgłoszenia'
+  help-line-history: '<gray>/report history [status] [strona] <yellow>historia własnych zgłoszeń'
+  help-line-cancel: '<gray>/report cancel <yellow>anuluje wprowadzanie w czacie'
+  own-header: '<gold>===== Twoje zgłoszenia (%count%) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>Wysłano jeszcze żadnych zgłoszeń.</gray>'
+  own-info-header: '<gold>===== Twoje zgłoszenie #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== Moja historia zgłoszeń (%filter% · %count% łącznie)====='
+  history-stats: '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Rozstrzygnięte <white>%closed%</white> <dark_gray>| <gray>Nieprzeczytane odpowiedzi <white>%unread%</white>'
+  history-hint: '<gray>Użyj <white>/report view <id></white> dla pełnych szczegółów oraz <white>/report replies <id></white> dla konwersacji.</gray>'
+  history-unknown-filter: '<red>Nieznany filtr statusu %filter%. Użyj: all / open / claimed / resolved / rejected / duplicate / auto-closed.</red>'
+  menu-title-players: '<dark_aqua>Biuro Zgłoszeń <dark_gray>» <gray>Wybierz gracza'
+  menu-title-categories: '<dark_aqua>Biuro Zgłoszeń <dark_gray>» <gray>Wybierz kategorię'
+  menu-title-confirm: '<dark_aqua>Biuro Zgłoszeń <dark_gray>» <gray>Potwierdź zgłoszenie'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>Kliknij, aby zgłosić tego gracza'
+    - '<dark_gray>Online: %online%'
+  confirm-target: '<gray>Cel: <white>%target%'
+  confirm-category: '<gray>Kategoria: <white>%category%'
+  confirm-detail-empty: '<gray>Szczegóły: <dark_gray>(puste)</dark_gray>'
+  confirm-detail: '<gray>Szczegóły: <white>%detail%'
+  confirm-submit: '<green>Wyślij zgłoszenie'
+  confirm-edit: '<yellow>Dodaj / edytuj szczegóły'
+  confirm-cancel: '<red>Anuluj'
+  search-prompt: '<yellow>Wpisz nazwę gracza w czacie albo wpisz <white>cancel</white>.</yellow>'
+  detail-prompt: '<yellow>Wpisz szczegóły zgłoszenia w czacie albo wpisz <white>cancel</white>.</yellow>'
+  reply-disabled: '<gray>Konwersacje zgłoszeń są wyłączone na tym serwerze.</gray>'
+  reply-not-allowed: '<gray>Zespół wyłączył odpowiedzi graczy.</gray>'
+  reply-sent: '<green>Odpowiedź wysłana.</green>'
+  reply-full: '<red>To zgłoszenie osiągnęło limit odpowiedzi (%limit%).</red>'
+  replies-header: '<gold>===== Konwersacja zgłoszenia #%id% (%count%) ====='
+  replies-empty: '<gray>Brak odpowiedzi.</gray>'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>Szczegóły zapisane.</green>'
+  submitted-broadcast: '<gray>[Zgłoszenie] <white>%target%</white> został(a) zgłoszony(a) (%category%), id <white>#%id%</white>.</gray>'
+  chat-title: '<dark_aqua>Wybór czatu <dark_gray>| <gray>%target% <dark_gray>| <gray>Strona %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>Wiadomość: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ zaznaczono (kliknij, aby odznaczyć)</green>'
+  chat-state-unselected: '<yellow>Kliknij, aby zaznaczyć tę wiadomość</yellow>'
+  chat-empty: '<gray>Nie zapisano czatu tego gracza; kontynuujemy normalny proces zgłoszenia.</gray>'
+  chat-select-none: '<red>Wybierz co najmniej jedną wiadomość z czatu.</red>'
+  chat-limit: '<gray>Maksymalnie %limit% wiadomości z czatu na zgłoszenie.</gray>'
+  chat-continue: '<green>Kontynuuj (%count% zaznaczonych)</green>'
+  chat-continue-lore:
+    - '<gray>Maks.: %max% wiadomości'
+    - '<yellow>Kliknij, aby otworzyć stronę potwierdzenia</yellow>'
+  chat-clear-name: '<red>Wyczyść zaznaczenie</red>'
+  chat-clear-lore:
+    - '<gray>Usuń wszystkie zaznaczone wiadomości</gray>'
+  confirm-chat-name: '<yellow>Zaznaczone wiadomości: %count%</yellow>'
+  confirm-chat-lore:
+    - '<gray>Zespół skupi się na tych wiadomościach:</gray>'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>Brak zaznaczonych wiadomości</gray>'
+  confirm-chat-edit-name: '<yellow>Ponowny wybór wiadomości</yellow>'
+  confirm-chat-edit-lore:
+    - '<gray>Powrót do strony wielokrotnego wyboru</gray>'
+
+gui:
+  list-title: '<dark_aqua>Zgłoszenia <dark_gray>» <gray>Strona %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>Status: %status%'
+    - '<gray>Kategoria: <white>%category%'
+    - '<gray>Priorytet: %priority% <dark_gray>| <gray>Termin: %sla%'
+    - '<gray>Zgłaszający: <white>%reporter%'
+    - '<gray>Przejęte: <white>%claimed%'
+    - '<gray>Utworzone: <white>%created%'
+    - '<gray>Konwersacja: <white>%replies%</white> <dark_gray>| <gray>Nieprzeczytane: <red>%unread%</red>'
+    - ''
+    - '<yellow>Kliknij, aby zobaczyć szczegóły'
+  filter-name: '<yellow>Filtruj / szukaj'
+  filter-lore:
+    - '<gray>Bieżący: %status%'
+    - '<yellow>Kliknij, aby otworzyć menu filtrów'
+  filter-menu-title: '<dark_aqua>Zgłoszenia <dark_gray>» <gray>Filtry'
+  filter-status-lore:
+    - '<gray>Kliknij, aby filtrować według tego statusu'
+  filter-category-name: '<gray>Kategoria: %category%'
+  filter-category-lore:
+    - '<gray>Kliknij, aby przełączać kategorie'
+    - '<gray>Wybierz „Wszystkie kategorie”, aby wyczyścić ten filtr'
+  filter-mine-name: '<yellow>Tylko moje: %state%'
+  filter-mine-lore:
+    - '<gray>Pokazuj tylko zgłoszenia, które przejąłeś(aś)'
+    - '<yellow>Kliknij, aby przełączyć'
+  filter-sort-name: '<yellow>Sortowanie: %sort%'
+  filter-sort-lore:
+    - '<gray>Sortowanie po dacie utworzenia'
+    - '<yellow>Kliknij, aby przełączyć'
+  filter-reset-name: '<red>Wyczyść filtry'
+  filter-reset-lore:
+    - '<gray>Pokaż wszystkie zgłoszenia, najnowsze na górze'
+  filter-selected: '<green>Aktualnie zaznaczone'
+  filter-mine-label: 'tylko moje'
+  filter-query-label: 'słowo kluczowe %query%'
+  filter-all-categories: '<white>Wszystkie kategorie'
+  filter-sort-newest: 'Najnowsze na górze'
+  filter-sort-oldest: 'Najstarsze na górze'
+  filter-sort-priority: 'Priorytet na górze'
+  filter-sort-smart: '<aqua>Według smart punktu'
+  filter-priority-name: '<yellow>Priorytet: %priority%'
+  filter-priority-lore:
+    - '<gray>Kliknij, aby przełączać filtry priorytetów'
+    - '<gray>Wybierz „Wszystkie priorytety”, aby wyczyścić ten filtr'
+  filter-all-priorities: '<white>Wszystkie priorytety'
+  filter-overdue-name: '<red>Tylko przeterminowane: %state%'
+  filter-overdue-lore:
+    - '<gray>Pokazuj tylko otwarte zgłoszenia po terminie'
+    - '<yellow>Kliknij, aby przełączyć'
+  filter-overdue-label: 'tylko przeterminowane'
+  stats-name: '<aqua>Statystyki zgłoszeń'
+  stats-lore:
+    - '<gray>Razem: <white>%total%'
+    - '<gray>Otwarte: <white>%open%'
+    - '<gray>Przejęte: <white>%claimed%'
+    - '<gray>Zamknięte: <white>%closed%'
+    - ''
+    - '<yellow>Kliknij, aby zobaczyć pełne statystyki'
+  search-name: '<yellow>Szukaj'
+  search-lore:
+    - '<gray>Szukaj po identyfikatorze, nazwie gracza lub słowie'
+    - '<yellow>Kliknij, aby wpisać'
+  page-name: '<white>Strona %page% / %pages%'
+  empty: '<gray>Brak zgłoszeń spełniających bieżący filtr.'
+  detail-title: '<dark_aqua>Zgłoszenie <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>Zgłoszenie #%id%'
+  detail-info-lore:
+    - '<gray>Cel: <white>%target%'
+    - '<gray>Zgłaszający: <white>%reporter%'
+    - '<gray>Kategoria: <white>%category%'
+    - '<gray>Status: %status%'
+    - '<gray>Priorytet: %priority% <dark_gray>| <gray>Termin: %sla%'
+    - '<gray>Konwersacja: <white>%replies%</white>'
+    - '<gray>Utworzone: <white>%created%'
+    - '<gray>Przejęte: <white>%claimed%'
+    - '<gray>Zamknięte przez: <white>%closed%'
+    - '<gray>Werdykt: <white>%verdict%'
+    - '<gray>Historia celu: <white>%targetOpen% otwartych / %targetTotal% w sumie'
+  detail-detail-name: '<white>Szczegóły'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>Niedostępne w obecnym stanie zgłoszenia'
+  detail-claim-name: '<aqua>Przejmij zgłoszenie'
+  detail-claim-lore:
+    - '<gray>Oznacz to zgłoszenie jako przejęte'
+    - '<yellow>Kliknij, aby przejąć'
+  detail-release-name: '<yellow>Zwolnij zgłoszenie'
+  detail-release-lore:
+    - '<gray>Zdejmij z siebie to zgłoszenie'
+  detail-teleport-name: '<light_purple>Teleportuj do celu'
+  detail-teleport-lore:
+    - '<gray>działa tylko, gdy cel jest online'
+  detail-close-name: '<red>Opracuj zgłoszenie'
+  detail-close-lore:
+    - '<gray>Wybierz werdykt i zamknij zgłoszenie'
+  detail-evidence-name: '<gold>Zobacz dowody'
+  detail-evidence-lore:
+    - '<gray>Warstwa dowodów: %state%'
+    - '<yellow>Kliknij, aby wczytać asynchronicznie'
+  detail-notes-name: '<yellow>Notatki zespołu'
+  detail-notes-lore:
+    - '<gray>%count% notatek'
+    - '<yellow>Kliknij, aby zobaczyć'
+  detail-replies-name: '<yellow>Konwersacja (%count%)'
+  detail-replies-lore:
+    - '<gray>Komunikuj się ze zgłaszającym'
+    - '<gray>Nieprzeczytane: <red>%unread%</red>'
+    - '<yellow>Kliknij, aby otworzyć'
+  detail-reopen-name: '<green>Wznów zgłoszenie'
+  detail-reopen-lore:
+    - '<gray>Tylko zamknięte zgłoszenia można wznowić'
+  detail-delete-name: '<dark_red>Usuń zgłoszenie'
+  detail-delete-lore:
+    - '<gray>Tej czynności nie można cofnąć'
+  detail-close-note-name: '<yellow>Notatka o zamknięciu'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>Następne otwarte zgłoszenie'
+  detail-next-lore:
+    - '<gray>Razem otwartych: %count%'
+    - '<yellow>Kliknij, aby przejść do najstarszego'
+  history-title: '<dark_aqua>Moja historia zgłoszeń <dark_gray>» <gray>strona %page% / %pages% <dark_gray>(%total% zgłoszeń)</dark_gray>'
+  history-entry-name: '<white>Moja historia zgłoszeń'
+  history-entry-lore:
+    - '<gray>Wszystkie zgłoszenia, które wysłałeś(aś)'
+    - '<dark_gray>włącznie ze statusem, wynikami i konwersacjami'
+  history-header-name: '<white>Moja historia zgłoszeń'
+  history-header-lore:
+    - '<gray><white>%total%</white> pasujących zgłoszeń'
+    - '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Rozstrzygnięte <white>%closed%</white>'
+    - '<gray>Nieprzeczytane odpowiedzi <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>Wysłano %time%'
+    - '<gray>Wynik: %verdict%'
+    - '<gray>%replies% odpowiedzi (%unread% nieprzeczytanych)'
+    - '<yellow>Kliknij, aby zobaczyć pełny przegląd'
+  history-filter-title: '<dark_aqua>Moja historia zgłoszeń <dark_gray>» <gray>Filtry'
+  history-detail-title: '<dark_aqua>Moje zgłoszenie <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>Zgłoszenie #%id%'
+  history-info-lore:
+    - '<gray>Status: %status%'
+    - '<gray>Kategoria: %category%'
+    - '<gray>Cel: %target%'
+    - '<gray>Wysłano: %created%'
+    - '<gray>Priorytet: %priority% <dark_gray>| <gray>Termin: %sla%'
+  history-result-name: '<white>Wynik'
+  history-result-verdict: '<gray>Werdykt: %verdict%'
+  history-result-claimed: '<gray>Przejęte przez %claimedBy% <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>Oczekujące <dark_gray>(priorytet %priority%, termin %sla%)'
+  history-result-closed-by: '<gray>Zamknięte przez %closedBy% <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>Notatka o zamknięciu: %note%'
+  history-result-target: '<gray>Ten sam cel: %open% otwartych <dark_gray>/ %total% w sumie'
+  history-evidence-name: '<white>Snapshot dowodów'
+  history-evidence-lore:
+    - '<gray>Status: %state%'
+    - '<gray>Szczegóły: %summary%'
+  history-replies-name: '<yellow>Konwersacja zgłoszenia (%count%)'
+  history-replies-lore:
+    - '<gray>%unread% nieprzeczytanych'
+    - '<gray>Ostatnia: %lastReply%'
+    - '<yellow>Kliknij, aby przeczytać cały wątek'
+  history-reply-name: '<green>Odpowiedz na to zgłoszenie'
+  history-reply-lore:
+    - '<gray>Dodaj komentarz dla zespołu'
+    - '<yellow>Wpisz go później w czacie'
+  history-reply-disabled: '<gray>Zespół wyłączył odpowiedzi graczy albo to zgłoszenie nie przyjmuje odpowiedzi.</gray>'
+  history-reply-prompt: '<gray>Wpisz odpowiedź w czacie albo <white>cancel</white>, aby anulować.</gray>'
+  history-replies-title: '<dark_aqua>Zgłoszenie #%id% <dark_gray>» <gray>Moja konwersacja'
+  delete-title: '<dark_red>Usunąć #%id%?'
+  delete-yes-name: '<red>Usuń trwale'
+  delete-yes-lore:
+    - '<gray>Usuwa również plik dowodów'
+  delete-no-name: '<green>Anuluj'
+  delete-no-lore:
+    - '<gray>Wróć do szczegółów'
+  verdict-title: '<dark_aqua>Opracuj zgłoszenie #%id%'
+  verdict-resolved-name: '<green>Potwierdź'
+  verdict-resolved-lore:
+    - '<gray>Oznacz jako potwierdzone i zamknij'
+  verdict-rejected-name: '<red>Odrzuć'
+  verdict-rejected-lore:
+    - '<gray>Oznacz jako odrzucone i zamknij'
+  verdict-duplicate-name: '<gray>Zduplikowane'
+  verdict-duplicate-lore:
+    - '<gray>Oznacz jako zduplikowane i zamknij'
+  verdict-insufficient-name: '<yellow>Niewystarczające dowody'
+  verdict-insufficient-lore:
+    - '<gray>Oznacz jako niewystarczające i zamknij'
+  post-process-title: '<dark_aqua>Sprawa #%id% <dark_gray>» <gray>Kara / Nagroda'
+  post-process-info-name: '<white>Zgłoszenie #%id%'
+  post-process-info-lore:
+    - '<gray>Zgłoszony: <white>%target%'
+    - '<gray>Wnioskodawca: <white>%reporter%'
+    - '<gray>Wykonaj szablony jednym kliknięciem lub pomiń'
+  post-process-punish-label: '<red>» Zakaraj <white>%target%'
+  post-process-punish-name: '<red>Kara'
+  post-process-punish-lore:
+    - '<gray>Wykonaj wobec <white>%target%'
+  post-process-punish-all-name: '<red>Wszystkie kary'
+  post-process-punish-all-lore:
+    - '<gray>Wykonaj wszystkie szablony kar'
+  post-process-reward-label: '<gold>» Nagrodź <white>%reporter%'
+  post-process-reward-name: '<gold>Nagroda'
+  post-process-reward-lore:
+    - '<gray>Wykonaj wobec <white>%reporter%'
+  post-process-reward-all-name: '<gold>Wszystkie nagrody'
+  post-process-reward-all-lore:
+    - '<gray>Wykonaj wszystkie szablony nagród'
+  post-process-command-line: '<gray>komenda: <dark_gray>%text%'
+  post-process-command-more: '<gray>Pozostałe %count% zostaną wykonane'
+  post-process-skip-name: '<dark_gray>Pomiń'
+  post-process-skip-lore:
+    - '<gray>Nie wykonuj niczego i wróć'
+  post-process-skipped: '<gray>Pominięto karę / nagrodę dla zgłoszenia #%id%.'
+  post-process-punish-done: '<green>Wyznaczono %count% kar dla #%id%.'
+  post-process-reward-done: '<green>Wyznaczono %count% nagród dla zgłaszającego #%id%.'
+  post-process-already-executed: '<gray>Wykonano - nie klikaj ponownie.'
+  notes-title: '<dark_aqua>Zgłoszenie #%id% <dark_gray>» <gray>Notatki'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>Brak notatek zespołu.</gray>'
+  notes-add-name: '<green>Dodaj notatkę'
+  notes-add-lore:
+    - '<gray>Wpisz notatkę w czacie'
+  notes-add-prompt: '<gray>Wpisz notatkę zespołu w czacie albo wpisz <white>cancel</white>.</gray>'
+  replies-title: '<dark_aqua>Zgłoszenie #%id% <dark_gray>» <gray>Konwersacja'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>Rola: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>Brak konwersacji tego zgłoszenia.</gray>'
+  replies-add-name: '<green>Odpowiedz zgłaszającemu'
+  replies-add-lore:
+    - '<gray>Wpisz odpowiedź w czacie'
+    - '<gray>Zgłaszający otrzyma powiadomienie w grze'
+  replies-add-prompt: '<gray>Wpisz odpowiedź w czacie albo wpisz <white>cancel</white>.</gray>'
+  search-prompt: '<gray>Wpisz identyfikator zgłoszenia, nazwę gracza lub słowo, albo wpisz <white>cancel</white>.</gray>'
+  loading: '<gray>Ładowanie…</gray>'
+  evidence-loading: '<gray>Wczytywanie dowodów asynchronicznie…</gray>'
+  admin:
+    hub-title: '<dark_aqua>Panel Zarządzania <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>Panel Zarządzania ReportDesk'
+    hub-info-lore:
+      - '<gray>Serwer: <white>%server%'
+      - '<gray>Zgłoszeń łącznie: <white>%total%'
+      - '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Przejęte <white>%claimed%'
+      - '<gray>Zamknięte <white>%closed%</white> <dark_gray>| <gray>Przeterminowane <red>%overdue%'
+      - '<gray>Obserwowani gracze: <white>%watching%'
+      - ''
+      - '<gray>Kliknij kartę, aby otworzyć narzędzie'
+    hub-reports-name: '<aqua> Kolejka zgłoszeń'
+    hub-reports-lore:
+      - '<gray>Filtruj, szukaj i przeglądaj wszystkie zgłoszenia'
+      - '<yellow>Kliknij, aby otworzyć'
+    hub-next-name: '<green>Następne oczekujące'
+    hub-next-lore:
+      - '<gray>Przejdź do najstarszego nieobsłużonego zgłoszenia'
+      - '<yellow>Kliknij, aby obsługiwać'
+    hub-players-name: '<yellow>Katalog graczy'
+    hub-players-lore:
+      - '<gray>Zgłoszenia per gracz, teleportacja, obserwacja'
+      - '<yellow>Kliknij, aby otworzyć'
+    hub-stats-name: '<aqua>Statystyki'
+    hub-stats-lore:
+      - '<gray>Statusy, top kategorie, cele i zespół'
+      - '<yellow>Kliknij, aby zobaczyć'
+    hub-watch-name: '<red>Lista obserwacji'
+    hub-watch-lore:
+      - '<gray>Zarządzaj obserwowanymi graczami'
+      - '<yellow>Kliknij, aby otworzyć'
+    hub-config-name: '<yellow>Konfiguracja in-game'
+    hub-config-lore:
+      - '<gray>Przeglądaj i edytuj konfigurację w grze'
+      - '<yellow>Kliknij, aby otworzyć'
+    hub-audit-name: '<gold>Dziennik audytu'
+    hub-audit-lore:
+      - '<gray>Przeczytaj działania administratorów'
+      - '<yellow>Kliknij, aby przeglądać'
+    hub-misc-name: '<gray>Inne narzędzia'
+    hub-misc-lore:
+      - '<gray>Status, narzędzia danych, audyt, test webhooka i pomoc'
+      - '<yellow>Kliknij, aby otworzyć'
+    queue-title: '<dark_aqua>Kolejka zgłoszeń <dark_gray>» <gray>Strona %page% / %pages%'
+    queue-header-name: '<gold>Kolejka zgłoszeń <dark_gray>| <gray>%total% łącznie'
+    queue-header-lore:
+      - '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Przejęte <white>%claimed%'
+      - '<gray>Zamknięte <white>%closed%</white> <dark_gray>| <gray>Przeterminowane <red>%overdue%'
+      - '<gray>Filtr: <white>%filter%'
+      - '<gray>Szukaj: <white>%query%'
+      - ''
+      - '<yellow>Kliknij zgłoszenie, aby je otworzyć'
+      - '<gray>Górny rząd: 0 filtr / 1 przeterminowane / 2 statystyki / 6 szukaj / 8 następne'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · Po terminie</red>'
+
+    queue-item-quick-claim: '<yellow>Prawy klik, aby przejąć</yellow>'
+
+    filter-header-name: '<gold>Filtry i wyszukiwanie <dark_gray>| <gray>%total% zgłoszeń'
+    filter-header-lore:
+      - '<gray>Aktywny filtr: <white>%filter%'
+      - '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Przejęte <white>%claimed%'
+      - '<gray>Przeterminowane <red>%overdue%'
+      - ''
+      - '<yellow>Kliknij statusy 10-16, aby je przełączać'
+      - '<gray>Używaj przycisków poniżej: kategoria, moje, sortowanie i priorytet'
+    refresh-name: '<green>Odśwież'
+    refresh-lore:
+      - '<yellow>Kliknij, aby przeładować tę stronę'
+    back: '<gray>Wstecz'
+    hub-back: '<gray>Wróć do panelu zarządzania'
+    disabled: '<red>Panel zarządzania jest wyłączony (gui.admin.enabled=false).</red>'
+    online: '<green>Online'
+    offline: '<gray>Offline'
+    no-open: '<gray>Brak oczekujących zgłoszeń.</gray>'
+    players-title: '<dark_aqua>Katalog graczy <dark_gray>» <gray>Strona %page% / %pages%'
+    players-header-name: '<gold>Katalog graczy <dark_gray>| <gray>%count% graczy'
+    players-header-lore:
+      - '<gray>Szukaj: <white>%query%'
+      - '<gray>Teraz online: <white>%online%'
+      - '<gray>Strona <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Kliknij portret, aby otworzyć kartę gracza'
+      - '<gray>Użyj szmaragdu w prawym górnym rogu, aby szukać'
+    players-search-name: '<yellow>Szukaj graczy'
+    players-search-lore:
+      - '<gray>Obecne wyszukiwanie: <white>%query%'
+      - '<yellow>Kliknij, aby wpisać słowo kluczowe'
+    players-search-prompt: '<gray>Wpisz nazwę gracza do wyszukania albo wpisz <white>cancel</white>.</gray>'
+    players-empty: '<gray>Brak pasujących graczy.</gray>'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>Jako cel: <white>%target%</white> <dark_gray>| <gray>Otwarte <red>%open%'
+      - '<gray>Jako zgłaszający: <white>%reporter%'
+      - '<gray>Potwierdzone: <white>%resolved%'
+      - '<gray>Ostatnia aktywność: <white>%last%'
+      - ''
+      - '<yellow>Kliknij, aby otworzyć kartę gracza'
+    player-title: '<dark_aqua>Gracz <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>Jako cel: <white>%target%</white> (otwarte <red>%open%</red>)'
+      - '<gray>Jako zgłaszający: <white>%reporter%'
+      - '<gray>Potwierdzone: <white>%resolved%'
+      - '<gray>Ostatnia aktywność: <white>%last%'
+      - '<gray>Obserwowany: <white>%watching%'
+    player-open-name: '<green>Otwarte zgłoszenia'
+    player-open-lore:
+      - '<gray>Tylko niezamknięte zgłoszenia dotyczące tego gracza'
+      - '<yellow>Kliknij, aby otworzyć'
+    player-all-name: '<aqua>Wszystkie powiązane zgłoszenia'
+    player-all-lore:
+      - '<gray>Wszystkie zgłoszenia jako cel lub zgłaszający'
+      - '<yellow>Kliknij, aby otworzyć'
+    player-verdict-name: '<gold>Opracowane zgłoszenia'
+    player-verdict-lore:
+      - '<gray>Pełna historia jako cel'
+      - '<yellow>Kliknij, aby otworzyć'
+    player-reporter-name: '<yellow>Wysłane zgłoszenia'
+    player-reporter-lore:
+      - '<gray>Zgłoszenia wysłane przez tego gracza'
+      - '<yellow>Kliknij, aby otworzyć'
+    player-tp-name: '<light_purple>Teleportuj do gracza'
+    player-tp-lore:
+      - '<gray>działa tylko, gdy gracz jest online'
+      - '<yellow>Kliknij, aby teleportować'
+    player-watch-name: '<red>Obserwuj gracza'
+    player-watch-lore:
+      - '<gray>Będziesz otrzymywany powiadomienia, gdy zostanie zgłoszony'
+      - '<yellow>Kliknij, aby obserwować'
+    player-unwatch-name: '<gray>Przestań obserwować'
+    player-unwatch-lore:
+      - '<yellow>Kliknij, aby zakończyć'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>Strona %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>Pasujące zgłoszenia: <white>%count%</white>'
+      - '<gray>Strona <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Kliknij wpis, aby go otworzyć'
+    scope-all: 'Wszystkie powiązane zgłoszenia'
+    scope-open: 'Nieobsłużone zgłoszenia'
+    scope-target: 'Jako cel'
+    scope-reporter: 'Jako zgłaszający'
+    stats-title: '<dark_aqua>Statystyki <dark_gray>» <gray>Dane na żywo'
+    stats-overview-name: '<aqua>Podsumowanie'
+    stats-overview-lore:
+      - '<gray>Zgłoszeń łącznie: <white>%total%'
+      - '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Przejęte <white>%claimed%'
+      - '<gray>Zamknięte <white>%closed%</white> <dark_gray>| <gray>Przeterminowane <red>%overdue%'
+      - '<gray>Średni czas obsługi: <white>%average%'
+    stats-status-name: '<yellow>Według statusu'
+    stats-categories-name: '<gold>Top kategorie'
+    stats-targets-name: '<red>Najczęściej zgłaszani'
+    stats-staff-name: '<green>Aktywność zespołu'
+    stats-overdue-name: '<red>Przeterminowane zgłoszenia'
+    stats-overdue-lore:
+      - '<gray>Teraz przeterminowane: <red>%overdue%</red>'
+      - '<yellow>Kliknij, aby wypisać'
+    stats-avg-name: '<aqua>Średni czas'
+    stats-avg-lore:
+      - '<gray>Średnio: <white>%average%'
+    stats-per-staff-name: '<aqua>Praca na osobę'
+    stats-per-staff-lore:
+      - '<gray>Zamkniętych zgłoszeń na administratora: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>Brak danych</gray>'
+    watchlist-title: '<dark_aqua>Lista obserwacji <dark_gray>» <gray>Strona %page% / %pages%'
+    watchlist-header-name: '<gold>Lista obserwacji <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>Obserwowani: <white>%count%</white> graczy'
+      - '<gray>Limit: <white>%max%</white>'
+      - '<gray>Strona <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Kliknij portret, aby przestać obserwować'
+      - '<gray>Użyj szmaragdu w prawym górnym rogu, aby dodać gracza'
+    watchlist-add-name: '<green>Dodaj do listy'
+    watchlist-add-lore:
+      - '<yellow>Kliknij, aby wpisać nazwę gracza'
+    watchlist-add-prompt: '<gray>Wpisz nazwę gracza do obserwacji albo wpisz <white>cancel</white>.</gray>'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>Od: <white>%created%'
+      - '<yellow>Kliknij, aby przestać obserwować'
+    watchlist-empty: '<gray>Obecnie nie obserwujesz żadnego gracza.</gray>'
+    watchlist-disabled: '<red>Lista obserwacji jest wyłączona (notifications.watchlist.enabled=false).</red>'
+    watchlist-already: '<gray>Obserwujesz już <white>%target%</white>.</gray>'
+    config-title: '<dark_aqua>Konfiguracja in-game <dark_gray>» <gray>Wybierz sekcję'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% kluczy <dark_gray>| <gray>%modified% zmodyfikowanych'
+    config-section-lore:
+      - '<gray>W tej sekcji jest <white>%count%</white> edytowalnych kluczy'
+      - '<gray><white>%modified%</white> odbiegają od wartości domyślnych'
+      - '<gray>Edytor: %ready%'
+      - '<gray>Kliknij lewym przyciskiem, aby otworzyć'
+    config-keys-title: '<dark_aqua>Konfiguracja in-game <dark_gray>» <gray>%scope% <dark_gray>| <gray>Strona %page%/%pages%'
+    config-search-title: '<dark_aqua>Konfiguracja in-game <dark_gray>» <gray>Szukaj %query% <dark_gray>| <gray>Strona %page%/%pages%'
+    config-search-scope: '<gray>Szukanie „%query%”'
+    config-search-empty: '<gray>Brak konfiguracji pasujących do „%query%”.</gray>'
+    config-search-name: '<aqua>Szukaj konfiguracji'
+    config-search-lore:
+      - '<gray>Znajdź konfigurację według nazwy lub bieżącej wartości'
+      - '<gray>Bieżące zapytanie: <white>%query%</white>'
+      - '<yellow>Kliknij, aby wpisać słowo kluczowe'
+    config-search-prompt: '<gray>Wpisz słowo kluczowe konfiguracji albo <white>cancel</white>, aby anulować.</gray>'
+    config-filter-changed-name: '<aqua>Tylko zmienione <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>Pokazuj tylko ustawienia różniące się od domyślnych'
+      - '<gray>Zmienione w tym widoku: <white>%modified%</white>'
+      - '<yellow>Kliknij, aby przełączyć ten filtr'
+    config-filter-restart-name: '<gold>Wymaga restartu <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>Pokazuj tylko ustawienia wymagające restartu serwera'
+      - '<gray>Wymaga restartu w tym widoku: <white>%restart%</white>'
+      - '<yellow>Kliknij, aby przełączyć ten filtr'
+    config-filter-empty: '<gray>Żadne ustawienia nie pasują do aktywnych filtrów.'
+    config-state-on: '<green>WŁ.'
+    config-state-off: '<gray>WYŁ.'
+    config-list-header-name: '<gold>Konfiguracja <dark_gray>| <gray>%count% kluczy <dark_gray>| <gray>%modified% zmodyfikowanych'
+    config-list-header-lore:
+      - '<gray><white>%count%</white> konfiguracji w tym widoku'
+      - '<gray>Zmodyfikowane: <white>%modified%</white>'
+      - '<gray>Wymagany restart: <white>%restart%</white>'
+      - '<gray>Edytor: %ready%'
+      - ''
+      - '<yellow>LPM: przełącz / kolejny / wpisz wartość'
+      - '<yellow>Shift+LPM: edycja dokładna'
+      - '<gray>PPM: przywróć wartość domyślną'
+    config-sections-header-name: '<gold>Konfiguracja in-game <dark_gray>| <gray>%count% kluczy'
+    config-sections-header-lore:
+      - '<gray><white>%count%</white> edytowalnych konfiguracji'
+      - '<gray>Zmodyfikowane: <white>%modified%</white>'
+      - '<gray>Wymagany restart: <white>%restart%</white>'
+      - '<gray>Edytor: %ready%'
+      - ''
+      - '<yellow>Kliknij sekcję, aby ją otworzyć'
+      - '<gray> Kompas na dole przeszukuje wszystkie sekcje'
+    config-ready: '<green>gotowy'
+    config-not-ready: '<gray>wczytywanie'
+    config-changed-name: '<green>Zmienione ustawienia <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>Przejrzyj wszystkie ustawienia różniące się od domyślnych'
+      - '<gray>Wymaga restartu: <white>%restart%</white>'
+      - '<yellow>Kliknij, aby otworzyć widok zmienionych ustawień'
+    config-scope-changed: '<gray>Zmienione ustawienia'
+    config-scope-restart: '<gray>Ustawienia wymagające restartu'
+    config-scope-changed-restart: '<gray>Zmienione ustawienia wymagające restartu'
+    config-reload-name: '<green>Przeładuj konfigurację'
+    config-reload-lore:
+      - '<gray>Przeczytaj config.yml i pliki językowe ponownie'
+      - '<yellow>Kliknij, aby przeładować'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>Bieżąca: <white>%value%'
+      - '<gray>Domyślna: <white>%default%'
+      - '<gray>Typ: <white>%type%'
+    config-key-state-default: '<green>Status: domyślny'
+    config-key-state-modified: '<yellow>Status: zmodyfikowany'
+    config-key-hint-boolean: '<yellow>LPM, aby przełączyć'
+    config-key-hint-choice: '<yellow>LPM, aby przejść do następnej opcji'
+    config-key-hint-value: '<yellow>LPM, aby wpisać wartość'
+    config-key-hint-shift: '<yellow>Shift+LPM dla edycji dokładnej'
+    config-key-hint-reset: '<gray>PPM, aby przywrócić wartość domyślną'
+    config-key-prompt: '<gray>Wpisz nową wartość dla <white>%key%</white> (obecna %value%), albo wpisz <white>cancel</white>.</gray>'
+    config-type: '<gray>Typ: <white>%type%</white>'
+    config-value-true: 'Włączone (true)'
+    config-value-false: 'Wyłączone (false)'
+    config-detail-title: '<dark_aqua>Konfiguracja in-game <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>Bieżąca: <white>%value%'
+      - '<gray>Domyślna: <white>%default%'
+      - '<gray>Typ: <white>%type%'
+    config-detail-toggle-name: '<green>Ustaw jako <white>%next%</white>'
+    config-detail-toggle-lore:
+      - '<gray>Obecna: <white>%value%'
+      - '<yellow>Kliknij, aby przełączyć'
+    config-detail-next-name: '<aqua>Następna wartość: <white>%next%</white>'
+    config-detail-next-lore:
+      - '<gray>Obecna: <white>%value%'
+      - '<yellow>Kliknij, aby przejść do następnej opcji'
+    config-detail-exact-name: '<yellow>Wpisz dokładną wartość'
+    config-detail-exact-lore:
+      - '<gray>Obecna: <white>%value%'
+      - '<yellow>Kliknij, a następnie wpisz wartość w czacie'
+    config-detail-reset-name: '<red>Przywróć wartość domyślną'
+    config-detail-reset-lore:
+      - '<gray>Domyślna: <white>%default%</white>'
+      - '<yellow>Kliknij, aby przywrócić'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>Obecna: <white>%value%'
+      - '<yellow>Kliknij, aby zmienić <white>%key%</white> o %amount%'
+    config-detail-adjust-failed: '<gray>Ta konfiguracja nie może być zmieniona o ten krok.</gray>'
+    config-detail-adjust-preview: '<gray>Wynik: <white>%after%</white>'
+    config-detail-number-hint: '<gray>Bieżąca wartość: <white>%value%</white>'
+    config-detail-back: '<gray>Wróć do listy'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>Edytowalne klucze <white>%count%</white>'
+      - '<gray>Zmodyfikowane <white>%modified%</white> <dark_gray>| <gray>Restart <white>%restart%</white>'
+      - '<gray>Edytor %ready%'
+      - '<gray>LPM, aby otworzyć tę sekcję'
+    config-entry-search-lore:
+      - '<gray>Znajdź konfigurację według etykiety, ścieżki, opisu lub bieżącej wartości'
+      - '<gray>Bieżące zapytanie: <white>%query%</white>'
+      - '<yellow>Kliknij, aby wpisać słowo kluczowe'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Ścieżka <gray>%key%</dark_gray>'
+      - '<gray>Bieżąca <white>%value%</white>'
+      - '<gray>Domyślna <dark_gray>%default%</dark_gray>'
+      - '<gray>Typ <dark_gray>%type%</dark_gray>'
+    config-entry-prompt: '<gray>Wpisz nową wartość dla <white>%label%</white> (obecna %value%), albo wpisz <white>cancel</white>.</gray>'
+    config-entry-detail-title: '<dark_aqua>Konfiguracja in-game <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Ścieżka <gray>%key%</dark_gray>'
+      - '<gray>Bieżąca <white>%value%</white>'
+      - '<gray>Domyślna <dark_gray>%default%</dark_gray>'
+      - '<gray>Typ <dark_gray>%type%</dark_gray>'
+    config-entry-detail-adjust-lore:
+      - '<gray>Obecna <white>%value%</white>'
+      - '<yellow>Kliknij, aby zmienić <white>%label%</white> o %amount%'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>Opcje <dark_gray>%choices%</dark_gray>'
+    config-entry-current-name: '<white>Bieżąca <dark_gray>| <green>%value%</green>'
+    config-entry-state-default: '<green>● Wartość domyślna'
+    config-entry-state-modified: '<yellow>● Zmodyfikowana'
+    config-type-name:
+      boolean: 'Przełącznik'
+      integer: 'Liczba całkowita'
+      long: 'Liczba całkowita 64-bit'
+      string: 'Tekst'
+      choice: 'Opcja'
+    section-desc:
+      language-detection: "Automatyczne wykrywanie i awaryjne ustalenie języka klienta."
+      general: 'Nazwa serwera, język interfejsu i inne podstawy.'
+      storage: 'Gdzie przechowywane są zgłoszenia, kopie zapasowe i oczekiwanie przy wyłączaniu.'
+      limits: 'Czasy chłodni, limity dzienne i wykrywanie duplikatów podczas wysyłania.'
+      reports: 'Paginacja, automatyczne zamykanie, retencja, priorytety i odpowiedzi.'
+      gui: 'Opcje interfejsu, dźwięki i zachowanie menu zarządzania.'
+      notifications: 'Alerty zespołu, powiadomienia zgłaszającego, lista obserwacji i webhooki.'
+      evidence: 'Jakie dowody są pobierane i jak długo są przechowywane.'
+      punishments: 'Czy przy zamykaniu zgłoszenia można wykonać skonfigurowane kary.'
+      audit: 'Opcje dziennika audytu, retencja i paginacja.'
+      security: 'Ograniczenia długości wejścia, limity notatek i walidacja nazw graczy.'
+      config-editor: 'Opcje, kopie zapasowe i limity wejścia online edytora konfiguracji.'
+      smart-priority: 'Opcjonalne inteligentne ocenianie, które sortuje zgłoszenia i filtruje śmieci.'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+Język per gracz
+"
+        detect-java: "
+Wykrywanie języka klienta Java
+"
+      server-name: 'Nazwa serwera'
+      language: 'Język interfejsu'
+      storage:
+        directory: 'Katalog danych'
+        backup-on-save: 'Kopia przed zapisem'
+        max-backups: 'Maksimum kopii'
+        backup-interval-minutes: 'Interwał kopii (minuty)'
+        shutdown-timeout-seconds: 'Limit oczekiwania przy wyłączaniu (sekundy)'
+        compact-after-entries: 'Próg kompaktacji dziennika zapisów (wpisy)'
+        compact-interval-minutes: 'Interwał kompaktacji dziennika zapisów (minuty)'
+      limits:
+        command-cooldown-millis: 'Chłodnia komend (ms)'
+        cooldown-seconds: 'Chłodnia zgłoszeń (sekundy)'
+        daily-limit: 'Dzienny limit zgłoszeń'
+        same-target-interval-seconds: 'Interwał tego samego celu (sekundy)'
+        duplicate-window-seconds: 'Okno duplikatów (sekundy)'
+        max-open-per-target: 'Maksimum otwartych na cel'
+        min-account-age-minutes: 'Minimalny wiek konta (minuty)'
+        block-self-report: 'Blokuj zgłaszanie siebie'
+        allow-offline-target: 'Dozwól cele offline'
+        require-target-online: 'Wymagaj celu online'
+        bypass-permission: 'Uprawnienie obejścia'
+      reports:
+        text-page-size: 'Rozmiar strony w tekście'
+        gui-page-size: 'Rozmiar strony w GUI'
+        auto-close-enabled: 'Automatyczne zamykanie'
+        auto-close-days: 'Dni automatycznego zamykania'
+        retention-days: 'Dni retencji zgłoszeń'
+        maintenance-interval-minutes: 'Interwał konserwacji (minuty)'
+        stats-top-targets: 'Top celów w statystykach'
+        staff-stats-top: 'Top zespołu w statystykach'
+        bulk-max: 'Limit operacji zbiorczych'
+        stats-trend-days: 'Dni trendu statystyki'
+        default-category: 'Domyślna kategoria'
+        priority:
+          enabled: 'Włącz priorytety'
+          repeat-offender-threshold: 'Próg powtarzalnego sprawcy'
+          repeat-offender-level: 'Priorytet powtarzalnego sprawcy'
+          overdue-check-minutes: 'Interwał sprawdzania terminów (minuty)'
+          overdue-alert-enabled: 'Alerty o opóźnieniach'
+          sla-hours:
+            urgent: 'Termin pilny (godziny)'
+            high: 'Termin wysokiego priorytetu (godziny)'
+            normal: 'Termin normalnego priorytetu (godziny)'
+            low: 'Termin niskiego priorytetu (godziny)'
+        replies:
+          enabled: 'Włącz odpowiedzi'
+          allow-player-replies: 'Dozwól odpowiedzi graczy'
+          max-length: 'Maks. długość odpowiedzi'
+          max-per-report: 'Maks. odpowiedzi na zgłoszenie'
+          notify: 'Powiadomienia o odpowiedziach'
+        chat-report:
+          enabled: 'Włącz zgłoszenia czatu'
+          category: 'Kategoria zgłoszenia czatu'
+          max-selected: 'Maks. zaznaczonych wiadomości'
+      gui:
+        enabled: 'Włącz GUI'
+        fill-empty-slots: 'Wypełnij puste sloty'
+        close-on-action: 'Zamykaj GUI po akcji'
+        sounds:
+          enabled: 'Włącz dźwięki GUI'
+          click: 'Dźwięk kliknięcia'
+          success: 'Dźwięk sukcesu'
+          error: 'Dźwięk błędu'
+        admin:
+          enabled: 'Włącz GUI zespołu'
+          confirm-destructive: 'Potwierdzaj akcje destrukcyjne'
+      notifications:
+        assign-notify-enabled: 'Powiadamiaj Przydzielonego Administratora'
+        staff:
+          enabled: 'Powiadomienia zespołu'
+          permission: 'Uprawnienie zespołu'
+          sound-enabled: 'Dźwięk zespołu'
+          sound: 'Efekt dźwiękowy zespołu'
+        reporter:
+          enabled: 'Powiadomienia zgłaszającego'
+          queue-offline: 'Kolejka przy offline'
+          max-queued: 'Limit kolejki offline'
+          queue-retention-days: 'Retencja kolejki offline (dni)'
+        watchlist:
+          enabled: 'Włącz listę obserwacji'
+          max-targets: 'Limit listy obserwacji'
+          notify-on-report: 'Alerty zgłoszeń z listy'
+        broadcast:
+          enabled: 'Ogłaszaj nowe zgłoszenia'
+        webhook:
+          enabled: 'Włącz webhook'
+          url: 'URL webhooka'
+          timeout-seconds: 'Limit webhooka (sekundy)'
+          username: 'Nazwa użytkownika webhooka'
+          avatar-url: 'URL awatara webhooka'
+          events:
+            created: 'Webhook przy utworzeniu'
+            claimed: 'Webhook przy przejęciu'
+            closed: 'Webhook przy zamknięciu'
+          retry-count: 'Liczba powtórzeń webhooka'
+          retry-base-seconds: 'Odstawa bazowa powtórzeń'
+          failure-alert-enabled: 'Alert po błędzie webhooka'
+          secondary-url: 'Drugi adres Webhook'
+          sla-events-enabled: 'Przekazuj zdarzenia SLA do Webhook'
+        sla:
+          weekly-enabled: 'Cotygodniowy raport SLA'
+          interval-hours: 'Odstawa raportu SLA'
+      evidence:
+        enabled: 'Włącz pobieranie dowodów'
+        capture-on-report: 'Pobieraj przy zgłoszeniu'
+        retention-days: 'Dni retencji dowodów'
+        chat-log-size: 'Wiersze logu czatu'
+        chat-max-length: 'Maks. długość wiersza czatu'
+        capture:
+          location: 'Pobieraj lokalizację'
+          game-mode: 'Pobieraj tryb gry'
+          health: 'Pobieraj zdrowie'
+          inventory: 'Pobieraj ekwipunek'
+          inventory-max-items: 'Maks. sloty ekwipunku'
+          display-name-max-length: 'Maks. długość wyświetlanej nazwy'
+          chat-log: 'Pobieraj log czatu'
+          ping: 'Pobieraj ping'
+        block-break:
+          enabled: 'Pobieraj łamanie bloków'
+          max-per-player: 'Limit łamania bloków na gracza'
+        movement:
+          enabled: 'Pobieraj ruch'
+          min-interval-ticks: 'Interwał próbkowania (tiki)'
+          max-samples: 'Limit próbek ruchu'
+        auto-detect:
+          enabled: 'Włącz automatyczne wykrywanie'
+          check-interval-seconds: 'Interwał sprawdzania (sekundy)'
+          window-seconds: 'Okno wykrywania (sekundy)'
+          block-break-threshold: 'Próg łamania bloków'
+          cooldown-seconds: 'Chłodnia wykrywania (sekundy)'
+          create-report: 'Twórz zgłoszenia automatycznie'
+          notify-staff: 'Powiadom zespół o wykryciu'
+          chat-spam-enabled: 'Wykrywanie spamu / reklamy w czacie'
+          chat-spam-threshold: 'Próg spamu (wiadomości w oknie)'
+      punishments:
+        enabled: 'Włącz kary'
+      audit:
+        enabled: 'Włącz dziennik audytu'
+        retention-days: 'Dni retencji audytu'
+        page-size: 'Rozmiar strony audytu'
+        max-size-mb: 'Limit rozmiaru audytu (MB)'
+      security:
+        admin-cooldown-millis: 'Chłodnia akcji zespołu (ms)'
+        pending-timeout-seconds: 'Limit oczekiwania na wejścia (sekundy)'
+        detail-min-length: 'Minalna długość szczegółów'
+        detail-max-length: 'Maksymalna długość szczegółów'
+        note-max-length: 'Maksymalna długość notatki'
+        max-notes-per-report: 'Maks. notatek na zgłoszenie'
+        detail-required: 'Wymagaj szczegółów'
+        allow-color-codes: 'Dozwól kody kolorów'
+        player-name-pattern: 'Wzór nazwy gracza'
+        ip-hash-enabled: 'Hash IP zgłaszającego'
+        ip-hash-salt: 'Sól hashu IP'
+      config-editor:
+        enabled: 'Włącz online edytor konfiguracji'
+        backup-on-save: 'Kopia konfiguracji przed zapisem'
+        max-backups: 'Limit kopii konfiguracji'
+        max-value-length: 'Maks. długość wartości konfiguracji'
+      smart-priority:
+        enabled: 'Włącz inteligentny priorytet'
+        weights:
+          reporter-credibility: 'Waga wiarygodności zgłaszającego'
+          target-history: 'Waga historii celu'
+          detail-quality: 'Waga jakości opisu'
+          chat-evidence: 'Waga dowodów z czatu'
+          category-severity: 'Waga ciężkości kategorii'
+        thresholds:
+          urgent-score: 'Próg pilny'
+          high-score: 'Próg wysoki'
+          garbage-score: 'Próg śmieci'
+        garbage-action: 'Akcja antyspamowa'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+Wykrywa język klienta każdego gracza i wyświetla ten język.
+"
+        detect-java: "
+Szacuje systemowy język regionalny klientów Java (dołożenie starań).
+"
+      server-name: 'Nazwa serwera wyświetlana w komunikatach i GUI pluginu.'
+      language: 'Kod języka używany przez plugin, np. zh_CN, en_US, fr_FR, ja_JP.'
+      storage:
+        directory: 'Katalog przechowujący pliki zgłoszeń. Wymagany restart po zmianie.'
+        backup-on-save: 'Kopiuje plik przed zapisem, aby błąd nie zniszczył go.'
+        max-backups: 'Liczba kopii utrzymywanych per plik.'
+        backup-interval-minutes: 'Częstotliwość automatycznych kopii (w minutach).'
+        shutdown-timeout-seconds: 'Jak długo wyłączenie czeka na zapisy w toku.'
+        compact-after-entries: 'Liczba wpisów dziennika zapisów przed kompaktacją do reports.json.'
+        compact-interval-minutes: 'Maksymalna liczba minut między automatycznymi kompaktacjami dziennika.'
+      limits:
+        command-cooldown-millis: 'Minimalne milisekundy między dwiema komendami /report tego samego gracza.'
+        cooldown-seconds: 'Liczba sekund, którą gracz musi czekać między zgłoszeniami.'
+        daily-limit: 'Maksymalna liczba zgłoszeń, które gracz może wysłać dziennie.'
+        same-target-interval-seconds: 'Minimalna liczba sekund między zgłoszeniami tego samego gracza.'
+        duplicate-window-seconds: 'Identykalne zgłoszenia w tym oknie są traktowane jako duplikaty.'
+        max-open-per-target: 'Maksymalna liczba nierozstrzygniętych zgłoszeń na cel.'
+        min-account-age-minutes: 'Minimalny wiek konta gracza (w minutach), aby mógł zgłaszać.'
+        block-self-report: 'Gdy włączone, gracze nie mogą zgłaszać sami siebie.'
+        allow-offline-target: 'Gdy włączone, graczy offline można zgłaszać.'
+        require-target-online: 'Gdy włączone, cel musi być online podczas wysyłania.'
+        bypass-permission: 'Gracze z tym uprawnieniem ignorują chłodnie i limity zgłoszeń.'
+      reports:
+        text-page-size: 'Liczba zgłoszeń na stronę w komendach tekstowych takich jak /reports list.'
+        gui-page-size: 'Liczba wpisów na stronę w listach GUI zespołu.'
+        auto-close-enabled: 'Automatycznie zamyka zgłoszenia otwarte za długo.'
+        auto-close-days: 'Liczba dni po utworzeniu, po których zgłoszenie zamyka się automatycznie.'
+        retention-days: 'Liczba dni, przez które zamknięte zgłoszenia pozostają w pamięci.'
+        maintenance-interval-minutes: 'Częstotliwość (w minutach) zadań czyszczenia, kopii i statystyk.'
+        stats-top-targets: 'Liczba graczy wyświetlanych w rankingu najczęściej zgłaszanych.'
+        staff-stats-top: 'Liczba członków zespołu wyświetlanych w statystykach.'
+        bulk-max: 'Maksymalna liczba zgłoszeń, które może dotknąć pojedyncza operacja zbiorcza (zamknięcie/eksport); chroni przed masowymi błędami.'
+        stats-trend-days: 'Ile dni obejmuje trend z /reports stats (utworzone i zamknięte dziennie).'
+        default-category: 'Kategoria używana, gdy gracz jej nie wybrał.'
+        priority:
+          enabled: 'Oblicza priorytet zgłoszenia z powtórek i terminów.'
+          repeat-offender-threshold: 'Liczba zgłoszeń przeciw celowi, która czyni go powtarzalnym sprawcą.'
+          repeat-offender-level: 'Priorytet nadawany po osiągnięciu progu powtórek.'
+          overdue-check-minutes: 'Częstotliwość (w minutach) sprawdzania terminów.'
+          overdue-alert-enabled: 'Ostrzega online zespół, gdy zgłoszenie przekroczy termin.'
+          sla-hours:
+            urgent: 'Liczba godzin na obsłużenie zgłoszeń pilnych.'
+            high: 'Liczba godzin na obsłużenie zgłoszeń o wysokim priorytecie.'
+            normal: 'Liczba godzin na obsłużenie zgłoszeń o normalnym priorytecie.'
+            low: 'Liczba godzin na obsłużenie zgłoszeń o niskim priorytecie.'
+        replies:
+          enabled: 'Pozwala graczom i zespołowi dodawać odpowiedzi do zgłoszeń.'
+          allow-player-replies: 'Gdy włączone, zwykli gracze mogą odpowiadać na własne zgłoszenia.'
+          max-length: 'Maksymalna liczba znaków na odpowiedź.'
+          max-per-report: 'Maksymalna liczba odpowiedzi na zgłoszenie.'
+          notify: 'Powiadamia zainteresowanych, gdy zgłoszenie otrzyma odpowiedź.'
+        chat-report:
+          enabled: 'Pozwala wybrać wiadomości czatu jako dowody przy zgłaszaniu.'
+          category: 'Kategoria zgłoszeń tworzonych z wiadomości czatu.'
+          max-selected: 'Maksymalna liczba wiadomości czatu do zaznaczenia na zgłoszenie.'
+      gui:
+        enabled: 'Czy graficzny interfejs pluginu jest włączony.'
+        fill-empty-slots: 'Wypełnia nieobsadzone sloty GUI elementami dekoracyjnymi.'
+        close-on-action: 'Automatycznie zamyka obecne menu po akcji.'
+        sounds:
+          enabled: 'Odtwarza dźwięki przy klikaniu przycisków GUI.'
+          click: 'Dźwięk przy kliknięciu przycisku.'
+          success: 'Dźwięk po udanej akcji.'
+          error: 'Dźwięk po nieudanej akcji.'
+        admin:
+          enabled: 'Zespół może otworzyć pełny interfejs zarządzania.'
+          confirm-destructive: 'Żąda potwierdzenia przed akcjami destrukcyjnymi, takimi jak usuwanie.'
+      notifications:
+        assign-notify-enabled: 'Wyślij powiadomienie do administratora, któremu przydzielono lub przekazano zgłoszenie (tylko gdy broadcast staff jest wyłączony; administratorzy bez uprawnień staff pozostają wyciszeni).'
+        staff:
+          enabled: 'Powiadamia online zespół o nowych zgłoszeniach.'
+          permission: 'Tylko zespół z tym uprawnieniem otrzymuje powiadomienia o zgłoszeniach.'
+          sound-enabled: 'Odtwarza dźwięk przy powiadomieniu zespołu.'
+          sound: 'Efekt dźwiękowy powiadomień zespołu.'
+        reporter:
+          enabled: 'Powiadamia zgłaszającego przy zmianie statusu zgłoszenia.'
+          queue-offline: 'Przechowuje powiadomienia, gdy zgłaszający jest offline, i dostarcza po powrocie.'
+          max-queued: 'Maksymalna liczba powiadomień w kolejce per gracz.'
+          queue-retention-days: 'Liczba dni przechowywania powiadomień w kolejce.'
+        watchlist:
+          enabled: 'Pozwala zespołowi obserwować graczy i otrzymywać ich zgłoszenia.'
+          max-targets: 'Maksymalna liczba graczy, których może obserwować członek zespołu.'
+          notify-on-report: 'Ostrzega zespół, gdy gracz z listy zostaje zgłoszony.'
+        broadcast:
+          enabled: 'Ogłasza nowe zgłoszenia całemu serwerowi.'
+        webhook:
+          enabled: 'Wysyła zdarzenia zgłoszeń do zewnętrznego webhooka.'
+          url: 'URL webhooka odbierającego zdarzenia zgłoszeń.'
+          timeout-seconds: 'Maksymalna liczba sekund oczekiwania na żądanie webhooka.'
+          username: 'Nazwa użytkownika wyświetlana w wiadomościach webhooka.'
+          avatar-url: 'URL awatara używanego w wiadomościach webhooka.'
+          events:
+            created: 'Wysyła webhook, gdy utworzono zgłoszenie.'
+            claimed: 'Wysyła webhook, gdy przejęto zgłoszenie.'
+            closed: 'Wysyła webhook, gdy zamknięto zgłoszenie.'
+          retry-count: 'Ile razy ponawia się nieudaną wysyłkę webhooka (wykładnicze opóźnienie). 0 = bez ponowień.'
+          retry-base-seconds: 'Bazowe sekundy między ponowieniami webhooka; rosną potęgowo.'
+          failure-alert-enabled: 'Po wyczerpaniu powtórzeń webhooka zawiadom onlineowy personel w grze.'
+          secondary-url: 'Opcjonalny drugi adres Webhook; podsumowania SLA i alerty o błędach są kierowane tutaj po skonfigurowaniu.'
+          sla-events-enabled: 'Po włączeniu zdarzenia naruszenia SLA są wysyłane do Webhook.'
+        sla:
+          weekly-enabled: 'Przesyła cotygodniowe podsumowanie SLA do webhooka. Domyślnie wyłączony.'
+          interval-hours: 'Godziny między wysyłkami podsumowania SLA (168 = co tydzień).'
+      evidence:
+        enabled: 'Pobiera dowody serwera przy wysyłaniu zgłoszenia.'
+        capture-on-report: 'Nabiera migawkę zaraz po wysłaniu.'
+        retention-days: 'Liczba dni, przez które pliki dowodów pozostają w pamięci.'
+        chat-log-size: 'Liczba ostatnich wiadomości czatu włączanych do dowodów.'
+        chat-max-length: 'Maksymalna liczba znaków utrzymywanych na wiadomość czatu.'
+        capture:
+          location: 'Rejestruje współrzędne obu graczy w momencie zgłoszenia.'
+          game-mode: 'Rejestruje tryby gry obu graczy w momencie zgłoszenia.'
+          health: 'Rejestruje zdrowie i sytość obu graczy w momencie zgłoszenia.'
+          inventory: 'Rejestruje ekwipunek celu w momencie zgłoszenia.'
+          inventory-max-items: 'Maksymalna liczba slotów ekwipunku przechowywana jako dowody.'
+          display-name-max-length: 'Maksymalna liczba znaków przechowywanych dla wyświetlanej nazwy gracza.'
+          chat-log: 'Dołącza najnowsze wiadomości czatu do dowodów.'
+          ping: 'Rejestruje opóźnienia sieciowe obu graczy.'
+        block-break:
+          enabled: 'Rejestruje łamanie bloków jako dowód (warstwa rozszerzona, domyślnie wyłączona).'
+          max-per-player: 'Maksymalna liczba wydarzeń łamania bloków utrzymywanych per gracz.'
+        movement:
+          enabled: 'Rejestruje ruch gracza jako dowód (warstwa rozszerzona, domyślnie wyłączona).'
+          min-interval-ticks: 'Minimalna liczba tików gry między dwiema próbkami ruchu.'
+          max-samples: 'Maksymalna liczba próbek ruchu utrzymywanych per gracz.'
+        auto-detect:
+          enabled: 'Tworzy podejrzenia na podstawie progów zachowań (warstwa rozszerzona, domyślnie wyłączona).'
+          check-interval-seconds: 'Częstotliwość (w sekundach) zadania automatycznego wykrywania.'
+          window-seconds: 'Okno czasowe (w sekundach) używane do liczenia zachowań.'
+          block-break-threshold: 'Liczba złamań bloków w oknie, które wyzwala wykrycie.'
+          cooldown-seconds: 'Minimalna liczba sekund między dwoma automatycznymi wykroczeniami tego samego gracza.'
+          create-report: 'Automatycznie tworzy zgłoszenie, gdy wykryto podejrzenia.'
+          notify-staff: 'Powiadamia online zespół o podejrzeniach.'
+          chat-spam-enabled: 'Opcjonalne wykrywanie czatu o wysokiej częstotliwości (warstwa rozszerzeń, domyślnie wyłączone). Wyzwalane, gdy gracz przekroczy próg w oknie.'
+          chat-spam-threshold: 'Liczba wiadomości w oknie autodetekcji, która wyzwala wykrywanie spamu.'
+      punishments:
+        enabled: 'Pozwala wykonywać skonfigurowane komendy kar przy zamykaniu zgłoszenia.'
+      audit:
+        enabled: 'Rejestruje akcje zespołu i zmiany konfiguracji.'
+        retention-days: 'Liczba dni, przez które wpisy audytu pozostają w pamięci.'
+        page-size: 'Liczba wpisów audytu wyświetlanych na stronę w przeglądarce.'
+        max-size-mb: 'Maksymalny łączny rozmiar plików audytu w MB. Najstarsze pliki są usuwane jako pierwsze; 0 oznacza tylko retencję według dni.'
+      security:
+        admin-cooldown-millis: 'Minimalna liczba milisekund między dwiema akcjami zespołu.'
+        pending-timeout-seconds: 'Liczba sekund oczekiwania na nierozstrzygnięte wejścia zespołu.'
+        detail-min-length: 'Minimalna liczba znaków w opisie zgłoszenia.'
+        detail-max-length: 'Maksymalna liczba znaków w opisie zgłoszenia.'
+        note-max-length: 'Maksymalna liczba znaków w notatce zespołu.'
+        max-notes-per-report: 'Maksymalna liczba notatek na zgłoszenie.'
+        detail-required: 'Wymaga tekstu opisu przy wysyłaniu zgłoszenia.'
+        allow-color-codes: 'Pozwala na kody kolorów w tekście zgłoszenia.'
+        player-name-pattern: 'Wzorceregularny używany do walidacji nazwy gracza-celu.'
+        ip-hash-enabled: 'Zbiera solany hash SHA-256 IP zgłaszającego do śledzenia banów. Jawna IP nigdy nie jest zapisywana. Domyślnie wyłączony.'
+        ip-hash-salt: 'Sól hashu IP; udostępnij ją narzędziom list banów, aby skorelować.'
+      config-editor:
+        enabled: 'Pozwala edytować config.yml przez komendy i GUI.'
+        backup-on-save: 'Tworzy kopię przed modyfikacją config.yml.'
+        max-backups: 'Liczba kopii config.yml utrzymywanych.'
+        max-value-length: 'Maksymalna liczba znaków w wartości konfiguracji.'
+      smart-priority:
+        enabled: 'Włącza warstwę inteligentnego oceniania. Wyłączona, zgłoszenia nie kosztują dodatkowej pracy.'
+        weights:
+          reporter-credibility: 'Waga czynnika historii zgłaszającego (0-100).'
+          target-history: 'Waga czynnika historii celu (0-100).'
+          detail-quality: 'Waga czynnika jakości opisu (0-100).'
+          chat-evidence: 'Waga czynnika wybranych dowodów z czatu (0-100).'
+          category-severity: 'Waga czynnika ciężkości kategorii (0-100).'
+        thresholds:
+          urgent-score: 'Wynik, który podnosi zgłoszenie do priorytetu pilnego.'
+          high-score: 'Wynik, który podnosi zgłoszenie co najmniej do priorytetu wysokiego.'
+          garbage-score: 'Wynik poniżej którego (włącznie) zastosowana jest akcja antyspamowa.'
+        garbage-action: 'Co dzieje się ze zgłoszeniami z pasma śmieci: oznaczenie, obniżenie lub zamknięcie automatyczne.'
+    misc-title: '<dark_aqua>Inne narzędzia <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>Informacje o pluginie'
+    misc-info-lore:
+      - '<gray>Wersja: <white>%version%'
+      - '<gray>Język: <white>%language%'
+      - '<gray>Pamięć: <white>%storage%'
+      - '<gray>Gracze online: <white>%online%'
+    misc-audit-name: '<gold>Dziennik audytu'
+    misc-audit-lore:
+      - '<gray>Przeczytaj działania administratorów'
+      - '<yellow>Kliknij, aby przeglądać'
+    misc-export-name: '<aqua>Eksport do CSV'
+    misc-export-lore:
+      - '<gray>Asynchroniczny eksport wszystkich zgłoszeń'
+      - '<yellow>Kliknij, aby wyeksportować'
+    misc-maintenance-name: '<yellow>Uruchom konserwację'
+    misc-maintenance-lore:
+      - '<gray>Zamknij przeterminowane i wyczyść stare dane'
+      - '<yellow>Kliknij, aby wykonać'
+    misc-purge-name: '<red>Wyczyść stare dane'
+    misc-purge-lore:
+      - '<gray>Usuwa zgłoszenia i dowody starsze niż %days% dni'
+      - '<yellow>Kliknij, aby wyczyścić'
+    misc-reload-name: '<green>Przeładuj konfigurację'
+    misc-reload-lore:
+      - '<gray>Przeczytaj config.yml i pliki językowe ponownie'
+      - '<yellow>Kliknij, aby przeładować'
+    misc-help-name: '<white>Pomoc poleceń'
+    misc-help-lore:
+      - '<gray>Wypisz całą pomoc poleceń w czacie'
+      - '<yellow>Kliknij, aby wyświetlić'
+    misc-data-name: '<aqua>Status danych'
+    misc-data-lore:
+      - '<gray>Łącznie: <white>%total%'
+      - '<gray>Otwarte: <white>%open%</white> <dark_gray>| <gray>Zamknięte: <white>%closed%'
+      - '<gray>Późne: <red>%overdue%</red>'
+      - '<gray>Wskaźnik oznaczania spamu: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>Zarchiwizowanie i audyt'
+    misc-retention-lore:
+      - '<gray>Zgłoszenia przechowywane <white>%retention-days%</white> dni'
+      - '<gray>Audyt przechowywany <white>%audit-retention-days%</white> dni'
+      - '<gray>Automatyczne zamykanie: %auto-close-state%<gray> (%auto-close-days% dni)'
+    misc-webhook-name: '<aqua>Test webhooka'
+    misc-webhook-lore:
+      - '<gray>Status: %webhook-state%'
+      - '<gray>Kanał ustawiony w <white>notifications.webhook.url</white>'
+      - '<yellow>Kliknij, aby wysłać wiadomość testową'
+    misc-webhook-disabled: '<red>Webhook jest wyłączony lub brak adresu URL (notifications.webhook).'
+    misc-webhook-sent: '<green>Webhook testowy wysłany. Sprawdź swój kanał w Discordzie.'
+    misc-webhook-failed: '<red>Webhook testowy nie powiódł się. Sprawdź dziennik i adres URL.'
+    maintenance-started: '<gray>Konserwacja wykonuje się asynchronicznie…</gray>'
+    maintenance-done: '<green>Konserwacja zakończona: zamknięto automatycznie %auto%, usunięto %reports% zgłoszeń, %evidence% plików dowodów i %audit% plików audytu.</green>'
+    confirm-title: '<dark_red>Potwierdź: %action%</dark_red>'
+    confirm-yes-name: '<red>Potwierdź</red>'
+    confirm-yes-lore:
+      - '<gray>Tej czynności nie można cofnąć'
+      - '<yellow>Kliknij, aby kontynuować'
+    confirm-no-name: '<green>Anuluj</green>'
+    confirm-no-lore:
+      - '<gray>Wróć do innych narzędzi'
+    action-purge: 'Wyczyść dane starsze niż %days% dni'
+    action-maintenance: 'Wykonaj konserwację teraz'
+    audit-title: '<dark_aqua>Dziennik audytu <dark_gray>» <gray>Strona %page% / %pages%'
+    audit-header-name: '<gold>Dziennik audytu <dark_gray>| <gray>%count% wpisów'
+    audit-header-lore:
+      - '<gray>Wpisy na tej stronie: <white>%count%</white>'
+      - '<gray>Strona <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>Rozmiar strony to minimum z audit.page-size i limitu GUI'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>Moment: <white>%time%'
+      - '<gray>Zgłoszenie: <white>#%report%'
+    audit-disabled: '<red>Dziennik audytu jest wyłączony (audit.enabled=false).</red>'
+    audit-read-failed: '<red>Nie można odczytać dziennika audytu, sprawdź konsolę.'
+    quick-open-name: '<green>Tylko otwarte'
+    quick-open-lore:
+      - '<gray>Przełącz na oczekujące zgłoszenia'
+      - '<yellow>Kliknij, aby zastosować'
+    quick-overdue-name: '<red>Tylko przeterminowane'
+    quick-overdue-lore:
+      - '<gray>Tylko zgłoszenia po terminie obsługi'
+      - '<yellow>Kliknij, aby zastosować'
+    quick-mine-name: '<aqua>Przejęte przeze mnie'
+    quick-mine-lore:
+      - '<gray>Przełącz filtr „przejęte przeze mnie”'
+    quick-next-name: '<green>Następne oczekujące'
+    quick-next-lore:
+      - '<gray>Przejdź do najstarszego nieobsłużonego zgłoszenia'
+      - '<yellow>Kliknij, aby otworzyć'
+    chat-review-name: '<gold>Przejrzyj log czatu'
+    chat-review-lore:
+      - '<gray>Zaznaczone przez zgłaszającego: <white>%count%</white> wiadomości'
+      - '<gray>Przejrzyj wszystkie nabyte wiadomości tego gracza'
+      - '<yellow>Kliknij, aby otworzyć'
+    chat-title: '<dark_aqua>Log czatu <dark_gray>| <white>%target% <dark_gray>| <gray>Strona %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%</green>'
+    chat-item-lore:
+      - '<gray>Wiadomość: <white>%message%'
+    chat-selected-lore:
+      - '<gray>Wiadomość: <white>%message%'
+      - ''
+      - '<gray>Zgłaszający oznaczył tę wiadomość'
+    chat-empty: '<gray>Brak logu czatu dla tego zgłoszenia.'
+    chat-summary-name: '<gold>Podsumowanie logu czatu'
+    chat-summary-lore:
+      - '<gray>Łącznie: <white>%total%</white> (strona %page% / %pages%)'
+      - '<gray>Oznaczone przez zgłaszającego: <white>%selected%</white> wiadomości'
+    section:
+      language-detection: "Wykrywanie języka"
+      config-editor: 'Edytor konfiguracji'
+      general: 'Ogólne'
+      storage: 'Pamięć'
+      limits: 'Limity i chłodnie'
+      reports: 'Zgłoszenia i paginacja'
+      security: 'Bezpieczeństwo i wejścia'
+      notifications: 'Powiadomienia'
+      gui: 'Interfejs'
+      evidence: 'Dowody'
+      punishments: 'Kary'
+      audit: 'Audyt'
+
+      smart-priority: 'Inteligentny priorytet'
+notify:
+  staff-new: '<gold>Nowe zgłoszenie <white>#%id%</white> <dark_gray>| <white>%target%</white><gray> (%category%), zgłoszono przez <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>przejął(a) zgłoszenie <white>#%id%</white> (%target%).'
+  staff-closed: '<gray>%staff% <gray>zamknął(a) zgłoszenie <white>#%id%</white>: %verdict%<gray>.'
+  staff-reopened: '<green>%staff% <gray>wznówił(a) zgłoszenie <white>#%id%</white>.'
+  reporter-claimed: '<aqua>Twoje zgłoszenie <white>#%id%</white> zostało przejęte przez <white>%staff%</white>.'
+  reporter-closed: '<gray>Twoje zgłoszenie <white>#%id%</white> zostało zamknięte: %verdict%<gray>.'
+  target-closed: '<gray>Zgłoszenie (#%id%) dotyczące Ciebie zostało rozpatrzone przez %staff%: %verdict%.'
+  reporter-reopened: '<yellow>Twoje zgłoszenie <white>#%id%</white> zostało wznowione.'
+  reporter-reply: '<aqua>Zespół <white>%author%</white> odpowiedział na Twoje zgłoszenie <white>#%id%</white><gray>: <white>%text%'
+  staff-reply: '<gold>%author% <gray>odpowiedział na zgłoszenie <white>#%id%</white><gray>: <white>%text%'
+  staff-overdue: '<red>Zgłoszenie <white>#%id%</white> (%target%) jest opóźnione o <white>%overdue%</white><red>. Proszę o obsługę.'
+  staff-watched: '<red>[Obserwacja] <white>%target%</white> zgłoszony <white>#%id%</white> <gray>| %category% <gray>| przez <white>%reporter%</white>'
+  broadcast-new: '<gray>[Zgłoszenie] <white>%target%</white> został(a) zgłoszony(a) (%category%), id <white>#%id%</white>.'
+  staff-assigned: '<gold>Zgłoszenie <white>#%id%</white> przydzielone do <white>%staff%</white>.'
+  staff-transferred: '<gold>Zgłoszenie <white>#%id%</white> przekazane do <white>%staff%</white>.'
+
+admin:
+  help-header: '<gold>===== Pomoc administracyjna ReportDesk ====='
+  help-list: '<gray>/reports list [status] [strona] [mine] [oldest] [newest] [priority] [overdue] [priority:<poziom>] [cat:<kategoria>] <dark_gray>- <gray>lista tekstowa'
+  help-search: '<gray>/reports search [słowo kluczowe...] <dark_gray>- <gray>przeszukaj zgłoszenia'
+  help-view: '<gray>/reports view [id] <dark_gray>- <gray>otwórz GUI szczegółów'
+  help-claim: '<gray>/reports claim [id] <dark_gray>- <gray>przejmij zgłoszenie'
+  help-release: '<gray>/reports release [id] <dark_gray>- <gray>zdejmij zgłoszenie'
+  help-close: '<gray>/reports close [id] [werdykt] [notatka...] <dark_gray>- <gray>zamknij zgłoszenie'
+  help-reopen: '<gray>/reports reopen [id] <dark_gray>- <gray>wznów zgłoszenie'
+  help-tp: '<gray>/reports tp [id] <dark_gray>- <gray>teleportuj do celu'
+  help-evidence: '<gray>/reports evidence [id] <dark_gray>- <gray>zobacz dowody'
+  help-note: '<gray>/reports note [id] [tekst...] <dark_gray>- <gray>dodaj notatkę zespołu'
+  help-reply: '<gray>/reports reply [id] [tekst...] <dark_gray>- <gray>odpowiedz zgłaszającemu'
+  help-replies: '<gray>/reports replies [id] [strona] <dark_gray>- <gray>przeczytaj konwersację'
+  help-overdue: '<gray>/reports overdue [strona] <dark_gray>- <gray>wypisz przeterminowane'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>Raport opóźnień SLA'
+  help-watch: '<gray>/reports watch [gracz] <dark_gray>- <gray>obserwuj gracza i odbieraj alerty'
+  help-unwatch: '<gray>/reports unwatch [gracz] <dark_gray>- <gray>przestań obserwować gracza'
+  help-watching: '<gray>/reports watching [strona] <dark_gray>- <gray>wypisz obserwowanych'
+  help-delete: '<gray>/reports delete [id] <dark_gray>- <gray>usuń zgłoszenie'
+  help-purge: '<gray>/reports purge [dni] <dark_gray>- <gray>wyczyść stare dane'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>zobacz statystyki'
+  help-export: '<gray>/reports export <dark_gray>- <gray>eksport do CSV'
+  help-audit: '<gray>/reports audit [strona] <dark_gray>- <gray>przeczytaj dziennik audytu'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>przeładuj plugin'
+  help-update: '<gray>/reports update <dark_gray>- <gray>Sprawdź aktualizacje pluginu'
+  help-config: '<gray>/reports config <list|get|set|reset> [klucz] [wartość...] <dark_gray>- <gray>przeglądaj i edytuj konfigurację w grze'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>otwórz GUI zarządzania'
+  watch-added: '<green>Obserwujesz teraz <white>%target%</white>. Będziesz otrzymywać powiadomienia, gdy zostanie zgłoszony.'
+  watch-removed: '<yellow>Przestałeś(aś) obserwować <white>%target%</white>.'
+  watch-limit: '<red>Twoja lista obserwacji jest pełna (maks. %limit%); najpierw usuń kogoś.</red>'
+  watch-disabled: '<red>Lista obserwacji jest wyłączona (notifications.watchlist.enabled=false).</red>'
+  watch-not-found: '<yellow>Nie obserwujesz <white>%target%</white>.'
+  watching-header: '<gold>===== Obserwowani gracze (%count%) ====='
+  watching-empty: '<gray>Obecnie nie obserwujesz żadnego gracza.</gray>'
+  watching-line: '<gray>%target% <dark_gray>| <gray>od %created%'
+  claimed: '<green>Przejąłeś(aś) zgłoszenie <white>#%id%</white>.'
+  already-claimed: '<yellow>Zgłoszenie <white>#%id%</white> zostało już przejęte przez <white>%staff%</white>.'
+  released: '<yellow>Zdejmujesz zgłoszenie <white>#%id%</white>.'
+  not-claimed: '<red>Zgłoszenie <white>#%id%</white> nie jest przejęte.'
+  closed: '<green>Zgłoszenie <white>#%id%</white> zamknięte jako <white>%verdict%</white>.'
+  already-closed: '<red>Zgłoszenie <white>#%id%</white> jest już zamknięte.'
+  reopened: '<green>Zgłoszenie <white>#%id%</white> wznowione.'
+  not-closed: '<red>Zgłoszenie <white>#%id%</white> nie jest zamknięte.'
+  deleted: '<red>Zgłoszenie <white>#%id%</white> usunięte.'
+  note-added: '<green>Dodano notatkę do zgłoszenia <white>#%id%</white>.'
+  notes-full: '<red>To zgłoszenie ma już maksymalną liczbę notatek (%limit%).'
+  reply-sent: '<green>Odpowiedziałeś(aś) zgłaszającemu zgłoszenia <white>#%id%</white>.'
+  reply-disabled: '<gray>Konwersacje zgłoszeń są wyłączone (reports.replies.enabled=false).</gray>'
+  reply-full: '<red>To zgłoszenie osiągnęło limit odpowiedzi (%limit%).</red>'
+  replies-header: '<gold>===== Konwersacja zgłoszenia #%id% (%count%) ====='
+  replies-empty: '<gray>Brak konwersacji tego zgłoszenia.</gray>'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green>Zteleportowano do <white>%target%</white>.'
+  target-not-online: '<red>Cel nie jest online; teleport nie powiódł się.'
+  evidence-disabled: '<red>Warstwa dowodów jest wyłączona (evidence.enabled=false).</red>'
+  evidence-empty: '<gray>Zgłoszenie <white>#%id%</white> nie ma dowodów.</gray>'
+  purged: '<green>Czyszczenie ukończone: usunięto %reports% zgłoszeń, %evidence% plików dowodów i %audit% plików audytu.</green>'
+  purge-none: '<gray>Brak danych do czyszczenia.</gray>'
+  export-started: '<gray>Eksport CSV wykonywany asynchronicznie…</gray>'
+  export-done: '<green>Eksport zakończony: <white>%file%</white>'
+  export-failed: '<red>Eksport nie powiódł się. Sprawdź konsolę.'
+  audit-header: '<gold>===== Dziennik audytu (strona %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>Brak wpisów w dzienniku audytu.</gray>'
+  stats-header: '<gold>===== Statystyki ReportDesk ====='
+  stats-total: '<gray>Zgłoszeń łącznie: <white>%total%</white>'
+  stats-status: '<gray>Otwarte <white>%open%</white> <dark_gray>| <gray>Przejęte <white>%claimed%</white> <dark_gray>| <gray>Zamknięte <white>%closed%</white>'
+  stats-verdicts: '<gray>Potwierdzone <white>%resolved%</white> <dark_gray>| <gray>Odrzucone <white>%rejected%</white> <dark_gray>| <gray>Zduplikowane <white>%duplicate%</white>'
+  stats-avg: '<gray>Średni czas obsługi: <white>%duration%</white>'
+  stats-category: '<gray>Kategoria <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>Najczęściej zgłaszany: <white>%target%</white> (%count% razy)'
+  stats-staff: '<gray>Najwięcej obsłużonych: <white>%staff%</white> (%count% razy)'
+  list-header: '<gold>===== Zgłoszenia (filtr %filter%, %count% łącznie) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>Strona <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>użyj /reports list %next% dla następnej strony'
+  list-unknown-filter: '<red>Nieznany filtr: <white>%value%</white>. Dostępne: status, strona, mine, oldest, newest, cat:<kategoria>'
+  info-header: '<gold>===== Zgłoszenie #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk przeładowany.</green>'
+  banned-word: '<red>Wejście zawiera zabronione słowo: %word%.'
+  console-actor: 'Konsola'
+
+  sla-report-header: '<gold>===== Raport SLA ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>: <white>%count% <dark_gray>(średnie opóźnienie %avg%)'
+  sla-report-empty: '<gray>Brak opóźnionych zgłoszeń w wybranym okresie.'
+  assigned: '<green>Zgłoszenie <white>#%id%</white> przydzielone do <white>%staff%</white>.'
+  already-assigned: '<yellow>Zgłoszenie <white>#%id%</white> jest już obsługiwane przez <white>%staff%</white>; bez zmian.'
+  assign-target-offline: '<red>Administrator <white>%admin%</white> jest offline. Cel przydziału musi być online.'
+  assign-target-not-admin: '<red><white>%admin%</white> nie ma uprawnień administratora (reportdesk.admin).'
+  transferred: '<green>Zgłoszenie <white>#%id%</white> przekazane od <white>%from%</white> do <white>%staff%</white>.'
+  transfer-not-owner: '<red>Tylko aktualny opiekun <white>%staff%</white> może przekazać to zgłoszenie (lub wymusić przez reportdesk.admin.close).'
+  stats-per-staff: '<gray>Na osobę: <white>%count%</white> zamkniętych zgłoszeń na administratora (<white>%staff%</white> aktywnych)'
+  stats-trend-header: '<aqua>===== Trend (ostatnie %days% dni) ====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> nowych <dark_gray>| <white>%closed%</white> zamkniętych <gray> %bar%'
+  stats-trend-empty: '<gray>Brak aktywności w oknie czasowym.'
+  stats-category-header: '<aqua>===== Udział kategorii ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <admin> <dark_gray>- <gray>Przydziel zgłoszenie administratorowi online'
+  help-transfer: '<gray>/reports transfer <id> <admin> <dark_gray>- <gray>Przekazane zgłoszenie do innego administratora'
+  smart-disabled: '<gray>Inteligentna priorytet jest wyłączony (smart-priority.enabled=false); brak danych do przeglądu.'
+  smart-review-header: '<gold>===== Przegląd inteligentnego priorytetu (%count% ocenionych zamkniętych zgłoszeń) ====='
+  smart-review-invalid-days: '<red>Nieprawidłowa liczba dni: %days% (użyj 0-36500, 0 = wszystkie).</red>'
+  smart-review-empty: '<gray>Brak ocenionych zamkniętych zgłoszeń w oknie.'
+  smart-review-scores: '<gray>Ocenione <white>%scored%</white> <dark_gray>| <gray>Oznaczone <white>%flagged%</white> <dark_gray>| <gray>Faktycznie spam <white>%garbage%</white> <dark_gray>| <gray>Oba <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>Precyzja oznaczeń: <white>%value%</white> (udział oznaczonych, które były spamenem)'
+  smart-review-recall: '<gray>Czułość na spam: <white>%value%</white> (udział spamu, który został oznaczony)'
+  smart-review-flag-rate: '<gray>Wskaźnik oznaczania spamu: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [dni] <dark_gray>- <gray>Przegląd precyzji/czułości inteligentnego priorytetu'
+  bulk-closed: '<green>Zamknięto zbiorczo <white>%closed%</white> zgłoszeń jako %verdict% (<white>%skipped%</white> już zamkniętych, <white>%missing%</white> nie znalezionych).'
+  bulk-empty: '<yellow>Podaj co najmniej jeden id zgłoszenia do zbiorczego zamknięcia.'
+  bulk-capped: '<yellow>Partia została obcięta do skonfigurowanego limitu (<white>%capped%</white>). Podziel ją na mniejsze partie.'
+  bulk-export-done: '<green>Eksport zbiorczy zakończony: <white>%file%</white> (<white>%count%</white> zgłoszeń).'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>Zbiorcze zamykanie / eksport zgłoszeń (limit: reports.bulk-max)'
+config:
+  list-header: '<gold>===== Edytowalne konfiguracje (%count% kluczy, strona %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>Brak pasujących konfiguracji.</gray>'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>Domyślna: <white>%default%</white>'
+  restart: '<yellow>Ta konfiguracja zadziała dopiero po restarcie serwera.'
+  applied: '<green>Zmieniono <white>%key%</white>: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green>Przywrócono <white>%key%</white> do wartości domyślnej <white>%new%</white>.'
+  rejected: '<red>Konfiguracja bez zmian: <white>%reason%</white>'
+  disabled: '<red>Online edycja konfiguracji jest wyłączona (config-editor.enabled=false).</red>'
+  loading: '<gray>Edytor konfiguracji jeszcze się ładuje; spróbuj za chwilę.</gray>'
+  busy: '<gray>Poprzedni zapis konfiguracji wciąż trwa; spróbuj za chwilę.</gray>'
+  unknown: '<red>Nieznana konfiguracja <white>%key%</white>; użyj /reports config list, aby nawigować.</red>'
+  write-failed: '<gray>Zapis config.yml nie powiódł się, zmiana została cofnięta: %reason%</gray>'
+
+evidence:
+  header: '<gold>===== Dowody zgłoszenia #%id% ====='
+  target: '<gray>Cel: <white>%target%</white> (online: %online%)'
+  captured-at: '<gray>Pobrano: <white>%time%</white>'
+  location: '<gray>Lokalizacja: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>Tryb gry: <white>%mode%</white>'
+  health: '<gray>Zdrowie: <white>%health%</white> <dark_gray>| <gray>Sytość: <white>%food%</white> <dark_gray>| <gray>Poziom: <white>%level%</white> <dark_gray>| <gray>Ping: <white>%ping%ms</white>'
+  inventory: '<gray>Ekwipunek (%count%): <white>%items%</white>'
+  armor: '<gray>Zbroja: <white>%items%</white>'
+  chat: '<gray>Ostatni czat:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>Próbki łamania bloków (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>Próbki ruchu (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>Cel był offline w momencie zgłoszenia; nie pobrano migawki w czasie rzeczywistym.'
+  not-captured: '<gray>Brak dowodów dla tego zgłoszenia.'
+  inventory-empty: '<gray>(puste)</gray>'
+  chat-empty: '<gray>(brak logu czatu)</gray>'
+  auto-report-detail: 'Automatyczne wykrycie: %count% bloków złamanych w %seconds% sekund.'
+  auto-report-staff: '<gold>[Automatyczne wykrycie] <white>%target%</white> złamał(a) %count% bloków w %seconds% sekund. Utworzono zgłoszenie <white>#%id%</white>.</gold>'
+  chat-spam-detail: 'Wykrycie automatyczne: %count% wiadomości w %seconds% sekund.'
+  chat-spam-staff: '<gold>[Wykrycie] <white>%target%</white> <gray>wysłano %count% wiadomości w %seconds% s. Zgłoszenie <white>#%id%</white> utworzono.'
+
+webhook:
+  title-created: 'Nowe zgłoszenie #%id%'
+  title-claimed: 'Zgłoszenie #%id% przejęte'
+  title-closed: 'Zgłoszenie #%id% zamknięte'
+  field-target: 'Cel'
+  field-reporter: 'Zgłaszający'
+  field-category: 'Kategoria'
+  field-status: 'Status'
+  field-staff: 'Członek zespołu'
+  field-id: 'ID'
+  field-detail: 'Szczegóły'
+  field-server: 'Serwer'
+  content-created: 'Wysłano nowe zgłoszenie'
+  content-claimed: 'Przejęto zgłoszenie'
+  content-closed: 'Zamknięto zgłoszenie'
+  failure-alert: '<red>[ReportDesk] Webhook "%event%" nie powiódł się po wszystkich ponowieniach. Sprawdź adres URL i dziennik.'
+  test-title: 'Test webhooka ReportDesk'
+  test-content: 'To jest test kanału od ReportDesk.'
+
+  title-sla-breach: 'Podsumowanie naruszeń SLA'
+  content-sla-breach: 'SLA — %overdue% opóźnionych, średnio %avg%. Rozbicie: %breakdown%'
+time:
+  now: 'teraz'
+  seconds-ago: '%value%s temu'
+  minutes-ago: '%value%min temu'
+  hours-ago: '%value%h temu'
+  days-ago: '%value%dni temu'
+  minute: 'minuta'
+  second: 'sekunda'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # Nazwy lokalne wbudowanych kategorii w config.yml.
+  # Wartość display z config jest tylko zapasem; te nazwy mają pierwszeństwo, gdy zdefiniowane.
+  cheating:
+    name: '<gold>Oszustwo / Hackowanie'
+    description: '<gray>Latanie, prędkość, autoklik, X-Ray itd.</gray>'
+  chat:
+    name: '<gold>Złamanie czatu'
+    description: '<gray>Insulty, spam, nękanie itd.</gray>'
+  grief:
+    name: '<gold>Sabotaż / kradzież'
+    description: '<gray>Niszczenie budowli, kradzież przedmiotów itd.</gray>'
+  advertising:
+    name: '<gold>Reklama'
+    description: '<gray>Reklamowanie innych serwerów, wklejanie linków itd.</gray>'
+  bug:
+    name: '<gold>Eksplotacja'
+    description: '<gray>Duplikowanie, exploitsy, nadużywanie mechanik itd.</gray>'
+  inappropriate:
+    name: '<gold>Nieodpowiednia treść'
+    description: '<gray>Nieodpowiednie skiny, nazwy lub budowle itd.</gray>'
+  other:
+    name: '<gold>Inne'
+    description: '<gray>Inne problemy wymagające uwagi zespołu.'
+
+bedrock:
+  report-title: '<dark_aqua>Zgłoś problem'
+  report-content: '<gray>Wybierz kategorię i opisz problem'
+  target-placeholder: 'Wpisz gracza do zgłoszenia'
+  detail-placeholder: 'Opisz, co się stało'
+  report-submitted: '<green>Zgłoszenie wysłane przez formularz Bedrock.'
+  history-title: '<dark_aqua>Moje zgłoszenia'
+  history-content: '<gray>Dotknij zgłoszenie, aby zobaczyć szczegóły'
+  admin-title: '<dark_aqua>Kolejka zgłoszeń'
+  admin-content: '<gray>Strona %page% · łącznie %total%'
+  admin-btn-claim: 'Przypisz'
+  admin-btn-release: 'Zwolnij'
+  admin-btn-reopen: 'Ponownie otwórz'
+  admin-btn-close: 'Zamknij…'
+  admin-verdict-title: 'Wybierz wynik'
+  admin-done-title: 'Gotowe'
+  admin-btn-back-queue: 'Wróć do kolejki'
+  admin-btn-view: 'Zobacz to zgłoszenie'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "Panel administracyjny w przeglądarce"
+  "网页管理控制台 · 登录": "Panel web · Logowanie"
+  "欢迎回来，管理员": "Witaj ponownie, administrator"
+  "使用服务器管理员账户登录控制台": "Zaloguj się na konto administratora serwera"
+  "账户名": "Nazwa użytkownika"
+  "请输入账户名": "Wpisz nazwę użytkownika"
+  "密码": "Hasło"
+  "请输入密码": "Wpisz hasło"
+  "显示密码": "Pokaż hasło"
+  "账户名或密码错误，请重试": "Nieprawidłowy użytkownik lub hasło, spróbuj ponownie"
+  "登 录": "Zaloguj"
+  "账号在服务器 config.yml 的": "Konta są skonfigurowane w"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; jeśli nie skonfigurowano kont, hasło tymczasowe jest wyświetlane w konsoli przy pierwszym uruchomieniu."
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · panel web współdzieli dane z panelem administracyjnym w grze"
+  "网页管理控制台 v1.0.0": "Panel administracyjny w przeglądarce v1.0.0"
+  "总览": "Przegląd"
+  "仪表盘": "Pulpit"
+  "举报": "Zgłoszenia"
+  "举报队列": "Kolejka zgłoszeń"
+  "管理": "Zarządzanie"
+  "玩家档案": "Profile graczy"
+  "关注列表": "Lista obserwacyjna"
+  "统计报表": "Statystyki"
+  "审计日志": "Rejestr audytu"
+  "系统": "System"
+  "配置中心": "Centrum konfiguracji"
+  "维护工具": "Konserwacja"
+  "账户设置": "Ustawienia konta"
+  "生存服 #1": "Przetrwanie #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 online · 24 ms ping"
+  "菜单": "Menu"
+  "搜索举报编号 / 玩家 / 关键词…": "Szukaj ID zgłoszenia / gracza / frazy…"
+  "通知": "Powiadomienia"
+  "待受理提醒": "Alert dla oczekujących zgłoszeń"
+  "0 条": "0 zgłoszeń"
+  "查看全部待受理": "Tüm oczekujące"
+  "切换主题": "Zmień motyw"
+  "超级管理员": "Superadministrator"
+  "退出登录": "Wyloguj"
+  "举报队列、处理效率与超时风险的实时概览": "Na żywo przegląd kolejki, wydajności obsługi i ryzyk SLA"
+  "下一条待受理": "Następne oczekujące zgłoszenie"
+  "刷新数据": "Odśwież dane"
+  "系统运行正常": "System działa prawidłowo"
+  "举报队列处理及时，服务器秩序稳定": "Zgłoszenia są obsługiwane terminowo, serwer działa stabilnie"
+  "最近更新": "Ostatnia aktualizacja"
+  "近 7 日新建 / 结案": "Utworzone / zamknięte w ostatnich 7 dniach"
+  "状态分布": "Rozkład statusów"
+  "实时统计": "Statystyki na żywo"
+  "分类分布": "Rozkład kategorii"
+  "全部时间": "Cały czas"
+  "处理人工作量": "Obciążenie zespołu"
+  "已受理举报": "Obsłużone zgłoszenia"
+  "超时预警": "Ostrzeżenia SLA"
+  "SLA 报表": "Raport SLA"
+  "最新举报": "Najnowsze zgłoszenia"
+  "查看全部": "Zobacz wszystkie"
+  "编号": "ID"
+  "被举报玩家": "Zgłoszony gracz"
+  "分类": "Kategoria"
+  "优先级": "Priorytet"
+  "提交": "Wysłane"
+  "状态": "Status"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "Filtrowanie, wyszukiwanie i obsługa zgłoszeń – tak samo jak w grze"
+  "完全一致": "W pełni zgodne"
+  "导出 CSV": "Eksportuj CSV"
+  "全部分类": "Wszystkie kategorie"
+  "全部优先级": "Wszystkie priorytety"
+  "紧急": "Pilne"
+  "高": "Wysoki"
+  "普通": "Zwykły"
+  "低": "Niski"
+  "最新提交": "Najnowsze pierwsze"
+  "最早提交": "Najstarsze pierwsze"
+  "SLA 剩余": "SLA pozostało"
+  "全选": "Zaznacz wszystkie"
+  "举报人": "Zgłaszający"
+  "受理人": "Przypisany do"
+  "提交时间": "Data wysłania"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "Tak jak strona „Gracze\" w panelu: statystyki zgłoszonych, zgłaszających, otwartych i zamkniętych"
+  "导出名册": "Eksportuj listę"
+  "搜索玩家名…": "Szukaj gracza…"
+  "按被举报次数": "Według liczby zgłoszeń"
+  "按未结数": "Według liczby otwartych"
+  "按最近活动": "Według ostatniej aktywności"
+  "按名称 A→Z": "Według nazwy A→Z"
+  "玩家": "Gracz"
+  "在线": "Online"
+  "被举报": "Zgłoszony"
+  "举报他人": "Zgłosił innych"
+  "未结": "Otwarte"
+  "已成立": "Uzasadnione"
+  "最近活动": "Ostatnia aktywność"
+  "等价于": "Równoważne"
+  "，被关注玩家收到新举报时提醒": ", obserwowani gracze powiadamiają o nowych zgłoszeniach"
+  "关注一个玩家": "Obserwuj gracza"
+  "输入玩家名，被举报时会通知你": "Wpisz nazwę; dostaniesz powiadomienie o zgłoszeniu"
+  "添加关注": "Dodaj do obserwowanych"
+  "已关注玩家": "Obserwowani gracze"
+  "关注时间": "Data dodania"
+  "最近举报": "Ostatnie zgłoszenie"
+  "导出报表": "Eksportuj raport"
+  "，记录全部管理操作": ", rejestruje wszystkie czynności administracyjne"
+  "搜索操作人 / 详情…": "Szukaj operatora / szczegółu…"
+  "全部动作": "Wszystkie czynności"
+  "受理": "Przejąć"
+  "结案": "Zamknąć"
+  "配置": "Konfiguracja"
+  "删除": "Usuń"
+  "时间": "Data godzina"
+  "操作人": "Operator"
+  "动作": "Czynność"
+  "详情": "Szczegóły"
+  "，共": ", razem"
+  "项可热更新配置": "ustawień z przeładowaniem na żywo"
+  "全部重置": "Zresetuj wszystkie"
+  "保存并重载": "Zapisz i przeładuj"
+  "搜索配置项（键名或说明）…": "Szukaj kluczy lub opisów…"
+  "等价于管理台「维护」页与": "Tak jak strona „Konserwacja\" w panelu oraz"
+  "重载配置": "Przeładuj konfigurację"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "Odczytuje config.yml i pliki językowe bez restartu. Niezapisane zmiany zostaną odrzucone."
+  "执行重载": "Wykonaj przeładowanie"
+  "导出全部举报": "Eksportuj wszystkie zgłoszenia"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "Eksportuj CSV z bieżącym filtrem (UTF-8 BOM, otwiera się w Excelu)."
+  "清理旧数据": "Wyczyść stare dane"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "Usuń zamknięte zgłoszenia starsze niż wybrana liczba dni. Domyślnie retention-days ("
+  "天）。": " dni)."
+  "选择天数并清理": "Wybierz dni i wyczyść"
+  "存储备份": "Kopia zapasowa"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "Kopiuj reports.json do folderu backups, zachowaj maksymalnie"
+  "份。": " kopii."
+  "立即备份": "Utwórz kopię teraz"
+  "数据概览": "Przegląd danych"
+  "运行时": "Środowisko uruchomieniowe"
+  "危险操作": "Niebezpieczne operacje"
+  "需二次确认": "Wymaga potwierdzenia"
+  "清空全部已结案举报": "Wyczyść wszystkie zamknięte zgłoszenia"
+  "清空全部举报数据": "Wyczyść wszystkie dane zgłoszeń"
+  "不可撤销，操作会写入审计日志": "Nieodwracalne; czynność jest zapisywana w rejestrze audytu"
+  "控制台登录账户与权限说明": "Konta logowania do konsoli i uprawnienia"
+  "权限节点": "Węzły uprawnień"
+  "登录方式": "Sposób logowania"
+  "本地账户": "Konto lokalne"
+  "连接状态": "Status połączenia"
+  "已登录": "Zalogowano"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "Zgodne z uprawnieniem w plugin.yml i sprawdzaniem w grze"
+  "举报详情": "Szczegóły zgłoszenia"
+  "关闭": "Zamknąć"
+  "处理并结案": "Obsłuż i zamknij"
+  "选择裁决结果，备注会写入举报记录": "Wybierz orzeczenie; notatka zostanie zapisana w zgłoszeniu"
+  "结案备注（可选）": "Notatka zamknięcia (opcjonalna)"
+  "例如：已核实外挂录像，处以 7 天封禁": "Np. zweryfikowano film z cheatem, nałożono 7-dniowy ban"
+  "取消": "Anuluj"
+  "确认结案": "Potwierdź zamknięcie"
+  "指派举报": "Przypisz zgłoszenie"
+  "指派给在线管理员": "Przypisz do administratora online"
+  "目标管理员": "Docelowy administrator"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "Po przypisaniu zgłoszenie zostaje przejęte, a administrator otrzymuje osobne powiadomienie."
+  "确认指派": "Potwierdź przypisanie"
+  "确认操作": "Potwierdź czynność"
+  "该操作不可撤销": "Tej czynności nie można cofnąć"
+  "确认": "Potwierdź"
+  "已选": "Zaznaczone"
+  "条": "elementów"
+  "批量结案": "Masowe zamknięcie"
+  "导出所选": "Eksportuj zaznaczone"
+  "取消选择": "Wyczyść zaznaczenie"
+  "刚刚": "Przed chwilą"
+  "分钟前": "minut temu"
+  "小时前": "godzin temu"
+  "天前": "dni temu"
+  "个月前": "miesięcy temu"
+  "小时": "godzin"
+  "分": "min"
+  "天": "dni"
+  "待受理": "Oczekujące"
+  "已受理": "Przejęte"
+  "已驳回": "Odrzucone"
+  "重复举报": "Duplikat"
+  "自动关闭": "Automatycznie zamknięte"
+  "成立": "Uzasadnione"
+  "举报属实，已按规则处理": "Zgłoszenie zasadne i obsłużone zgodnie z zasadami"
+  "不成立": "Nieuzasadnione"
+  "举报内容不属实": "Treść zgłoszenia jest nieprawdziwa"
+  "重复": "Duplikat"
+  "与已有举报重复": "Duplikat istniejącego zgłoszenia"
+  "证据不足": "Niewystarczające dowody"
+  "证据不足以判定": "Niedostateczne dowody do rozstrzygnięcia"
+  "人 · v": "osób · v"
+  "网页控制台与游戏内管理台数据同源": "panel web współdzieli dane z panelem w grze"
+  "（重启后生效）": "(obowiązuje po restarcie)"
+  "加载服务器数据失败：": "Nie udało się załadować danych serwera:"
+  "队列中": "W kolejce"
+  "处理中": "W toku"
+  "今日新增": "Nowe dziś"
+  "平均处理": "Średni czas obsługi"
+  "分钟": "minut"
+  "超时未处理": "Przeterminowane otwarte"
+  "有": "Jest"
+  "条举报已超时": "zgłoszeń przeterminowanych"
+  "条 · 已受理": "przejęte"
+  "条，建议优先处理超时项": ", najpierw obsłuż przeterminowane"
+  "举报队列待跟进": "Kolejka zgłoszeń wymaga uwagi"
+  "当前": "Obecnie"
+  "条待受理，处理时限内，暂无超时": "oczekujących zgłoszeń, wszystkie w terminie"
+  "全部处理完毕": "Wszystko obsłużone"
+  "当前没有待受理举报，服务器秩序良好": "Brak oczekujących zgłoszeń; serwer działa dobrze"
+  "新建": "Nowo utworzone"
+  "总举报": "Łączna liczba zgłoszeń"
+  "暂无受理记录": "Brak zapisów przejęcia"
+  "已超时": "Przeterminowane"
+  "没有超时举报": "Brak przeterminowanych zgłoszeń"
+  "全部": "Wszystkie"
+  "我受理的": "Przejęte przeze mnie"
+  "没有符合条件的举报": "Brak zgłoszeń spełniających kryteria"
+  "选择": "Wybierz"
+  "未受理": "Nieprzejęte"
+  "查看": "Zobacz"
+  "显示第": "Wyświetlanie"
+  "条，共": "z"
+  "共 0 条": "Brak zgłoszeń"
+  "上一页": "Poprzednia strona"
+  "下一页": "Następna strona"
+  "玩家总数": "Łączna liczba graczy"
+  "被举报人数": "Zgłoszeni gracze"
+  "未结举报涉及": "Gracze z otwartymi zgłoszeniami"
+  "平均信誉分": "Średni wynik zaufania"
+  "已关注": "Obserwowani"
+  "高风险": "Wysokie ryzyko"
+  "离线": "Offline"
+  "档案": "Profil"
+  "关注": "Obserwuj"
+  "没有符合条件的玩家": "Brak graczy spełniających kryteria"
+  "名，共": "znaleziono, łącznie"
+  "名玩家": "graczy"
+  "共 0 名玩家": "Brak graczy"
+  "位": "graczy"
+  "位玩家": "graczy"
+  "取消关注": "Przestań obserwować"
+  "还没有关注任何玩家": "Jeszcze nie ma obserwowanych graczy"
+  "均": "śr."
+  "暂无数据": "Brak danych"
+  "结案率": "Wskaźnik zamknięcia"
+  "召回": "Odzysk"
+  "超时 · 按优先级": "Przeterminowane według priorytetu"
+  "超时 · 按分类": "Przeterminowane według kategorii"
+  "超时 · 按管理员": "Przeterminowane według operatora"
+  "举报总数": "Łączna liczba zgłoszeń"
+  "已结案": "Zamknięte"
+  "平均处理时长": "Średni czas obsługi"
+  "提交 → 结案": "Wyślij → Zamknij"
+  "当前超时": "Obecnie przeterminowane"
+  "超出 SLA 时限": "Poza limitem SLA"
+  "智能分精确率": "Precyzja inteligentnego wyniku"
+  "SLA 超时 · 按优先级": "Przeterminowane SLA wg priorytetu"
+  "已启用": "Włączone"
+  "未启用": "Wyłączone"
+  "SLA 超时 · 按分类": "Przeterminowane SLA wg kategorii"
+  "SLA 超时 · 按管理员": "Przeterminowane SLA wg operatora"
+  "智能优先级复盘": "Przegląd inteligentnej priorytetyzacji"
+  "已评分": "Ocenione"
+  "判定为低质": "Oznaczone jako niskiej jakości"
+  "精确率": "Precyzja"
+  "召回率": "Wskaźnik odzysku"
+  "阈值：": "Próg:"
+  "升为紧急，": "podniesione do pilnego,"
+  "升为高，": "podniesione do wysokiego,"
+  "视为低质（当前动作：": "uznawane za niskiej jakości (bieżąca akcja:"
+  "被举报最多的玩家": "Najczęściej zgłaszani gracze"
+  "次": "razy"
+  "当前超时清单": "Lista przeterminowanych"
+  "超时": "Przeterminowane"
+  "没有匹配的审计记录": "Brak pasujących wpisów audytu"
+  "共": "Razem"
+  "条记录": "wpisów"
+  "基础信息": "Informacje podstawowe"
+  "语言": "Język"
+  "语言检测": "Wykrywanie języka"
+  "存储": "Pamięć"
+  "举报限制": "Limity zgłoszeń"
+  "举报流程": "Przepływ zgłoszeń"
+  "图形界面": "Interfejs graficzny"
+  "证据采集": "Zbieranie dowodów"
+  "联动处罚": "Integracja kar"
+  "结案后处理": "Obsługa po zamknięciu"
+  "基岩版表单": "Formularze Bedrock"
+  "智能优先级": "Inteligentny priorytet"
+  "审计": "Audyt"
+  "在线配置": "Konfiguracja online"
+  "安全": "Bezpieczeństwo"
+  "切换": "Przełącz"
+  "结构项 · 需编辑 config.yml": "Element strukturalny · edytuj config.yml"
+  "已修改": "Zmienione"
+  "重置": "Zresetuj"
+  "没有匹配的配置项": "Brak pasujących ustawień"
+  "搜索到": "Znaleziono"
+  "项": "elementów"
+  "项已修改（未保存）": "zmienione (niezapisane)"
+  "永久": "Stałe"
+  "审计条目": "Wpisy audytu"
+  "估算存储": "Szacowane miejsce"
+  "备份上限": "Limit kopii"
+  "释放": "Zwolnij"
+  "暂无备注": "Jeszcze nie ma notatek"
+  "管理员": "Administrator"
+  "还没有对话": "Jeszcze nie ma rozmowy"
+  "该举报没有采集到证据快照": "Nie zebrano dowodów dla tego zgłoszenia"
+  "背包快照（": "Migawka ekwipunku ("
+  "坐标": "Współrzędne"
+  "世界": "Świat"
+  "游戏模式": "Tryb gry"
+  "生命 / 饥饿": "Zdrowie / głód"
+  "延迟": "Ping"
+  "采集时间": "Data pobrania"
+  "聊天记录（": "Rejestr czatu ("
+  "件": "elementów"
+  "行为采样": "Próbki zachowania"
+  "方块破坏样本": "Próbki niszczenia bloków"
+  "轨迹采样": "Próbki ruchu"
+  "护甲": "Zbroja"
+  "举报已提交": "Zgłoszenie wysłane"
+  "提交举报 ·": "Wysłane zgłoszenie ·"
+  "管理员受理": "Przejęte przez administratora"
+  "接管该举报": "Przejmij to zgłoszenie"
+  "举报已结案": "Zgłoszenie zamknięte"
+  "裁决：": "Orzeczenie:"
+  "添加": "Dodaj"
+  "回复": "Odpowiedz"
+  "— 未受理": "— Nieprzejęte"
+  "处理时限": "Termin SLA"
+  "剩": "Pozostało"
+  "智能分": "Inteligentny wynik"
+  "来源": "Źródło"
+  "系统自动检测": "Automatyczne wykrywanie"
+  "玩家提交": "Wysłanie przez gracza"
+  "举报描述": "Opis zgłoszenia"
+  "证据快照": "Migawka dowodów"
+  "管理员备注": "Notatki administratora"
+  "+ 添加": "+ Dodaj"
+  "举报对话": "Rozmowa w zgłoszeniu"
+  "+ 回复": "+ Odpowiedz"
+  "处理时间线": "Oś czasu obsługi"
+  "备注": "Notatka"
+  "回复举报人": "Odpowiedz zgłaszającemu"
+  "操作失败：": "Czynność nie powiodła się:"
+  "已受理 #": "Przejęte #"
+  "已释放 #": "Zwolnione #"
+  "转派": "Przypisz ponownie"
+  "指派": "Przypisz"
+  "已将": "Przekazane"
+  "给": "dla"
+  "重新打开": "Ponownie otwórz"
+  "确认将": "Potwierdź zmianę"
+  "恢复为待受理？": "na otwarte?"
+  "已重新打开": "Ponownie otwarte"
+  "删除举报": "Usuń zgłoszenie"
+  "确认删除": "Potwierdź usunięcie"
+  "该操作不可撤销。": "Tej czynności nie można cofnąć."
+  "已删除": "Usunięte"
+  "备注已添加": "Notatka dodana"
+  "回复已发送给举报人": "Odpowiedź wysłana do zgłaszającego"
+  "已更新对": "Zaktualizowano obserwację"
+  "的关注": "obserwacja"
+  "已取消关注": "Usunięto z obserwowanych"
+  "你没有结案权限（reportdesk.admin.close）": "Nie masz uprawnienia do zamknięcia (reportdesk.admin.close)"
+  "结案 ·": "Zamknij ·"
+  "你没有结案权限": "Nie masz uprawnienia do zamknięcia"
+  "单次批量最多": "Maksimum na jedną czynność"
+  "批量结案 ·": "Masowe zamknięcie ·"
+  "所选举报将统一使用同一裁决": "Wszystkie zaznaczone zgłoszenia użyją tego samego orzeczenia"
+  "转派举报": "Przypisz ponownie zgłoszenie"
+  "· 离线": "· offline"
+  "结案时间": "Data zamknięcia"
+  "裁决": "Orzeczenie"
+  "导出": "Eksportuj"
+  "条举报（": "zgłoszeń ("
+  "已导出": "Wyeksportowano"
+  "条举报": "zgłoszeń"
+  "条待受理": "oczekujących zgłoszeń"
+  "暂无待受理举报": "Brak oczekujących zgłoszeń"
+  "完整管理权限": "Pełne uprawnienia administratora"
+  "结案 / 驳回": "Zamknij / odrzuć"
+  "指派 / 转派": "Przypisz / przypisz ponownie"
+  "查看证据快照": "Zobacz migawkę dowodów"
+  "关注列表管理": "Zarządzanie listą obserwacyjną"
+  "在线修改配置": "Edytuj konfigurację online"
+  "接收举报通知": "Otrzymywać powiadomienia o zgłoszeniach"
+  "导出 / 清理 / 备份": "Eksportuj / wyczyść / kopiuj"
+  "已授权": "Przyznane"
+  "未授权": "Nieprzyznane"
+  "请先完成下方人机验证": "Ukończ weryfikację poniżej"
+  "操作员": "Operator"
+  "登录成功，欢迎回来": "Logowanie udane, witaj ponownie"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Błędny login lub hasło, weryfikacja nie powiodła się lub za dużo prób"
+  "已安全退出登录": "Bezpiecznie wylogowano"
+  "所选": "Zaznaczone"
+  "信誉分": "Wynik zaufania"
+  "已重置": "Zresetowano"
+  "你没有配置编辑权限（reportdesk.config）": "Nie masz uprawnienia do edycji konfiguracji (reportdesk.config)"
+  "没有待保存的修改": "Brak zmian do zapisania"
+  "配置已保存并重载（": "Konfiguracja zapisana i przeładowana ("
+  "项变更）": "zmian)"
+  "保存配置失败：": "Nie udało się zapisać konfiguracji:"
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "Przywrócić wszystkie pola do bieżących wartości serwera? Nie zapisze to do config.yml."
+  "已恢复为服务器当前配置": "Przywrócono bieżącą konfigurację serwera"
+  "你没有配置权限": "Nie masz uprawnienia do konfiguracji"
+  "配置已重载": "Konfiguracja przeładowana"
+  "你没有维护权限": "Nie masz uprawnienia do konserwacji"
+  "已触发异步存储备份": "Uruchomiono asynchroniczny backup"
+  "清理多少天前已结案的举报？": "Zamknąć zgłoszenia starsze niż ile dni?"
+  "天数不合法": "Nieprawidłowa liczba dni"
+  "清理": "Wyczyść"
+  "天前的已结案举报？": "zamkniętych zgłoszeń starszych niż"
+  "已清理": "Wyczyszczono"
+  "条旧举报": "stare zgłoszenia"
+  "清空已结案举报": "Wyczyść zamknięte zgłoszenia"
+  "将删除全部已结案的举报记录，不可撤销。": "Usunie wszystkie zamknięte zgłoszenia – nieodwracalne."
+  "清空": "Wyczyść"
+  "已清空": "Wyczyszczono"
+  "条已结案举报": "zamknięte zgłoszenia"
+  "清空全部举报": "Wyczyść wszystkie zgłoszenia"
+  "所有举报数据将被删除，且无法恢复。": "Wszystkie dane zgłoszeń zostaną usunięte i nie będą mogły zostać odzyskane."
+  "全部清空": "Wyczyść wszystko"
+  "已批量结案": "Masowo zamknięte"
+  "数据已刷新": "Odświeżono dane"
+  "当前没有待受理举报": "Brak oczekujących zgłoszeń"
+  "指标": "Wskaźnik"
+  "数值": "Wartość"
+  "平均处理分钟": "Średnie minuty obsługi"
+  "报表": "Raport"
+  "报表已导出": "Raport wyeksportowany"
+  "队列": "Kolejka"
+  "已切换到浅色主题": "Przełączono na jasny motyw"
+  "已切换到深色主题": "Przełączono na ciemny motyw"
+  "添加管理员备注（最长": "Dodaj notatkę administratora (max."
+  "字）": "znaków)"
+  "备注过长": "Notatka jest za długa"
+  "回复举报人（最长": "Odpowiedz zgłaszającemu (max."
+  "回复过长": "Odpowiedź jest za długa"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>Dostępna jest nowa wersja ReportDesk: <white>%latest%</white> (ten serwer używa <white>%current%</white>).<gray> Pobierz: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk jest aktualny (<white>%current%</white>).'
+  checking: '<gray>Sprawdzanie aktualizacji ReportDesk ...'
+  check-failed: '<red>Nie udało się sprawdzić aktualizacji: <white>%reason%</white>'

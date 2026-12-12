@@ -1,0 +1,1969 @@
+# ReportDesk メッセージ（日本語）
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>その操作をする権限がありません。'
+  player-only: '<red>このコマンドはプレイヤーのみで使用できます。'
+  unknown-command: '<red>不明なサブコマンドです。%command% help を使ってください。'
+  usage: '<gray>使い方: <white>%usage%'
+  loading: '<yellow>通報データを読み込んでいます。しばらくしてから再試行してください。'
+  reload-success: '<green>設定とメッセージを再読み込みしました。'
+  reload-failed: '<red>再読み込みに失敗しました。コンソールを確認してください。'
+  invalid-input: '<red>無効な入力です: %reason%'
+  player-not-found: '<red>プレイヤー <white>%player%</white> が見つかりませんでした。'
+  offline-target-disabled: '<red>このサーバーではオフラインのプレイヤー通報は無効になっています。'
+  self-report: '<red>自分自身を通報することはできません。'
+  cancelled: '<gray>入力をキャンセルしました。'
+  page: '<gray>ページ <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>なし'
+  'yes': 'はい'
+  'no': 'いいえ'
+  back: '戻る'
+  close: '閉じる'
+  refresh: '更新'
+  previous: '<gray>前へ'
+  previous-lore:
+    - '<yellow>前のページへクリック'
+  next: '<gray>次へ'
+  next-lore:
+    - '<yellow>次のページへクリック'
+  search: '検索'
+  filter: '絞り込み'
+  stats: '統計'
+  confirm: '確認'
+  cancel: 'キャンセル'
+  enabled: '<green>有効'
+  disabled: '<red>無効'
+  unknown-error: '<red>不明なエラーが発生しました。コンソールを確認してください。'
+  action-cooldown: '<yellow>操作が多すぎます。しばらく待ってください。'
+  input-timeout: '<gray>入力待ちがタイムアウトしました。操作をキャンセルしました。'
+  target-offline: '<red>対象のプレイヤーがオフラインです。'
+  report-not-found: '<red>通報 <white>#%id%</white> が見つかりませんでした。'
+  invalid-id: '<red>通報IDは数字である必要があります。'
+  invalid-verdict: '<red>無効な判断です。利用可能: resolved, rejected, duplicate, insufficient。'
+  category: 'カテゴリ'
+  reporter: '通報者'
+  target: '対象'
+  status: 'ステータス'
+  verdict: '判断'
+  created: '作成'
+  claimed-by: '担当'
+  claimed-at: '担当開始'
+  closed-by: 'クローズした人'
+  closed-at: 'クローズ日時'
+  detail: '詳細'
+  note: 'メモ'
+  notes: 'メモ'
+  evidence: '証拠'
+  system: 'システム'
+  close-note: 'クローズメモ'
+  target-history: '対象の履歴'
+  target-history-value: '%open% 件開いている / %total% 件合計'
+  no-open-reports: '<gray>現在、他の未処理通報はありません。'
+  priority: '優先度'
+  sla: '期限'
+  sla-none: '<gray>監視なし'
+  sla-overdue: '<red>%time% (期限超過)'
+  replies: 'やり取り'
+  replies-value: '<white>%total%</white> 件のメッセージ、<red>%unread%</red> 件未読'
+  unread: '未読'
+  last-reply: '最終返信'
+  overdue-label: '期限超過のみ'
+  smart-score: 'スマートスコア'
+  staff: '運営'
+
+status:
+  open: '<yellow>未処理'
+  claimed: '<aqua>対応中'
+  resolved: '<green>確認済み'
+  rejected: '<red>却下'
+  duplicate: '<gray>重複'
+  auto-closed: '<dark_gray>自動クローズ'
+  all: '<white>すべて'
+
+verdict:
+  resolved: '確認済み'
+  rejected: '却下'
+  duplicate: '重複'
+  insufficient: '証拠不十分'
+  auto-closed: '自動クローズ'
+
+priority:
+  low: '<gray>低</gray>'
+  normal: '<white>通常</white>'
+  high: '<gold>高</gold>'
+  urgent: '<red>緊急</red>'
+
+report:
+  success: '<green>通報を送信しました <white>#%id%</white>。運営がまもなく確認します。'
+  success-staff: '<gold>%reporter% <gray>が <white>%target%</white> <gray>を通報 (%category%)、ID <white>#%id%</white>。'
+  cooldown: '<yellow>通報クールダウン中: あと <white>%seconds%</white> 秒。'
+  daily-limit: '<red>1日あたりの通報上限 (%limit% 件) に達しました。'
+  same-target: '<yellow>このプレイヤーは既に通報済みです。%seconds% 秒後に再試行してください。'
+  duplicate: '<yellow>このプレイヤーに対して未処理の通報 (#%id%) が既にあります。'
+  max-open: '<yellow>このプレイヤーには既に %limit% 件の未処理通報があります。運営を待ってください。'
+  account-too-young: '<red>通報するには %minutes% 分以上経過したアカウントが必要です。'
+  detail-short: '<red>通報の詳細は %min% 文字以上である必要があります。'
+  detail-long: '<red>通報の詳細は %max% 文字を超えることはできません。'
+  detail-blocked: '<red>通報の詳細に禁止ワードが含まれています: %word%。'
+  detail-required: '<red>通報の詳細を入力してください。'
+  category-unknown: '<red>不明な通報カテゴリ: %category%。'
+  category-disabled: '<red>その通報カテゴリは無効です。'
+  target-required: '<red>通報するプレイヤーを指定してください。'
+  gui-disabled: '<red>通報GUIは無効です。/report <player> <category> <detail> を使用してください。'
+  help-header: '<gold>===== ReportDesk ヘルプ ====='
+  help-line-report: '<gray>/report <yellow>通報GUIを開く'
+  help-line-target: '<gray>/report <player> <yellow>カテゴリを選択'
+  help-line-direct: '<gray>/report <player> <category> <detail...> <yellow>直接送信'
+  help-line-status: '<gray>/report status <yellow>自分の通報を確認'
+  help-line-view: '<gray>/report view <id> <yellow>自分の通報を見る'
+  help-line-reply: '<gray>/report reply <id> <message...> <yellow>通報に返信'
+  help-line-replies: '<gray>/report replies <id> [page] <yellow>通報のやり取りを読む'
+  help-line-history: '<gray>/report history [status] [page] <yellow>自分の通報履歴を見る'
+  help-line-cancel: '<gray>/report cancel <yellow>チャット入力をキャンセル'
+  own-header: '<gold>===== 自分の通報 (%count% 件) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>まだ通報を送信していません。'
+  own-info-header: '<gold>===== 通報 #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== 自分の通報履歴 (%filter% · %count% 件合計)====='
+  history-stats: '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>処理済み <white>%closed%</white> <dark_gray>| <gray>未読返信 <white>%unread%</white>'
+  history-hint: '<gray><white>/report view <id></white> で詳細、<white>/report replies <id></white> でやり取りを表示できます。'
+  history-unknown-filter: '<red>不明なステータスフィルタ %filter%。利用可能: all / open / claimed / resolved / rejected / duplicate / auto-closed。'
+  menu-title-players: '<dark_aqua>通報デスク <dark_gray>» <gray>プレイヤーを選択'
+  menu-title-categories: '<dark_aqua>通報デスク <dark_gray>» <gray>カテゴリを選択'
+  menu-title-confirm: '<dark_aqua>通報デスク <dark_gray>» <gray>通報を確認'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>このプレイヤーを通報するにはクリック'
+    - '<dark_gray>オンライン: %online%'
+  confirm-target: '<gray>対象: <white>%target%'
+  confirm-category: '<gray>カテゴリ: <white>%category%'
+  confirm-detail-empty: '<gray>詳細: <dark_gray>(空)'
+  confirm-detail: '<gray>詳細: <white>%detail%'
+  confirm-submit: '<green>通報を送信'
+  confirm-edit: '<yellow>詳細を追加 / 編集'
+  confirm-cancel: '<red>キャンセル'
+  search-prompt: '<yellow>チャットにプレイヤー名を入力するか、<white>cancel</white> と入力。'
+  detail-prompt: '<yellow>チャットに通報詳細を入力するか、<white>cancel</white> と入力。'
+  reply-disabled: '<red>このサーバーでは通報のやり取りは無効です。'
+  reply-not-allowed: '<red>運営によりプレイヤー返信が無効にされています。'
+  reply-sent: '<green>返信を送信しました。'
+  reply-full: '<red>この通報の返信上限 (%limit% 件) に達しました。'
+  replies-header: '<gold>===== 通報 #%id% のやり取り (%count% 件) ====='
+  replies-empty: '<gray>まだ返信がありません。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>詳細を保存しました。'
+  submitted-broadcast: '<gray>[通報] <white>%target%</white> <gray>が通報されました (%category%)、ID <white>#%id%</white>。'
+  chat-title: '<dark_aqua>チャット選択 <dark_gray>| <gray>%target% <dark_gray>| <gray>ページ %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>メッセージ: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ 選択中 (クリックで外す)'
+  chat-state-unselected: '<yellow>クリックでこのメッセージを選択'
+  chat-empty: '<yellow>このプレイヤーのチャットが記録されていません。通常の通報フローを続行します。'
+  chat-select-none: '<red>チャットメッセージを少なくとも1つ選択してください。'
+  chat-limit: '<gray>1通の通報で最大 %limit% 件のチャットメッセージまで選択できます。'
+  chat-continue: '<green>続行 (%count% 件選択)'
+  chat-continue-lore:
+    - '<gray>上限: %max% 件'
+    - '<yellow>クリックで確認ページを開く'
+  chat-clear-name: '<red>選択をクリア'
+  chat-clear-lore:
+    - '<gray>選択したチャットメッセージをすべて取り外す'
+  confirm-chat-name: '<yellow>選択したチャットメッセージ: %count% 件'
+  confirm-chat-lore:
+    - '<gray>運営はこれらのメッセージに注目します:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>選択されたチャットメッセージはありません'
+  confirm-chat-edit-name: '<yellow>チャットメッセージを再選択'
+  confirm-chat-edit-lore:
+    - '<gray>複数選択ページに戻る'
+
+gui:
+  list-title: '<dark_aqua>通報 <dark_gray>» <gray>ページ %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>ステータス: %status%'
+    - '<gray>カテゴリ: <white>%category%'
+    - '<gray>優先度: %priority% <dark_gray>| <gray>期限: %sla%'
+    - '<gray>通報者: <white>%reporter%'
+    - '<gray>担当: <white>%claimed%'
+    - '<gray>作成: <white>%created%'
+    - '<gray>やり取り: <white>%replies%</white> <dark_gray>| <gray>未読: <red>%unread%</red>'
+    - ''
+    - '<yellow>クリックで詳細を表示'
+  filter-name: '<yellow>絞り込み / 検索'
+  filter-lore:
+    - '<gray>現在: %status%'
+    - '<yellow>クリックで絞り込みメニューを開く'
+  filter-menu-title: '<dark_aqua>通報 <dark_gray>» <gray>絞り込み'
+  filter-status-lore:
+    - '<gray>クリックでこのステータスで絞り込み'
+  filter-category-name: '<gray>カテゴリ: %category%'
+  filter-category-lore:
+    - '<gray>クリックでカテゴリを切り替え'
+    - '<gray>「すべてのカテゴリ」でこのフィルタをクリア'
+  filter-mine-name: '<yellow>自分のもののみ: %state%'
+  filter-mine-lore:
+    - '<gray>自分が担当中の通報のみ表示'
+    - '<yellow>クリックで切り替え'
+  filter-sort-name: '<yellow>並び替え: %sort%'
+  filter-sort-lore:
+    - '<gray>作成日時で並び替え'
+    - '<yellow>クリックで切り替え'
+  filter-reset-name: '<red>絞り込みをリセット'
+  filter-reset-lore:
+    - '<gray>すべての通報を表示、新しい順'
+  filter-selected: '<green>現在選択中'
+  filter-mine-label: '自分のもののみ'
+  filter-query-label: 'キーワード %query%'
+  filter-all-categories: '<white>すべてのカテゴリ'
+  filter-sort-newest: '新しい順'
+  filter-sort-oldest: '古い順'
+  filter-sort-priority: '優先度順'
+  filter-sort-smart: '<aqua>スマートスコア順'
+  filter-priority-name: '<yellow>優先度: %priority%'
+  filter-priority-lore:
+    - '<gray>クリックで優先度フィルタを切り替え'
+    - '<gray>「すべての優先度」でこのフィルタをクリア'
+  filter-all-priorities: '<white>すべての優先度'
+  filter-overdue-name: '<red>期限超過のみ: %state%'
+  filter-overdue-lore:
+    - '<gray>期限を過ぎた未処理通報のみ表示'
+    - '<yellow>クリックで切り替え'
+  filter-overdue-label: '期限超過のみ'
+  stats-name: '<aqua>通報統計'
+  stats-lore:
+    - '<gray>合計: <white>%total%'
+    - '<gray>未処理: <white>%open%'
+    - '<gray>対応中: <white>%claimed%'
+    - '<gray>クローズ済み: <white>%closed%'
+    - ''
+    - '<yellow>クリックで完全な統計を表示'
+  search-name: '<yellow>検索'
+  search-lore:
+    - '<gray>ID・プレイヤー名・キーワードで検索'
+    - '<yellow>クリックで入力'
+  page-name: '<white>ページ %page% / %pages%'
+  empty: '<gray>現在の絞り込みに該当する通報がありません。'
+  detail-title: '<dark_aqua>通報 <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>通報 #%id%'
+  detail-info-lore:
+    - '<gray>対象: <white>%target%'
+    - '<gray>通報者: <white>%reporter%'
+    - '<gray>カテゴリ: <white>%category%'
+    - '<gray>ステータス: %status%'
+    - '<gray>優先度: %priority% <dark_gray>| <gray>期限: %sla%'
+    - '<gray>やり取り: <white>%replies%</white>'
+    - '<gray>作成: <white>%created%'
+    - '<gray>担当: <white>%claimed%'
+    - '<gray>クローズ: <white>%closed%'
+    - '<gray>判断: <white>%verdict%'
+    - '<gray>対象の履歴: <white>%targetOpen% 件開いている / %targetTotal% 件合計'
+  detail-detail-name: '<white>詳細'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>現在の報告ステータスでは利用できません'
+  detail-claim-name: '<aqua>通報を担当する'
+  detail-claim-lore:
+    - '<gray>この通報を担当中にマーク'
+    - '<yellow>クリックで担当'
+  detail-release-name: '<yellow>担当を解放'
+  detail-release-lore:
+    - '<gray>自分の担当を外す'
+  detail-teleport-name: '<light_purple>対象にテレポート'
+  detail-teleport-lore:
+    - '<gray>対象がオンラインの間のみ有効'
+  detail-close-name: '<red>通報を処理する'
+  detail-close-lore:
+    - '<gray>判断を選びクローズ'
+  detail-evidence-name: '<gold>証拠を表示'
+  detail-evidence-lore:
+    - '<gray>証拠レイヤー: %state%'
+    - '<yellow>クリックで非同期ロード'
+  detail-notes-name: '<yellow>運営メモ'
+  detail-notes-lore:
+    - '<gray>%count% 件'
+    - '<yellow>クリックで表示'
+  detail-replies-name: '<yellow>やり取り (%count% 件)'
+  detail-replies-lore:
+    - '<gray>通報者と対話'
+    - '<gray>未読: <red>%unread%</red>'
+    - '<yellow>クリックで開く'
+  detail-reopen-name: '<green>通報を再オープン'
+  detail-reopen-lore:
+    - '<gray>クローズ済みの通報のみ再オープン可能'
+  detail-delete-name: '<dark_red>通報を削除'
+  detail-delete-lore:
+    - '<gray>この操作は取り消せません'
+  detail-close-note-name: '<yellow>クローズメモ'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>次の未処理通報'
+  detail-next-lore:
+    - '<gray>未処理通報合計 %count% 件'
+    - '<yellow>クリックで最も古い通報へ'
+  history-title: '<dark_aqua>自分の通報履歴 <dark_gray>» <gray>ページ %page% / %pages% <dark_gray>(%total% 件)'
+  history-entry-name: '<white>自分の通報履歴'
+  history-entry-lore:
+    - '<gray>あなたが送信したすべての通報'
+    - '<dark_gray>ステータス・結果・やり取りを含む'
+  history-header-name: '<white>自分の通報履歴'
+  history-header-lore:
+    - '<gray><white>%total%</white> 件該当'
+    - '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>処理済み <white>%closed%</white>'
+    - '<gray>未読返信 <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>通報 %time%'
+    - '<gray>結果: %verdict%'
+    - '<gray>%replies% 件の返信 (%unread% 件未読)'
+    - '<yellow>クリックで詳細表示'
+  history-filter-title: '<dark_aqua>自分の通報履歴 <dark_gray>» <gray>絞り込み'
+  history-detail-title: '<dark_aqua>自分の通報 <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>通報 #%id%'
+  history-info-lore:
+    - '<gray>ステータス: %status%'
+    - '<gray>カテゴリ: %category%'
+    - '<gray>対象: %target%'
+    - '<gray>通報日時: %created%'
+    - '<gray>優先度: %priority% <dark_gray>| <gray>期限: %sla%'
+  history-result-name: '<white>結果'
+  history-result-verdict: '<gray>判断: %verdict%'
+  history-result-claimed: '<gray>%claimedBy% が担当 <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>処理待ち <dark_gray>(優先度 %priority%、期限 %sla%)'
+  history-result-closed-by: '<gray>%closedBy% がクローズ <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>クローズメモ: %note%'
+  history-result-target: '<gray>同じ対象: %open% 件開いている <dark_gray>/ %total% 件合計'
+  history-evidence-name: '<white>証拠スナップショット'
+  history-evidence-lore:
+    - '<gray>ステータス: %state%'
+    - '<gray>概要: %summary%'
+  history-replies-name: '<yellow>通報のやり取り (%count% 件)'
+  history-replies-lore:
+    - '<gray>%unread% 件未読'
+    - '<gray>最終: %lastReply%'
+    - '<yellow>クリックで全文を読む'
+  history-reply-name: '<green>この通報に返信'
+  history-reply-lore:
+    - '<gray>運営へのコメントを追加'
+    - '<yellow>続けてチャットに記入'
+  history-reply-disabled: '<gray>運営がプレイヤー返信を無効にしているか、この通報は返信を受け付けていません。'
+  history-reply-prompt: '<yellow>チャットに返信を入力するか、<white>cancel</white> で中断。'
+  history-replies-title: '<dark_aqua>通報 #%id% <dark_gray>» <gray>自分のやり取り'
+  delete-title: '<dark_red>#%id% を削除しますか？'
+  delete-yes-name: '<red>完全に削除'
+  delete-yes-lore:
+    - '<gray>証拠ファイルも削除されます'
+  delete-no-name: '<green>キャンセル'
+  delete-no-lore:
+    - '<gray>詳細に戻る'
+  verdict-title: '<dark_aqua>通報 #%id% を処理'
+  verdict-resolved-name: '<green>確認済み'
+  verdict-resolved-lore:
+    - '<gray>確認済みとしてマークしてクローズ'
+  verdict-rejected-name: '<red>却下'
+  verdict-rejected-lore:
+    - '<gray>却下としてマークしてクローズ'
+  verdict-duplicate-name: '<gray>重複'
+  verdict-duplicate-lore:
+    - '<gray>重複としてマークしてクローズ'
+  verdict-insufficient-name: '<yellow>証拠不十分'
+  verdict-insufficient-lore:
+    - '<gray>証拠不十分としてマークしてクローズ'
+  post-process-title: '<dark_aqua>ケース #%id% <dark_gray>» <gray>処罰 / 報奨'
+  post-process-info-name: '<white>通報 #%id%'
+  post-process-info-lore:
+    - '<gray>通報対象：<white>%target%'
+    - '<gray>通報者：<white>%reporter%'
+    - '<gray>下段のテンプレートをワンクリック実行、またはスキップ'
+  post-process-punish-label: '<red>» <white>%target% を処罰'
+  post-process-punish-name: '<red>処罰'
+  post-process-punish-lore:
+    - '<gray><white>%target% に実行'
+  post-process-punish-all-name: '<red>全処罰を実行'
+  post-process-punish-all-lore:
+    - '<gray>全処罰テンプレートを順に実行'
+  post-process-reward-label: '<gold>» <white>%reporter% に報奨'
+  post-process-reward-name: '<gold>報奨'
+  post-process-reward-lore:
+    - '<gray><white>%reporter% に実行'
+  post-process-reward-all-name: '<gold>全報奨を実行'
+  post-process-reward-all-lore:
+    - '<gray>全報奨テンプレートを順に実行'
+  post-process-command-line: '<gray>コマンド：<dark_gray>%text%'
+  post-process-command-more: '<gray>残りの %count% も全て実行します'
+  post-process-skip-name: '<dark_gray>スキップ'
+  post-process-skip-lore:
+    - '<gray>何も実行せずに戻る'
+  post-process-skipped: '<gray>通報 #%id% の処罰 / 報奨をスキップしました。'
+  post-process-punish-done: '<green>#%id% に %count% 件の処罰を実行しました。'
+  post-process-reward-done: '<green>#%id% の通報者に %count% 件の報奨を実行しました。'
+  post-process-already-executed: '<gray>実行済みです。重複クリックしないでください。'
+  notes-title: '<dark_aqua>通報 #%id% <dark_gray>» <gray>メモ'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>まだ運営メモはありません。'
+  notes-add-name: '<green>メモを追加'
+  notes-add-lore:
+    - '<gray>チャットにメモを入力'
+  notes-add-prompt: '<yellow>チャットに運営メモを入力するか、<white>cancel</white> と入力。'
+  replies-title: '<dark_aqua>通報 #%id% <dark_gray>» <gray>やり取り'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>役割: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>まだこの通報のやり取りはありません。'
+  replies-add-name: '<green>通報者に返信'
+  replies-add-lore:
+    - '<gray>チャットに返信を入力'
+    - '<gray>通報者にゲーム内で通知されます'
+  replies-add-prompt: '<yellow>チャットに返信を入力するか、<white>cancel</white> と入力。'
+  search-prompt: '<yellow>通報ID・プレイヤー名・キーワードを入力するか、<white>cancel</white> と入力。'
+  loading: '<yellow>読み込み中…'
+  evidence-loading: '<yellow>証拠を非同期でロード中…'
+  admin:
+    hub-title: '<dark_aqua>管理デスク <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk 管理デスク'
+    hub-info-lore:
+      - '<gray>サーバー: <white>%server%'
+      - '<gray>通報合計: <white>%total%'
+      - '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>対応中 <white>%claimed%'
+      - '<gray>クローズ <white>%closed%</white> <dark_gray>| <gray>期限超過 <red>%overdue%'
+      - '<gray>ウォッチ中: <white>%watching%'
+      - ''
+      - '<gray>カードをクリックしてツールを開く'
+    hub-reports-name: '<aqua>通報キュー'
+    hub-reports-lore:
+      - '<gray>すべての通報を絞り込み・検索・閲覧'
+      - '<yellow>クリックで開く'
+    hub-next-name: '<green>次の未処理通報'
+    hub-next-lore:
+      - '<gray>最古の未対応通報へ'
+      - '<yellow>クリックで処理開始'
+    hub-players-name: '<yellow>プレイヤー名簿'
+    hub-players-lore:
+      - '<gray>プレイヤー別通報・テレポート・ウォッチ'
+      - '<yellow>クリックで開く'
+    hub-stats-name: '<aqua>統計'
+    hub-stats-lore:
+      - '<gray>ステータス・主要カテゴリ・対象・運営'
+      - '<yellow>クリックで表示'
+    hub-watch-name: '<red>ウォッチリスト'
+    hub-watch-lore:
+      - '<gray>ウォッチ中のプレイヤーを管理'
+      - '<yellow>クリックで開く'
+    hub-config-name: '<yellow>ゲーム内設定'
+    hub-config-lore:
+      - '<gray>設定をゲーム内で確認・編集'
+      - '<yellow>クリックで開く'
+    hub-audit-name: '<gold>監査ログ'
+    hub-audit-lore:
+      - '<gray>管理者の操作を確認'
+      - '<yellow>クリックで閲覧'
+    hub-misc-name: '<gray>その他のツール'
+    hub-misc-lore:
+      - '<gray>状態、データツール、監査、Webhook テストとヘルプ'
+      - '<yellow>クリックで開く'
+    queue-title: '<dark_aqua>通報キュー <dark_gray>» <gray>ページ %page% / %pages%'
+    queue-header-name: '<gold>通報キュー <dark_gray>| <gray>%total% 件合計'
+    queue-header-lore:
+      - '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>対応中 <white>%claimed%'
+      - '<gray>クローズ <white>%closed%</white> <dark_gray>| <gray>期限超過 <red>%overdue%'
+      - '<gray>絞り込み: <white>%filter%'
+      - '<gray>検索: <white>%query%'
+      - ''
+      - '<yellow>通報をクリックして詳細を開く'
+      - '<gray>上段: 0 絞り込み / 1 期限超過 / 2 統計 / 6 検索 / 8 次へ'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · 期限超過</red>'
+
+    queue-item-quick-claim: '<yellow>右クリックで担当する</yellow>'
+
+    filter-header-name: '<gold>絞り込みと検索 <dark_gray>| <gray>%total% 件'
+    filter-header-lore:
+      - '<gray>現在の絞り込み: <white>%filter%'
+      - '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>対応中 <white>%claimed%'
+      - '<gray>期限超過 <red>%overdue%'
+      - ''
+      - '<yellow>10-16 のステータスをクリックで切替'
+      - '<gray>下段のボタンでカテゴリ・自分のもの・並び替え・優先度'
+    refresh-name: '<green>更新'
+    refresh-lore:
+      - '<yellow>クリックでこのページを再ロード'
+    back: '<gray>戻る'
+    hub-back: '<gray>管理デスクへ戻る'
+    disabled: '<red>管理デスクは無効です (gui.admin.enabled=false)。'
+    online: '<green>オンライン'
+    offline: '<gray>オフライン'
+    no-open: '<gray>現在、未処理の通報はありません。'
+    players-title: '<dark_aqua>プレイヤー名簿 <dark_gray>» <gray>ページ %page% / %pages%'
+    players-header-name: '<gold>プレイヤー名簿 <dark_gray>| <gray>%count% 名'
+    players-header-lore:
+      - '<gray>検索: <white>%query%'
+      - '<gray>現在オンライン: <white>%online%'
+      - '<gray>ページ <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>ポートレイトをクリックでプレイヤータブを開く'
+      - '<gray>右上の緑のクリスタルで検索'
+    players-search-name: '<yellow>プレイヤー検索'
+    players-search-lore:
+      - '<gray>現在の検索: <white>%query%'
+      - '<yellow>クリックでキーワード入力'
+    players-search-prompt: '<yellow>検索するプレイヤー名を入力するか、<white>cancel</white> と入力。'
+    players-empty: '<gray>該当するプレイヤーがありません。'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>通報された件数: <white>%target%</white> <dark_gray>| <gray>未処理 <red>%open%'
+      - '<gray>通報者として: <white>%reporter%'
+      - '<gray>確認済み: <white>%resolved%'
+      - '<gray>最終活動: <white>%last%'
+      - ''
+      - '<yellow>クリックでプレイヤータブを開く'
+    player-title: '<dark_aqua>プレイヤー <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>通報された件数: <white>%target%</white> (未処理 <red>%open%</red>)'
+      - '<gray>通報者として: <white>%reporter%'
+      - '<gray>確認済み: <white>%resolved%'
+      - '<gray>最終活動: <white>%last%'
+      - '<gray>ウォッチ中: <white>%watching%'
+    player-open-name: '<green>未処理の通報'
+    player-open-lore:
+      - '<gray>このプレイヤーの未クローズ通報のみ'
+      - '<yellow>クリックで開く'
+    player-all-name: '<aqua>関連する全通報'
+    player-all-lore:
+      - '<gray>対象または通報者としての全通報'
+      - '<yellow>クリックで開く'
+    player-verdict-name: '<gold>処理済みの通報'
+    player-verdict-lore:
+      - '<gray>対象としての全履歴'
+      - '<yellow>クリックで開く'
+    player-reporter-name: '<yellow>送信した通報'
+    player-reporter-lore:
+      - '<gray>このプレイヤーが送信した通報'
+      - '<yellow>クリックで開く'
+    player-tp-name: '<light_purple>プレイヤーにテレポート'
+    player-tp-lore:
+      - '<gray>オンラインの間のみ有効'
+      - '<yellow>クリックでテレポート'
+    player-watch-name: '<red>プレイヤーをウォッチ'
+    player-watch-lore:
+      - '<gray>通報されると通知を受けます'
+      - '<yellow>クリックでウォッチ開始'
+    player-unwatch-name: '<gray>ウォッチ解除'
+    player-unwatch-lore:
+      - '<yellow>クリックで解除'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>ページ %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>該当通報: <white>%count%</white>'
+      - '<gray>ページ <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>エントリをクリックして開く'
+    scope-all: '関連する全通報'
+    scope-open: '未クローズの通報'
+    scope-target: '対象として'
+    scope-reporter: '通報者として'
+    stats-title: '<dark_aqua>統計 <dark_gray>» <gray>ライブデータ'
+    stats-overview-name: '<aqua>概要'
+    stats-overview-lore:
+      - '<gray>通報合計: <white>%total%'
+      - '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>対応中 <white>%claimed%'
+      - '<gray>クローズ <white>%closed%</white> <dark_gray>| <gray>期限超過 <red>%overdue%'
+      - '<gray>平均処理時間: <white>%average%'
+    stats-status-name: '<yellow>ステータス別'
+    stats-categories-name: '<gold>主要カテゴリ'
+    stats-targets-name: '<red>最多通報対象'
+    stats-staff-name: '<green>運営の活動'
+    stats-overdue-name: '<red>期限超過の通報'
+    stats-overdue-lore:
+      - '<gray>現在の期限超過: <red>%overdue%</red>'
+      - '<yellow>クリックで一覧表示'
+    stats-avg-name: '<aqua>平均処理時間'
+    stats-avg-lore:
+      - '<gray>平均: <white>%average%'
+    stats-per-staff-name: '<aqua>担当あたり処理件数'
+    stats-per-staff-lore:
+      - '<gray>担当1人あたり平均閉鎖件数: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>データがまだありません'
+    watchlist-title: '<dark_aqua>ウォッチリスト <dark_gray>» <gray>ページ %page% / %pages%'
+    watchlist-header-name: '<gold>ウォッチリスト <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>ウォッチ中: <white>%count%</white> 名'
+      - '<gray>上限: <white>%max%</white>'
+      - '<gray>ページ <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>ポートレイトをクリックで解除'
+      - '<gray>右上の緑のクリスタルで追加'
+    watchlist-add-name: '<green>リストに追加'
+    watchlist-add-lore:
+      - '<yellow>クリックでプレイヤー名を入力'
+    watchlist-add-prompt: '<yellow>ウォッチするプレイヤー名を入力するか、<white>cancel</white> と入力。'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>開始: <white>%created%'
+      - '<yellow>クリックでウォッチ解除'
+    watchlist-empty: '<gray>現在ウォッチしているプレイヤーはいません。'
+    watchlist-disabled: '<red>ウォッチリストは無効です (notifications.watchlist.enabled=false)。'
+    watchlist-already: '<gray><white>%target%</white> は既にウォッチ中です。'
+    config-title: '<dark_aqua>ゲーム内設定 <dark_gray>» <gray>セクションを選択'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% 項目 <dark_gray>| <gray>%modified% 変更済み'
+    config-section-lore:
+      - '<gray>このセクションには <white>%count%</white> の編集可能項目'
+      - '<gray><white>%modified%</white> がデフォルトから変更されています'
+      - '<gray>エディタ: %ready%'
+      - '<gray>左クリックで開く'
+    config-keys-title: '<dark_aqua>ゲーム内設定 <dark_gray>» <gray>%scope% <dark_gray>| <gray>ページ %page%/%pages%'
+    config-search-title: '<dark_aqua>ゲーム内設定 <dark_gray>» <gray>検索 %query% <dark_gray>| <gray>ページ %page%/%pages%'
+    config-search-scope: '<gray>「%query%」を検索'
+    config-search-empty: '<gray>「%query%」に一致する設定はありません。'
+    config-search-name: '<aqua>設定を検索'
+    config-search-lore:
+      - '<gray>名称または現在の値で設定を探す'
+      - '<gray>現在の検索: <white>%query%'
+      - '<yellow>クリックでキーワード入力'
+    config-search-prompt: '<yellow>設定キーワードを入力するか、<white>cancel</white> で中断。'
+    config-filter-changed-name: '<aqua>変更済みのみ <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>同梱の既定値と異なる設定だけを表示します'
+      - '<gray>このビューの変更数: <white>%modified%</white>'
+      - '<yellow>クリックでこのフィルターを切り替え'
+    config-filter-restart-name: '<gold>再起動が必要 <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>サーバーの再起動が必要な設定だけを表示します'
+      - '<gray>このビューの再起動必要数: <white>%restart%</white>'
+      - '<yellow>クリックでこのフィルターを切り替え'
+    config-filter-empty: '<gray>有効なフィルターに一致する設定はありません。'
+    config-state-on: '<green>オン'
+    config-state-off: '<gray>オフ'
+    config-list-header-name: '<gold>設定 <dark_gray>| <gray>%count% 項目 <dark_gray>| <gray>%modified% 変更済み'
+    config-list-header-lore:
+      - '<gray>このビューには <white>%count%</white> の設定'
+      - '<gray>変更済み: <white>%modified%</white>'
+      - '<gray>再起動が必要: <white>%restart%</white>'
+      - '<gray>エディタ: %ready%'
+      - ''
+      - '<yellow>左クリック: 切替 / 次へ / 値入力'
+      - '<yellow>Shift+左クリック: 精密編集'
+      - '<gray>右クリック: デフォルト値に戻す'
+    config-sections-header-name: '<gold>ゲーム内設定 <dark_gray>| <gray>%count% 項目'
+    config-sections-header-lore:
+      - '<gray><white>%count%</white> の編集可能設定'
+      - '<gray>変更済み: <white>%modified%</white>'
+      - '<gray>再起動が必要: <white>%restart%</white>'
+      - '<gray>エディタ: %ready%'
+      - ''
+      - '<yellow>セクションをクリックして開く'
+      - '<gray>下段の羅針盤で全セクションを検索'
+    config-ready: '<green>準備完了'
+    config-not-ready: '<gray>読み込み中'
+    config-changed-name: '<green>変更済み設定 <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>既定値と異なるすべての設定を確認します'
+      - '<gray>再起動が必要: <white>%restart%</white>'
+      - '<yellow>クリックで変更済み設定ビューを開く'
+    config-scope-changed: '<gray>変更済み設定'
+    config-scope-restart: '<gray>再起動が必要な設定'
+    config-scope-changed-restart: '<gray>再起動が必要な変更済み設定'
+    config-reload-name: '<green>設定を再読み込み'
+    config-reload-lore:
+      - '<gray>config.yml と言語ファイルを再読み込み'
+      - '<yellow>クリックで再読み込み'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>現在: <white>%value%'
+      - '<gray>デフォルト: <white>%default%'
+      - '<gray>型: <white>%type%'
+    config-key-state-default: '<green>状態: デフォルト'
+    config-key-state-modified: '<yellow>状態: 変更済み'
+    config-key-hint-boolean: '<yellow>左クリックで切替'
+    config-key-hint-choice: '<yellow>左クリックで次のオプションへ'
+    config-key-hint-value: '<yellow>左クリックで値を入力'
+    config-key-hint-shift: '<yellow>Shift+左クリックで精密編集'
+    config-key-hint-reset: '<gray>右クリックでデフォルト値に戻す'
+    config-key-prompt: '<yellow><white>%key%</white> の新しい値を入力 (現在 %value%)、または <white>cancel</white> と入力。'
+    config-type: '<gray>型: <white>%type%</white>'
+    config-value-true: '有効 (true)'
+    config-value-false: '無効 (false)'
+    config-detail-title: '<dark_aqua>ゲーム内設定 <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>現在: <white>%value%'
+      - '<gray>デフォルト: <white>%default%'
+      - '<gray>型: <white>%type%</white>'
+    config-detail-toggle-name: '<green><white>%next%</white> に設定'
+    config-detail-toggle-lore:
+      - '<gray>現在: <white>%value%'
+      - '<yellow>クリックで切替'
+    config-detail-next-name: '<aqua>次の値: <white>%next%</white>'
+    config-detail-next-lore:
+      - '<gray>現在: <white>%value%'
+      - '<yellow>クリックで次のオプションへ'
+    config-detail-exact-name: '<yellow>正確な値を入力'
+    config-detail-exact-lore:
+      - '<gray>現在: <white>%value%'
+      - '<yellow>クリックしてからチャットに値を入力'
+    config-detail-reset-name: '<red>デフォルト値に戻す'
+    config-detail-reset-lore:
+      - '<gray>デフォルト: <white>%default%</white>'
+      - '<yellow>クリックで戻す'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>現在: <white>%value%'
+      - '<yellow>クリックで <white>%key%</white> を %amount% 調整'
+    config-detail-adjust-failed: '<red>この設定はこのステップでは調整できません。'
+    config-detail-adjust-preview: '<gray>変更後: <white>%after%</white>'
+    config-detail-number-hint: '<gray>現在の値: <white>%value%</white>'
+    config-detail-back: '<gray>一覧に戻る'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>編集可能項目 <white>%count%</white>'
+      - '<gray>変更済み <white>%modified%</white> <dark_gray>| <gray>再起動 <white>%restart%</white>'
+      - '<gray>エディタ %ready%'
+      - '<gray>左クリックでこのセクションを開く'
+    config-entry-search-lore:
+      - '<gray>ラベル・パス・説明・現在の値で設定を探す'
+      - '<gray>現在の検索: <white>%query%</white>'
+      - '<yellow>クリックでキーワード入力'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>パス <gray>%key%</dark_gray>'
+      - '<gray>現在 <white>%value%</white>'
+      - '<gray>デフォルト <dark_gray>%default%</dark_gray>'
+      - '<gray>型 <dark_gray>%type%</dark_gray>'
+    config-entry-prompt: '<yellow><white>%label%</white> の新しい値を入力 (現在 %value%)、または <white>cancel</white> と入力。'
+    config-entry-detail-title: '<dark_aqua>ゲーム内設定 <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>パス <gray>%key%</dark_gray>'
+      - '<gray>現在 <white>%value%</white>'
+      - '<gray>デフォルト <dark_gray>%default%</dark_gray>'
+      - '<gray>型 <dark_gray>%type%</dark_gray>'
+    config-entry-detail-adjust-lore:
+      - '<gray>現在 <white>%value%</white>'
+      - '<yellow>クリックで <white>%label%</white> を %amount% 調整'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>オプション <dark_gray>%choices%</dark_gray>'
+    config-entry-current-name: '<white>現在 <dark_gray>| <green>%value%</green>'
+    config-entry-state-default: '<green>● デフォルト値を使用'
+    config-entry-state-modified: '<yellow>● 変更済み'
+    config-type-name:
+      boolean: 'スイッチ'
+      integer: '整数'
+      long: '長整数'
+      string: 'テキスト'
+      choice: '選択肢'
+    section-desc:
+      language-detection: "プレイヤークライアント言語の自動検出とフォールバック。"
+      general: 'サーバー名・インターフェース言語・その他の基本設定。'
+      storage: '通報データの保存場所・自動バックアップ・シャットダウン待機。'
+      limits: '送信時のクールダウン・日次上限・重複検出。'
+      reports: 'ページ分割・自動クローズ・保持期間・優先度・返信。'
+      gui: 'インターフェースオプション・サウンド・管理メニューの挙動。'
+      notifications: '運営へのアラート・通報者への通知・ウォッチリスト・Web フック。'
+      evidence: '取得する証拠の種類と保持期間。'
+      punishments: 'クローズ時に設定済み制裁コマンドを実行するかどうか。'
+      audit: '監査ログのオプション・保持・ページ分割。'
+      security: '入力長の制限・メモ上限・プレイヤー名の検証。'
+      config-editor: 'オンライン設定エディタのオプション・バックアップ・入力制限。'
+      smart-priority: '報告をランク付けし、ゴミ報告を除外する任意のスマートスコアリング。'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+プレイヤー別言語
+"
+        detect-java: "
+Javaクライアント言語の検出
+"
+      server-name: 'サーバー名'
+      language: 'インターフェース言語'
+      storage:
+        directory: 'データディレクトリ'
+        backup-on-save: '保存前にバックアップ'
+        max-backups: 'バックアップ最大数'
+        backup-interval-minutes: 'バックアップ間隔 (分)'
+        shutdown-timeout-seconds: 'シャットダウン待機 (秒)'
+        compact-after-entries: 'WAL 圧縮閾値 (エントリ)'
+        compact-interval-minutes: 'WAL 圧縮間隔 (分)'
+      limits:
+        command-cooldown-millis: 'コマンドクールダウン (ms)'
+        cooldown-seconds: '通報クールダウン (秒)'
+        daily-limit: '1日の通報上限'
+        same-target-interval-seconds: '同一対象の間隔 (秒)'
+        duplicate-window-seconds: '重複判定ウィンドウ (秒)'
+        max-open-per-target: '対象別の未処理上限'
+        min-account-age-minutes: 'アカウント最低経過 (分)'
+        block-self-report: '自己通報をブロック'
+        allow-offline-target: 'オフライン対象を許可'
+        require-target-online: '対象のオンライン必須'
+        bypass-permission: '免除権限'
+      reports:
+        text-page-size: 'テキストのページサイズ'
+        gui-page-size: 'GUI のページサイズ'
+        auto-close-enabled: '自動クローズ'
+        auto-close-days: '自動クローズの日数'
+        retention-days: '通報保持日数'
+        maintenance-interval-minutes: 'メンテナンス間隔 (分)'
+        stats-top-targets: '統計のトップ対象数'
+        staff-stats-top: '統計の運営トップ数'
+        bulk-max: '一括操作上限'
+        stats-trend-days: '統計トレンド日数'
+        default-category: 'デフォルトカテゴリ'
+        priority:
+          enabled: '優先度を有効'
+          repeat-offender-threshold: '常習犯の閾値'
+          repeat-offender-level: '常習犯の優先度'
+          overdue-check-minutes: '期限チェック間隔 (分)'
+          overdue-alert-enabled: '期限超過のアラート'
+          sla-hours:
+            urgent: '緊急の期限 (時間)'
+            high: '高優先度の期限 (時間)'
+            normal: '通常優先度の期限 (時間)'
+            low: '低優先度の期限 (時間)'
+        replies:
+          enabled: '返信を有効'
+          allow-player-replies: 'プレイヤー返信を許可'
+          max-length: '返信の最大長'
+          max-per-report: '通報あたりの返信上限'
+          notify: '返信の通知'
+        chat-report:
+          enabled: 'チャット通報を有効'
+          category: 'チャット通報カテゴリ'
+          max-selected: '選択メッセージ上限'
+      gui:
+        enabled: 'GUI を有効'
+        fill-empty-slots: '空きスロットを埋める'
+        close-on-action: '操作後に GUI を閉じる'
+        sounds:
+          enabled: 'GUI サウンドを有効'
+          click: 'クリック音'
+          success: '成功音'
+          error: 'エラー音'
+        admin:
+          enabled: '運営 GUI を有効'
+          confirm-destructive: '破壊的操作を確認'
+      notifications:
+        assign-notify-enabled: '割り当て先管理者に通知'
+        staff:
+          enabled: '運営への通知'
+          permission: '運営の権限'
+          sound-enabled: '運営へのサウンド'
+          sound: '運営サウンド効果'
+        reporter:
+          enabled: '通報者への通知'
+          queue-offline: 'オフライン時キューイング'
+          max-queued: 'オフラインキュー上限'
+          queue-retention-days: 'オフラインキュー保持日数'
+        watchlist:
+          enabled: 'ウォッチリストを有効'
+          max-targets: 'ウォッチリスト上限'
+          notify-on-report: 'リストの通報アラート'
+        broadcast:
+          enabled: '新通報を告知'
+        webhook:
+          enabled: 'Web フックを有効'
+          url: 'Web フック URL'
+          timeout-seconds: 'Web フックタイムアウト (秒)'
+          username: 'Web フックユーザー名'
+          avatar-url: 'Web フックアバター URL'
+          events:
+            created: '作成時の Web フック'
+            claimed: '担当時の Web フック'
+            closed: 'クローズ時の Web フック'
+          retry-count: 'Webhook 再試行数'
+          retry-base-seconds: 'Webhook 再試行基礎間隔'
+          failure-alert-enabled: 'Webhook 失敗時のスタッフ通知'
+          secondary-url: 'セカンダリWebhook URL'
+          sla-events-enabled: 'SLAイベントをWebhookに送信'
+        sla:
+          weekly-enabled: 'SLA 週次レポート'
+          interval-hours: 'SLA レポート間隔'
+      evidence:
+        enabled: '証拠キャプチャを有効'
+        capture-on-report: '通報時に取得'
+        retention-days: '証拠保持日数'
+        chat-log-size: 'チャットログ行数'
+        chat-max-length: 'チャット行の最大長'
+        capture:
+          location: '位置を取得'
+          game-mode: 'ゲームモードを取得'
+          health: 'ヘルス値を取得'
+          inventory: 'インベントリを取得'
+          inventory-max-items: 'インベントリ最大スロット'
+          display-name-max-length: '表示名の最大長'
+          chat-log: 'チャットログを取得'
+          ping: 'PING を取得'
+        block-break:
+          enabled: 'ブロック破壊を取得'
+          max-per-player: 'プレイヤー別ブロック破壊上限'
+        movement:
+          enabled: '移動を取得'
+          min-interval-ticks: 'サンプリング間隔 (ティック)'
+          max-samples: '移動サンプル上限'
+        auto-detect:
+          enabled: '自動検出を有効'
+          check-interval-seconds: 'チェック間隔 (秒)'
+          window-seconds: '検出ウィンドウ (秒)'
+          block-break-threshold: 'ブロック破壊の閾値'
+          cooldown-seconds: '検出クールダウン (秒)'
+          create-report: '通報を自動作成'
+          notify-staff: '検出時に運営へ通知'
+          chat-spam-enabled: 'チャットスパム／広告の検出'
+          chat-spam-threshold: 'スパム閾値（ウィンドウ内のメッセージ数）'
+      punishments:
+        enabled: '制裁を有効'
+      audit:
+        enabled: '監査ログを有効'
+        retention-days: '監査保持日数'
+        page-size: '監査のページサイズ'
+        max-size-mb: '監査ファイルサイズ上限 (MB)'
+      security:
+        admin-cooldown-millis: '運営操作クールダウン (ms)'
+        pending-timeout-seconds: '入力待機タイムアウト (秒)'
+        detail-min-length: '詳細の最小長'
+        detail-max-length: '詳細の最大長'
+        note-max-length: 'メモの最大長'
+        max-notes-per-report: '通報あたりのメモ上限'
+        detail-required: '詳細必須'
+        allow-color-codes: 'カラーコードを許可'
+        player-name-pattern: 'プレイヤー名の正規表現'
+        ip-hash-enabled: '報告者IPハッシュ'
+        ip-hash-salt: 'IPハッシュソルト'
+      config-editor:
+        enabled: 'オンライン設定エディタを有効'
+        backup-on-save: '設定保存前にバックアップ'
+        max-backups: '設定バックアップ上限'
+        max-value-length: '設定値の最大長'
+      smart-priority:
+        enabled: 'スマート優先度を有効化'
+        weights:
+          reporter-credibility: '報告者の信用性の重み'
+          target-history: 'ターゲット履歴の重み'
+          detail-quality: '詳細品質の重み'
+          chat-evidence: 'チャット証拠の重み'
+          category-severity: 'カテゴリ重大度の重み'
+        thresholds:
+          urgent-score: '緊急のしきい値'
+          high-score: '高のしきい値'
+          garbage-score: 'ゴミのしきい値'
+        garbage-action: 'ゴミ報告の処理'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+各プレイヤーのクライアント言語を自動検出し、その言語で表示します。
+"
+        detect-java: "
+Javaクライアントのシステム地域言語を推定します（ベストエフォート）。
+"
+      server-name: 'プラグインのメッセージと GUI に表示されるサーバー名。'
+      language: 'プラグインが使用する言語コード、例: zh_CN, en_US, fr_FR, ja_JP。'
+      storage:
+        directory: '通報ファイルを保存するディレクトリ。変更後は再起動が必要です。'
+        backup-on-save: '書き込み前に現在のファイルをコピーし、書き込み失敗による破損を防ぎます。'
+        max-backups: 'ファイルごとに保持するバックアップ数。'
+        backup-interval-minutes: '自動バックアップの頻度 (分)。'
+        shutdown-timeout-seconds: 'シャットダウン時に未完了書き込みを待つかの時間。'
+        compact-after-entries: 'reports.json に圧縮するまでの WAL エントリ数。'
+        compact-interval-minutes: '自動 WAL 圧縮の最大間隔 (分)。'
+      limits:
+        command-cooldown-millis: '同一プレイヤーの /report 2 回間の最小ミリ秒。'
+        cooldown-seconds: 'プレイヤーが通報間で待たなければならない秒数。'
+        daily-limit: 'プレイヤーが1日に送れる通報の最大数。'
+        same-target-interval-seconds: '同一プレイヤーへの通報間の最小秒数。'
+        duplicate-window-seconds: 'このウィンドウ内のごく通報は重複として扱われます。'
+        max-open-per-target: '対象ごとに許容される未解決通報数。'
+        min-account-age-minutes: '通報可能な最低アカウント経過 (分)。'
+        block-self-report: '有効にするとプレイヤーは自分自身を通報できません。'
+        allow-offline-target: '有効にするとオフラインのプレイヤーも通報できます。'
+        require-target-online: '有効にすると送信時に対象がオンラインである必要があります。'
+        bypass-permission: 'この権限を持つプレイヤーはクールダウン・上限を無視します。'
+      reports:
+        text-page-size: '/reports list のようなテキストコマンドのページごとの通報数。'
+        gui-page-size: '運営 GUI リストのページごとのエントリ数。'
+        auto-close-enabled: '長期間放置された通報を自動クローズします。'
+        auto-close-days: '作成後、自動クローズされるまでの日数。'
+        retention-days: 'クローズ済みの通報がストレージに保持される日数。'
+        maintenance-interval-minutes: 'クリーンアップ・バックアップ・統計ジョブの頻度 (分)。'
+        stats-top-targets: '最多通報ランキングに表示するプレイヤー数。'
+        staff-stats-top: '統計に表示する運営メンバー数。'
+        bulk-max: '一度の一括操作（クローズ/エクスポート）が扱える最大通報数。誤った一括操作を防ぐ。'
+        stats-trend-days: '/reports stats のトレンドグラフに表示する日数（1日あたりの新規/クローズ数）。'
+        default-category: 'プレイヤーが選ばなかった場合のカテゴリ。'
+        priority:
+          enabled: '常習と期限から通報の優先度を算出します。'
+          repeat-offender-threshold: '対象を常習犯とする通報件数。'
+          repeat-offender-level: '常習閾値に達したときに付与される優先度。'
+          overdue-check-minutes: '期限チェックの頻度 (分)。'
+          overdue-alert-enabled: '通報が期限を過ぎたときオンラインの運営に警告します。'
+          sla-hours:
+            urgent: '緊急通報の処理許容時間。'
+            high: '高優先度通報の処理許容時間。'
+            normal: '通常優先度通報の処理許容時間。'
+            low: '低優先度通報の処理許容時間。'
+        replies:
+          enabled: 'プレイヤーと運営の通報への返信を許可します。'
+          allow-player-replies: '有効にすると一般プレイヤーが自分の通報に返信できます。'
+          max-length: '1件の返信の最大文字数。'
+          max-per-report: '1件の通報の最大返信数。'
+          notify: '通報に返信があった際に関係者に通知します。'
+        chat-report:
+          enabled: '通報時にチャットメッセージを証拠として選択できます。'
+          category: 'チャットメッセージから作られた通報のカテゴリ。'
+          max-selected: '通報あたりの選択可能なメッセージ最大数。'
+      gui:
+        enabled: 'プラグインのグラフィカルなインターフェースが有効か。'
+        fill-empty-slots: 'GUI の空きスロットを装飾アイテムで埋めます。'
+        close-on-action: '操作後に現在のメニューを自動で閉じます。'
+        sounds:
+          enabled: 'GUI ボタンクリック時に音を再生します。'
+          click: 'ボタンクリックの音。'
+          success: '操作成功時の音。'
+          error: '操作失敗時の音。'
+        admin:
+          enabled: '運営が完全な管理インターフェースを開けます。'
+          confirm-destructive: '削除などの破壊的操作前に確認を求めます。'
+      notifications:
+        assign-notify-enabled: '割り当て/移管時に担当管理者へ個別通知を送ります（スタッフブロードキャストOFF時のみ追加で送信。スタッフ権限のない管理者は通知を受けません）。'
+        staff:
+          enabled: '新通報が来たらオンラインの運営に通知します。'
+          permission: 'この権限を持つ運営のみに通報通知が届きます。'
+          sound-enabled: '運営通知時に音を再生します。'
+          sound: '運営通知のサウンド効果。'
+        reporter:
+          enabled: '通報のステータスが変わったら通報者に通知します。'
+          queue-offline: '通報者がオフライン中に通知を保留し、復帰時に配信します。'
+          max-queued: 'プレイヤーごとのキュー上限。'
+          queue-retention-days: 'キューの通知を保持する日数。'
+        watchlist:
+          enabled: '運営がプレイヤーをウォッチしその通報を受け取れます。'
+          max-targets: '運営メンバーがウォッチできる最大プレイヤー数。'
+          notify-on-report: 'リストのプレイヤーが通報されたら運営に警告します。'
+        broadcast:
+          enabled: '新通報を全サーバーに放送します。'
+        webhook:
+          enabled: '通報イベントを外部の Web フックに送ります。'
+          url: '通報イベントを受信する Web フックの URL。'
+          timeout-seconds: 'Web フック要求の最大待機秒数。'
+          username: 'Web フックメッセージのユーザー名。'
+          avatar-url: 'Web フックメッセージのアバター URL。'
+          events:
+            created: '通報作成時に Web フックを送信。'
+            claimed: '通報担当時に Web フックを送信。'
+            closed: '通報クローズ時に Web フックを送信。'
+          retry-count: 'Webhook 送信失敗後の再試行回数（指数バックオフ）。0 は再試行なし。'
+          retry-base-seconds: 'Webhook 再試行の基礎間隔（秒）。2 の幂乗で増加します。'
+          failure-alert-enabled: 'Webhook が全再試行に失敗した後、オンラインのスタッフにゲーム内で通知します。'
+          secondary-url: '任意の第二Webhook URL。設定するとSLA期限超過サマリーと失敗アラートがここに送信されます。'
+          sla-events-enabled: '有効にするとSLA期限超過サマリーイベントがWebhookに送信されます。'
+        sla:
+          weekly-enabled: 'SLA 概要を週次で Webhook に送信します。既定はオフ。'
+          interval-hours: 'SLA 概要の送信間隔（時間）。168 で週次。'
+      evidence:
+        enabled: '通報送信時にサーバーの証拠を取得します。'
+        capture-on-report: '送信直後にスナップショットを取得します。'
+        retention-days: '証拠ファイルをストレージに保持する日数。'
+        chat-log-size: '証拠に含まれる直近のチャットメッセージ数。'
+        chat-max-length: 'チャットメッセージごとの最大保持文字数。'
+        capture:
+          location: '通報時点で両プレイヤーの座標を記録します。'
+          game-mode: '通報時点で両プレイヤーのゲームモードを記録します。'
+          health: '通報時点で両プレイヤーのヘルス値と空腹度を記録します。'
+          inventory: '通報時点で対象のインベントリを記録します。'
+          inventory-max-items: '証拠として保存するインベントリスロットの最大数。'
+          display-name-max-length: 'プレイヤー表示名の最大保存文字数。'
+          chat-log: '直近のチャットメッセージを証拠に含めます。'
+          ping: '両プレイヤーのネットワーク遅延を記録します。'
+        block-break:
+          enabled: 'ブロック破壊を証拠として記録 (拡張レイヤー、デフォルト無効)。'
+          max-per-player: 'プレイヤーごとに保持するブロック破壊イベントの最大数。'
+        movement:
+          enabled: 'プレイヤーの移動を証拠として記録 (拡張レイヤー、デフォルト無効)。'
+          min-interval-ticks: '移動サンプル間の最小ゲームティック数。'
+          max-samples: 'プレイヤーごとに保持する移動サンプルの最大数。'
+        auto-detect:
+          enabled: '行動閾値から疑わしい通報を作成 (拡張レイヤー、デフォルト無効)。'
+          check-interval-seconds: '自動検出ジョブの頻度 (秒)。'
+          window-seconds: '行動カウントに使う時間ウィンドウ (秒)。'
+          block-break-threshold: 'ウィンドウ内で検出をトリガーするブロック破壊数。'
+          cooldown-seconds: '同一プレイヤーの2回の自動検出間の最小秒数。'
+          create-report: '疑わしい行動を検出したら通報を自動作成。'
+          notify-staff: '疑わしい行動を検出したらオンラインの運営に通知。'
+          chat-spam-enabled: '任意の高頻度チャット検出（拡張層、既定無効）。プレイヤーがウィンドウ内で閾値を超えると発生。'
+          chat-spam-threshold: '自動検出ウィンドウ内でチャットスパム検出をトリガーするメッセージ数。'
+      punishments:
+        enabled: '通報クローズ時に設定済み制裁コマンドを実行できます。'
+      audit:
+        enabled: '運営の操作と設定変更を記録します。'
+        retention-days: '監査エントリがストレージに保持される日数。'
+        page-size: 'ビューアのページごとの監査エントリ数。'
+        max-size-mb: '監査ログファイルの合計サイズ上限 (MB)。古いファイルから削除されます。0 の場合は日数保持のみ行います。'
+      security:
+        admin-cooldown-millis: '運営操作 2 回間の最小ミリ秒。'
+        pending-timeout-seconds: '未完了の運営入力を待つかの時間 (秒)。'
+        detail-min-length: '通報説明に必須の最小文字数。'
+        detail-max-length: '通報説明の最大文字数。'
+        note-max-length: '運営メモの最大文字数。'
+        max-notes-per-report: '通報あたりのメモ最大数。'
+        detail-required: '通報送信時に説明文を必須にします。'
+        allow-color-codes: '通報テキストにカラーコードを許可します。'
+        player-name-pattern: '対象プレイヤー名の検証に使う正規表現。'
+        ip-hash-enabled: 'BAN 対策の追跡のため報告者 IP のソルト付き SHA-256 ハッシュを収集します。平文 IP は一切保存しません。既定はオフ。'
+        ip-hash-salt: 'IP ハッシュのソルト。BAN リストツールと共有すれば照合できます。'
+      config-editor:
+        enabled: 'コマンドと GUI で config.yml を編集できます。'
+        backup-on-save: 'config.yml を変更前にコピーを作成します。'
+        max-backups: '保持する config.yml のコピー数。'
+        max-value-length: '設定値の最大文字数。'
+      smart-priority:
+        enabled: 'スマート優先度のスコアリング層を有効にします。オフのときは提出に追加の処理コストがかかりません。'
+        weights:
+          reporter-credibility: '報告者履歴要素の重み（0-100）。'
+          target-history: 'ターゲット履歴要素の重み（0-100）。'
+          detail-quality: '説明の品質要素の重み（0-100）。'
+          chat-evidence: '選択されたチャット証拠要素の重み（0-100）。'
+          category-severity: 'カテゴリ重大度要素の重み（0-100）。'
+        thresholds:
+          urgent-score: 'このスコア以上で緊急優先度に引き上げます。'
+          high-score: 'このスコア以上で最低でも高優先度に引き上げます。'
+          garbage-score: 'このスコア以下でゴミ報告処理が適用されます。'
+        garbage-action: 'ゴミ帯の報告への処理：フラグ付け、降格、または自動クローズ。'
+    misc-title: '<dark_aqua>その他のツール <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>プラグイン情報'
+    misc-info-lore:
+      - '<gray>バージョン: <white>%version%'
+      - '<gray>言語: <white>%language%'
+      - '<gray>保存先: <white>%storage%'
+      - '<gray>オンラインプレイヤー: <white>%online%'
+    misc-audit-name: '<gold>監査ログ'
+    misc-audit-lore:
+      - '<gray>管理者の操作を確認'
+      - '<yellow>クリックで閲覧'
+    misc-export-name: '<aqua>CSV エクスポート'
+    misc-export-lore:
+      - '<gray>すべての通報を非同期でエクスポート'
+      - '<yellow>クリックでエクスポート'
+    misc-maintenance-name: '<yellow>メンテナンス実行'
+    misc-maintenance-lore:
+      - '<gray>期限超過をクローズし、古いデータをクリーンアップ'
+      - '<yellow>クリックで実行'
+    misc-purge-name: '<red>古いデータを削除'
+    misc-purge-lore:
+      - '<gray>%days% 日を超えた通報・証拠を削除'
+      - '<yellow>クリックで削除'
+    misc-reload-name: '<green>設定を再読み込み'
+    misc-reload-lore:
+      - '<gray>config.yml と言語ファイルを再読み込み'
+      - '<yellow>クリックで再読み込み'
+    misc-help-name: '<white>コマンドヘルプ'
+    misc-help-lore:
+      - '<gray>チャットに完全なコマンドヘルプを表示'
+      - '<yellow>クリックで表示'
+    misc-data-name: '<aqua>データ状態'
+    misc-data-lore:
+      - '<gray>総数: <white>%total%'
+      - '<gray>未結: <white>%open%</white> <dark_gray>| <gray>クローズ済み: <white>%closed%'
+      - '<gray>期限超過: <red>%overdue%</red>'
+      - '<gray>迷惑フラグ率: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>保持と監査'
+    misc-retention-lore:
+      - '<gray>報告は <white>%retention-days%</white> 日保持'
+      - '<gray>監査ログは <white>%audit-retention-days%</white> 日保持'
+      - '<gray>自動クローズ: %auto-close-state%<gray>（%auto-close-days% 日）'
+    misc-webhook-name: '<aqua>Webhook テスト'
+    misc-webhook-lore:
+      - '<gray>状態: %webhook-state%'
+      - '<gray>チャンネルは <white>notifications.webhook.url</white> で設定'
+      - '<yellow>クリックでテストメッセージを送信'
+    misc-webhook-disabled: '<red>Webhook が無効、または URL が未設定です（notifications.webhook）。'
+    misc-webhook-sent: '<green>テスト Webhook を送信しました。Discord チャンネルを確認してください。'
+    misc-webhook-failed: '<red>テスト Webhook の送信に失敗しました。コンソールログと URL を確認してください。'
+    maintenance-started: '<yellow>メンテナンスを非同期で実行中…'
+    maintenance-done: '<green>メンテナンス完了: %auto% 件自動クローズ、%reports% 件の通報・%evidence% 件の証拠ファイル・%audit% 件の監査ファイルを削除。'
+    confirm-title: '<dark_red>確認: %action%'
+    confirm-yes-name: '<red>確認する'
+    confirm-yes-lore:
+      - '<gray>この操作は取り消せません'
+      - '<yellow>クリックで続行'
+    confirm-no-name: '<green>キャンセル'
+    confirm-no-lore:
+      - '<gray>他のツールに戻る'
+    action-purge: '%days% 日超のデータを削除'
+    action-maintenance: '今すぐメンテナンス実行'
+    audit-title: '<dark_aqua>監査ログ <dark_gray>» <gray>ページ %page% / %pages%'
+    audit-header-name: '<gold>監査ログ <dark_gray>| <gray>%count% 件'
+    audit-header-lore:
+      - '<gray>このページの件数: <white>%count%</white>'
+      - '<gray>ページ <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>ページサイズは audit.page-size と GUI 上限の小さい方'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>時刻: <white>%time%'
+      - '<gray>通報: <white>#%report%'
+    audit-disabled: '<red>監査ログは無効です (audit.enabled=false)。'
+    audit-read-failed: '<red>監査ログの読み込みに失敗しました。コンソールを確認してください。'
+    quick-open-name: '<green>未処理のみ'
+    quick-open-lore:
+      - '<gray>未処理の通報に切替'
+      - '<yellow>クリックで適用'
+    quick-overdue-name: '<red>期限超過のみ'
+    quick-overdue-lore:
+      - '<gray>処理期限を過ぎた通報のみ'
+      - '<yellow>クリックで適用'
+    quick-mine-name: '<aqua>自分の担当'
+    quick-mine-lore:
+      - '<gray>「自分の担当」フィルタを切替'
+    quick-next-name: '<green>次の未処理'
+    quick-next-lore:
+      - '<gray>最古の未対応通報へ'
+      - '<yellow>クリックで開く'
+    chat-review-name: '<gold>チャットログを確認'
+    chat-review-lore:
+      - '<gray>通報者の選択: <white>%count%</white> 件'
+      - '<gray>このプレイヤーの全記録メッセージを確認'
+      - '<yellow>クリックで開く'
+    chat-title: '<dark_aqua>チャットログ <dark_gray>| <white>%target% <dark_gray>| <gray>ページ %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>メッセージ: <white>%message%'
+    chat-selected-lore:
+      - '<gray>メッセージ: <white>%message%'
+      - ''
+      - '<gray>通報者がこのメッセージをマークしました'
+    chat-empty: '<gray>この通報のチャットログはありません。'
+    chat-summary-name: '<gold>チャットログ概要'
+    chat-summary-lore:
+      - '<gray>合計: <white>%total%</white> (ページ %page% / %pages%)'
+      - '<gray>通報者のマーク: <white>%selected%</white> 件'
+    section:
+      language-detection: "言語検出"
+      config-editor: '設定エディタ'
+      general: '全般'
+      storage: 'ストレージ'
+      limits: '制限とクールダウン'
+      reports: '通報とページング'
+      security: 'セキュリティと入力'
+      notifications: '通知'
+      gui: 'インターフェース'
+      evidence: '証拠'
+      punishments: '制裁'
+      audit: '監査'
+
+      smart-priority: 'スマート優先度'
+notify:
+  staff-new: '<gold>新通報 <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| 通報者 <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>が通報 <white>#%id%</white> (%target%) を担当しました。'
+  staff-closed: '<gray>%staff% <gray>が通報 <white>#%id%</white> を %verdict% でクローズしました。'
+  staff-reopened: '<green>%staff% <gray>が通報 <white>#%id%</white> を再オープンしました。'
+  reporter-claimed: '<aqua>あなたの通報 <white>#%id%</white> は <white>%staff%</white> が担当しました。'
+  reporter-closed: '<gray>あなたの通報 <white>#%id%</white> がクローズされました: %verdict%<gray>。'
+  target-closed: '<gray>あなたに関する報告 (#%id%) が %staff% によって処理されました：%verdict%。'
+  reporter-reopened: '<yellow>あなたの通報 <white>#%id%</white> が再オープンされました。'
+  reporter-reply: '<aqua>運営 <white>%author%</white> があなたの通報 <white>#%id%</white> に返信<gray>: <white>%text%'
+  staff-reply: '<gold>%author% <gray>が通報 <white>#%id%</white> に返信<gray>: <white>%text%'
+  staff-overdue: '<red>通報 <white>#%id%</white> (%target%) は <white>%overdue%</white><red> 期限超過です。対応してください。'
+  staff-watched: '<red>[ウォッチ] <white>%target%</white> が通報されました <white>#%id%</white> <gray>| %category% <gray>| 通報者 <white>%reporter%</white>'
+  broadcast-new: '<gray>[通報] <white>%target%</white> が通報されました (%category%)、ID <white>#%id%</white>。'
+  staff-assigned: '<gold>通報 <white>#%id%</white> が <white>%staff%</white> に割り当てられました。'
+  staff-transferred: '<gold>通報 <white>#%id%</white> が <white>%staff%</white> に移管されました。'
+
+admin:
+  help-header: '<gold>===== ReportDesk 管理ヘルプ ====='
+  help-list: '<gray>/reports list [status] [page] [mine] [oldest] [newest] [priority] [overdue] [priority:<level>] [cat:<category>] <dark_gray>- <gray>テキスト一覧'
+  help-search: '<gray>/reports search <keyword...> <dark_gray>- <gray>通報を検索'
+  help-view: '<gray>/reports view <id> <dark_gray>- <gray>詳細 GUI を開く'
+  help-claim: '<gray>/reports claim <id> <dark_gray>- <gray>通報を担当'
+  help-release: '<gray>/reports release <id> <dark_gray>- <gray>担当を解放'
+  help-close: '<gray>/reports close <id> <verdict> [note...] <dark_gray>- <gray>通報をクローズ'
+  help-reopen: '<gray>/reports reopen <id> <dark_gray>- <gray>通報を再オープン'
+  help-tp: '<gray>/reports tp <id> <dark_gray>- <gray>対象にテレポート'
+  help-evidence: '<gray>/reports evidence <id> <dark_gray>- <gray>証拠を表示'
+  help-note: '<gray>/reports note <id> [text...] <dark_gray>- <gray>運営メモを追加'
+  help-reply: '<gray>/reports reply <id> [text...] <dark_gray>- <gray>通報者に返信'
+  help-replies: '<gray>/reports replies <id> [page] <dark_gray>- <gray>やり取りを読む'
+  help-overdue: '<gray>/reports overdue [page] <dark_gray>- <gray>期限超過の一覧'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>SLA 期限超過レポート'
+  help-watch: '<gray>/reports watch <player> <dark_gray>- <gray>プレイヤーをウォッチしてアラート受信'
+  help-unwatch: '<gray>/reports unwatch <player> <dark_gray>- <gray>プレイヤーのウォッチ解除'
+  help-watching: '<gray>/reports watching [page] <dark_gray>- <gray>ウォッチ中のプレイヤー一覧'
+  help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>通報を削除'
+  help-purge: '<gray>/reports purge [days] <dark_gray>- <gray>古いデータを削除'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>統計を表示'
+  help-export: '<gray>/reports export <dark_gray>- <gray>CSV エクスポート'
+  help-audit: '<gray>/reports audit [page] <dark_gray>- <gray>監査ログを読む'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>プラグインを再読み込み'
+  help-update: '<gray>/reports update <dark_gray>- <gray>プラグインの更新を確認'
+  help-config: '<gray>/reports config <list|get|set|reset> [key] [value...] <dark_gray>- <gray>ゲーム内で設定を確認・編集'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>管理 GUI を開く'
+  watch-added: '<green>今後は <white>%target%</white> をウォッチします。通報されると通知を受けます。'
+  watch-removed: '<yellow><white>%target%</white> のウォッチを解除しました。'
+  watch-limit: '<red>ウォッチリストが満杯です (最大 %limit% 名)。先に削除してください。'
+  watch-disabled: '<red>ウォッチリストは無効です (notifications.watchlist.enabled=false)。'
+  watch-not-found: '<yellow><white>%target%</white> をウォッチしていません。'
+  watching-header: '<gold>===== ウォッチ中のプレイヤー (%count% 名) ====='
+  watching-empty: '<gray>現在ウォッチしているプレイヤーはいません。'
+  watching-line: '<gray>%target% <dark_gray>| <gray>%created% から'
+  claimed: '<green>通報 <white>#%id%</white> を担当しました。'
+  already-claimed: '<yellow>通報 <white>#%id%</white> は既に <white>%staff%</white> が担当しています。'
+  released: '<yellow>通報 <white>#%id%</white> の担当を解放しました。'
+  not-claimed: '<red>通報 <white>#%id%</white> は未担当です。'
+  closed: '<green>通報 <white>#%id%</white> を <white>%verdict%</white> でクローズしました。'
+  already-closed: '<red>通報 <white>#%id%</white> は既にクローズ済みです。'
+  reopened: '<green>通報 <white>#%id%</white> を再オープンしました。'
+  not-closed: '<red>通報 <white>#%id%</white> はクローズされていません。'
+  deleted: '<red>通報 <white>#%id%</white> を削除しました。'
+  note-added: '<green>通報 <white>#%id%</white> にメモを追加しました。'
+  notes-full: '<red>この通報はメモ上限 (%limit% 件) に達しています。'
+  reply-sent: '<green>通報 <white>#%id%</white> の通報者に返信しました。'
+  reply-disabled: '<red>通報のやり取りは無効です (reports.replies.enabled=false)。'
+  reply-full: '<red>この通報は返信上限 (%limit% 件) に達しています。'
+  replies-header: '<gold>===== 通報 #%id% のやり取り (%count% 件) ====='
+  replies-empty: '<gray>この通報はまだやり取りがありません。'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green><white>%target%</white> へテレポートしました。'
+  target-not-online: '<red>対象がオフラインです。テレポートに失敗しました。'
+  evidence-disabled: '<red>証拠レイヤーは無効です (evidence.enabled=false)。'
+  evidence-empty: '<gray>通報 <white>#%id%</white> には証拠がありません。'
+  purged: '<green>削除完了: %reports% 件の通報・%evidence% 件の証拠ファイル・%audit% 件の監査ファイルを削除しました。'
+  purge-none: '<gray>削除するものはありません。'
+  export-started: '<yellow>CSV を非同期でエクスポート中…'
+  export-done: '<green>エクスポート完了: <white>%file%</white>'
+  export-failed: '<red>エクスポートに失敗しました。コンソールを確認してください。'
+  audit-header: '<gold>===== 監査ログ (ページ %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>監査ログにエントリはありません。'
+  stats-header: '<gold>===== ReportDesk 統計 ====='
+  stats-total: '<gray>通報合計: <white>%total%</white>'
+  stats-status: '<gray>未処理 <white>%open%</white> <dark_gray>| <gray>対応中 <white>%claimed%</white> <dark_gray>| <gray>クローズ <white>%closed%</white>'
+  stats-verdicts: '<gray>確認済み <white>%resolved%</white> <dark_gray>| <gray>却下 <white>%rejected%</white> <dark_gray>| <gray>重複 <white>%duplicate%</white>'
+  stats-avg: '<gray>平均処理時間: <white>%duration%</white>'
+  stats-category: '<gray>カテゴリ <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>最多通報: <white>%target%</white> (%count% 件)'
+  stats-staff: '<gray>最多処理: <white>%staff%</white> (%count% 件)'
+  list-header: '<gold>===== 通報 (%filter% フィルタ、%count% 件合計) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>ページ <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>次のページは /reports list %next%'
+  list-unknown-filter: '<red>不明なフィルタ: <white>%value%</white>。利用可能: status, page, mine, oldest, newest, cat:<category>'
+  info-header: '<gold>===== 通報 #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk を再読み込みしました。'
+  banned-word: '<red>入力に禁止ワードが含まれています: %word%。'
+  console-actor: 'コンソール'
+
+  sla-report-header: '<gold>===== SLA レポート ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>：<white>%count% <dark_gray>（平均遅延 %avg%）'
+  sla-report-empty: '<gray>選択期間内に期限超過の報告はありません。'
+  assigned: '<green>通報 <white>#%id%</white> を <white>%staff%</white> に割り当てました。'
+  already-assigned: '<yellow>通報 <white>#%id%</white> はすでに <white>%staff%</white> が対応中なので変更はありません。'
+  assign-target-offline: '<red>管理者 <white>%admin%</white> がオフラインのため割り当てられません。'
+  assign-target-not-admin: '<red><white>%admin%</white> には管理者権限（reportdesk.admin）がありません。'
+  transferred: '<green>通報 <white>#%id%</white> を <white>%from%</white> から <white>%staff%</white> に移管しました。'
+  transfer-not-owner: '<red>現在対応中の <white>%staff%</white> だけが移管できます（reportdesk.admin.close 権限で上書き可）。'
+  stats-per-staff: '<gray>担当あたり処理件数: <white>%count%</white> 件/人（担当者 <white>%staff%</white> 名）'
+  stats-trend-header: '<aqua>===== トレンド（過去 %days% 日）====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> 新規 <dark_gray>| <white>%closed%</white> クローズ <gray> %bar%'
+  stats-trend-empty: '<gray>対象期間に通報活動はありません。'
+  stats-category-header: '<aqua>===== カテゴリ別比率 ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <管理者> <dark_gray>- <gray>オンラインの管理者に通報を割り当てる'
+  help-transfer: '<gray>/reports transfer <id> <管理者> <dark_gray>- <gray>引き受けた通報を他の管理者に移管する'
+  smart-disabled: '<gray>スマート優先度は無効です（smart-priority.enabled=false）。レビュー可能なデータがありません。'
+  smart-review-header: '<gold>===== スマート優先度レビュー（評価済みクローズ %count% 件）====='
+  smart-review-invalid-days: '<red>無効な日数: %days%（0-36500 を使用、0 はすべて）。</red>'
+  smart-review-empty: '<gray>対象期間内に評価済みのクローズ通報はありません。'
+  smart-review-scores: '<gray>評価済み <white>%scored%</white> <dark_gray>| <gray>フラグ <white>%flagged%</white> <dark_gray>| <gray>実際は迷惑 <white>%garbage%</white> <dark_gray>| <gray>両方 <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>フラグの適合率: <white>%value%</white>（フラグ付きのうち実際に迷惑の割合）'
+  smart-review-recall: '<gray>迷惑の召回率: <white>%value%</white>（実際の迷惑のうちフラグされた割合）'
+  smart-review-flag-rate: '<gray>迷惑フラグ率: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [日数] <dark_gray>- <gray>スマート優先度の精度/召回率をレビュー'
+  bulk-closed: '<green>一括で <white>%closed%</white> 件の通報を %verdict% でクローズしました（<white>%skipped%</white> 件はすでにクローズ済み、<white>%missing%</white> 件は見つかりません）。'
+  bulk-empty: '<yellow>一括クローズには少なくとも1件の通報IDが必要です。'
+  bulk-capped: '<yellow>バッチは設定上限（<white>%capped%</white>）まで切り詰められました。小分けにしてください。'
+  bulk-export-done: '<green>一括エクスポート完了: <white>%file%</white>（<white>%count%</white> 件）。'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>通報の一括クローズ / エクスポート（reports.bulk-max で上限）'
+config:
+  list-header: '<gold>===== 編集可能な設定 (%count% 項目、ページ %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>該当する設定がありません。'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>デフォルト: <white>%default%</white>'
+  restart: '<yellow>この設定はサーバー再起動後に反映されます。'
+  applied: '<green><white>%key%</white> を更新: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green><white>%key%</white> をデフォルト値 <white>%new%</white> に戻しました。'
+  rejected: '<red>設定は変更されていません: <white>%reason%</white>'
+  disabled: '<red>オンライン設定編集は無効です (config-editor.enabled=false)。'
+  loading: '<yellow>設定エディタを読み込み中です。しばらくしてから再試行してください。'
+  busy: '<yellow>前回の設定書き込みが進行中です。しばらくしてから再試行してください。'
+  unknown: '<red>不明な設定 <white>%key%</white>。/reports config list で移動してください。'
+  write-failed: '<red>config.yml の書き込みに失敗し、変更は取り消されました: %reason%'
+
+evidence:
+  header: '<gold>===== 通報 #%id% の証拠 ====='
+  target: '<gray>対象: <white>%target%</white> (オンライン: %online%)'
+  captured-at: '<gray>取得時刻: <white>%time%</white>'
+  location: '<gray>位置: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>ゲームモード: <white>%mode%</white>'
+  health: '<gray>ヘルス: <white>%health%</white> <dark_gray>| <gray>空腹度: <white>%food%</white> <dark_gray>| <gray>レベル: <white>%level%</white> <dark_gray>| <gray>PING: <white>%ping%ms</white>'
+  inventory: '<gray>インベントリ (%count%): <white>%items%</white>'
+  armor: '<gray>防具: <white>%items%</white>'
+  chat: '<gray>直近のチャット:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>ブロック破壊のサンプル (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>移動のサンプル (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>通報時点で対象はオフラインでした。ライブスナップショットは取得していません。'
+  not-captured: '<gray>この通報の証拠は取得されていません。'
+  inventory-empty: '<gray>(空)'
+  chat-empty: '<gray>(チャットログなし)'
+  auto-report-detail: '自動検出: %seconds% 秒間で %count% 個のブロック破壊。'
+  auto-report-staff: '<gold>[自動検出] <white>%target%</white> が %seconds% 秒間で %count% 個のブロックを破壊しました。通報 <white>#%id%</white> を作成しました。'
+  chat-spam-detail: '自動検出：%seconds%秒間で%count%件のチャットメッセージ。'
+  chat-spam-staff: '<gold>【自動検出】<white>%target%</white> <gray>が%seconds%秒間で%count%件のチャットを送信。報告<white>#%id%</white>を作成。'
+
+webhook:
+  title-created: '新通報 #%id%'
+  title-claimed: '通報 #%id% 担当'
+  title-closed: '通報 #%id% クローズ'
+  field-target: '対象'
+  field-reporter: '通報者'
+  field-category: 'カテゴリ'
+  field-status: 'ステータス'
+  field-staff: '運営メンバー'
+  field-id: 'ID'
+  field-detail: '詳細'
+  field-server: 'サーバー'
+  content-created: '新しい通報が送信されました'
+  content-claimed: '通報が担当されました'
+  content-closed: '通報がクローズされました'
+  failure-alert: '<red>【ReportDesk】Webhook "%event%" が全再試行に失敗しました。URL とサーバーログを確認してください。'
+  test-title: 'ReportDesk Webhook テスト'
+  test-content: 'これは ReportDesk からのチャンネルテストです。'
+
+  title-sla-breach: 'SLA 期限超過サマリー'
+  content-sla-breach: 'SLA サマリー — %overdue% 件期限超過、平均遅延 %avg%。内訳: %breakdown%'
+time:
+  now: 'たった今'
+  seconds-ago: '%value% 秒前'
+  minutes-ago: '%value% 分前'
+  hours-ago: '%value% 時間前'
+  days-ago: '%value% 日前'
+  minute: '分'
+  second: '秒'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # config.yml 定義カテゴリのローカライズ名。
+  # 設定の display 値はフォールバックのみ。定義されていればこれらが優先されます。
+  cheating:
+    name: '<gold>チート / ハック'
+    description: '<gray>フライ・スピード・オートクリック・X-Ray など。'
+  chat:
+    name: '<gold>チャット違反'
+    description: '<gray>侮辱・スパム・ハラスメントなど。'
+  grief:
+    name: '<gold>破壊 / 盗み'
+    description: '<gray>建造物の破壊・アイテムの盗みなど。'
+  advertising:
+    name: '<gold>広告'
+    description: '<gray>他サーバーの宣伝・外部リンクの貼り付けなど。'
+  bug:
+    name: '<gold>エクスプロイト'
+    description: '<gray>デュプリ・ラグの悪用・仕組みの悪用など。'
+  inappropriate:
+    name: '<gold>不適切なコンテンツ'
+    description: '<gray>不適切なスキン・名前・建造物など。'
+  other:
+    name: '<gold>その他'
+    description: '<gray>運営の対応が必要なその他の問題。'
+
+bedrock:
+  report-title: '<dark_aqua>通報を送信'
+  report-content: '<gray>カテゴリを選択し、問題の詳細を入力してください'
+  target-placeholder: '通報するプレイヤー名を入力'
+  detail-placeholder: '何があったかを入力してください'
+  report-submitted: '<green>Bedrockフォームから通報を送信しました。'
+  history-title: '<dark_aqua>自分の通報'
+  history-content: '<gray>通報をタップして詳細を表示'
+  admin-title: '<dark_aqua>通報キュー'
+  admin-content: '<gray>第 %page% ページ・全 %total% 件'
+  admin-btn-claim: '受け持ち'
+  admin-btn-release: '解放'
+  admin-btn-reopen: '再開'
+  admin-btn-close: 'クローズ…'
+  admin-verdict-title: '結果を選択'
+  admin-done-title: '完了'
+  admin-btn-back-queue: 'キューへ戻る'
+  admin-btn-view: 'この報告を見る'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "Web管理コンソール"
+  "网页管理控制台 · 登录": "Webコンソール · ログイン"
+  "欢迎回来，管理员": "おかえりなさい、管理者"
+  "使用服务器管理员账户登录控制台": "サーバー管理者アカウントでログイン"
+  "账户名": "ユーザー名"
+  "请输入账户名": "ユーザー名を入力"
+  "密码": "パスワード"
+  "请输入密码": "パスワードを入力"
+  "显示密码": "パスワードを表示"
+  "账户名或密码错误，请重试": "ユーザー名またはパスワードが違います"
+  "登 录": "ログイン"
+  "账号在服务器 config.yml 的": "アカウントは次で設定されます"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; 未設定の場合、初回起動時にコンソールに一時パスワードが表示されます。"
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · Webコンソールはゲーム内管理パネルとデータを共有"
+  "网页管理控制台 v1.0.0": "Web管理コンソール v1.0.0"
+  "总览": "概要"
+  "仪表盘": "ダッシュボード"
+  "举报": "通報"
+  "举报队列": "通報キュー"
+  "管理": "管理"
+  "玩家档案": "プレイヤープロフィール"
+  "关注列表": "ウォッチリスト"
+  "统计报表": "分析"
+  "审计日志": "監査ログ"
+  "系统": "システム"
+  "配置中心": "設定センター"
+  "维护工具": "メンテナンス"
+  "账户设置": "アカウント設定"
+  "生存服 #1": "サバイバル #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 人在线 · 延迟 24ms"
+  "菜单": "メニュー"
+  "搜索举报编号 / 玩家 / 关键词…": "通報ID / プレイヤー / キーワード検索…"
+  "通知": "通知"
+  "待受理提醒": "未対応の通報アラート"
+  "0 条": "0件"
+  "查看全部待受理": "すべての未対応を表示"
+  "切换主题": "テーマ切替"
+  "超级管理员": "スーパー管理者"
+  "退出登录": "ログアウト"
+  "举报队列、处理效率与超时风险的实时概览": "通報キュー・処理効率・SLAリスクのリアルタイム概要"
+  "下一条待受理": "次の未対応通報"
+  "刷新数据": "データを更新"
+  "系统运行正常": "システムは正常に動作中"
+  "举报队列处理及时，服务器秩序稳定": "通報は適時に処理され、サーバーは安定しています"
+  "最近更新": "最終更新"
+  "近 7 日新建 / 结案": "直近7日間の新規 / 結案"
+  "状态分布": "ステータス分布"
+  "实时统计": "リアルタイム統計"
+  "分类分布": "カテゴリ分布"
+  "全部时间": "全期間"
+  "处理人工作量": "スタッフの作業量"
+  "已受理举报": "処理済み通報"
+  "超时预警": "SLAアラート"
+  "SLA 报表": "SLAレポート"
+  "最新举报": "最新の通報"
+  "查看全部": "すべて表示"
+  "编号": "ID"
+  "被举报玩家": "通報されたプレイヤー"
+  "分类": "カテゴリ"
+  "优先级": "優先度"
+  "提交": "提出日"
+  "状态": "ステータス"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "すべての通報を絞り込み・検索・処理、ゲーム内と同じ操作"
+  "完全一致": "完全に一致"
+  "导出 CSV": "CSVエクスポート"
+  "全部分类": "すべてのカテゴリ"
+  "全部优先级": "すべての優先度"
+  "紧急": "緊急"
+  "高": "高"
+  "普通": "普通"
+  "低": "低"
+  "最新提交": "新しい順"
+  "最早提交": "古い順"
+  "SLA 剩余": "SLA残り時間"
+  "全选": "すべて選択"
+  "举报人": "通報者"
+  "受理人": "対応者"
+  "提交时间": "提出時刻"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "管理パネルの「プレイヤー」ページと同じ：通報された／通報した／未結／結案の統計"
+  "导出名册": "名簿エクスポート"
+  "搜索玩家名…": "プレイヤー名を検索…"
+  "按被举报次数": "通報件数順"
+  "按未结数": "未結件数順"
+  "按最近活动": "最近の活動順"
+  "按名称 A→Z": "名前順 A→Z"
+  "玩家": "プレイヤー"
+  "在线": "オンライン"
+  "被举报": "通報された"
+  "举报他人": "他を通報"
+  "未结": "未結"
+  "已成立": "成立"
+  "最近活动": "最近の活動"
+  "等价于": "相当"
+  "，被关注玩家收到新举报时提醒": "，ウォッチ中のプレイヤーが新しい通報を受けると通知"
+  "关注一个玩家": "プレイヤーをウォッチ"
+  "输入玩家名，被举报时会通知你": "プレイヤー名を入力、通報されると通知されます"
+  "添加关注": "ウォッチに追加"
+  "已关注玩家": "ウォッチ中のプレイヤー"
+  "关注时间": "ウォッチ開始時刻"
+  "最近举报": "最新の通報"
+  "导出报表": "レポートエクスポート"
+  "，记录全部管理操作": "，すべての管理操作を記録"
+  "搜索操作人 / 详情…": "操作者 / 詳細を検索…"
+  "全部动作": "すべての操作"
+  "受理": "受理"
+  "结案": "結案"
+  "配置": "設定"
+  "删除": "削除"
+  "时间": "時刻"
+  "操作人": "操作者"
+  "动作": "操作"
+  "详情": "詳細"
+  "，共": "，合計"
+  "项可热更新配置": "ホットリロード可能な設定"
+  "全部重置": "すべてリセット"
+  "保存并重载": "保存してリロード"
+  "搜索配置项（键名或说明）…": "設定キーや説明を検索…"
+  "等价于管理台「维护」页与": "管理パネルの「メンテナンス」ページと同じ、"
+  "重载配置": "設定をリロード"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "再起動せずに config.yml と言語ファイルを再読み込み。未保存の暫定変更は破棄されます。"
+  "执行重载": "リロードを実行"
+  "导出全部举报": "すべての通報をエクスポート"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "現在のフィルターでCSVエクスポート（UTF-8 BOM、Excelで直接開けます）。"
+  "清理旧数据": "古いデータを消去"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "指定日数より古い結案済み通報を削除。既定値は retention-days（"
+  "天）。": " 日）。"
+  "选择天数并清理": "日数を選んで消去"
+  "存储备份": "ストレージのバックアップ"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "現在の reports.json を backups ディレクトリにバックアップ、最大"
+  "份。": "份。"
+  "立即备份": "今すぐバックアップ"
+  "数据概览": "データ概要"
+  "运行时": "ランタイム"
+  "危险操作": "危険な操作"
+  "需二次确认": "確認が必要"
+  "清空全部已结案举报": "すべての結案済み通報を消去"
+  "清空全部举报数据": "すべての通報データを消去"
+  "不可撤销，操作会写入审计日志": "取り消せません。操作は監査ログに記録されます"
+  "控制台登录账户与权限说明": "コンソールのログインアカウントと権限"
+  "权限节点": "権限ノード"
+  "登录方式": "ログイン方法"
+  "本地账户": "ローカルアカウント"
+  "连接状态": "接続状態"
+  "已登录": "ログイン済み"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "plugin.yml の権限およびゲーム内判定と一致"
+  "举报详情": "通報の詳細"
+  "关闭": "閉じる"
+  "处理并结案": "処理して結案"
+  "选择裁决结果，备注会写入举报记录": "裁決を選択、備考は通報記録に保存されます"
+  "结案备注（可选）": "結案備考（任意）"
+  "例如：已核实外挂录像，处以 7 天封禁": "例：チート動画を確認し、7日間のBANを実施"
+  "取消": "キャンセル"
+  "确认结案": "結案を確認"
+  "指派举报": "通報を割り当て"
+  "指派给在线管理员": "オンラインの管理者に割り当て"
+  "目标管理员": "割り当て先の管理者"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "割り当て後、通報は「受理」になり、管理者に個別に通知されます。"
+  "确认指派": "割り当てを確認"
+  "确认操作": "操作を確認"
+  "该操作不可撤销": "この操作は取り消せません"
+  "确认": "確認"
+  "已选": "選択中"
+  "条": "件"
+  "批量结案": "一括結案"
+  "导出所选": "選択分をエクスポート"
+  "取消选择": "選択を解除"
+  "刚刚": "たった今"
+  "分钟前": "分前"
+  "小时前": "時間前"
+  "天前": "日前"
+  "个月前": "ヶ月前"
+  "小时": "時間"
+  "分": "分"
+  "天": "日"
+  "待受理": "未対応"
+  "已受理": "受理済み"
+  "已驳回": "却下"
+  "重复举报": "重複"
+  "自动关闭": "自動結案"
+  "成立": "成立"
+  "举报属实，已按规则处理": "通報は事実で、規則に従って処理済み"
+  "不成立": "不成立"
+  "举报内容不属实": "通報内容は事実ではありません"
+  "重复": "重複"
+  "与已有举报重复": "既存の通報と重複"
+  "证据不足": "証拠が不十分"
+  "证据不足以判定": "判定するのに十分な証拠がありません"
+  "人 · v": "人 · v"
+  "网页控制台与游戏内管理台数据同源": "Webコンソールはゲーム内管理パネルとデータを共有"
+  "（重启后生效）": "（再起動後に有効）"
+  "加载服务器数据失败：": "サーバーデータの読み込みに失敗："
+  "队列中": "キュー内"
+  "处理中": "処理中"
+  "今日新增": "本日新規"
+  "平均处理": "平均処理"
+  "分钟": "分"
+  "超时未处理": "期限超過の未処理"
+  "有": "あります"
+  "条举报已超时": "件の通報が期限超過"
+  "条 · 已受理": "件 · 受理済み"
+  "条，建议优先处理超时项": "，期限超過の項目を優先してください"
+  "举报队列待跟进": "通報キューに対応が必要"
+  "当前": "現在"
+  "条待受理，处理时限内，暂无超时": "件の未対応、すべて期限内で超過なし"
+  "全部处理完毕": "すべて処理済み"
+  "当前没有待受理举报，服务器秩序良好": "未対応の通報はありません。サーバーは安定しています"
+  "新建": "新規作成"
+  "总举报": "通報総数"
+  "暂无受理记录": "受理記録がありません"
+  "已超时": "期限超過"
+  "没有超时举报": "期限超過の通報はありません"
+  "全部": "すべて"
+  "我受理的": "自分が受理"
+  "没有符合条件的举报": "条件に一致する通報がありません"
+  "选择": "選択"
+  "未受理": "未対応"
+  "查看": "表示"
+  "显示第": "表示中"
+  "条，共": "件中 / 全"
+  "共 0 条": "通報なし"
+  "上一页": "前のページ"
+  "下一页": "次のページ"
+  "玩家总数": "プレイヤー総数"
+  "被举报人数": "通報された人数"
+  "未结举报涉及": "未結通報の該当者"
+  "平均信誉分": "平均信頼スコア"
+  "已关注": "ウォッチ中"
+  "高风险": "高リスク"
+  "离线": "オフライン"
+  "档案": "プロフィール"
+  "关注": "ウォッチ"
+  "没有符合条件的玩家": "条件に一致するプレイヤーがいません"
+  "名，共": "名見つかり、合計"
+  "名玩家": "名のプレイヤー"
+  "共 0 名玩家": "プレイヤーなし"
+  "位": "人"
+  "位玩家": "人のプレイヤー"
+  "取消关注": "ウォッチ解除"
+  "还没有关注任何玩家": "ウォッチ中のプレイヤーはいません"
+  "均": "平均"
+  "暂无数据": "データがありません"
+  "结案率": "結案率"
+  "召回": "リコール"
+  "超时 · 按优先级": "優先度別の期限超過"
+  "超时 · 按分类": "カテゴリ別の期限超過"
+  "超时 · 按管理员": "管理者別の期限超過"
+  "举报总数": "通報総数"
+  "已结案": "結案済み"
+  "平均处理时长": "平均処理時間"
+  "提交 → 结案": "提出 → 結案"
+  "当前超时": "現在の期限超過"
+  "超出 SLA 时限": "SLA制限超過"
+  "智能分精确率": "スマートスコア精度"
+  "SLA 超时 · 按优先级": "SLA超過（優先度別）"
+  "已启用": "有効"
+  "未启用": "無効"
+  "SLA 超时 · 按分类": "SLA超過（カテゴリ別）"
+  "SLA 超时 · 按管理员": "SLA超過（管理者別）"
+  "智能优先级复盘": "スマート優先度のレビュー"
+  "已评分": "評価済み"
+  "判定为低质": "低品質と判定"
+  "精确率": "精度"
+  "召回率": "リコール率"
+  "阈值：": "しきい値："
+  "升为紧急，": "緊急に昇格、"
+  "升为高，": "高に昇格、"
+  "视为低质（当前动作：": "低品質と見なす（現在の動作："
+  "被举报最多的玩家": "最も通報されたプレイヤー"
+  "次": "回"
+  "当前超时清单": "現在の期限超過リスト"
+  "超时": "期限超過"
+  "没有匹配的审计记录": "一致する監査記録がありません"
+  "共": "合計"
+  "条记录": "件の記録"
+  "基础信息": "基本情報"
+  "语言": "言語"
+  "语言检测": "言語検出"
+  "存储": "ストレージ"
+  "举报限制": "通報の制限"
+  "举报流程": "通報フロー"
+  "图形界面": "グラフィカルインターフェース"
+  "证据采集": "証拠の収集"
+  "联动处罚": "処罰連動"
+  "结案后处理": "結案後の処理"
+  "基岩版表单": "Bedrockフォーム"
+  "智能优先级": "スマート優先度"
+  "审计": "監査"
+  "在线配置": "オンライン設定"
+  "安全": "セキュリティ"
+  "切换": "切り替え"
+  "结构项 · 需编辑 config.yml": "構造項目 · config.yml を編集"
+  "已修改": "変更済み"
+  "重置": "リセット"
+  "没有匹配的配置项": "一致する設定項目がありません"
+  "搜索到": "検出"
+  "项": "件"
+  "项已修改（未保存）": "件の変更（未保存）"
+  "永久": "永久"
+  "审计条目": "監査エントリ"
+  "估算存储": "推定ストレージ"
+  "备份上限": "バックアップ上限"
+  "释放": "解放"
+  "暂无备注": "備考がありません"
+  "管理员": "管理者"
+  "还没有对话": "会話がありません"
+  "该举报没有采集到证据快照": "この通報には証拠スナップショットがありません"
+  "背包快照（": "インベントリのスナップショット（"
+  "坐标": "座標"
+  "世界": "ワールド"
+  "游戏模式": "ゲームモード"
+  "生命 / 饥饿": "体力 / 空腹"
+  "延迟": "レイテンシ"
+  "采集时间": "取得時刻"
+  "聊天记录（": "チャット履歴（"
+  "件": "件"
+  "行为采样": "行動サンプル"
+  "方块破坏样本": "ブロック破壊サンプル"
+  "轨迹采样": "移動サンプル"
+  "护甲": "防具"
+  "举报已提交": "通報が提出されました"
+  "提交举报 ·": "提出した通報 ·"
+  "管理员受理": "管理者が受理"
+  "接管该举报": "この通報を引き受ける"
+  "举报已结案": "通報は結案済み"
+  "裁决：": "裁決："
+  "添加": "追加"
+  "回复": "返信"
+  "— 未受理": "— 未対応"
+  "处理时限": "処理期限"
+  "剩": "残り"
+  "智能分": "スマートスコア"
+  "来源": "ソース"
+  "系统自动检测": "自動検出"
+  "玩家提交": "プレイヤー提出"
+  "举报描述": "通報の説明"
+  "证据快照": "証拠スナップショット"
+  "管理员备注": "管理者備考"
+  "+ 添加": "+ 追加"
+  "举报对话": "通報の会話"
+  "+ 回复": "+ 返信"
+  "处理时间线": "処理タイムライン"
+  "备注": "備考"
+  "回复举报人": "通報者に返信"
+  "操作失败：": "操作に失敗："
+  "已受理 #": "受理済み #"
+  "已释放 #": "解放済み #"
+  "转派": "再割り当て"
+  "指派": "割り当て"
+  "已将": "転送しました"
+  "给": "へ"
+  "重新打开": "再開"
+  "确认将": "変更を確認"
+  "恢复为待受理？": "未対応に戻しますか？"
+  "已重新打开": "再開しました"
+  "删除举报": "通報を削除"
+  "确认删除": "削除を確認"
+  "该操作不可撤销。": "この操作は取り消せません。"
+  "已删除": "削除しました"
+  "备注已添加": "備考を追加しました"
+  "回复已发送给举报人": "通報者に返信しました"
+  "已更新对": "ウォッチを更新しました："
+  "的关注": "のウォッチ"
+  "已取消关注": "ウォッチを解除しました"
+  "你没有结案权限（reportdesk.admin.close）": "結案権限がありません（reportdesk.admin.close）"
+  "结案 ·": "結案 ·"
+  "你没有结案权限": "結案権限がありません"
+  "单次批量最多": "一括操作の上限"
+  "批量结案 ·": "一括結案 ·"
+  "所选举报将统一使用同一裁决": "選択した通報はすべて同じ裁決になります"
+  "转派举报": "通報を再割り当て"
+  "· 离线": "· オフライン"
+  "结案时间": "結案時刻"
+  "裁决": "裁決"
+  "导出": "エクスポート"
+  "条举报（": "件の通報（"
+  "已导出": "エクスポートしました"
+  "条举报": "件の通報"
+  "条待受理": "件の未対応"
+  "暂无待受理举报": "未対応の通報はありません"
+  "完整管理权限": "完全な管理者権限"
+  "结案 / 驳回": "結案 / 却下"
+  "指派 / 转派": "割り当て / 再割り当て"
+  "查看证据快照": "証拠スナップショットを表示"
+  "关注列表管理": "ウォッチリストの管理"
+  "在线修改配置": "オンラインで設定を編集"
+  "接收举报通知": "通報通知を受信"
+  "导出 / 清理 / 备份": "エクスポート / 消去 / バックアップ"
+  "已授权": "付与済み"
+  "未授权": "未付与"
+  "请先完成下方人机验证": "下記の人間確認を完了してください"
+  "操作员": "操作者"
+  "登录成功，欢迎回来": "ログイン成功、おかえりなさい"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "ユーザー名かパスワードが違う、認証失敗、または試行回数が多すぎます"
+  "已安全退出登录": "安全にログアウトしました"
+  "所选": "選択中"
+  "信誉分": "信頼スコア"
+  "已重置": "リセットしました"
+  "你没有配置编辑权限（reportdesk.config）": "設定編集権限がありません（reportdesk.config）"
+  "没有待保存的修改": "保存する変更がありません"
+  "配置已保存并重载（": "設定を保存してリロードしました（"
+  "项变更）": "件の変更)"
+  "保存配置失败：": "設定の保存に失敗："
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "すべての入力欄をサーバーの現在値に戻しますか？config.yml には書き込みません。"
+  "已恢复为服务器当前配置": "サーバーの現在設定に戻しました"
+  "你没有配置权限": "設定権限がありません"
+  "配置已重载": "設定をリロードしました"
+  "你没有维护权限": "メンテナンス権限がありません"
+  "已触发异步存储备份": "非同期ストレージバックアップを開始しました"
+  "清理多少天前已结案的举报？": "何日以前の結案通報を消去しますか？"
+  "天数不合法": "日数が無効です"
+  "清理": "消去"
+  "天前的已结案举报？": "日前の結案通報を"
+  "已清理": "消去しました"
+  "条旧举报": "件の古い通報"
+  "清空已结案举报": "結案通報を消去"
+  "将删除全部已结案的举报记录，不可撤销。": "すべての結案通報記録を削除し、取り消せません。"
+  "清空": "消去"
+  "已清空": "消去しました"
+  "条已结案举报": "件の結案通報"
+  "清空全部举报": "すべての通報を消去"
+  "所有举报数据将被删除，且无法恢复。": "すべての通報データが削除され、復元できません。"
+  "全部清空": "すべて消去"
+  "已批量结案": "一括結案しました"
+  "数据已刷新": "データを更新しました"
+  "当前没有待受理举报": "未対応の通報はありません"
+  "指标": "指標"
+  "数值": "値"
+  "平均处理分钟": "平均処理分"
+  "报表": "レポート"
+  "报表已导出": "レポートをエクスポートしました"
+  "队列": "キュー"
+  "已切换到浅色主题": "ライトテーマに切り替えました"
+  "已切换到深色主题": "ダークテーマに切り替えました"
+  "添加管理员备注（最长": "管理者備考を追加（最大"
+  "字）": "文字)"
+  "备注过长": "備考が長すぎます"
+  "回复举报人（最长": "通報者に返信（最大"
+  "回复过长": "返信が長すぎます"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk <white>%latest%</white> が利用可能です（現在 <white>%current%</white>）。<gray> ダウンロード: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk は最新版です（<white>%current%</white>）。'
+  checking: '<gray>ReportDesk の更新を確認しています ...'
+  check-failed: '<red>更新の確認に失敗しました: <white>%reason%</white>'

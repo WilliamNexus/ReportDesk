@@ -1,0 +1,1969 @@
+# ReportDesk mesajları (Türkçe)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>Bu işlemi yapma iznin yok.'
+  player-only: '<red>Emir yalnızca oyuncular tarafından kullanılabilir.'
+  unknown-command: '<red>Bilinmeyen alt emir. %command% help kullan.'
+  usage: '<gray>Kullanım: <white>%usage%'
+  loading: '<yellow>Şikayet verileri hâlâ yükleniyor. Lütfen birazdan tekrar dene.'
+  reload-success: '<green>Yapılandırma ve mesajlar yeniden yüklendi.'
+  reload-failed: '<red>Yenileme başarısız oldu. Konsolu kontrol et.'
+  invalid-input: '<red>Geçersiz girdi: %reason%'
+  player-not-found: '<red>Aranan oyuncu <white>%player%</white> bulunamadı.'
+  offline-target-disabled: '<red>Çevrimdışı oyuncuları şikayet etme bu sunucuda kapalı.'
+  self-report: '<red>Kendini şikayet edemezsin.'
+  cancelled: '<gray>Girdi iptal edildi.'
+  page: '<gray>Sayfa <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>hiçbiri'
+  'yes': 'Evet'
+  'no': 'Hayır'
+  back: 'Geri'
+  close: 'Kapat'
+  refresh: 'Yenile'
+  previous: '<gray>Önceki'
+  previous-lore:
+    - '<yellow>Önceki sayfa için tıkla'
+  next: '<gray>Sonraki'
+  next-lore:
+    - '<yellow>Sonraki sayfa için tıkla'
+  search: 'Ara'
+  filter: 'Filtre'
+  stats: 'İstatistik'
+  confirm: 'Onayla'
+  cancel: 'İptal'
+  enabled: '<green>etkin'
+  disabled: '<red>devre dışı'
+  unknown-error: '<red>Bilinmeyen bir hata oluştu. Konsolu kontrol et.'
+  action-cooldown: '<yellow>Çok fazla işlem. Lütfen bekle.'
+  input-timeout: '<gray>Girdi zamanı doldu; işlem iptal edildi.'
+  target-offline: '<red>Hedef oyuncu çevrimdışı.'
+  report-not-found: '<red>Şikayet <white>#%id%</white> bulunamadı.'
+  invalid-id: '<red>Şikayet kimliği bir sayı olmalı.'
+  invalid-verdict: '<red>Geçersiz karar. Geçerli olanlar: resolved, rejected, duplicate, insufficient.'
+  category: 'Kategori'
+  reporter: 'Bildiren'
+  target: 'Hedef'
+  status: 'Durum'
+  verdict: 'Karar'
+  created: 'Oluşturulma'
+  claimed-by: 'Devralan'
+  claimed-at: 'Devralındı'
+  closed-by: 'Kapatılan'
+  closed-at: 'Kapatıldı'
+  detail: 'Ayrıntı'
+  note: 'Not'
+  notes: 'Notlar'
+  evidence: 'Kanıtlar'
+  system: 'Sistem'
+  close-note: 'Kapatma notu'
+  target-history: 'Hedef geçmişi'
+  target-history-value: '%open% açık / %total% toplam'
+  no-open-reports: '<gray>Şu anda başka açık şikayet yok.'
+  priority: 'Öncelik'
+  sla: 'Süre'
+  sla-none: '<gray>izlenmiyor'
+  sla-overdue: '<red>%time% (gecikti)'
+  replies: 'Sohbet'
+  replies-value: '<white>%total%</white> mesaj, <red>%unread%</red> okunmamış'
+  unread: 'Okunmamış'
+  last-reply: 'Son yanıt'
+  overdue-label: 'sadece gecikmiş'
+  smart-score: 'Akıllı puan'
+  staff: 'Ekib'
+
+status:
+  open: '<yellow>Açık'
+  claimed: '<aqua>Devralındı'
+  resolved: '<green>Onaylandı'
+  rejected: '<red>Reddedildi'
+  duplicate: '<gray>Mükerrer'
+  auto-closed: '<dark_gray>Otomatik kapatıldı'
+  all: '<white>Tümü'
+
+verdict:
+  resolved: 'Onaylandı'
+  rejected: 'Reddedildi'
+  duplicate: 'Mükerrer'
+  insufficient: 'Kanıt yetersiz'
+  auto-closed: 'Otomatik kapatıldı'
+
+priority:
+  low: '<gray>Düşük</gray>'
+  normal: '<white>Normal</white>'
+  high: '<gold>Yüksek</gold>'
+  urgent: '<red>Acil</red>'
+
+report:
+  success: '<green>Şikayet <white>#%id%</white> olarak gönderildi. Ekip yakında inceleyecek.'
+  success-staff: '<gold>%reporter% <gray>öğrenilen <white>%target%</white><gray> şikayet etti (%category%), id <white>#%id%</white>.'
+  cooldown: '<yellow>Şikayet bekleme süresi: <white>%seconds%</white> sn kaldı.'
+  daily-limit: '<red>Günlük şikayet sınırına ulaştın (%limit%).'
+  same-target: '<yellow>Bu oyuncuyu daha önce şikayet ettin. %seconds% sn sonra tekrar dene.'
+  duplicate: '<yellow>Bu oyuncuya karşı zaten açık bir şikayetin var (#%id%).'
+  max-open: '<yellow>Bu oyuncunun zaten %limit% açık şikayeti var. Ekibi bekle.'
+  account-too-young: '<red>Şikayet edebilmek için hesabının en az %minutes% dakika olması gerekir.'
+  detail-short: '<red>Şikayet ayrıntıları en az %min% karakter içermeli.'
+  detail-long: '<red>Şikayet ayrıntıları %max% karakteri geçemez.'
+  detail-blocked: '<red>Şikayet ayrıntıları yasaklı bir kelime içeriyor: %word%.'
+  detail-required: '<red>Lütfen şikayet ayrıntılarını belirt.'
+  category-unknown: '<red>Bilinmeyen şikayet kategorisi: %category%.'
+  category-disabled: '<red>O şikayet kategorisi devre dışı.'
+  target-required: '<red>Şikayet edeceğin oyuncuyu belirt.'
+  gui-disabled: '<red>Şikayet arayüzü devre dışı. /report <oyuncu> <kategori> <ayrıntı> kullan.'
+  help-header: '<gold>===== ReportDesk Yardımı ====='
+  help-line-report: '<gray>/report <yellow>Şikayet arayüzünü aç'
+  help-line-target: '<gray>/report <oyuncu> <yellow>Kategori seç'
+  help-line-direct: '<gray>/report <oyuncu> <kategori> <ayrıntı...> <yellow>Doğrudan gönder'
+  help-line-status: '<gray>/report status <yellow>Şikayetlerini görüntüle'
+  help-line-view: '<gray>/report view <id> <yellow>Kendi şikayetini görüntüle'
+  help-line-reply: '<gray>/report reply <id> <mesaj...> <yellow>Bir şikayete yanıt ver'
+  help-line-replies: '<gray>/report replies <id> [sayfa] <yellow>Bir şikayetin sohbetini oku'
+  help-line-history: '<gray>/report history [durum] [sayfa] <yellow>Kendi şikayet geçmişini görüntüle'
+  help-line-cancel: '<gray>/report cancel <yellow>Sohbetteki girdiyi iptal et'
+  own-header: '<gold>===== Şikayetlerin (%count%) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>Henüz şikayet göndermedin.'
+  own-info-header: '<gold>===== Şikayet #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== Şikayet Geçmişim (%filter% · %count% toplam)====='
+  history-stats: '<gray>Açık <white>%open%</white> <dark_gray>| <gray>İşlenen <white>%closed%</white> <dark_gray>| <gray>Okunmamış yanıtlar <white>%unread%</white>'
+  history-hint: '<gray>Detay için <white>/report view <id></white>, sohbet için <white>/report replies <id></white> kullan.'
+  history-unknown-filter: '<red>Bilinmeyen durum filtresi %filter%. Kullan: all / open / claimed / resolved / rejected / duplicate / auto-closed.'
+  menu-title-players: '<dark_aqua>Şikayet Masası <dark_gray>» <gray>Bir oyuncu seç'
+  menu-title-categories: '<dark_aqua>Şikayet Masası <dark_gray>» <gray>Bir kategori seç'
+  menu-title-confirm: '<dark_aqua>Şikayet Masası <dark_gray>» <gray>Şikayeti onayla'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>Bu oyuncuyu şikayet etmek için tıkla'
+    - '<dark_gray>Çevrimiçi: %online%'
+  confirm-target: '<gray>Hedef: <white>%target%'
+  confirm-category: '<gray>Kategori: <white>%category%'
+  confirm-detail-empty: '<gray>Ayrıntı: <dark_gray>(boş)'
+  confirm-detail: '<gray>Ayrıntı: <white>%detail%'
+  confirm-submit: '<green>Şikayeti gönder'
+  confirm-edit: '<yellow>Ayrıntı ekle / düzenle'
+  confirm-cancel: '<red>İptal et'
+  search-prompt: '<yellow>Chatte oyuncu adını yaz veya <white>cancel</white> yaz.'
+  detail-prompt: '<yellow>Chatte şikayet ayrıntılarını yaz veya <white>cancel</white> yaz.'
+  reply-disabled: '<red>Şikayet sohbetleri bu sunucuda devre dışı.'
+  reply-not-allowed: '<red>Ekip oyuncu yanıtlarını devre dışı bıraktı.'
+  reply-sent: '<green>Yanıt gönderildi.'
+  reply-full: '<red>Bu şikayetin yanıt sınırı doldu (%limit%).'
+  replies-header: '<gold>===== Şikayet #%id% sohbeti (%count%) ====='
+  replies-empty: '<gray>Henüz yanıt yok.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>Ayrıntılar kaydedildi.'
+  submitted-broadcast: '<gray>[Şikayet] <white>%target%</white> <gray>şikayet edildi (%category%), id <white>#%id%</white>.'
+  chat-title: '<dark_aqua>Sohbet Seçimi <dark_gray>| <gray>%target% <dark_gray>| <gray>Sayfa %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray> Mesaj: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ Seçildi (bırakmak için tıkla)'
+  chat-state-unselected: '<gray>Bu mesajı seçmek için tıkla'
+  chat-empty: '<yellow>Bu oyuncu için yakalanan sohbet yok; normal şikayet akışı sürdürülüyor.'
+  chat-select-none: '<red>En az bir sohbet mesajı seç.'
+  chat-limit: '<gray>Bir şikayet başına en fazla %limit% sohbet mesajı seçebilirsin.'
+  chat-continue: '<green>Devam et (%count% seçildi)'
+  chat-continue-lore:
+    - '<gray>Maks: %max% mesaj'
+    - '<yellow>Onay sayfasını açmak için tıkla'
+  chat-clear-name: '<red>Seçimi temizle'
+  chat-clear-lore:
+    - '<gray>Tüm seçili sohbet mesajlarını kaldır'
+  confirm-chat-name: '<gray>Seçili sohbet mesajları: %count%'
+  confirm-chat-lore:
+    - '<gray>Ekip bu mesajlara odaklanacak:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>Seçili sohbet mesajı yok'
+  confirm-chat-edit-name: '<gray>Sohbet mesajlarını yeniden seç'
+  confirm-chat-edit-lore:
+    - '<gray>Çoklu seçim sayfasına dön'
+
+gui:
+  list-title: '<dark_aqua>Şikayetler <dark_gray>» <gray>Sayfa %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>Durum: %status%'
+    - '<gray>Kategori: <white>%category%'
+    - '<gray>Öncelik: %priority% <dark_gray>| <gray>Süre: %sla%'
+    - '<gray>Bildiren: <white>%reporter%'
+    - '<gray>Devralan: <white>%claimed%'
+    - '<gray>Oluşturulma: <white>%created%'
+    - '<gray>Sohbet: <white>%replies%</white> <dark_gray>| <gray>Okunmamış: <red>%unread%</red>'
+    - ''
+    - '<yellow>Detayları görmek için tıkla'
+  filter-name: '<gray>Filtrele / ara'
+  filter-lore:
+    - '<gray>Geçerli: %status%'
+    - '<gray>Filtre menüsünü açmak için tıkla'
+  filter-menu-title: '<dark_aqua>Şikayetler <dark_gray>» <gray>Filtreler'
+  filter-status-lore:
+    - '<gray>Bu duruma göre filtrelemek için tıkla'
+  filter-category-name: '<gray>Kategori: %category%'
+  filter-category-lore:
+    - '<gray>Kategorileri değiştirmek için tıkla'
+    - '<gray>Bu filtreyi temizlemek için Tüm kategoriler seç'
+  filter-mine-name: '<gray>Yalnız benim: %state%'
+  filter-mine-lore:
+    - '<gray>Yalnız devraldığın şikayetleri göster'
+    - '<gray>Değiştirmek için tıkla'
+  filter-sort-name: '<gray>Sıralama: %sort%'
+  filter-sort-lore:
+    - '<gray>Oluşturulma saatine göre sırala'
+    - '<gray>Değiştirmek için tıkla'
+  filter-reset-name: '<red>Filtreleri temizle'
+  filter-reset-lore:
+    - '<gray>Tüm şikayetleri göster, en yeni üstte'
+  filter-selected: '<green>Şu an seçili'
+  filter-mine-label: 'yalnız benim'
+  filter-query-label: 'anahtar kelime %query%'
+  filter-all-categories: '<white>Tüm kategoriler'
+  filter-sort-newest: 'En yeni üstte'
+  filter-sort-oldest: 'En eski üstte'
+  filter-sort-priority: 'Öncelik üstte'
+  filter-sort-smart: '<aqua>Akıllı puana göre'
+  filter-priority-name: '<gray>Öncelik: %priority%'
+  filter-priority-lore:
+    - '<gray>Öncelik filtrelerini değiştirmek için tıkla'
+    - '<gray>Bu filtreyi temizlemek için Tüm öncelikler seç'
+  filter-all-priorities: '<white>Tüm öncelikler'
+  filter-overdue-name: '<red>Yalnız gecikmiş: %state%'
+  filter-overdue-lore:
+    - '<gray>Sadece süre aşımı olan açık şikayetleri göster'
+    - '<gray>Değiştirmek için tıkla'
+  filter-overdue-label: 'sadece gecikmiş'
+  stats-name: '<aqua>Şikayet istatistikleri'
+  stats-lore:
+    - '<gray>Toplam: <white>%total%'
+    - '<gray>Açık: <white>%open%'
+    - '<gray>Devralınan: <white>%claimed%'
+    - '<gray>Kapanan: <white>%closed%'
+    - ''
+    - '<yellow>Tam istatistikler için tıkla'
+  search-name: '<gray>Ara'
+  search-lore:
+    - '<gray>Kimlik, oyuncu adı veya kelimeyle ara'
+    - '<yellow>Yazmak için tıkla'
+  page-name: '<white>Sayfa %page% / %pages%'
+  empty: '<gray>Geçerli filtreyle eşleşen şikayet yok.'
+  detail-title: '<dark_aqua>Şikayet <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>Şikayet #%id%'
+  detail-info-lore:
+    - '<gray>Hedef: <white>%target%'
+    - '<gray>Bildiren: <white>%reporter%'
+    - '<gray>Kategori: <white>%category%'
+    - '<gray>Durum: %status%'
+    - '<gray>Öncelik: %priority% <dark_gray>| <gray>Süre: %sla%'
+    - '<gray>Sohbet: <white>%replies%</white>'
+    - '<gray>Oluşturulma: <white>%created%'
+    - '<gray>Devralan: <white>%claimed%'
+    - '<gray>Kapatılan: <white>%closed%'
+    - '<gray>Karar: <white>%verdict%'
+    - '<gray>Hedef geçmişi: <white>%targetOpen% açık / %targetTotal% toplam'
+  detail-detail-name: '<white>Ayrıntı'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>Mevcut rapor durumunda kullanılamaz'
+  detail-claim-name: '<aqua>Şikayeti devral'
+  detail-claim-lore:
+    - '<gray>Bu şikayeti devralınmış olarak işaretle'
+    - '<yellow>Devralmak için tıkla'
+  detail-release-name: '<yellow>Devralışı bırak'
+  detail-release-lore:
+    - '<gray>Bu şikayeti kendinden bırak'
+  detail-teleport-name: '<light_purple>Hedefe ışınlan'
+  detail-teleport-lore:
+    - '<gray>Yalnız hedef çevrimiçi iken çalışır'
+  detail-close-name: '<red>Şikayeti işle'
+  detail-close-lore:
+    - '<gray>Bir karar seç ve kapat'
+  detail-evidence-name: '<gold>Kanıtları görüntüle'
+  detail-evidence-lore:
+    - '<gray>Kanıt katmanı: %state%'
+    - '<yellow>Asenkron yüklemek için tıkla'
+  detail-notes-name: '<yellow>Ekip notları'
+  detail-notes-lore:
+    - '<gray>%count% not'
+    - '<yellow>Görüntülemek için tıkla'
+  detail-replies-name: '<yellow>Sohbet (%count%)'
+  detail-replies-lore:
+    - '<gray>Bildirilenle konuş'
+    - '<gray>Okunmamış: <red>%unread%</red>'
+    - '<yellow>Açmak için tıkla'
+  detail-reopen-name: '<green>Şikayeti yeniden aç'
+  detail-reopen-lore:
+    - '<gray>Yalnız kapalı şikayetler yeniden açılabilir'
+  detail-delete-name: '<dark_red>Şikayeti sil'
+  detail-delete-lore:
+    - '<gray>Bu işlem geri alınamaz'
+  detail-close-note-name: '<yellow>Kapatma notu'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>Sonraki açık şikayet'
+  detail-next-lore:
+    - '<gray>Toplamda %count% açık şikayet'
+    - '<yellow>En eskisine gitmek için tıkla'
+  history-title: '<dark_aqua>Şikayet Geçmişim <dark_gray>» <gray>sayfa %page% / %pages% <dark_gray>(%total% şikayet)'
+  history-entry-name: '<white>Şikayet Geçmişim'
+  history-entry-lore:
+    - '<gray>Gönderdiğin tüm şikayetler'
+    - '<dark_gray>durum, sonuç ve sohbetler dahil'
+  history-header-name: '<white>Şikayet Geçmişim'
+  history-header-lore:
+    - '<gray><white>%total%</white> eşleşen şikayet'
+    - '<gray>Açık <white>%open%</white> <dark_gray>| <gray>İşlenen <white>%closed%</white>'
+    - '<gray>Okunmamış yanıtlar <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>Gönderildi %time%'
+    - '<gray>Sonuç: %verdict%'
+    - '<gray>%replies% yanıt (%unread% okunmamış)'
+    - '<yellow>Tam detay için tıkla'
+  history-filter-title: '<dark_aqua>Şikayet Geçmişim <dark_gray>» <gray>Filtreler'
+  history-detail-title: '<dark_aqua>Şikayetim <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>Şikayet #%id%'
+  history-info-lore:
+    - '<gray>Durum: %status%'
+    - '<gray>Kategori: %category%'
+    - '<gray>Hedef: %target%'
+    - '<gray>Gönderildi: %created%'
+    - '<gray>Öncelik: %priority% <dark_gray>| <gray>Süre: %sla%'
+  history-result-name: '<white>Sonuç'
+  history-result-verdict: '<gray>Karar: %verdict%'
+  history-result-claimed: '<gray>%claimedBy% tarafından devralındı <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>Bekliyor <dark_gray>(öncelik %priority%, süre %sla%)'
+  history-result-closed-by: '<gray>%closedBy% tarafından kapatıldı <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>Kapatma notu: %note%'
+  history-result-target: '<gray>Aynı hedef: %open% açık <dark_gray>/ %total% toplam'
+  history-evidence-name: '<white>Kanıt anlık görüntüsü'
+  history-evidence-lore:
+    - '<gray>Durum: %state%'
+    - '<gray>Detay: %summary%'
+  history-replies-name: '<yellow>Şikayet sohbeti (%count%)'
+  history-replies-lore:
+    - '<gray>%unread% okunmamış'
+    - '<gray>Son: %lastReply%'
+    - '<yellow>Tam sohbeti okumak için tıkla'
+  history-reply-name: '<green>Bu şikayete yanıt ver'
+  history-reply-lore:
+    - '<gray>Ekip için yorum ekle'
+    - '<yellow> Ardından sohbete yaz'
+  history-reply-disabled: '<gray>Ekip oyuncu yanıtlarını devre dışı bıraktı ya da bu şikayet yanıt almıyor.'
+  history-reply-prompt: '<gray>Yanıtını sohbete yaz veya <white>cancel</white> ile iptal et.'
+  history-replies-title: '<dark_aqua>Şikayet #%id% <dark_gray>» <gray>Sohbetim'
+  delete-title: '<dark_red>#%id% silinsin mi?'
+  delete-yes-name: '<red>Kalıcı olarak sil'
+  delete-yes-lore:
+    - '<gray>Kanıt dosyasını da siler'
+  delete-no-name: '<green>İptal'
+  delete-no-lore:
+    - '<gray>Detaylara dön'
+  verdict-title: '<dark_aqua>Şikayet #%id% işle'
+  verdict-resolved-name: '<green>Onayla'
+  verdict-resolved-lore:
+    - '<gray>Onaylı olarak işaretle ve kapat'
+  verdict-rejected-name: '<red>Reddet'
+  verdict-rejected-lore:
+    - '<gray>Reddedilmiş olarak işaretle ve kapat'
+  verdict-duplicate-name: '<gray>Mükerrer'
+  verdict-duplicate-lore:
+    - '<gray>Mükerrer olarak işaretle ve kapat'
+  verdict-insufficient-name: '<yellow>Kanıt yetersiz'
+  verdict-insufficient-lore:
+    - '<gray>Yetersiz olarak işaretle ve kapat'
+  post-process-title: '<dark_aqua>Dava #%id% <dark_gray>» <gray>Cezala / Ödüllendir'
+  post-process-info-name: '<white>Şikayet #%id%'
+  post-process-info-lore:
+    - '<gray>Şikayet edilen: <white>%target%'
+    - '<gray>Şikayetçi: <white>%reporter%'
+    - '<gray>Şablonları tek tıkla uygula veya atla'
+  post-process-punish-label: '<red>» <white>%target% cezalandır'
+  post-process-punish-name: '<red>Cezalandır'
+  post-process-punish-lore:
+    - '<gray><white>%target% üzerine uygula'
+  post-process-punish-all-name: '<red>Tüm Cezaları Uygula'
+  post-process-punish-all-lore:
+    - '<gray>Tüm ceza şablonlarını uygular'
+  post-process-reward-label: '<gold>» <white>%reporter% ödüllendir'
+  post-process-reward-name: '<gold>Ödüllendir'
+  post-process-reward-lore:
+    - '<gray><white>%reporter% üzerine uygula'
+  post-process-reward-all-name: '<gold>Tüm Ödülleri Uygula'
+  post-process-reward-all-lore:
+    - '<gray>Tüm ödül şablonlarını uygular'
+  post-process-command-line: '<gray>Komut: <dark_gray>%text%'
+  post-process-command-more: '<gray>Diğer %count% komut da uygulanacak'
+  post-process-skip-name: '<dark_gray>Atla'
+  post-process-skip-lore:
+    - '<gray>Hiçbir şeyi uygulama ve dön'
+  post-process-skipped: '<gray>Şikayet #%id% için ceza / ödül atlandı.'
+  post-process-punish-done: '<green>#%id% için %count% ceza tetiklendi.'
+  post-process-reward-done: '<green>#%id% şikayetçisi için %count% ödül tetiklendi.'
+  post-process-already-executed: '<gray>Zaten çalıştırıldı - iki kez tıklamayın.'
+  notes-title: '<dark_aqua>Şikayet #%id% <dark_gray>» <gray>Notlar'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>Henüz ekip notu yok.'
+  notes-add-name: '<green>Not ekle'
+  notes-add-lore:
+    - '<gray>Notu sohbete yaz'
+  notes-add-prompt: '<gray>Ekip notunu sohbete yaz veya <white>cancel</white> yaz.'
+  replies-title: '<dark_aqua>Şikayet #%id% <dark_gray>» <gray>Sohbet'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>Rol: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>Bu şikayetin sohbeti henüz yok.'
+  replies-add-name: '<green>Bildirene yanıt ver'
+  replies-add-lore:
+    - '<gray>Yanıtı sohbete yaz'
+    - '<gray>Bildiren oyun içinden bildirilir'
+  replies-add-prompt: '<gray>Yanıtı sohbete yaz veya <white>cancel</white> yaz.'
+  search-prompt: '<gray>Şikayet kimliği, oyuncu adı veya kelime yaz veya <white>cancel</white> yaz.'
+  loading: '<gray>Yükleniyor…'
+  evidence-loading: '<gray>Kanıtlar asenkron yükleniyor…'
+  admin:
+    hub-title: '<dark_aqua>Yönetim Paneli <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk Yönetim Paneli'
+    hub-info-lore:
+      - '<gray>Sunucu: <white>%server%'
+      - '<gray>Toplam şikayet: <white>%total%'
+      - '<gray>Açık <white>%open%</white> <dark_gray>| <gray>Devralınan <white>%claimed%'
+      - '<gray>Kapanan <white>%closed%</white> <dark_gray>| <gray>Gecikmiş <red>%overdue%'
+      - '<gray>İzlenen oyuncu: <white>%watching%'
+      - ''
+      - '<gray>Bir aracı açmak için karta tıkla'
+    hub-reports-name: '<aqua>Şikayet Kuyruğu'
+    hub-reports-lore:
+      - '<gray>Tüm şikayetleri filtrele, ara ve gez'
+      - '<yellow>Açmak için tıkla'
+    hub-next-name: '<green>Sonraki bekleyen'
+    hub-next-lore:
+      - '<gray>En eski işlenmemiş şikayete git'
+      - '<yellow>İşlemeye başla'
+    hub-players-name: '<yellow>Oyuncu Dizini'
+    hub-players-lore:
+      - '<gray>Oyuncuya göre şikayet, ışınlanma, izleme'
+      - '<yellow>Açmak için tıkla'
+    hub-stats-name: '<aqua>İstatistik'
+    hub-stats-lore:
+      - '<gray>Durum, en iyi kategoriler, hedefler ve ekip'
+      - '<yellow>Görüntülemek için tıkla'
+    hub-watch-name: '<red>İzleme Listesi'
+    hub-watch-lore:
+      - '<gray>İzlediğin oyuncuları yönet'
+      - '<yellow>Açmak için tıkla'
+    hub-config-name: '<gray>Oyun içi Yapılandırma'
+    hub-config-lore:
+      - '<gray>Yapılandırmayı oyun içinde görüntüle ve düzenle'
+      - '<yellow>Açmak için tıkla'
+    hub-audit-name: '<gold>Denetim Kaydı'
+    hub-audit-lore:
+      - '<gray>Yönetici işlemlerini oku'
+      - '<gray>Gezirmek için tıkla'
+    hub-misc-name: '<gray>Diğer Araçlar'
+    hub-misc-lore:
+      - '<gray>Durum, veri araçları, denetim, webhook testi ve yardım'
+      - '<yellow>Açmak için tıkla'
+    queue-title: '<dark_aqua>Şikayet Kuyruğu <dark_gray>» <gray>Sayfa %page% / %pages%'
+    queue-header-name: '<gold>Şikayet Kuyruğu <dark_gray>| <gray>%total% toplam'
+    queue-header-lore:
+      - '<gray>Açık <white>%open%</white> <dark_gray>| <gray>Devralınan <white>%claimed%'
+      - '<gray>Kapanan <white>%closed%</white> <dark_gray>| <gray>Gecikmiş <red>%overdue%'
+      - '<gray>Filtre: <white>%filter%'
+      - '<gray>Arama: <white>%query%'
+      - ''
+      - '<gray>Şikayeti açmak için tıkla'
+      - '<gray>Üst sıra: 0 filtre / 1 gecikmiş / 2 istatistik / 6 arama / 8 sonraki'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · Gecikmiş</red>'
+
+    queue-item-quick-claim: '<yellow>Doğrudan devralmak için sağ tıkla</yellow>'
+
+    filter-header-name: '<gold>Filtre ve Arama <dark_gray>| <gray>%total% şikayet'
+    filter-header-lore:
+      - '<gray>Geçerli filtre: <white>%filter%'
+      - '<gray>Açık <white>%open%</white> <dark_gray>| <gray>Devralınan <white>%claimed%'
+      - '<gray>Gecikmiş <red>%overdue%'
+      - ''
+      - '<gray>Durumu değiştirmek için 10-16 slotlarına tıkla'
+      - '<gray>Aşağıdaki düğmelerle kategori, benim şikayetlerim, sıralama ve öncelik'
+    refresh-name: '<green>Yenile</green>'
+    refresh-lore:
+      - '<gray>Bu sayfayı yeniden yüklemek için tıkla'
+    back: '<gray>Geri'
+    hub-back: '<gray>Yönetim paneline dön'
+    disabled: '<red>Yönetim paneli devre dışı (gui.admin.enabled=false).'
+    online: '<green>Çevrimiçi'
+    offline: '<gray>Çevrimdışı'
+    no-open: '<gray>Şu an bekleyen şikayet yok.'
+    players-title: '<dark_aqua>Oyuncu Dizini <dark_gray>» <gray>Sayfa %page% / %pages%'
+    players-header-name: '<gold>Oyuncu Dizini <dark_gray>| <gray>%count% oyuncu'
+    players-header-lore:
+      - '<gray>Arama: <white>%query%'
+      - '<gray>Şu an çevrimiçi: <white>%online%'
+      - '<gray>Sayfa <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>Bir oyuncu kartını açmak için portreye tıkla'
+      - '<gray>Araştırmak için sağ üsttaki zümrüdü kullan'
+    players-search-name: '<gray>Oyuncu Ara</gray>'
+    players-search-lore:
+      - '<gray>Geçerli arama: <white>%query%</white>'
+      - '<gray>bir anahtar kelime yazmak için tıkla'
+    players-search-prompt: '<gray>aranacak oyuncu adını yaz veya <white>cancel</white> yaz.'
+    players-empty: '<gray>Eşleşen oyuncu yok.'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>Hedef olarak: <white>%target%</white> <dark_gray>| <gray>Açık <red>%open%'
+      - '<gray>Bildiren olarak: <white>%reporter%</white>'
+      - '<gray>Onaylı: <white>%resolved%</white>'
+      - '<gray>Son aktivite: <white>%last%</white>'
+      - ''
+      - '<gray>oyuncu kartını açmak için tıkla'
+    player-title: '<dark_aqua>Oyuncu <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%</white>'
+      - '<gray>Hedef olarak: <white>%target%</white> (açık <red>%open%</red>)'
+      - '<gray>Bildiren olarak: <white>%reporter%</white>'
+      - '<gray>Onaylı: <white>%resolved%</white>'
+      - '<gray>Son aktivite: <white>%last%</white>'
+      - '<gray>İzlenen: <white>%watching%</white>'
+    player-open-name: '<green>Açık Şikayetler'
+    player-open-lore:
+      - '<gray>Bu oyuncuya karşı yalnız açık olmayan şikayetler'
+      - '<gray>Açmak için tıkla'
+    player-all-name: '<aqua>Tüm İlgili Şikayetler'
+    player-all-lore:
+      - '<gray>hedef veya bildiren olarak tüm şikayetler'
+      - '<gray>Açmak için tıkla'
+    player-verdict-name: '<gold>İşlenmiş Şikayetler'
+    player-verdict-lore:
+      - '<gray>Hedef olarak tam geçmişi'
+      - '<gray>Açmak için tıkla'
+    player-reporter-name: '<gray>Gönderilen Şikayetler'
+    player-reporter-lore:
+      - '<gray>Bu oyuncu tarafından gönderilen şikayetler'
+      - '<gray>Açmak için tıkla'
+    player-tp-name: '<light_purple>Oyuncuya Işınlan</light_purple>'
+    player-tp-lore:
+      - '<gray>Yalnız oyuncu çevrimiçi iken çalışır'
+      - '<gray>Işınlanmak için tıkla'
+    player-watch-name: '<red>Oyuncuyu İzle</red>'
+    player-watch-lore:
+      - '<gray>Şikayet edildiğinde uyarı al'
+      - '<gray>İzlemek için tıkla'
+    player-unwatch-name: '<gray>İzlemeyi Bırak</gray>'
+    player-unwatch-lore:
+      - '<gray>bitirmek için tıkla'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>Sayfa %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>Eşleşen şikayet: <white>%count%</white>'
+      - '<gray>Sayfa <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>girdiyi açmak için tıkla'
+    scope-all: 'Tüm ilgili şikayetler'
+    scope-open: 'Açılmamış şikayetler'
+    scope-target: 'Hedef olarak'
+    scope-reporter: 'Bildiren olarak'
+    stats-title: '<dark_aqua>İstatistik <dark_gray>» <gray>Canlı veriler'
+    stats-overview-name: '<aqua>Özet'
+    stats-overview-lore:
+      - '<gray>Toplam şikayet: <white>%total%</white>'
+      - '<gray>Açık <white>%open%</white> <dark_gray>| <gray>Devralınan <white>%claimed%</white>'
+      - '<gray>Kapanan <white>%closed%</white> <dark_gray>| <gray>Gecikmiş <red>%overdue%</white>'
+      - '<gray>Ortalama işlem süresi: <white>%average%</white>'
+    stats-status-name: '<gray>Duruma Göre</gray>'
+    stats-categories-name: '<gold>En İyi Kategoriler</gold>'
+    stats-targets-name: '<red>En Çok Şikayet Edilenler</red>'
+    stats-staff-name: '<gray>Ekip Aktivitesi</gray>'
+    stats-overdue-name: '<red>Gecikmiş Şikayetler</red>'
+    stats-overdue-lore:
+      - '<gray>Şu anda gecikmiş: <red>%overdue%</red>'
+      - '<gray>listelemek için tıkla'
+    stats-avg-name: '<aqua>Ortalama Süre</aqua>'
+    stats-avg-lore:
+      - '<gray>Ortalama: <white>%average%</white>'
+    stats-per-staff-name: '<aqua>Kişi Başı İşlem'
+    stats-per-staff-lore:
+      - '<gray>Kapanan şikayet/yönetici: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%</white>'
+    stats-none: '<gray>Henüz veri yok'
+    watchlist-title: '<dark_aqua>İzleme Listesi <dark_gray>» <gray>Sayfa %page% / %pages%'
+    watchlist-header-name: '<gold>İzleme Listesi <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>İzlenen: <white>%count%</white> oyuncu'
+      - '<gray>Sınır: <white>%max%</white>'
+      - '<gray>Sayfa <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>bir portreden izlemeyi bırakmak için tıkla'
+      - '<gray>Ekleme için sağ üsttaki zümrüdü kullan'
+    watchlist-add-name: '<green>Listeye Ekle</green>'
+    watchlist-add-lore:
+      - '<gray>bir oyuncu adı yazmak için tıkla'
+    watchlist-add-prompt: '<gray>izlenecek oyuncu adını yaz veya <white>cancel</white> yaz.'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>Başlangıç: <white>%created%</white>'
+      - '<gray>izlemeyi bırakmak için tıkla'
+    watchlist-empty: '<gray>Şu anda kimseyi izlemiyorsun.'
+    watchlist-disabled: '<red>İzleme listesi devre dışı (notifications.watchlist.enabled=false).'
+    watchlist-already: '<gray>zaten <white>%target%</white> izliyorsun.'
+    config-title: '<dark_aqua>Oyun içi Yapılandırma <dark_gray>» <gray>Bir bölüm seç'
+    config-section-name: '<gray>%section% <dark_gray>| <gray>%count% anahtar <dark_gray>| <gray>%modified% değiştirildi'
+    config-section-lore:
+      - '<gray>Bu bölümde <white>%count%</white> düzenlenebilir anahtar var'
+      - '<gray><white>%modified%</white> varsayılanlardan farklı'
+      - '<gray>Düzenleyici: %ready%'
+      - '<gray>Açmak için sol tıkla'
+    config-keys-title: '<dark_aqua>Oyun içi Yapılandırma <dark_gray>» <gray>%scope% <dark_gray>| <gray>Sayfa %page%/%pages%'
+    config-search-title: '<dark_aqua>Oyun içi Yapılandırma <dark_gray>» <gray>Ara %query% <dark_gray>| <gray>Sayfa %page%/%pages%'
+    config-search-scope: '<gray>«%query%» aranıyor'
+    config-search-empty: '<gray>«%query%» ile eşleşen yapılandırma yok.'
+    config-search-name: '<aqua>Yapılandırmada Ara</aqua>'
+    config-search-lore:
+      - '<gray>İsim veya geçerli değere göre anahtar bul'
+      - '<gray>Geçerli arama: <white>%query%</white>'
+      - '<gray>bir anahtar kelime yazmak için tıkla'
+    config-search-prompt: '<gray>bir yapılandırma anahtar kelimesi yaz veya <white>cancel</white> ile iptal et.'
+    config-filter-changed-name: '<aqua>Yalnızca değişenler <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>Yalnızca varsayılanlardan farklı ayarları göster'
+      - '<gray>Bu görünümde değişen: <white>%modified%</white>'
+      - '<yellow>Bu filtreyi değiştirmek için tıklayın'
+    config-filter-restart-name: '<gold>Yeniden başlatma gerekli <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>Yalnızca sunucu yeniden başlatması gereken ayarları göster'
+      - '<gray>Bu görünümde yeniden başlatma gerekli: <white>%restart%</white>'
+      - '<yellow>Bu filtreyi değiştirmek için tıklayın'
+    config-filter-empty: '<gray>Etkin filtrelerle eşleşen ayar yok.'
+    config-state-on: '<green>AÇIK'
+    config-state-off: '<gray>KAPALI'
+    config-list-header-name: '<gold>Yapılandırma <dark_gray>| <gray>%count% anahtar <dark_gray>| <gray>%modified% değiştirildi'
+    config-list-header-lore:
+      - '<gray>Bu görünümde <white>%count%</white> yapılandırma'
+      - '<gray>Değiştirilen: <white>%modified%</white>'
+      - '<gray>Yeniden başlatma gerekli: <white>%restart%</white>'
+      - '<gray>Düzenleyici: %ready%'
+      - ''
+      - '<gray>Sol tık: değiştir / ileri / değer gir'
+      - '<gray>Shift+sol tık: hassas düzenleme'
+      - '<gray>Sağ tık: varsayılan değere sıfırla'
+    config-sections-header-name: '<gold>Oyun içi Yapılandırma <dark_gray>| <gray>%count% anahtar'
+    config-sections-header-lore:
+      - '<gray><white>%count%</white> düzenlenebilir yapılandırma'
+      - '<gray>Değiştirilen: <white>%modified%</white>'
+      - '<gray>Yeniden başlatma gerekli: <white>%restart%</white>'
+      - '<gray>Düzenleyici: %ready%'
+      - ''
+      - '<gray>Bir bölümü açmak için tıkla'
+      - '<gray>Aşağıdaki pusula tüm bölümleri arar'
+    config-ready: '<green>hazır'
+    config-not-ready: '<gray>yükleniyor'
+    config-changed-name: '<green>Değişen ayarlar <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>Varsayılanlardan farklı tüm ayarları gözden geçir'
+      - '<gray>Yeniden başlatma gerekli: <white>%restart%</white>'
+      - '<yellow>Değişen ayarlar görünümünü açmak için tıklayın'
+    config-scope-changed: '<gray>Değişen ayarlar'
+    config-scope-restart: '<gray>Yeniden başlatma gereken ayarlar'
+    config-scope-changed-restart: '<gray>Yeniden başlatma gereken değişen ayarlar'
+    config-reload-name: '<green>Yapılandırmayı Yeniden Yükle</green>'
+    config-reload-lore:
+      - '<gray>config.yml ve dil dosyalarını yeniden oku'
+      - '<gray>Yeniden yüklemek için tıkla'
+    config-key-name: '<white>%key%</white>'
+    config-key-lore:
+      - '<gray>Geçerli: <white>%value%</white>'
+      - '<gray>Varsayılan: <white>%default%</white>'
+      - '<gray>Tip: <white>%type%</white>'
+    config-key-state-default: '<green>Durum: varsayılan'
+    config-key-state-modified: '<gray>Durum: değiştirildi'
+    config-key-hint-boolean: '<gray>Sol tıkla değiştirmek için'
+    config-key-hint-choice: '<gray>Sol tıkla sonraki seçeneğe git'
+    config-key-hint-value: '<gray>Sol tıkla bir değer gir'
+    config-key-hint-shift: '<gray>Shift+sol tıkla hassas düzenleme için'
+    config-key-hint-reset: '<gray>Sağ tıkla varsayılan değere sıfırla'
+    config-key-prompt: '<gray><white>%key%</white> için yeni değeri yaz (geçerli %value%), veya <white>cancel</white> yaz.'
+    config-type: '<gray>Tip: <white>%type%</white>'
+    config-value-true: 'Etkin (true)'
+    config-value-false: 'Devre dışı (false)'
+    config-detail-title: '<dark_aqua>Oyun içi Yapılandırma <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<gray>%key%</gray>'
+    config-detail-info-lore:
+      - '<gray>Geçerli: <white>%value%</white>'
+      - '<gray>Varsayılan: <white>%default%</white>'
+      - '<gray>Tip: <white>%type%</white>'
+    config-detail-toggle-name: '<green><white>%next%</white> olarak ayarla'
+    config-detail-toggle-lore:
+      - '<gray>Şu an: <white>%value%</white>'
+      - '<gray>Değiştirmek için tıkla'
+    config-detail-next-name: '<aqua>Sonraki değer: <white>%next%</white>'
+    config-detail-next-lore:
+      - '<gray>Şu an: <white>%value%</white>'
+      - '<gray>sonraki seçeneğe geçmek için tıkla'
+    config-detail-exact-name: '<gray>Tam bir değer gir</gray>'
+    config-detail-exact-lore:
+      - '<gray>Şu an: <white>%value%</white>'
+      - '<gray>tıkla, ardından sohbete değeri yaz'
+    config-detail-reset-name: '<red>Varsayılan Değere Sıfırla</red>'
+    config-detail-reset-lore:
+      - '<gray>Varsayılan: <white>%default%</white>'
+      - '<gray>Sıfırlamak için tıkla'
+    config-detail-adjust-name: '<white>%amount%</white>'
+    config-detail-adjust-lore:
+      - '<gray>Şu an: <white>%value%</white>'
+      - '<gray><white>%key%</white> değerini %amount% ile değiştirmek için tıkla'
+    config-detail-adjust-failed: '<red>Bu yapılandırma bu adımla değiştirilemiyor.'
+    config-detail-adjust-preview: '<gray>Sonuç: <white>%after%</white>'
+    config-detail-number-hint: '<gray>Geçerli değer: <white>%value%</white>'
+    config-detail-back: '<gray>listeye geri dön'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>Düzenlenebilir anahtarlar <white>%count%</white>'
+      - '<gray>Değiştirilen <white>%modified%</white> <dark_gray>| <gray>Yeniden başlatma <white>%restart%</white>'
+      - '<gray>Düzenleyici %ready%'
+      - '<gray>Bu bölümü açmak için sol tıkla'
+    config-entry-search-lore:
+      - '<gray>Yapılandırmayı etikete, yola, açıklamaya veya geçerli değere göre bul'
+      - '<gray>Geçerli arama: <white>%query%</white>'
+      - '<gray>bir anahtar kelime yazmak için tıkla'
+    config-entry-name: '<white>%label%</white> <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Yol <gray>%key%</dark_gray>'
+      - '<gray>Geçerli <white>%value%</white>'
+      - '<gray>Varsayılan <dark_gray>%default%</dark_gray>'
+      - '<gray>Tip <dark_gray>%type%</dark_gray>'
+    config-entry-prompt: '<gray><white>%label%</white> için yeni değeri yaz (geçerli %value%), veya <white>cancel</white> yaz.'
+    config-entry-detail-title: '<dark_aqua>Oyun içi Yapılandırma <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<gray>%label%</gray>'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Yol <gray>%key%</dark_gray>'
+      - '<gray>Geçerli <white>%value%</white>'
+      - '<gray>Varsayılan <dark_gray>%default%</dark_gray>'
+      - '<gray>Tip <dark_gray>%type%</dark_gray>'
+    config-entry-detail-adjust-lore:
+      - '<gray>Şu an <white>%value%</white>'
+      - '<gray><white>%label%</white> değerini %amount% ile değiştirmek için tıkla'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>Seçenekler <dark_gray>%choices%</dark_gray>'
+    config-entry-current-name: '<white>Geçerli <dark_gray>| <green>%value%</green>'
+    config-entry-state-default: '<green>● Varsayılan değer kullanılıyor'
+    config-entry-state-modified: '<gray>● Değiştirildi'
+    config-type-name:
+      boolean: 'Düğme'
+      integer: 'Tamsayı'
+      long: 'Uzun Tamsayı'
+      string: 'Metin'
+      choice: 'Seçim'
+    section-desc:
+      language-detection: "İstemci dilinin otomatik algılanması ve geri dönüşü."
+      general: 'Sunucu adı, arayüz dili ve diğer temeller.'
+      storage: 'Şikayetlerin nerede saklandığı, otomatik yedekler ve kapatma sırasında bekleme.'
+      limits: 'Gönderim sırasında soğuma süreleri, günlük sınırlar ve mükerrer algılama.'
+      reports: 'Sayfalama, otomatik kapatma, saklama, öncelikler ve yanıtlar.'
+      gui: 'Arayüz seçenekleri, sesler ve yönetim menüsü davranışı.'
+      notifications: 'Ekip uyarıları, bildirene bildirimler, izleme listesi ve web kancaları.'
+      evidence: 'Hangi kanıtların yakalandığı ve ne kadar saklandığı.'
+      punishments: 'Kapatma sırasında yapılandırılmış ceza komutlarının çalıştırılıp çalıştırılmayacağı.'
+      audit: 'Denetim kaydı seçenekleri, saklama ve sayfalama.'
+      security: 'Girdi uzunlukları, not sınırları ve oyuncu adı doğrulama.'
+      config-editor: 'Oyun içi yapılandırma düzenleyicisinin seçenekleri, yedekleri ve girdi sınırları.'
+      smart-priority: 'Bildirimleri sıralayan ve çöp bildirimleri ayıklayan isteğe bağlı akıllı puanlama.'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+Oyuncu Başına Dil
+"
+        detect-java: "
+Java İstemci Dilini Algıla
+"
+      server-name: 'Sunucu Adı'
+      language: 'Arayüz Dili'
+      storage:
+        directory: 'Veri Dizin'
+        backup-on-save: 'Kaydetmeden Önce Yedek'
+        max-backups: 'Maksimum Yedek'
+        backup-interval-minutes: 'Yedek Aralığı (dakika)'
+        shutdown-timeout-seconds: 'Kapatma Bekleme Süresi (saniye)'
+        compact-after-entries: 'Yazım Günlüğü Yoğrulma Eşiği (girdi)'
+        compact-interval-minutes: 'Yazım Günlüğü Yoğrulma Aralığı (dakika)'
+      limits:
+        command-cooldown-millis: 'Komut Soğuma Süresi (ms)'
+        cooldown-seconds: 'Şikayet Soğuma Süresi (saniye)'
+        daily-limit: 'Günlük Şikayet Sınırı'
+        same-target-interval-seconds: 'Aynı Hedef Aralığı (saniye)'
+        duplicate-window-seconds: 'Mükerrer Penceresi (saniye)'
+        max-open-per-target: 'Hedef Başı Maks. Açık'
+        min-account-age-minutes: 'Minimum Hesap Yaşı (dakika)'
+        block-self-report: 'Kendi Kendini Şikayet Engelle'
+        allow-offline-target: 'Çevrimdışı Hedeflere İzin Ver'
+        require-target-online: 'Hedef Çevrimiçi Olmalı'
+        bypass-permission: 'Yasak Atlatma İzni'
+      reports:
+        text-page-size: 'Metin Sayfa Boyutu'
+        gui-page-size: 'GUI Sayfa Boyutu'
+        auto-close-enabled: 'Otomatik Kapatma'
+        auto-close-days: 'Otomatik Kapatma Günü'
+        retention-days: 'Şikayet Saklama Günü'
+        maintenance-interval-minutes: 'Bakım Aralığı (dakika)'
+        stats-top-targets: 'İstatistikte En İyi Hedef'
+        staff-stats-top: 'İstatistikte Ekip En İyi'
+        bulk-max: 'Toplu İşlem Sınırı'
+        stats-trend-days: 'İstatistik Trend Gün Sayısı'
+        default-category: 'Varsayılan Kategori'
+        priority:
+          enabled: 'Öncelikler Etkin'
+          repeat-offender-threshold: 'Tekrar Fail Eşiği'
+          repeat-offender-level: 'Tekrar Fail Önceliği'
+          overdue-check-minutes: 'Geçikme Kontrolü Aralığı (dakika)'
+          overdue-alert-enabled: 'Geçikme Uyarıları'
+          sla-hours:
+            urgent: 'Acil Süre (saat)'
+            high: 'Yüksek Öncelik Süresi (saat)'
+            normal: 'Normal Öncelik Süresi (saat)'
+            low: 'Düşük Öncelik Süresi (saat)'
+        replies:
+          enabled: 'Yanıtlar Etkin'
+          allow-player-replies: 'Oyuncu Yanıtlarına İzin Ver'
+          max-length: 'Maksimum Yanıt Uzunluğu'
+          max-per-report: 'Şikayet Başı Maksimum Yanıt'
+          notify: 'Yanıt Bildirimi'
+        chat-report:
+          enabled: 'Sohbet Şikayetleri Etkin'
+          category: 'Sohbet Şikayet Kategorisi'
+          max-selected: 'Maksimum Seçili Mesaj'
+      gui:
+        enabled: 'GUI Etkin'
+        fill-empty-slots: 'Boş Slotları Doldur'
+        close-on-action: 'İşlemden Sonra GUIyi Kapat'
+        sounds:
+          enabled: 'GUI Sesleri Etkin'
+          click: 'Tıklayın sesi'
+          success: 'Başarılı sesi'
+          error: 'Hata sesi'
+        admin:
+          enabled: 'Ekip GUI Etkin'
+          confirm-destructive: 'Yıkıcı İşlemleri Onayla'
+      notifications:
+        assign-notify-enabled: 'Atanan Yöneticiye Bildirim'
+        staff:
+          enabled: 'Ekip Bildirimleri'
+          permission: 'Ekip İzni'
+          sound-enabled: 'Ekip Sesi'
+          sound: 'Ekip Ses Efekti'
+        reporter:
+          enabled: 'Bildiren Bildirimleri'
+          queue-offline: 'Çevrimdışı Kuyruk'
+          max-queued: 'Çevrimdışı Kuyruk Sınırı'
+          queue-retention-days: 'Çevrimdışı Kuyruk Saklama (gün)'
+        watchlist:
+          enabled: 'İzleme Listesi Etkin'
+          max-targets: 'İzleme Listesi Sınırı'
+          notify-on-report: 'Listedeki Şikayet Uyarıları'
+        broadcast:
+          enabled: 'Yeni Şikayetleri Yayınla'
+        webhook:
+          enabled: 'Web Kancası Etkin'
+          url: 'Web Kancası URL'
+          timeout-seconds: 'Web Kancası Süresi (saniye)'
+          username: 'Web Kancası Kullanıcı Adı'
+          avatar-url: 'Web Kancası Avatar URL'
+          events:
+            created: 'Oluşturulduğunda Web Kancası'
+            claimed: 'Devralındığında Web Kancası'
+            closed: 'Kapatıldığında Web Kancası'
+          retry-count: 'Webhook tekrar sayısı'
+          retry-base-seconds: 'Webhook tekrar taban aralığı'
+          failure-alert-enabled: 'Webhook hatasında staff alarmı'
+          secondary-url: 'İkincil Webhook URL'
+          sla-events-enabled: "SLA Olaylarını Webhook'a Yönlendir"
+        sla:
+          weekly-enabled: 'Haftalık SLA raporu'
+          interval-hours: 'SLA raporu aralığı'
+      evidence:
+        enabled: 'Kanıt Yakalama Etkin'
+        capture-on-report: 'Şikayette Yakala'
+        retention-days: 'Kanıt Saklama Günü'
+        chat-log-size: 'Sohbet Günlüğü Satırı'
+        chat-max-length: 'Maksimum Sohbet Satırı Uzunluğu'
+        capture:
+          location: 'Konumu Yakala'
+          game-mode: 'Oyun Modunu Yakala'
+          health: 'Sağlığı Yakala'
+          inventory: 'Envanteri Yakala'
+          inventory-max-items: 'Maksimum Envanter Slotu'
+          display-name-max-length: 'Maksimum Görünen Ad Uzunluğu'
+          chat-log: 'Sohbet Günlüğünü Yakala'
+          ping: 'Pingi Yakala'
+        block-break:
+          enabled: 'Blok Kırma Yakala'
+          max-per-player: 'Oyuncu Başı Blok Kırma Sınırı'
+        movement:
+          enabled: 'Hareket Yakala'
+          min-interval-ticks: 'Örnekleme Aralığı (tick)'
+          max-samples: 'Maksimum Hareket Örneği'
+        auto-detect:
+          enabled: 'Otomatik Algılama Etkin'
+          check-interval-seconds: 'Kontrol Aralığı (saniye)'
+          window-seconds: 'Algılama Penceresi (saniye)'
+          block-break-threshold: 'Blok Kırma Eşiği'
+          cooldown-seconds: 'Algılama Soğuma Süresi (saniye)'
+          create-report: 'Otomatik Şikayet Oluştur'
+          notify-staff: 'Algılama Üzerinde Ekibi Bildir'
+          chat-spam-enabled: 'Sohbet Spam/Tanıtımını Tespit Et'
+          chat-spam-threshold: 'Spam Eşiği (pencere başına mesaj)'
+      punishments:
+        enabled: 'Cezalar Etkin'
+      audit:
+        enabled: 'Denetim Kaydı Etkin'
+        retention-days: 'Denetim Saklama Günü'
+        page-size: 'Denetim Sayfa Boyutu'
+        max-size-mb: 'Denetim Dosya Boyutu Sınırı (MB)'
+      security:
+        admin-cooldown-millis: 'Ekip İşlem Soğuma Süresi (ms)'
+        pending-timeout-seconds: 'Bekleyen Girdi Süresi (saniye)'
+        detail-min-length: 'Minimum Ayrıntı Uzunluğu'
+        detail-max-length: 'Maksimum Ayrıntı Uzunluğu'
+        note-max-length: 'Maksimum Not Uzunluğu'
+        max-notes-per-report: 'Şikayet Başı Maksimum Not'
+        detail-required: 'Ayrıntı Gerekli'
+        allow-color-codes: 'Renk Kodlarına İzin Ver'
+        player-name-pattern: 'Oyuncu Adı Deseni'
+        ip-hash-enabled: 'Bildirici IP hash''i'
+        ip-hash-salt: 'IP hash tuzu'
+      config-editor:
+        enabled: 'Çevrimiçi Yapılandırma Düzenleyicisi Etkin'
+        backup-on-save: 'Yapılandırmayı Kaydetmeden Önce Yedekle'
+        max-backups: 'Yapılandırma Yedek Sınırı'
+        max-value-length: 'Maksimum Yapılandırma Değer Uzunluğu'
+      smart-priority:
+        enabled: 'Akıllı önceliği etkinleştir'
+        weights:
+          reporter-credibility: 'Bildirici güvenilirliği ağırlığı'
+          target-history: 'Hedef geçmişi ağırlığı'
+          detail-quality: 'Açıklama kalitesi ağırlığı'
+          chat-evidence: 'Sohbet kanıtı ağırlığı'
+          category-severity: 'Kategori önem düzeyi ağırlığı'
+        thresholds:
+          urgent-score: 'Acil eşiği'
+          high-score: 'Yüksek eşiği'
+          garbage-score: 'Çöp eşiği'
+        garbage-action: 'Çöp işlemi'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+Her oyuncunun istemci dilini algılar ve bu dille gösterir.
+"
+        detect-java: "
+Java istemcilerinin sistem bölge dilini tahmin eder (olası olduğunca).
+"
+      server-name: 'Eklenti mesajlarında ve GUIde görünen sunucu adı.'
+      language: 'Eklenti tarafından kullanılan dil kodu, ör. zh_CN, en_US, fr_FR, ja_JP.'
+      storage:
+        directory: 'Şikayet dosyalarını saklayan dizin. Değişiklikten sonra yeniden başlatma gerekli.'
+        backup-on-save: 'Bir yazma hatasının dosyayı bozmaması için mevcut dosyayı yazmadan önce yedekle.'
+        max-backups: 'Dosya başına tutulan yedek sayısı.'
+        backup-interval-minutes: 'Otomatik yedekleme sıklığı (dakika olarak).'
+        shutdown-timeout-seconds: 'Kapatma, bekleyen yazımları bitmesi için ne kadar bekler.'
+        compact-after-entries: 'reports.json içine yoğrulmadan önce biriken yazım günlüğü girdisi sayısı.'
+        compact-interval-minutes: 'İki otomatik yazım günlüğü yoğurması arasındaki maksimum dakika.'
+      limits:
+        command-cooldown-millis: 'Aynı oyuncunun iki /report komutu arasındaki minimum milisaniye.'
+        cooldown-seconds: 'Oyuncunun şikayetler arasında bekleyeceği saniye.'
+        daily-limit: 'Bir oyuncunun günde gönderebileceği maksimum şikayet.'
+        same-target-interval-seconds: 'Aynı oyuncuya şikayetler arasındaki minimum saniye.'
+        duplicate-window-seconds: 'Bu pencere içindeki aynı şikayetler mükerrer sayılır.'
+        max-open-per-target: 'Bir hedef için izin verilen açık şikayet sayısı.'
+        min-account-age-minutes: 'Şikayet edebilmek için hesabın en az kaç dakika olması gerekir.'
+        block-self-report: 'Etkinse oyuncular kendilerini şikayet edemez.'
+        allow-offline-target: 'Etkinse çevrimdışı oyuncular şikayet edilebilir.'
+        require-target-online: 'Etkinse gönderim sırasında hedefin çevrimiçi olması gerekir.'
+        bypass-permission: 'Şikayet soğumalarını ve sınırlarını yok sayan izni olan oyuncular.'
+      reports:
+        text-page-size: '/reports list gibi metin komutlarında sayfa başına gösterilen şikayet.'
+        gui-page-size: 'Ekip GUI listelerinde sayfa başına gösterilen kayıt.'
+        auto-close-enabled: 'Çok uzun süre açık kalan şikayetleri otomatik kapatır.'
+        auto-close-days: 'Otomatik kapanmadan önce şikayetin açık kalacağı gün.'
+        retention-days: 'Kapanan şikayetlerin depoda tutulacağı gün.'
+        maintenance-interval-minutes: 'Temizlik, yedekleme ve istatistik işlerinin sıklığı (dakika olarak).'
+        stats-top-targets: 'En çok şikayet edilen listesinde gösterilen oyuncu sayısı.'
+        staff-stats-top: 'İstatistiklerde gösterilen ekip üyesi sayısı.'
+        bulk-max: 'Tek toplu işlem (kapatma/dışa aktarma)in dokunabileceği en fazla şikayet sayısı; toplu hataları önler.'
+        stats-trend-days: '/reports stats trendinin gösterdiği gün sayısı (güne göre oluşturulan/kapanan).'
+        default-category: 'Oyuncu seçmediyse kullanılan kategori.'
+        priority:
+          enabled: 'Önceliği tekrar fail ve sürelerden hesaplar.'
+          repeat-offender-threshold: 'Bir hedefi tekrar fail yapan şikayet sayısı.'
+          repeat-offender-level: 'Tekrar fail eşiğine ulaşınca verilen öncelik.'
+          overdue-check-minutes: 'Süre kontrollerinin sıklığı (dakika olarak).'
+          overdue-alert-enabled: 'Bir şikayet süresini aştığında çevrimiçi ekip uyarılır.'
+          sla-hours:
+            urgent: 'Acil şikayetler için saat.'
+            high: 'Yüksek öncelikli şikayetler için saat.'
+            normal: 'Normal öncelikli şikayetler için saat.'
+            low: 'Düşük öncelikli şikayetler için saat.'
+        replies:
+          enabled: 'Oyuncuların ve ekibin şikayetlere yanıt eklemesine izin verir.'
+          allow-player-replies: 'Etkinse normal oyuncular kendi şikayetlerine yanıt verebilir.'
+          max-length: 'Yanıt başına izin verilen maksimum karakter.'
+          max-per-report: 'Şikayet başına izin verilen maksimum yanıt sayısı.'
+          notify: 'Bir şikayet yanıt aldığında ilgili kişileri bilgilendirir.'
+        chat-report:
+          enabled: 'Şikayet sırasında kanıt olarak sohbet mesajı seçmenize izin verir.'
+          category: 'Sohbet mesajlarından oluşturulan şikayetlerin kategorisi.'
+          max-selected: 'Şikayet başına seçilebilecek maksimum sohbet mesajı.'
+      gui:
+        enabled: 'Eklentinin grafik arayüzü etkin mi.'
+        fill-empty-slots: 'GUIdeki kullanılmayan slotları dekoratif öğelerle doldurur.'
+        close-on-action: 'Bir eylemden sonra geçerli menüyü otomatik kapatır.'
+        sounds:
+          enabled: 'GUI düğmelerine tıklandığında ses çalar.'
+          click: 'Bir düğmeye tıklandığında ses.'
+          success: 'İşlem başarılı olduğunda ses.'
+          error: 'İşlem başarısız olduğunda ses.'
+        admin:
+          enabled: 'Ekip tam yönetim arayüzünü açabilir.'
+          confirm-destructive: 'Silme gibi yıkıcı işlemlerden önce onay ister.'
+      notifications:
+        assign-notify-enabled: 'Şikayet atanırken/devredilirken hedef yöneticiye özel uyarı gönderir (yalnızca ekip yayını kapalıyken eklenir; staff yetkisi olmayan yöneticiler sessiz kalır).'
+        staff:
+          enabled: 'Yeni bir şikayet geldiğinde çevrimiçi ekip bildirilir.'
+          permission: 'Yalnızca bu izni olan ekip üyeleri şikayet bildirimleri alır.'
+          sound-enabled: 'Ekip bildiriminde ses çalar.'
+          sound: 'Ekip bildirimleri için ses efekti.'
+        reporter:
+          enabled: 'Şikayetin durumu değiştiğinde bildirene bildirir.'
+          queue-offline: 'Bildiren çevrimdışıyken bildirimleri yığınlar ve döndüğünde teslim eder.'
+          max-queued: 'Oyuncu başına yığında tutulan maksimum bildirim.'
+          queue-retention-days: 'Yığındaki bildirimlerin ne kadar tutulduğu.'
+        watchlist:
+          enabled: 'Ekip, belirli oyuncuları izleyebilir ve şikayetlerini alabilir.'
+          max-targets: 'Bir ekip üyesinin izleyebileceği maksimum oyuncu.'
+          notify-on-report: 'Listesindeki bir oyuncu şikayet edildiğinde ekipten uyarı alır.'
+        broadcast:
+          enabled: 'Yeni şikayetleri tüm sunucuya yayınlar.'
+        webhook:
+          enabled: 'Şikayet olaylarını harici bir web kancasına gönderir.'
+          url: 'Şikayet olaylarını alan web kancası URL.'
+          timeout-seconds: 'Web kancası isteği için beklenecek maksimum saniye.'
+          username: 'Web kancası mesajlarında görünen kullanıcı adı.'
+          avatar-url: 'Web kancası mesajları için kullanılan avatar URL.'
+          events:
+            created: 'Bir şikayet oluşturulduğunda web kancası gönder.'
+            claimed: 'Bir şikayet devralındığında web kancası gönder.'
+            closed: 'Bir şikayet kapatıldığında web kancası gönder.'
+          retry-count: 'Başarısız webhook gönderiminde kaç kez tekrar deneneceği (üstel geri çekilme).'
+          retry-base-seconds: 'Webhook tekrarları arasındaki üstel geri çekilmenin taban saniyesi.'
+          failure-alert-enabled: 'Webhook tüm tekrarlar bitince başarısız kalırsa çevrimiçi ekibe oyun içi uyarı gönderilir.'
+          secondary-url: 'Opsiyonel ikinci Webhook URL; yapılandırıldığında SLA aşımı özetleri ve hata uyarıları buraya yönlendirilir.'
+          sla-events-enabled: "Etkinleştirildiğinde SLA ihlali özeti olayları Webhook'a gönderilir."
+        sla:
+          weekly-enabled: 'Haftalık SLA özeti webhooka gönderir. Varsayılan olarak kapalı.'
+          interval-hours: 'SLA özeti gönderimleri arasındaki saat (168 = haftalık).'
+      evidence:
+        enabled: 'Bir şikayet gönderildiğinde sunucu kanıtları yakalar.'
+        capture-on-report: 'Gönderimden hemen sonra bir anlık görüntü yakalar.'
+        retention-days: 'Kanıt dosyalarının depoda tutulacağı gün.'
+        chat-log-size: 'Kanıtlara dahil edilen son sohbet mesajı sayısı.'
+        chat-max-length: 'Sohbet mesajı başına tutulan maksimum karakter.'
+        capture:
+          location: 'Şikayet anında iki oyuncunun koordinatlarını kaydeder.'
+          game-mode: 'Şikayet anında iki oyuncunun oyun modunu kaydeder.'
+          health: 'Şikayet anında iki oyuncunun sağlık ve açlık değerlerini kaydeder.'
+          inventory: 'Şikayet anında hedefin envanterini kaydeder.'
+          inventory-max-items: 'Kanıt olarak saklanan maksimum envanter slotu.'
+          display-name-max-length: 'Oyuncu görünür adı için tutulan maksimum karakter.'
+          chat-log: 'Kanıtlara son sohbet mesajlarını ekler.'
+          ping: 'İki oyuncunun ağ gecikmesini kaydeder.'
+        block-break:
+          enabled: 'Blok kırma işlemini kanıt olarak kaydeder (geliştirilmiş katman, varsayılan kapalı).'
+          max-per-player: 'Oyuncu başına tutulan maksimum blok kırma olayı.'
+        movement:
+          enabled: 'Oyuncu hareketini kanıt olarak kaydeder (geliştirilmiş katman, varsayılan kapalı).'
+          min-interval-ticks: 'İki hareket örneği arasındaki minimum oyun ticki.'
+          max-samples: 'Oyuncu başına tutulan maksimum hareket örneği.'
+        auto-detect:
+          enabled: 'Davranış eşiklerinden şüpheli şikayetler oluşturur (geliştirilmiş katman, varsayılan kapalı).'
+          check-interval-seconds: 'Otomatik algılama işinin sıklığı (saniye olarak).'
+          window-seconds: 'Davranışı saymak için kullanılan zaman penceresi (saniye olarak).'
+          block-break-threshold: 'Pencere içinde algılamayı tetikleyen blok kırma sayısı.'
+          cooldown-seconds: 'Aynı oyuncunun iki otomatik algılaması arasındaki minimum saniye.'
+          create-report: 'Şüpheli davranış algılandığında otomatik şikayet oluştur.'
+          notify-staff: 'Şüpheli davranış algılandığında çevrimiçi ekibi bilgilendir.'
+          chat-spam-enabled: 'İsteğe bağlı yüksek frekanslı sohbet algılama (geliştirme katmanı, varsayılanı kapalı). Bir oyuncu pencerede eşiği aştığında tetiklenir.'
+          chat-spam-threshold: 'Otomatik algılama penceresinde spam algılamayı tetikleyen mesaj sayısı.'
+      punishments:
+        enabled: 'Bir şikayet kapatıldığında yapılandırılmış ceza komutlarının çalıştırılmasına izin verir.'
+      audit:
+        enabled: 'Ekip işlemleri ve yapılandırma değişikliklerini kaydeder.'
+        retention-days: 'Denetim girdilerinin depoda tutulacağı gün.'
+        page-size: 'Görüntüleyicide sayfa başına gösterilen denetim girdisi.'
+        max-size-mb: 'Denetim günlük dosyalarının toplam boyut üst sınırı (MB). Önce en eski dosyalar silinir; 0 yalnızca gün bazlı saklamayı uygular.'
+      security:
+        admin-cooldown-millis: 'İki ekip işlemi arasındaki minimum milisaniye.'
+        pending-timeout-seconds: 'Bekleyen ekip girdileri için ne kadar bekleneceği (saniye olarak).'
+        detail-min-length: 'Şikayet açıklaması için gereken minimum karakter.'
+        detail-max-length: 'Şikayet açıklaması için izin verilen maksimum karakter.'
+        note-max-length: 'Ekip notu için izin verilen maksimum karakter.'
+        max-notes-per-report: 'Şikayet başına izin verilen maksimum not sayısı.'
+        detail-required: 'Şikayet gönderirken metin açıklaması ister.'
+        allow-color-codes: 'Şikayet metninde renk kodlarına izin verir.'
+        player-name-pattern: 'Hedef oyuncu adını doğrulamak için kullanılan düzenli ifade.'
+        ip-hash-enabled: 'BAN izlemesi için bildirenin IP''sinin tuzlu SHA-256 hash''i alınır. Düz metin IP asla kaydedilmez. Varsayılan olarak kapalı.'
+        ip-hash-salt: 'IP hash tuzu; ban listesi araçlarıyla paylaşarak eşleştirme yapın.'
+      config-editor:
+        enabled: 'config.ymlin komutlar ve GUI üzerinden düzenlenmesine izin verir.'
+        backup-on-save: 'config.yml değiştirilmeden önce yedek oluşturur.'
+        max-backups: 'Tutulan config.yml yedeği sayısı.'
+        max-value-length: 'Yapılandırma değeri için izin verilen maksimum karakter.'
+      smart-priority:
+        enabled: 'Akıllı öncelik puanlama katmanını etkinleştirir. Kapalıyken başvurular ek iş çıkarmaz.'
+        weights:
+          reporter-credibility: 'Bildirici geçmişi faktörünün ağırlığı (0-100).'
+          target-history: 'Hedef geçmişi faktörünün ağırlığı (0-100).'
+          detail-quality: 'Açıklama kalitesi faktörünün ağırlığı (0-100).'
+          chat-evidence: 'Seçilen sohbet kanıtı faktörünün ağırlığı (0-100).'
+          category-severity: 'Kategori önem düzeyi faktörünün ağırlığı (0-100).'
+        thresholds:
+          urgent-score: 'Bu puanda bildirim acil önceliğe yükselir.'
+          high-score: 'Bu puanda bildirim en azından yüksek önceliğe yükselir.'
+          garbage-score: 'Bu puan ve altı bildirimlerde çöp işlemi uygulanır.'
+        garbage-action: 'Çöp bandındaki bildirimlere ne yapılır: işaretle, düşür veya otomatik kapat.'
+    misc-title: '<dark_aqua>Diğer Araçlar <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>Eklenti Bilgileri'
+    misc-info-lore:
+      - '<gray>Sürüm: <white>%version%'
+      - '<gray>Dil: <white>%language%'
+      - '<gray>Depolama: <white>%storage%'
+      - '<gray>Çevrimiçi oyuncu: <white>%online%'
+    misc-audit-name: '<gold>Denetim Kaydı'
+    misc-audit-lore:
+      - '<gray>Yönetici işlemlerini oku'
+      - '<gray>Gezirmek için tıkla'
+    misc-export-name: '<aqua>CSV Dışa Aktar</aqua>'
+    misc-export-lore:
+      - '<gray>Tüm şikayetleri asenkron dışa aktar'
+      - '<gray>Dışa aktarmak için tıkla'
+    misc-maintenance-name: '<gray>Bakımı Çalıştır</gray>'
+    misc-maintenance-lore:
+      - '<gray>Gecikmişleri kapat ve eski verileri temizle'
+      - '<gray>Çalıştırmak için tıkla'
+    misc-purge-name: '<red>Eski Verileri Temizle</red>'
+    misc-purge-lore:
+      - '<gray>%days% günden eski şikayet ve kanıtları sil'
+      - '<gray>Temizlemek için tıkla'
+    misc-reload-name: '<green>Yapılandırmayı Yeniden Yükle</green>'
+    misc-reload-lore:
+      - '<gray>config.yml ve dil dosyalarını yeniden oku'
+      - '<gray>Yeniden yüklemek için tıkla'
+    misc-help-name: '<white>Komut Yardımı'
+    misc-help-lore:
+      - '<gray>Chatte tüm komut yardımını yazdır'
+      - '<gray>Görüntülemek için tıkla'
+    misc-data-name: '<aqua>Veri durumu'
+    misc-data-lore:
+      - '<gray>Toplam: <white>%total%'
+      - '<gray>Açık: <white>%open%</white> <dark_gray>| <gray>Kapalı: <white>%closed%'
+      - '<gray>Gecikmiş: <red>%overdue%</red>'
+      - '<gray>Spam işaret oranı: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>Saklama ve denetim'
+    misc-retention-lore:
+      - '<gray>Bildirimler <white>%retention-days%</white> gün saklanır'
+      - '<gray>Denetim <white>%audit-retention-days%</white> gün saklanır'
+      - '<gray>Otomatik kapatma: %auto-close-state%<gray> (%auto-close-days% gün)'
+    misc-webhook-name: '<aqua>Webhook testi'
+    misc-webhook-lore:
+      - '<gray>Durum: %webhook-state%'
+      - '<gray>Kanal <white>notifications.webhook.url</white> ile ayarlanır'
+      - '<yellow>Test mesajı göndermek için tıkla'
+    misc-webhook-disabled: '<red>Webhook devre dışı veya URL yok (notifications.webhook).'
+    misc-webhook-sent: '<green>Test webhook gönderildi. Discord kanalını kontrol et.'
+    misc-webhook-failed: '<red>Test webhook başarısız oldu. Konsol kaydını ve URL''yi kontrol et.'
+    maintenance-started: '<gray>Bakım asenkron çalıştırılıyor…</gray>'
+    maintenance-done: '<green>Bakım tamamlandı: %auto% otomatik kapatıldı, %reports% şikayet, %evidence% kanıt dosyası ve %audit% denetim dosyası silindi.'
+    confirm-title: '<dark_red>Onayla: %action%</dark_red>'
+    confirm-yes-name: '<red>Onayla</red>'
+    confirm-yes-lore:
+      - '<gray>Bu işlem geri alınamaz'
+      - '<gray>devam etmek için tıkla'
+    confirm-no-name: '<green>İptal</green>'
+    confirm-no-lore:
+      - '<gray>Diğer araçlara dön'
+    action-purge: '%days% günden eski verileri temizle'
+    action-maintenance: 'Bakımı şimdi çalıştır'
+    audit-title: '<dark_aqua>Denetim Kaydı <dark_gray>» <gray>Sayfa %page% / %pages%'
+    audit-header-name: '<gold>Denetim Kaydı <dark_gray>| <gray>%count% girdi'
+    audit-header-lore:
+      - '<gray>Bu sayfada girdi: <white>%count%</white>'
+      - '<gray>Sayfa <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>Sayfa boyutu, audit.page-size ile GUI sınırının en küçüğüdür'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>Zaman: <white>%time%</white>'
+      - '<gray>Şikayet: <white>#%report%</white>'
+    audit-disabled: '<red>Denetim kaydı devre dışı (audit.enabled=false).</red>'
+    audit-read-failed: '<red>Denetim kaydı okunamadı, lütfen konsolu kontrol et.'
+    quick-open-name: '<green>Açıklar</green>'
+    quick-open-lore:
+      - '<gray>Bekleyen şikayetlere geç'
+      - '<gray>Uygulamak için tıkla'
+    quick-overdue-name: '<red>Gecikmişler</red>'
+    quick-overdue-lore:
+      - '<gray>Yalnızca işlem süresi aşılmış şikayetler'
+      - '<gray>Uygulamak için tıkla'
+    quick-mine-name: '<aqua>Benim Devraldıklarım</aqua>'
+    quick-mine-lore:
+      - '<gray>Benim devraldıklarım filtresini değiştir'
+    quick-next-name: '<green>Sonraki Bekleyen</green>'
+    quick-next-lore:
+      - '<gray>En eski işlenmemiş şikayete git'
+      - '<gray>Açmak için tıkla'
+    chat-review-name: '<gold>Sohbet Günlüğünü Gözden Geçir</gold>'
+    chat-review-lore:
+      - '<gray>Bildirenin seçimi: <white>%count%</white> mesaj'
+      - '<gray>Bu oyuncunun yakalanan tüm mesajlarını gözden geçir'
+      - '<gray>Açmak için tıkla'
+    chat-title: '<dark_aqua>Sohbet Günlüğü <dark_gray>| <white>%target% <dark_gray>| <gray>Sayfa %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray> Mesaj: <white>%message%</white>'
+    chat-selected-lore:
+      - '<gray> Mesaj: <white>%message%</white>'
+      - ''
+      - '<gray>Bildirilen bu mesajı işaretledi'
+    chat-empty: '<gray>Bu şikayet için sohbet günlüğü yok.'
+    chat-summary-name: '<gold>Sohbet Günlüğü Özeti</gold>'
+    chat-summary-lore:
+      - '<gray>Toplam: <white>%total%</white> (sayfa %page% / %pages%)'
+      - '<gray>Bildirenin işaretlediği: <white>%selected%</white> mesaj'
+    section:
+      language-detection: "Dil Algılama"
+      config-editor: 'Yapılandırma Düzenleyicisi'
+      general: 'Genel'
+      storage: 'Depolama'
+      limits: 'Sınırlar ve Soğumalar'
+      reports: 'Şikayetler ve Sayfalama'
+      security: 'Güvenlik ve Girdiler'
+      notifications: 'Bildirimler'
+      gui: 'Arayüz'
+      evidence: 'Kanıtlar'
+      punishments: 'Cezalar'
+      audit: 'Denetim'
+
+      smart-priority: 'Akıllı öncelik'
+notify:
+  staff-new: '<gold>Yeni şikayet <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| bildiren <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>şikayet <white>#%id%</white> (%target%)i devraldı.'
+  staff-closed: '<gray>%staff% <gray>şikayet <white>#%id%</white> kapatıldı: %verdict%<gray>.'
+  staff-reopened: '<green>%staff% <gray>şikayet <white>#%id%</white> yeniden açıldı.'
+  reporter-claimed: '<aqua>Şikayetin <white>#%id%</white> <white>%staff%</white> tarafından devrildi.'
+  reporter-closed: '<gray>Şikayetin <white>#%id%</white> kapatıldı: %verdict%<gray>.'
+  target-closed: '<gray>Sizi ilgilendiren bir rapor (#%id%) %staff% tarafından çözümlendi: %verdict%.'
+  reporter-reopened: '<yellow>Şikayetin <white>#%id%</white> yeniden açıldı.'
+  reporter-reply: '<aqua>Ekip <white>%author%</white> şikayetine yanıt verdi <white>#%id%</white><gray>: <white>%text%'
+  staff-reply: '<gold>%author% <gray>şikayete yanıt verdi <white>#%id%</white><gray>: <white>%text%'
+  staff-overdue: '<red>Şikayet <white>#%id%</white> (%target%) <white>%overdue%</white><red> gecikti. Lütfen işle.'
+  staff-watched: '<red>[İzleme] <white>%target%</white> şikayet edildi <white>#%id%</white> <gray>| %category% <gray>| tarafından <white>%reporter%</white>'
+  broadcast-new: '<gray>[Şikayet] <white>%target%</white> <gray>şikayet edildi (%category%), id <white>#%id%</white>.'
+  staff-assigned: '<gold><white>#%id%</white> şikayeti <white>%staff%</white> kişisine atandı.'
+  staff-transferred: '<gold><white>#%id%</white> şikayeti <white>%staff%</white> kişisine devredildi.'
+
+admin:
+  help-header: '<gold>===== ReportDesk Yönetim Yardımı ====='
+  help-list: '<gray>/reports list [durum] [sayfa] [mine] [oldest] [newest] [priority] [overdue] [priority:<seviye>] [cat:<kategori>] <dark_gray>- <gray>Metin listesi'
+  help-search: '<gray>/reports search [anahtar kelime...] <dark_gray>- <gray>Şikayet ara'
+  help-view: '<gray>/reports view [id] <dark_gray>- <gray>Detay GUIini aç'
+  help-claim: '<gray>/reports claim [id] <dark_gray>- <gray>Şikayeti devral'
+  help-release: '<gray>/reports release [id] <dark_gray>- <gray>Devralışı bırak'
+  help-close: '<gray>/reports close [id] [karar] [not...] <dark_gray>- <gray>Şikayeti kapat'
+  help-reopen: '<gray>/reports reopen [id] <dark_gray>- <gray>Şikayeti yeniden aç'
+  help-tp: '<gray>/reports tp [id] <dark_gray>- <gray>Hedefe ışınlan'
+  help-evidence: '<gray>/reports evidence [id] <dark_gray>- <gray>Kanıtları görüntüle'
+  help-note: '<gray>/reports note [id] [metin...] <dark_gray>- <gray>Ekip notu ekle'
+  help-reply: '<gray>/reports reply [id] [metin...] <dark_gray>- <gray>Bildirene yanıt ver'
+  help-replies: '<gray>/reports replies [id] [sayfa] <dark_gray>- <gray>Sohbeti oku'
+  help-overdue: '<gray>/reports overdue [sayfa] <dark_gray>- <gray>Gecikmiş şikayetleri listele'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>SLA gecikme raporu'
+  help-watch: '<gray>/reports watch [oyuncu] <dark_gray>- <gray>Bir oyuncuyu izle ve uyarı al'
+  help-unwatch: '<gray>/reports unwatch [oyuncu] <dark_gray>- <gray>Bir oyuncuyu izlemeyi bırak'
+  help-watching: '<gray>/reports watching [sayfa] <dark_gray>- <gray>İzlenen oyuncuları listele'
+  help-delete: '<gray>/reports delete [id] <dark_gray>- <gray>Şikayeti sil'
+  help-purge: '<gray>/reports purge [gün] <dark_gray>- <gray>Eski verileri temizle'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>İstatistikleri göster'
+  help-export: '<gray>/reports export <dark_gray>- <gray>CSV dışa aktar'
+  help-audit: '<gray>/reports audit [sayfa] <dark_gray>- <gray>Denetim kaydını oku'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>Eklentiyi yeniden yükle'
+  help-update: '<gray>/reports update <dark_gray>- <gray>Eklenti güncellemelerini denetle'
+  help-config: '<gray>/reports config [list|get|set|reset] [anahtar] [değer...] <dark_gray>- <gray>Yapılandırmayı oyun içinde görüntüle ve düzenle'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>Yönetim GUIini aç'
+  watch-added: '<green>Şimdi <white>%target%</white> izliyorsun. Şikayet edildiğinde uyarı alacaksın.'
+  watch-removed: '<yellow>Artık <white>%target%</white> izlemiyorsun.'
+  watch-limit: '<red>İzleme listen dolu (maks. %limit%); önce birini kaldır.'
+  watch-disabled: '<red>İzleme listesi devre dışı (notifications.watchlist.enabled=false).'
+  watch-not-found: '<yellow><white>%target%</white> izlemiyorsun.'
+  watching-header: '<gold>===== İzlenen Oyuncular (%count%) ====='
+  watching-empty: '<gray>Şu anda kimseyi izlemiyorsun.'
+  watching-line: '<gray>%target% <dark_gray>| <gray>%created% den beri'
+  claimed: '<green>Şikayet <white>#%id%</white> devraldın.'
+  already-claimed: '<yellow>şikayet <white>#%id%</white> zaten <white>%staff%</white> tarafından devralınmış.'
+  released: '<yellow>Şikayet <white>#%id%</white> bıraktın.'
+  not-claimed: '<red>Şikayet <white>#%id%</white> devralınmamış.'
+  closed: '<green>Şikayet <white>#%id%</white> kapattın: <white>%verdict%</white>.'
+  already-closed: '<red>şikayet <white>#%id%</white> zaten kapalı.'
+  reopened: '<green>Şikayet <white>#%id%</white> yeniden açtın.'
+  not-closed: '<red>Şikayet <white>#%id%</white> kapalı değil.'
+  deleted: '<red>Şikayet <white>#%id%</white> sildin.'
+  note-added: '<green>Şikayet <white>#%id%</white> notu ekledin.'
+  notes-full: '<red>Bu şikayetin notları zaten sınıra ulaştı (%limit%).'
+  reply-sent: '<green>Şikayet <white>#%id%</white> bildirene yanıt verdin.'
+  reply-disabled: '<red>Şikayet sohbetleri devre dışı (reports.replies.enabled=false).'
+  reply-full: '<red>Bu şikayetin yanıt sınırlarına ulaştı (%limit%).'
+  replies-header: '<gold>===== Şikayet #%id% sohbeti (%count%) ====='
+  replies-empty: '<gray>Bu şikayetin sohbeti henüz yok.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green><white>%target%</white> ışınlandı.'
+  target-not-online: '<red>Hedef çevrimdışı değil; ışınlanma başarısız oldu.'
+  evidence-disabled: '<red>Kanıt katmanı devre dışı (evidence.enabled=false).</red>'
+  evidence-empty: '<gray>şikayet <white>#%id%</white> kanıt yok.'
+  purged: '<green>Temizlik tamamlandı: %reports% şikayet, %evidence% kanıt dosyası ve %audit% denetim dosyası silindi.'
+  purge-none: '<gray>Temizlenecek bir şey yok.'
+  export-started: '<gray>CSV dışa aktarma asenkron çalıştırılıyor…</gray>'
+  export-done: '<green>Dışa aktarma tamamlandı: <white>%file%</white>'
+  export-failed: '<red>Dışa aktarma başarısız. Konsolu kontrol et.'
+  audit-header: '<gold>===== Denetim Kaydı (sayfa %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>Denetim kaydı girdisi yok.'
+  stats-header: '<gold>===== ReportDesk İstatistikleri ====='
+  stats-total: '<gray>Toplam şikayet: <white>%total%</white>'
+  stats-status: '<gray>Açık <white>%open%</white> <dark_gray>| <gray>Devralınan <white>%claimed%</white> <dark_gray>| <gray>Kapanan <white>%closed%</white>'
+  stats-verdicts: '<gray>Onaylı <white>%resolved%</white> <dark_gray>| <gray>Reddedilen <white>%rejected%</white> <dark_gray>| <gray>Mükerrer <white>%duplicate%</white>'
+  stats-avg: '<gray>Ortalama işlem süresi: <white>%duration%</white>'
+  stats-category: '<gray>Kategori <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>En çok şikayet edilen: <white>%target%</white> (%count% kez)'
+  stats-staff: '<gray>En fazla işlem: <white>%staff%</white> (%count% kez)'
+  list-header: '<gold>===== Şikayetler (%filter% filtresi, %count% toplam) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>Sayfa <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>Sonraki sayfa için /reports list %next% kullan'
+  list-unknown-filter: '<red>Bilinmeyen filtre: <white>%value%</white>. Geçerli olanlar: durum, sayfa, mine, oldest, newest, cat:<kategori>'
+  info-header: '<gold>===== Şikayet #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk yeniden yüklendi.'
+  banned-word: '<red>Girdi yasaklı bir kelime içeriyor: %word%.'
+  console-actor: 'Konsol'
+
+  sla-report-header: '<gold>===== SLA Raporu ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>: <white>%count% <dark_gray>(ortalama gecikme %avg%)'
+  sla-report-empty: '<gray>Seçilen dönem içinde gecikmeli rapor yok.'
+  assigned: '<white>#%id%</white> şikayeti <white>%staff%</white> kişisine atandı.'
+  already-assigned: '<yellow><white>#%id%</white> şikayeti zaten <white>%staff%</white> tarafından işleniyor; değişiklik yok.'
+  assign-target-offline: '<red>Yönetici <white>%admin%</white> çevrimdışı. Atama hedefi çevrimiçi olmalıdır.'
+  assign-target-not-admin: '<red><white>%admin%</white> yetkisi yok (reportdesk.admin).'
+  transferred: '<white>#%id%</white> şikayeti <white>%from%</white> üzerinden <white>%staff%</white> kişisine devredildi.'
+  transfer-not-owner: '<red>Bu şikayeti yalnızca mevcut sorumlu <white>%staff%</white> devredebilir (veya reportdesk.admin.close ile zorlayabilir).'
+  stats-per-staff: '<gray>Kişi başı: <white>%count%</white> kapanan şikayet/yönetici (<white>%staff%</white> sorumlu)'
+  stats-trend-header: '<aqua>===== Trend (son %days% gün) ====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> yeni <dark_gray>| <white>%closed%</white> kapatıldı <gray> %bar%'
+  stats-trend-empty: '<gray>Dönemde şikayet faaliyeti yok.'
+  stats-category-header: '<aqua>===== Kategori Dağılımı ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <yönetici> <dark_gray>- <gray>Şikayeti çevrimiçi bir yöneticiye atar'
+  help-transfer: '<gray>/reports transfer <id> <yönetici> <dark_gray>- <gray>Devralınan şikayeti başka bir yöneticiye devreder'
+  smart-disabled: '<gray>Akıllı öncelik kapalı (smart-priority.enabled=false); incelencek veri yok.'
+  smart-review-header: '<gold>===== Akıllı Öncelik İncelemesi (%count% puanlı kapanan şikayet) ====='
+  smart-review-invalid-days: '<red>Geçersiz gün: %days% (0-36500 kullan, 0 = tümü).</red>'
+  smart-review-empty: '<gray>Süreçte puanlanmış kapanan şikayet yok.'
+  smart-review-scores: '<gray>Puanlı <white>%scored%</white> <dark_gray>| <gray>İşaretli <white>%flagged%</white> <dark_gray>| <gray>Asıl spam <white>%garbage%</white> <dark_gray>| <gray>Her ikisi <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>İşaret duyarlılığı: <white>%value%</white> (işaretlilerden asıl spam oranı)'
+  smart-review-recall: '<gray>Spam yakalama: <white>%value%</white> (asıl spamden işaretlenen oran)'
+  smart-review-flag-rate: '<gray>Spam işaret oranı: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [gün] <dark_gray>- <gray>Akıllı öncelik duyarlılık/yakalama incelemesi'
+  bulk-closed: '<green><white>%closed%</white> şikayet %verdict% olarak toplu kapatıldı (<white>%skipped%</white> zaten kapalı, <white>%missing%</white> bulunamadı).'
+  bulk-empty: '<yellow>Toplu kapatma için en az bir şikayet kimliği verin.'
+  bulk-capped: '<yellow>İşlem grubu yapılandırılan sınıra (<white>%capped%</white>) kısaltıldı. Daha küçük gruplara bölün.'
+  bulk-export-done: '<green>Toplu dışa aktarma tamamlandı: <white>%file%</white> (<white>%count%</white> şikayet).'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>Şikayetleri toplu kapat / dışa aktar (reports.bulk-max sınırı)'
+config:
+  list-header: '<gold>===== Düzenlenebilir Yapılandırmalar (%count% anahtar, sayfa %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>Eşleşen yapılandırma yok.'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>Varsayılan: <white>%default%</white>'
+  restart: '<yellow>Bu yapılandırma yalnızca sunucu yeniden başlatılınca devreye girer.'
+  applied: '<green><white>%key%</white> güncellendi: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green><white>%key%</white> varsayılan değere <white>%new%</white> sıfırlandı.'
+  rejected: '<red>Yapılandırma değiştirilmedi: <white>%reason%</white>'
+  disabled: '<red>Çevrimiçi yapılandırma düzenleme devre dışı (config-editor.enabled=false).</red>'
+  loading: '<gray>Yapılandırma düzenleyicisi hâlâ yükleniyor; lütfen birazdan tekrar dene.</gray>'
+  busy: '<gray>Önceki yapılandırma yazımı hâlâ çalışıyor; lütfen birazdan tekrar dene.</gray>'
+  unknown: '<red>Bilinmeyen yapılandırma <white>%key%</white>; gezinmek için /reports config list kullan.'
+  write-failed: '<red>config.yml yazımı başarısız oldu ve değişiklik geri alındı: %reason%'
+
+evidence:
+  header: '<gold>===== Şikayet #%id% kanıtları ====='
+  target: '<gray>Hedef: <white>%target%</white> (çevrimiçi: %online%)'
+  captured-at: '<gray>Yakalandı: <white>%time%</white>'
+  location: '<gray>Konum: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>Oyun modu: <white>%mode%</white>'
+  health: '<gray>Sağlık: <white>%health%</white> <dark_gray>| <gray>Açlık: <white>%food%</white> <dark_gray>| <gray>Seviye: <white>%level%</white> <dark_gray>| <gray>Ping: <white>%ping%ms</white>'
+  inventory: '<gray>Envanter (%count%): <white>%items%</white>'
+  armor: '<gray>Zırh: <white>%items%</white>'
+  chat: '<gray>Son sohbetler:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>Blok kırma örnekleri (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>Hareket örnekleri (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>Hedef, şikayet sırasında çevrimdışıydı; canlı anlık görüntü yakalanmadı.'
+  not-captured: '<gray>Bu şikayet için kanıt yakalanmadı.'
+  inventory-empty: '<gray>(boş)'
+  chat-empty: '<gray>(sohbet günlüğü yok)'
+  auto-report-detail: 'Otomatik algılama: %seconds% saniye içinde %count% blok kırıldı.'
+  auto-report-staff: '<gold>[Otomatik Algılama] <white>%target%</white> %seconds% saniye içinde %count% blok kırdı. Şikayet <white>#%id%</white> oluşturuldu.'
+  chat-spam-detail: 'Otomatik algılama: %seconds% saniyede %count% mesaj.'
+  chat-spam-staff: '<gold>[Otomatik algılama] <white>%target%</white> <gray>%seconds% saniyede %count% mesaj gönderdi. Rapor <white>#%id%</white> oluşturuldu.'
+
+webhook:
+  title-created: 'Yeni şikayet #%id%'
+  title-claimed: 'Şikayet #%id% devralındı'
+  title-closed: 'Şikayet #%id% kapatıldı'
+  field-target: 'Hedef'
+  field-reporter: 'Bildiren'
+  field-category: 'Kategori'
+  field-status: 'Durum'
+  field-staff: 'Ekip Üyesi'
+  field-id: 'ID'
+  field-detail: 'Ayrıntı'
+  field-server: 'Sunucu'
+  content-created: 'Yeni bir şikayet gönderildi'
+  content-claimed: 'Bir şikayet devralındı'
+  content-closed: 'Bir şikayet kapatıldı'
+  failure-alert: '<red>[ReportDesk] Webhook "%event%" tüm tekrarlar bitmişken başarısız oldu. URL''yi ve sunucu kaydını kontrol et.'
+  test-title: 'ReportDesk Webhook Testi'
+  test-content: 'Bu ReportDesk kanal testidir.'
+
+  title-sla-breach: 'SLA aşımı özeti'
+  content-sla-breach: 'SLA — %overdue% gecikme, ortalama %avg%. Dağılım: %breakdown%'
+time:
+  now: 'şimdi'
+  seconds-ago: '%value% sn önce'
+  minutes-ago: '%value% dk önce'
+  hours-ago: '%value% sa önce'
+  days-ago: '%value% gün önce'
+  minute: 'dk'
+  second: 'sn'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # config.yml deki dahili kategorilerin yerel adları.
+  # Yapılandırma display değeri yalnızca yedektir; bunlar tanımlıysa geçerlidir.
+  cheating:
+    name: '<gold>Hile / Hacking'
+    description: '<gray>Uçma, hız, otomatik tıklama, X-Ray vb.'
+  chat:
+    name: '<gold>Sohbet İhlali'
+    description: '<gray>Küfür, spam, taciz vb.'
+  grief:
+    name: '<gold>Grief / Hırsızlık'
+    description: '<gray>Yapıları yıkma, eşya çalma vb.'
+  advertising:
+    name: '<gold>Reklam'
+    description: '<gray> Diğer sunucuları tanıtma, dış bağlantı yapıştırma vb.'
+  bug:
+    name: '<gold>İstismar'
+    description: '<gray> Çift, hata istismarı, mekanik suistimali vb.'
+  inappropriate:
+    name: '<gold>Uygun Dışı İçerik'
+    description: '<gray>Uygun olmayan ciltler, isimler veya yapılar vb.'
+  other:
+    name: '<gold>Diğer'
+    description: '<gray> Diğer ekip dikkati gerektiren sorunlar.'
+
+bedrock:
+  report-title: '<dark_aqua>Şikayet Gönder'
+  report-content: '<gray>Bir kategori seçin ve sorunu anlatın'
+  target-placeholder: 'Rapor edilecek oyuncuyu yazın'
+  detail-placeholder: 'Ne olduğunu yazın'
+  report-submitted: '<green>Şikayet Bedrock formu üzerinden gönderildi.'
+  history-title: '<dark_aqua>Şikayetlerim'
+  history-content: '<gray>Detaylar için bir şikayete dokunun'
+  admin-title: '<dark_aqua>Şikayet Kuyruğu'
+  admin-content: '<gray>Sayfa %page% · Toplam %total%'
+  admin-btn-claim: 'Sahiplen'
+  admin-btn-release: 'Bırak'
+  admin-btn-reopen: 'Yeniden aç'
+  admin-btn-close: 'Kapat…'
+  admin-verdict-title: 'Sonuç seç'
+  admin-done-title: 'Bitti'
+  admin-btn-back-queue: 'Kuyruğa dön'
+  admin-btn-view: 'Bu raporu gör'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "Web yönetim konsolu"
+  "网页管理控制台 · 登录": "Web konsolu · Giriş"
+  "欢迎回来，管理员": "Tekrar hoş geldiniz, yönetici"
+  "使用服务器管理员账户登录控制台": "Sunucu yönetici hesabınızla giriş yapın"
+  "账户名": "Kullanıcı adı"
+  "请输入账户名": "Kullanıcı adını girin"
+  "密码": "Şifre"
+  "请输入密码": "Şifreyi girin"
+  "显示密码": "Şifreyi göster"
+  "账户名或密码错误，请重试": "Kullanıcı adı veya şifre hatalı, tekrar deneyin"
+  "登 录": "Giriş"
+  "账号在服务器 config.yml 的": "Hesaplar şurada yapılandırılır"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; hiçbiri yapılandırılmazsa ilk başlatmada konsola geçici bir şifre yazdırılır."
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · web konsolu oyun içi yönetim paneliyle aynı veriyi kullanır"
+  "网页管理控制台 v1.0.0": "Web yönetim konsolu v1.0.0"
+  "总览": "Genel bakış"
+  "仪表盘": "Kontrol paneli"
+  "举报": "İhbarlar"
+  "举报队列": "İhbar kuyruğu"
+  "管理": "Yönetim"
+  "玩家档案": "Oyuncu profilleri"
+  "关注列表": "İzleme listesi"
+  "统计报表": "Analiz"
+  "审计日志": "Denetim kaydı"
+  "系统": "Sistem"
+  "配置中心": "Yapılandırma merkezi"
+  "维护工具": "Bakım"
+  "账户设置": "Hesap ayarları"
+  "生存服 #1": "Hayatta kalma #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 çevrimiçi · 24 ms gecikme"
+  "菜单": "Menü"
+  "搜索举报编号 / 玩家 / 关键词…": "İhbar ID'si / oyuncu / anahtar kelime ara…"
+  "通知": "Bildirimler"
+  "待受理提醒": "Bekleyen ihbar uyarısı"
+  "0 条": "0 ihbar"
+  "查看全部待受理": "Tüm bekleyenleri gör"
+  "切换主题": "Tema değiştir"
+  "超级管理员": "Süper yönetici"
+  "退出登录": "Çıkış yap"
+  "举报队列、处理效率与超时风险的实时概览": "İhbar kuyruğu, işlem verimliliği ve SLA risklerinin canlı görünümü"
+  "下一条待受理": "Sıradaki bekleyen ihbar"
+  "刷新数据": "Veriyi yenile"
+  "系统运行正常": "Sistem normal çalışıyor"
+  "举报队列处理及时，服务器秩序稳定": "İhbarlar zamanında işleniyor, sunucu düzeni istikrarlı"
+  "最近更新": "Son güncelleme"
+  "近 7 日新建 / 结案": "Son 7 günde açılan / kapatılan"
+  "状态分布": "Durum dağılımı"
+  "实时统计": "Canlı istatistikler"
+  "分类分布": "Kategori dağılımı"
+  "全部时间": "Tüm zamanlar"
+  "处理人工作量": "Personel iş yükü"
+  "已受理举报": "İşlenen ihbarlar"
+  "超时预警": "SLA uyarıları"
+  "SLA 报表": "SLA raporu"
+  "最新举报": "Son ihbarlar"
+  "查看全部": "Tümünü gör"
+  "编号": "ID"
+  "被举报玩家": "İhbar edilen oyuncu"
+  "分类": "Kategori"
+  "优先级": "Öncelik"
+  "提交": "Gönderildi"
+  "状态": "Durum"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "Tüm ihbarları filtreleyin, arayın ve yönetin; oyun içiyle aynı işlemler"
+  "完全一致": "Tamamen tutarlı"
+  "导出 CSV": "CSV dışa aktar"
+  "全部分类": "Tüm kategoriler"
+  "全部优先级": "Tüm öncelikler"
+  "紧急": "Acil"
+  "高": "Yüksek"
+  "普通": "Normal"
+  "低": "Düşük"
+  "最新提交": "En yeniler önce"
+  "最早提交": "En eskiler önce"
+  "SLA 剩余": "Kalan SLA"
+  "全选": "Tümünü seç"
+  "举报人": "İhbar eden"
+  "受理人": "Atanan"
+  "提交时间": "Gönderim zamanı"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "Oyun içi \"Oyuncular\" sayfasıyla aynı: ihbar edilen, ihbar eden, açık ve kapalı istatistikleri"
+  "导出名册": "Listeyi dışa aktar"
+  "搜索玩家名…": "Oyuncu adı ara…"
+  "按被举报次数": "İhbar sayısına göre"
+  "按未结数": "Açık sayısına göre"
+  "按最近活动": "Son aktiviteye göre"
+  "按名称 A→Z": "İsme göre A→Z"
+  "玩家": "Oyuncu"
+  "在线": "Çevrimiçi"
+  "被举报": "İhbar edildi"
+  "举报他人": "Başkasını ihbar etti"
+  "未结": "Açık"
+  "已成立": "Onaylandı"
+  "最近活动": "Son aktivite"
+  "等价于": "Eşdeğeri"
+  "，被关注玩家收到新举报时提醒": ", izlenen oyuncular yeni ihbar aldığında bildirim gönderir"
+  "关注一个玩家": "Bir oyuncuyu izle"
+  "输入玩家名，被举报时会通知你": "Bir ad girin; ihbar edildiğinde bildirim alacaksınız"
+  "添加关注": "İzlemeye ekle"
+  "已关注玩家": "İzlenen oyuncular"
+  "关注时间": "İzlenme zamanı"
+  "最近举报": "Son ihbar"
+  "导出报表": "Raporu dışa aktar"
+  "，记录全部管理操作": ", tüm yönetici işlemlerini kaydeder"
+  "搜索操作人 / 详情…": "Operatör / detay ara…"
+  "全部动作": "Tüm işlemler"
+  "受理": "Üstlenmek"
+  "结案": "Kapat"
+  "配置": "Yapılandırma"
+  "删除": "Sil"
+  "时间": "Zaman"
+  "操作人": "Operatör"
+  "动作": "İşlem"
+  "详情": "Detay"
+  "，共": ", toplam"
+  "项可热更新配置": "sıcak yeniden yüklenebilir ayarlar"
+  "全部重置": "Tümünü sıfırla"
+  "保存并重载": "Kaydet ve yeniden yükle"
+  "搜索配置项（键名或说明）…": "Anahtar veya açıklama ara…"
+  "等价于管理台「维护」页与": "Oyun içi \"Bakım\" sayfasıyla aynı ve"
+  "重载配置": "Yapılandırmayı yeniden yükle"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "Sunucuyu yeniden başlatmadan config.yml ve dil dosyalarını okur. Kaydedilmemiş geçici düzenlemeler silinir."
+  "执行重载": "Yeniden yüklemeyi çalıştır"
+  "导出全部举报": "Tüm ihbarları dışa aktar"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "Mevcut filtreyle CSV dışa aktar (UTF-8 BOM, Excel'de doğrudan açılır)."
+  "清理旧数据": "Eski verileri temizle"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "Belirli bir günden eski kapalı ihbarları sil. Varsayılan retention-days ("
+  "天）。": " gün)."
+  "选择天数并清理": "Gün seç ve temizle"
+  "存储备份": "Depolama yedeği"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "Mevcut reports.json dosyasını backups klasörüne yedekle, en fazla"
+  "份。": " kopya."
+  "立即备份": "Şimdi yedekle"
+  "数据概览": "Veri genel bakış"
+  "运行时": "Çalışma zamanı"
+  "危险操作": "Tehlikeli işlemler"
+  "需二次确认": "Onay gerekli"
+  "清空全部已结案举报": "Tüm kapalı ihbarları temizle"
+  "清空全部举报数据": "Tüm ihbar verilerini temizle"
+  "不可撤销，操作会写入审计日志": "Geri alınamaz; işlem denetim kaydına yazılır"
+  "控制台登录账户与权限说明": "Konsol giriş hesapları ve izinleri"
+  "权限节点": "İzin düğümleri"
+  "登录方式": "Giriş yöntemi"
+  "本地账户": "Yerel hesap"
+  "连接状态": "Bağlantı durumu"
+  "已登录": "Giriş yapıldı"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "plugin.yml izniyle ve oyun içi kontrolle aynı"
+  "举报详情": "İhbar detayları"
+  "关闭": "Kapat"
+  "处理并结案": "İşle ve kapat"
+  "选择裁决结果，备注会写入举报记录": "Karar seçin; not ihbara kaydedilecek"
+  "结案备注（可选）": "Kapatma notu (isteğe bağlı)"
+  "例如：已核实外挂录像，处以 7 天封禁": "Örnek: hile videosu doğrulandı, 7 gün ban uygulandı"
+  "取消": "İptal"
+  "确认结案": "Kapatmayı onayla"
+  "指派举报": "İhbarı ata"
+  "指派给在线管理员": "Çevrimiçi bir yöneticiye ata"
+  "目标管理员": "Hedef yönetici"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "Atandıktan sonra ihbar üstlenilir ve yönetici ayrıca bilgilendirilir."
+  "确认指派": "Atamayı onayla"
+  "确认操作": "İşlemi onayla"
+  "该操作不可撤销": "Bu işlem geri alınamaz"
+  "确认": "Onayla"
+  "已选": "Seçilen"
+  "条": "kayıt"
+  "批量结案": "Toplu kapat"
+  "导出所选": "Seçilenleri dışa aktar"
+  "取消选择": "Seçimi temizle"
+  "刚刚": "Az önce"
+  "分钟前": "dakika önce"
+  "小时前": "saat önce"
+  "天前": "gün önce"
+  "个月前": "ay önce"
+  "小时": "saat"
+  "分": "dk"
+  "天": "gün"
+  "待受理": "Bekleyen"
+  "已受理": "Üstlenilen"
+  "已驳回": "Reddedilen"
+  "重复举报": "Tekrar"
+  "自动关闭": "Otomatik kapatıldı"
+  "成立": "Onaylandı"
+  "举报属实，已按规则处理": "İhbar geçerli ve kurallara göre işlendi"
+  "不成立": "Onaylanmadı"
+  "举报内容不属实": "İhbar içeriği geçerli değil"
+  "重复": "Tekrar"
+  "与已有举报重复": "Mevcut bir ihbarın tekrarı"
+  "证据不足": "Kanıt yetersiz"
+  "证据不足以判定": "Karar için yeterli kanıt yok"
+  "人 · v": "kişi · v"
+  "网页控制台与游戏内管理台数据同源": "web konsolu oyun içi panel ile aynı veriyi kullanır"
+  "（重启后生效）": "(yeniden başlatmadan sonra geçerli)"
+  "加载服务器数据失败：": "Sunucu verileri yüklenemedi:"
+  "队列中": "Kuyrukta"
+  "处理中": "İşlemde"
+  "今日新增": "Bugün yeni"
+  "平均处理": "Ort. işlem"
+  "分钟": "dakika"
+  "超时未处理": "Süresi geçen çözülmemiş"
+  "有": "Var"
+  "条举报已超时": "ihbar süresi geçti"
+  "条 · 已受理": "üstlenilen"
+  "条，建议优先处理超时项": ", lütfen süresi geçenleri önceliklendirin"
+  "举报队列待跟进": "İhbar kuyruğu ilgi bekliyor"
+  "当前": "Şu anda"
+  "条待受理，处理时限内，暂无超时": "bekleyen ihbar, tümü süresinde ve gecikmesiz"
+  "全部处理完毕": "Tümü işlendi"
+  "当前没有待受理举报，服务器秩序良好": "Bekleyen ihbar yok; sunucu düzeni iyi"
+  "新建": "Yeni açılan"
+  "总举报": "Toplam ihbar"
+  "暂无受理记录": "Üstlenme kaydı yok"
+  "已超时": "Süresi geçti"
+  "没有超时举报": "Süresi geçen ihbar yok"
+  "全部": "Tümü"
+  "我受理的": "Üstlendiklerim"
+  "没有符合条件的举报": "İhbar filtreye uymuyor"
+  "选择": "Seç"
+  "未受理": "Üstlenilmemiş"
+  "查看": "Görüntüle"
+  "显示第": "Gösteriliyor"
+  "条，共": "/"
+  "共 0 条": "İhbar yok"
+  "上一页": "Önceki sayfa"
+  "下一页": "Sonraki sayfa"
+  "玩家总数": "Toplam oyuncu"
+  "被举报人数": "İhbar edilen oyuncular"
+  "未结举报涉及": "Açık ihbarı olan oyuncular"
+  "平均信誉分": "Ort. güven puanı"
+  "已关注": "İzlenen"
+  "高风险": "Yüksek risk"
+  "离线": "Çevrimdışı"
+  "档案": "Profil"
+  "关注": "İzle"
+  "没有符合条件的玩家": "Oyuncu filtreye uymuyor"
+  "名，共": "bulundu, toplam"
+  "名玩家": "oyuncu"
+  "共 0 名玩家": "Oyuncu yok"
+  "位": "oyuncu"
+  "位玩家": "oyuncu"
+  "取消关注": "İzlemeyi bırak"
+  "还没有关注任何玩家": "Henüz izlenen oyuncu yok"
+  "均": "ort."
+  "暂无数据": "Veri yok"
+  "结案率": "Kapatma oranı"
+  "召回": "Recall"
+  "超时 · 按优先级": "Önceliğe göre süresi geçen"
+  "超时 · 按分类": "Kategoriye göre süresi geçen"
+  "超时 · 按管理员": "Operatöre göre süresi geçen"
+  "举报总数": "Toplam ihbar"
+  "已结案": "Kapatıldı"
+  "平均处理时长": "Ort. işlem süresi"
+  "提交 → 结案": "Gönder → Kapat"
+  "当前超时": "Şu anda süresi geçen"
+  "超出 SLA 时限": "SLA sınırının üzerinde"
+  "智能分精确率": "Akıllı puan hassasiyeti"
+  "SLA 超时 · 按优先级": "Önceliğe göre SLA aşımı"
+  "已启用": "Etkin"
+  "未启用": "Devre dışı"
+  "SLA 超时 · 按分类": "Kategoriye göre SLA aşımı"
+  "SLA 超时 · 按管理员": "Operatöre göre SLA aşımı"
+  "智能优先级复盘": "Akıllı öncelik incelemesi"
+  "已评分": "Puanlandı"
+  "判定为低质": "Düşük kalite olarak işaretlendi"
+  "精确率": "Hassasiyet"
+  "召回率": "Geri çağırma oranı"
+  "阈值：": "Eşik:"
+  "升为紧急，": "acile yükseltildi,"
+  "升为高，": "yükseğe yükseltildi,"
+  "视为低质（当前动作：": "düşük kalite sayılıyor (mevcut işlem:"
+  "被举报最多的玩家": "En çok ihbar edilen oyuncular"
+  "次": "kez"
+  "当前超时清单": "Mevcut süresi geçen listesi"
+  "超时": "Süresi geçti"
+  "没有匹配的审计记录": "Eşleşen denetim kaydı yok"
+  "共": "Toplam"
+  "条记录": "kayıt"
+  "基础信息": "Temel bilgiler"
+  "语言": "Dil"
+  "语言检测": "Dil algılama"
+  "存储": "Depolama"
+  "举报限制": "İhbar sınırları"
+  "举报流程": "İhbar akışı"
+  "图形界面": "Grafik arayüzü"
+  "证据采集": "Kanıt toplama"
+  "联动处罚": "Ceza entegrasyonu"
+  "结案后处理": "Kapatma sonrası işlem"
+  "基岩版表单": "Bedrock formları"
+  "智能优先级": "Akıllı öncelik"
+  "审计": "Denetim"
+  "在线配置": "Çevrimiçi yapılandırma"
+  "安全": "Güvenlik"
+  "切换": "Değiştir"
+  "结构项 · 需编辑 config.yml": "Yapısal öğe · config.yml düzenleyin"
+  "已修改": "Değiştirildi"
+  "重置": "Sıfırla"
+  "没有匹配的配置项": "Eşleşen yapılandırma öğesi yok"
+  "搜索到": "Bulunan"
+  "项": "öğe"
+  "项已修改（未保存）": "değiştirildi (kaydedilmedi)"
+  "永久": "Kalıcı"
+  "审计条目": "Denetim kayıtları"
+  "估算存储": "Tahmini depolama"
+  "备份上限": "Yedek sınırı"
+  "释放": "Boşalt"
+  "暂无备注": "Henüz not yok"
+  "管理员": "Yönetici"
+  "还没有对话": "Henüz sohbet yok"
+  "该举报没有采集到证据快照": "Bu ihbar için kanıt kaydı alınmadı"
+  "背包快照（": "Envanter anlık görüntüsü ("
+  "坐标": "Koordinatlar"
+  "世界": "Dünya"
+  "游戏模式": "Oyun modu"
+  "生命 / 饥饿": "Can / açlık"
+  "延迟": "Gecikme"
+  "采集时间": "Toplanma zamanı"
+  "聊天记录（": "Sohbet kaydı ("
+  "件": "kayıt"
+  "行为采样": "Davranış örnekleri"
+  "方块破坏样本": "Blok kırma örnekleri"
+  "轨迹采样": "Hareket örnekleri"
+  "护甲": "Zırh"
+  "举报已提交": "İhbar gönderildi"
+  "提交举报 ·": "Gönderilen ihbar ·"
+  "管理员受理": "Yönetici tarafından üstlenildi"
+  "接管该举报": "Bu ihbarı üstlen"
+  "举报已结案": "İhbar kapatıldı"
+  "裁决：": "Karar:"
+  "添加": "Ekle"
+  "回复": "Yanıtla"
+  "— 未受理": "— Üstlenilmemiş"
+  "处理时限": "SLA süresi"
+  "剩": "Kalan"
+  "智能分": "Akıllı puan"
+  "来源": "Kaynak"
+  "系统自动检测": "Otomatik algılama"
+  "玩家提交": "Oyuncu gönderimi"
+  "举报描述": "İhbar açıklaması"
+  "证据快照": "Kanıt anlık görüntüsü"
+  "管理员备注": "Yönetici notları"
+  "+ 添加": "+ Ekle"
+  "举报对话": "İhbar görüşmesi"
+  "+ 回复": "+ Yanıtla"
+  "处理时间线": "İşlem zaman çizelgesi"
+  "备注": "Not"
+  "回复举报人": "İhbar eden yanıtla"
+  "操作失败：": "İşlem başarısız:"
+  "已受理 #": "Üstlenilen #"
+  "已释放 #": "Serbest bırakıldı #"
+  "转派": "Yeniden ata"
+  "指派": "Ata"
+  "已将": "Devredildi"
+  "给": "kiçin"
+  "重新打开": "Yeniden aç"
+  "确认将": "Değişikliği onayla"
+  "恢复为待受理？": "bekleyene?"
+  "已重新打开": "Yeniden açıldı"
+  "删除举报": "İhbarı sil"
+  "确认删除": "Silmeyi onayla"
+  "该操作不可撤销。": "Bu işlem geri alınamaz."
+  "已删除": "Silindi"
+  "备注已添加": "Not eklendi"
+  "回复已发送给举报人": "İhbar edene yanıt gönderildi"
+  "已更新对": "İzleme güncellendi:"
+  "的关注": "izlemesi"
+  "已取消关注": "İzleme bırakıldı"
+  "你没有结案权限（reportdesk.admin.close）": "Kapatma izniniz yok (reportdesk.admin.close)"
+  "结案 ·": "Kapat ·"
+  "你没有结案权限": "Kapatma izniniz yok"
+  "单次批量最多": "Toplu işlem başına en fazla"
+  "批量结案 ·": "Toplu kapatma ·"
+  "所选举报将统一使用同一裁决": "Seçilen tüm ihbarlar aynı kararı kullanacak"
+  "转派举报": "İhbarı yeniden ata"
+  "· 离线": "· çevrimdışı"
+  "结案时间": "Kapatılma zamanı"
+  "裁决": "Karar"
+  "导出": "Dışa aktar"
+  "条举报（": "ihbar ("
+  "已导出": "Dışa aktarıldı"
+  "条举报": "ihbar"
+  "条待受理": "bekleyen ihbar"
+  "暂无待受理举报": "Bekleyen ihbar yok"
+  "完整管理权限": "Tam yönetici izinleri"
+  "结案 / 驳回": "Kapat / reddet"
+  "指派 / 转派": "Ata / yeniden ata"
+  "查看证据快照": "Kanıt anlık görüntüsünü gör"
+  "关注列表管理": "İzleme listesi yönetimi"
+  "在线修改配置": "Yapılandırmayı çevrimiçi düzenle"
+  "接收举报通知": "İhbar bildirimleri al"
+  "导出 / 清理 / 备份": "Dışa aktar / temizle / yedekle"
+  "已授权": "Verildi"
+  "未授权": "Verilmedi"
+  "请先完成下方人机验证": "Aşağıdaki insan doğrulamasını tamamlayın"
+  "操作员": "Operatör"
+  "登录成功，欢迎回来": "Giriş başarılı, tekrar hoş geldiniz"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Kullanıcı adı/şifre hatalı, doğrulama başarısız veya çok fazla deneme"
+  "已安全退出登录": "Güvenli çıkış yapıldı"
+  "所选": "Seçilen"
+  "信誉分": "Güven puanı"
+  "已重置": "Sıfırlandı"
+  "你没有配置编辑权限（reportdesk.config）": "Yapılandırma düzenleme izniniz yok (reportdesk.config)"
+  "没有待保存的修改": "Kaydedilecek değişiklik yok"
+  "配置已保存并重载（": "Yapılandırma kaydedildi ve yeniden yüklendi ("
+  "项变更）": "değişiklik)"
+  "保存配置失败：": "Yapılandırma kaydedilemedi:"
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "Tüm alanları sunucunun mevcut değerlerine döndür? config.yml'a yazılmaz."
+  "已恢复为服务器当前配置": "Sunucunun mevcut yapılandırmasına döndürüldü"
+  "你没有配置权限": "Yapılandırma izniniz yok"
+  "配置已重载": "Yapılandırma yeniden yüklendi"
+  "你没有维护权限": "Bakım izniniz yok"
+  "已触发异步存储备份": "Zaman uyumsuz depolama yedeği tetiklendi"
+  "清理多少天前已结案的举报？": "Kaç günden eski kapalı ihbarlar temizlenecek?"
+  "天数不合法": "Gün sayısı geçersiz"
+  "清理": "Temizle"
+  "天前的已结案举报？": "günden eski kapatılmış ihbar"
+  "已清理": "Temizlendi"
+  "条旧举报": "eski ihbarlar"
+  "清空已结案举报": "Kapatılmış ihbarları temizle"
+  "将删除全部已结案的举报记录，不可撤销。": "Tüm kapatılmış ihbar kayıtları silinir, geri alınamaz."
+  "清空": "Temizle"
+  "已清空": "Temizlendi"
+  "条已结案举报": "kapatılmış ihbar"
+  "清空全部举报": "Tüm ihbarları temizle"
+  "所有举报数据将被删除，且无法恢复。": "Tüm ihbar verileri silinecek ve geri alınamaz."
+  "全部清空": "Tümünü temizle"
+  "已批量结案": "Toplu kapatıldı"
+  "数据已刷新": "Veri yenilendi"
+  "当前没有待受理举报": "Bekleyen ihbar yok"
+  "指标": "Metrik"
+  "数值": "Değer"
+  "平均处理分钟": "Ort. işlem dakikası"
+  "报表": "Rapor"
+  "报表已导出": "Rapor dışa aktarıldı"
+  "队列": "Kuyruk"
+  "已切换到浅色主题": "Açık temaya geçildi"
+  "已切换到深色主题": "Koyu temaya geçildi"
+  "添加管理员备注（最长": "Yönetici notu ekle (en fazla"
+  "字）": "karakter)"
+  "备注过长": "Not çok uzun"
+  "回复举报人（最长": "İhbar edene yanıt ver (en fazla"
+  "回复过长": "Yanıt çok uzun"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk <white>%latest%</white> sürümü mevcut (bu sunucu <white>%current%</white> çalıştırıyor).<gray> İndir: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk güncel (<white>%current%</white>).'
+  checking: '<gray>ReportDesk güncellemeleri denetleniyor ...'
+  check-failed: '<red>Güncelleme denetimi başarısız: <white>%reason%</white>'

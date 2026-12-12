@@ -1,0 +1,1969 @@
+# ReportDesk сообщения (Русский)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>Нет прав для этого действия.'
+  player-only: '<red>Эта команда доступна только игрокам.'
+  unknown-command: '<red>Неизвестная подкоманда. Используйте %command% help.'
+  usage: '<gray>Использование: <white>%usage%'
+  loading: '<yellow>Данные жалоб ещё загружаются. Повторите через несколько секунд.'
+  reload-success: '<green>Конфигурация и сообщения перезагружены.'
+  reload-failed: '<red>Не удалось перезагрузить. Проверьте консоль.'
+  invalid-input: '<red>Недопустимый ввод: %reason%'
+  player-not-found: '<red>Игрок <white>%player%</white> не найден.'
+  offline-target-disabled: '<red>Подача жалоб на игроков в офлайне отключена на этом сервере.'
+  self-report: '<red>Вы не можете жаловаться на себя.'
+  cancelled: '<gray>Ввод отменён.'
+  page: '<gray>Страница <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>ничего'
+  'yes': 'Да'
+  'no': 'Нет'
+  back: 'Назад'
+  close: 'Закрыть'
+  refresh: 'Обновить'
+  previous: '<gray>Предыдущая'
+  previous-lore:
+    - '<yellow>Клик для предыдущей страницы'
+  next: '<gray>Следующая'
+  next-lore:
+    - '<yellow>Клик для следующей страницы'
+  search: 'Поиск'
+  filter: 'Фильтр'
+  stats: 'Статистика'
+  confirm: 'Подтвердить'
+  cancel: 'Отмена'
+  enabled: '<green>включено'
+  disabled: '<red>выключено'
+  unknown-error: '<red>Произошла неизвестная ошибка. Проверьте консоль.'
+  action-cooldown: '<yellow>Слишком много действий. Подождите.'
+  input-timeout: '<gray>Время ожидания ввода истекло; действие отменено.'
+  target-offline: '<red>Игрок-объект не в сети.'
+  report-not-found: '<red>Жалоба <white>#%id%</white> не найдена.'
+  invalid-id: '<red>Идентификатор жалобы должен быть числом.'
+  invalid-verdict: '<red>Недопустимый вердикт. Доступны: resolved, rejected, duplicate, insufficient.'
+  category: 'Категория'
+  reporter: 'Подавший'
+  target: 'Цель'
+  status: 'Статус'
+  verdict: 'Вердикт'
+  created: 'Создана'
+  claimed-by: 'Взята в работу'
+  claimed-at: 'Взята в работу'
+  closed-by: 'Закрыта'
+  closed-at: 'Закрыта'
+  detail: 'Описание'
+  note: 'Заметка'
+  notes: 'Заметки'
+  evidence: 'Доказательства'
+  system: 'Система'
+  close-note: 'Заметка о закрытии'
+  target-history: 'История цели'
+  target-history-value: '%open% открытых / %total% всего'
+  no-open-reports: '<gray>В данный момент нет других открытых жалоб.'
+  priority: 'Приоритет'
+  sla: 'Срок'
+  sla-none: '<gray>без контроля'
+  sla-overdue: '<red>%time% (просрочено)'
+  replies: 'Диалог'
+  replies-value: '<white>%total%</white> сообщений, <red>%unread%</red> непрочитанных'
+  unread: 'Непрочитанные'
+  last-reply: 'Последний ответ'
+  overdue-label: 'только просроченные'
+  smart-score: 'Умный рейтинг'
+  staff: 'Сотрудники'
+
+status:
+  open: '<yellow>Открыта'
+  claimed: '<aqua>В работе'
+  resolved: '<green>Подтверждена'
+  rejected: '<red>Отклонена'
+  duplicate: '<gray>Дубликат'
+  auto-closed: '<dark_gray>Закрыта автоматически'
+  all: '<white>Все'
+
+verdict:
+  resolved: 'Подтверждена'
+  rejected: 'Отклонена'
+  duplicate: 'Дубликат'
+  insufficient: 'Недостаточно доказательств'
+  auto-closed: 'Закрыта автоматически'
+
+priority:
+  low: '<gray>Низкий</gray>'
+  normal: '<white>Обычный</white>'
+  high: '<gold>Высокий</gold>'
+  urgent: '<red>Срочный</red>'
+
+report:
+  success: '<green>Жалоба отправлена как <white>#%id%</white>. Администрация рассмотрит её в ближайшее время.'
+  success-staff: '<gold>%reporter% <gray>подал(а) жалобу на <white>%target%</white><gray> (%category%), id <white>#%id%</white>.'
+  cooldown: '<yellow>Ожидание между жалобами: осталось <white>%seconds%</white> с.'
+  daily-limit: '<red>Вы исчерпали дневной лимит жалоб (%limit%).'
+  same-target: '<yellow>Вы уже жаловались на этого игрока. Повторите через %seconds% с.'
+  duplicate: '<yellow>У вас уже есть открытая жалоба на этого игрока (#%id%).'
+  max-open: '<yellow>У этого игрока уже %limit% открытых жалоб. Подождите команду.'
+  account-too-young: '<red>Ваш аккаунт должен существовать не менее %minutes% минут, чтобы подавать жалобы.'
+  detail-short: '<red>Описание жалобы должно содержать не менее %min% символов.'
+  detail-long: '<red>Описание жалобы не может превышать %max% символов.'
+  detail-blocked: '<red>Описание жалобы содержит запрещённое слово: %word%.'
+  detail-required: '<red>Укажите описание жалобы.'
+  category-unknown: '<red>Неизвестная категория жалобы: %category%.'
+  category-disabled: '<red>Эта категория жалоб отключена.'
+  target-required: '<red>Укажите, на какого игрока подавать жалобу.'
+  gui-disabled: '<red>GUI подачи жалоб отключено. Используйте /report <игрок> <категория> <описание>.'
+  help-header: '<gold>===== Справка ReportDesk ====='
+  help-line-report: '<gray>/report <yellow>Открыть меню подачи жалобы'
+  help-line-target: '<gray>/report <игрок> <yellow>Выбрать категорию'
+  help-line-direct: '<gray>/report <игрок> <категория> <описание...> <yellow>Отправить напрямую'
+  help-line-status: '<gray>/report status <yellow>Посмотреть свои жалобы'
+  help-line-view: '<gray>/report view <id> <yellow>Посмотреть свою жалобу'
+  help-line-reply: '<gray>/report reply <id> <сообщение...> <yellow>Ответить на жалобу'
+  help-line-replies: '<gray>/report replies <id> [страница] <yellow>Прочитать диалог по жалобе'
+  help-line-history: '<gray>/report history [статус] [страница] <yellow>Посмотреть историю своих жалоб'
+  help-line-cancel: '<gray>/report cancel <yellow>Отменить ввод в чате'
+  own-header: '<gold>===== Ваши жалобы (%count%) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>Вы пока не подали ни одной жалобы.'
+  own-info-header: '<gold>===== Ваша жалоба #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== История моих жалоб (%filter% · всего %count%)====='
+  history-stats: '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>Обработано <white>%closed%</white> <dark_gray>| <gray>Непрочитанные ответы <white>%unread%</white>'
+  history-hint: '<gray>Используйте <white>/report view <id></white> для полного разбора и <white>/report replies <id></white> для диалога.'
+  history-unknown-filter: '<red>Неизвестный фильтр статуса %filter%. Допустимо: all / open / claimed / resolved / rejected / duplicate / auto-closed.'
+  menu-title-players: '<dark_aqua>Пульт жалоб <dark_gray>» <gray>Выберите игрока'
+  menu-title-categories: '<dark_aqua>Пульт жалоб <dark_gray>» <gray>Выберите категорию'
+  menu-title-confirm: '<dark_aqua>Пульт жалоб <dark_gray>» <gray>Подтвердите жалобу'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>Клик, чтобы пожаловаться на этого игрока'
+    - '<dark_gray>В сети: %online%'
+  confirm-target: '<gray>Цель: <white>%target%'
+  confirm-category: '<gray>Категория: <white>%category%'
+  confirm-detail-empty: '<gray>Описание: <dark_gray>(пусто)'
+  confirm-detail: '<gray>Описание: <white>%detail%'
+  confirm-submit: '<green>Отправить жалобу'
+  confirm-edit: '<yellow>Дополнить / изменить описание'
+  confirm-cancel: '<red>Отменить'
+  search-prompt: '<yellow>Введите имя игрока в чат, либо напишите <white>cancel</white>.'
+  detail-prompt: '<yellow>Введите описание жалобы в чат, либо напишите <white>cancel</white>.'
+  reply-disabled: '<red>Диалоги по жалобам отключены на этом сервере.'
+  reply-not-allowed: '<red>Сотрудники отключили ответы от обычных игроков.'
+  reply-sent: '<green>Ответ отправлен.'
+  reply-full: '<red>Для этой жалобы исчерпан лимит ответов (%limit%).'
+  replies-header: '<gold>===== Диалог по жалобе #%id% (%count%) ====='
+  replies-empty: '<gray>Ответов пока нет.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>Описание сохранено.'
+  submitted-broadcast: '<gray>[Жалоба] На <white>%target%</white> <gray>поступила жалоба (%category%), id <white>#%id%</white>.'
+  chat-title: '<dark_aqua>Выбор чата <dark_gray>| <gray>%target% <dark_gray>| <gray>Стр. %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>Сообщение: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ Выбрано (клик, чтобы снять)'
+  chat-state-unselected: '<yellow>Клик, чтобы выбрать это сообщение'
+  chat-empty: '<yellow>Для этого игрока нет захваченного чата; продолжим стандартный процесс подачи жалобы.'
+  chat-select-none: '<red>Выберите хотя бы одно сообщение чата.'
+  chat-limit: '<gray>Максимум %limit% сообщений чата на одну жалобу.'
+  chat-continue: '<green>Продолжить (выбрано: %count%)'
+  chat-continue-lore:
+    - '<gray>Лимит: %max% сообщений'
+    - '<yellow>Клик, чтобы открыть страницу подтверждения'
+  chat-clear-name: '<red>Сбросить выбор'
+  chat-clear-lore:
+    - '<gray>Убрать все выбранные сообщения'
+  confirm-chat-name: '<yellow>Выбранные сообщения: %count%'
+  confirm-chat-lore:
+    - '<gray>Сотрудники обратят внимание на эти сообщения:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>Выбранные сообщения отсутствуют'
+  confirm-chat-edit-name: '<yellow>Выбрать сообщения снова'
+  confirm-chat-edit-lore:
+    - '<gray>Вернуться к странице множественного выбора'
+
+gui:
+  list-title: '<dark_aqua>Жалобы <dark_gray>» <gray>Стр. %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>Статус: %status%'
+    - '<gray>Категория: <white>%category%'
+    - '<gray>Приоритет: %priority% <dark_gray>| <gray>Срок: %sla%'
+    - '<gray>Подавший: <white>%reporter%'
+    - '<gray>В работе: <white>%claimed%'
+    - '<gray>Создана: <white>%created%'
+    - '<gray>Диалог: <white>%replies%</white> <dark_gray>| <gray>Непрочитанных: <red>%unread%</red>'
+    - ''
+    - '<yellow>Клик, чтобы открыть детали'
+  filter-name: '<yellow>Фильтр / поиск'
+  filter-lore:
+    - '<gray>Текущий: %status%'
+    - '<yellow>Клик, чтобы открыть меню фильтров'
+  filter-menu-title: '<dark_aqua>Жалобы <dark_gray>» <gray>Фильтры'
+  filter-status-lore:
+    - '<gray>Клик, чтобы отфильтровать по этому статусу'
+  filter-category-name: '<gray>Категория: %category%'
+  filter-category-lore:
+    - '<gray>Клик, чтобы переключить категории'
+    - '<gray>Выберите «Все категории», чтобы снять фильтр'
+  filter-mine-name: '<yellow>Только мои: %state%'
+  filter-mine-lore:
+    - '<gray>Показывать только жалобы, где вы в работе'
+    - '<yellow>Клик, чтобы переключить'
+  filter-sort-name: '<yellow>Сортировка: %sort%'
+  filter-sort-lore:
+    - '<gray>Сортировка по времени создания'
+    - '<yellow>Клик, чтобы переключить'
+  filter-reset-name: '<red>Сбросить фильтры'
+  filter-reset-lore:
+    - '<gray>Показывать все жалобы, свежие сверху'
+  filter-selected: '<green>Сейчас выбрано'
+  filter-mine-label: 'только мои'
+  filter-query-label: 'ключевое слово %query%'
+  filter-all-categories: '<white>Все категории'
+  filter-sort-newest: 'Сначала новые'
+  filter-sort-oldest: 'Сначала старые'
+  filter-sort-priority: 'Сначала по приоритету'
+  filter-sort-smart: '<aqua>По умному баллу'
+  filter-priority-name: '<yellow>Приоритет: %priority%'
+  filter-priority-lore:
+    - '<gray>Клик, чтобы переключить фильтры по приоритету'
+    - '<gray>Выберите «Все приоритеты», чтобы снять фильтр'
+  filter-all-priorities: '<white>Все приоритеты'
+  filter-overdue-name: '<red>Только просроченные: %state%'
+  filter-overdue-lore:
+    - '<gray>Показывать только открытые жалобы с нарушенным сроком'
+    - '<yellow>Клик, чтобы переключить'
+  filter-overdue-label: 'только просроченные'
+  stats-name: '<aqua>Статистика жалоб'
+  stats-lore:
+    - '<gray>Всего: <white>%total%'
+    - '<gray>Открытых: <white>%open%'
+    - '<gray>В работе: <white>%claimed%'
+    - '<gray>Закрытых: <white>%closed%'
+    - ''
+    - '<yellow>Клик для полной статистики'
+  search-name: '<yellow>Поиск'
+  search-lore:
+    - '<gray>Поиск по id, имени игрока или слову'
+    - '<yellow>Клик, чтобы ввести'
+  page-name: '<white>Стр. %page% / %pages%'
+  empty: '<gray>По текущему фильтру жалоб нет.'
+  detail-title: '<dark_aqua>Жалоба <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>Жалоба #%id%'
+  detail-info-lore:
+    - '<gray>Цель: <white>%target%'
+    - '<gray>Подавший: <white>%reporter%'
+    - '<gray>Категория: <white>%category%'
+    - '<gray>Статус: %status%'
+    - '<gray>Приоритет: %priority% <dark_gray>| <gray>Срок: %sla%'
+    - '<gray>Диалог: <white>%replies%</white>'
+    - '<gray>Создана: <white>%created%'
+    - '<gray>В работе: <white>%claimed%'
+    - '<gray>Закрыта: <white>%closed%'
+    - '<gray>Вердикт: <white>%verdict%'
+    - '<gray>История цели: <white>%targetOpen% открытых / %targetTotal% всего'
+  detail-detail-name: '<white>Описание'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>Недоступно при текущем состоянии жалобы'
+  detail-claim-name: '<aqua>Взять жалобу'
+  detail-claim-lore:
+    - '<gray>Забрать эту жалобу в работу'
+    - '<yellow>Клик, чтобы взять'
+  detail-release-name: '<yellow>Отпустить жалобу'
+  detail-release-lore:
+    - '<gray>Снять с себя эту жалобу'
+  detail-teleport-name: '<light_purple>Телепорт к цели'
+  detail-teleport-lore:
+    - '<gray>Работает, только если цель в сети'
+  detail-close-name: '<red>Обработать жалобу'
+  detail-close-lore:
+    - '<gray>Выберите вердикт и закройте'
+  detail-evidence-name: '<gold>Посмотреть доказательства'
+  detail-evidence-lore:
+    - '<gray>Слой доказательств: %state%'
+    - '<yellow>Клик для асинхронной загрузки'
+  detail-notes-name: '<yellow>Заметки команды'
+  detail-notes-lore:
+    - '<gray>%count% записей'
+    - '<yellow>Клик, чтобы открыть'
+  detail-replies-name: '<yellow>Диалог (%count%)'
+  detail-replies-lore:
+    - '<gray>Общение с подавшим'
+    - '<gray>Непрочитанных: <red>%unread%</red>'
+    - '<yellow>Клик, чтобы открыть'
+  detail-reopen-name: '<green>Вернуть жалобу'
+  detail-reopen-lore:
+    - '<gray>Возвращаются только закрытые жалобы'
+  detail-delete-name: '<dark_red>Удалить жалобу'
+  detail-delete-lore:
+    - '<gray>Это действие необратимо'
+  detail-close-note-name: '<yellow>Заметка о закрытии'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>Следующая открытая'
+  detail-next-lore:
+    - '<gray>Всего открытых: %count%'
+    - '<yellow>Клик, чтобы открыть старейшую'
+  history-title: '<dark_aqua>Моя история жалоб <dark_gray>» <gray>стр. %page% / %pages% <dark_gray>(жалоб: %total%)'
+  history-entry-name: '<white>Моя история жалоб'
+  history-entry-lore:
+    - '<gray>Все жалобы, которые вы подавали'
+    - '<dark_gray>включая статусы, результаты и диалоги'
+  history-header-name: '<white>Моя история жалоб'
+  history-header-lore:
+    - '<gray>Совпадений: <white>%total%</white> жалоб'
+    - '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>Обработано <white>%closed%</white>'
+    - '<gray>Непрочитанные ответы <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>Подача %time%'
+    - '<gray>Результат: %verdict%'
+    - '<gray>%replies% ответов (%unread% непрочитанных)'
+    - '<yellow>Клик для полного разбора'
+  history-filter-title: '<dark_aqua>Моя история жалоб <dark_gray>» <gray>Фильтры'
+  history-detail-title: '<dark_aqua>Моя жалоба <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>Жалоба #%id%'
+  history-info-lore:
+    - '<gray>Статус: %status%'
+    - '<gray>Категория: %category%'
+    - '<gray>Цель: %target%'
+    - '<gray>Подача: %created%'
+    - '<gray>Приоритет: %priority% <dark_gray>| <gray>Срок: %sla%'
+  history-result-name: '<white>Результат'
+  history-result-verdict: '<gray>Вердикт: %verdict%'
+  history-result-claimed: '<gray>Взята %claimedBy% <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>В ожидании <dark_gray>(приоритет %priority%, срок %sla%)'
+  history-result-closed-by: '<gray>Закрыта: %closedBy% <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>Заметка: %note%'
+  history-result-target: '<gray>Та же цель: %open% открытых <dark_gray>/ %total% всего'
+  history-evidence-name: '<white>Снимок доказательств'
+  history-evidence-lore:
+    - '<gray>Статус: %state%'
+    - '<gray>Кратко: %summary%'
+  history-replies-name: '<yellow>Диалог по жалобе (%count%)'
+  history-replies-lore:
+    - '<gray>%unread% непрочитанных'
+    - '<gray>Последний: %lastReply%'
+    - '<yellow>Клик, чтобы прочитать весь диалог'
+  history-reply-name: '<green>Ответить на эту жалобу'
+  history-reply-lore:
+    - '<gray>Добавить комментарий для команды'
+    - '<yellow>Затем напишите его в чате'
+  history-reply-disabled: '<gray>Сотрудники отключили ответы от обычных игроков, либо эта жалоба не принимает ответы.'
+  history-reply-prompt: '<yellow>Напишите ответ в чат, либо <white>cancel</white> для отмены.'
+  history-replies-title: '<dark_aqua>Жалоба #%id% <dark_gray>» <gray>Мой диалог'
+  delete-title: '<dark_red>Удалить #%id%?'
+  delete-yes-name: '<red>Удалить безвозвратно'
+  delete-yes-lore:
+    - '<gray>Будет удалён и файл доказательств'
+  delete-no-name: '<green>Отмена'
+  delete-no-lore:
+    - '<gray>Вернуться к деталям'
+  verdict-title: '<dark_aqua>Обработка жалобы #%id%'
+  verdict-resolved-name: '<green>Подтвердить'
+  verdict-resolved-lore:
+    - '<gray>Отметить подтверждённой и закрыть'
+  verdict-rejected-name: '<red>Отклонить'
+  verdict-rejected-lore:
+    - '<gray>Отметить отклонённой и закрыть'
+  verdict-duplicate-name: '<gray>Дубликат'
+  verdict-duplicate-lore:
+    - '<gray>Отметить дубликатом и закрыть'
+  verdict-insufficient-name: '<yellow>Недостаточно доказательств'
+  verdict-insufficient-lore:
+    - '<gray>Отметить недостаточной и закрыть'
+  post-process-title: '<dark_aqua>Дело #%id% <dark_gray>» <gray>Наказать / Наградить'
+  post-process-info-name: '<white>Жалоба #%id%'
+  post-process-info-lore:
+    - '<gray>Пожаловались на: <white>%target%'
+    - '<gray>Автор жалобы: <white>%reporter%'
+    - '<gray>Применить шаблоны в один клик или пропустить'
+  post-process-punish-label: '<red>» Наказать <white>%target%'
+  post-process-punish-name: '<red>Наказать'
+  post-process-punish-lore:
+    - '<gray>Выполнить против <white>%target%'
+  post-process-punish-all-name: '<red>Наказать (все)'
+  post-process-punish-all-lore:
+    - '<gray>Выполнить все шаблоны наказаний'
+  post-process-reward-label: '<gold>» Наградить <white>%reporter%'
+  post-process-reward-name: '<gold>Наградить'
+  post-process-reward-lore:
+    - '<gray>Выполнить против <white>%reporter%'
+  post-process-reward-all-name: '<gold>Наградить (все)'
+  post-process-reward-all-lore:
+    - '<gray>Выполнить все шаблоны наград'
+  post-process-command-line: '<gray>Команда: <dark_gray>%text%'
+  post-process-command-more: '<gray>Ещё %count% будут выполнены'
+  post-process-skip-name: '<dark_gray>Пропустить'
+  post-process-skip-lore:
+    - '<gray>Не выполнять ничего и вернуться'
+  post-process-skipped: '<gray>Наказание / награда по жалобе #%id% пропущены.'
+  post-process-punish-done: '<green>По жалобе #%id% запущено наказаний: %count%.'
+  post-process-reward-done: '<green>Автору жалобы #%id% запущено наград: %count%.'
+  post-process-already-executed: '<gray>Уже выполнено — не нажимайте дважды.'
+  notes-title: '<dark_aqua>Жалоба #%id% <dark_gray>» <gray>Заметки'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>Заметок команды пока нет.'
+  notes-add-name: '<green>Добавить заметку'
+  notes-add-lore:
+    - '<gray>Введите заметку в чат'
+  notes-add-prompt: '<yellow>Введите заметку в чат, либо напишите <white>cancel</white>.'
+  replies-title: '<dark_aqua>Жалоба #%id% <dark_gray>» <gray>Диалог'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>Роль: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>Диалога по этой жалобе пока нет.'
+  replies-add-name: '<green>Ответить подавшему'
+  replies-add-lore:
+    - '<gray>Введите ответ в чат'
+    - '<gray>Подавший получит уведомление'
+  replies-add-prompt: '<yellow>Введите ответ в чат, либо напишите <white>cancel</white>.'
+  search-prompt: '<yellow>Введите id жалобы, имя игрока или слово, либо напишите <white>cancel</white>.'
+  loading: '<yellow>Загрузка…'
+  evidence-loading: '<yellow>Асинхронная загрузка доказательств…'
+  admin:
+    hub-title: '<dark_aqua>Пульт управления <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>Пульт управления ReportDesk'
+    hub-info-lore:
+      - '<gray>Сервер: <white>%server%'
+      - '<gray>Всего жалоб: <white>%total%'
+      - '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>В работе <white>%claimed%'
+      - '<gray>Закрытых <white>%closed%</white> <dark_gray>| <gray>Просрочено <red>%overdue%'
+      - '<gray>В наблюдении: <white>%watching%'
+      - ''
+      - '<gray>Кликните карточку, чтобы открыть инструмент'
+    hub-reports-name: '<aqua>Очередь жалоб'
+    hub-reports-lore:
+      - '<gray>Фильтруйте, ищите и просматривайте все жалобы'
+      - '<yellow>Клик, чтобы открыть'
+    hub-next-name: '<green>Следующая ожидающая'
+    hub-next-lore:
+      - '<gray>Перейти к старейшей не взятой в работу жалобе'
+      - '<yellow>Клик, чтобы начать'
+    hub-players-name: '<yellow>Список игроков'
+    hub-players-lore:
+      - '<gray>Жалобы по игроку, телепорт, наблюдение'
+      - '<yellow>Клик, чтобы открыть'
+    hub-stats-name: '<aqua>Статистика'
+    hub-stats-lore:
+      - '<gray>Статусы, топ категорий, цели и команда'
+      - '<yellow>Клик, чтобы открыть'
+    hub-watch-name: '<red>Список наблюдения'
+    hub-watch-lore:
+      - '<gray>Управляйте наблюдаемыми игроками'
+      - '<yellow>Клик, чтобы открыть'
+    hub-config-name: '<yellow>Конфиг в игре'
+    hub-config-lore:
+      - '<gray>Просмотр и правка настроек в игре'
+      - '<yellow>Клик, чтобы открыть'
+    hub-audit-name: '<gold>Журнал аудита'
+    hub-audit-lore:
+      - '<gray>Читайте действия сотрудников'
+      - '<yellow>Клик, чтобы перейти'
+    hub-misc-name: '<gray>Прочие инструменты'
+    hub-misc-lore:
+      - '<gray>Состояние, инструменты данных, аудит, тест вебхука и справка'
+      - '<yellow>Клик, чтобы открыть'
+    queue-title: '<dark_aqua>Очередь жалоб <dark_gray>» <gray>Стр. %page% / %pages%'
+    queue-header-name: '<gold>Очередь жалоб <dark_gray>| <gray>всего %total%'
+    queue-header-lore:
+      - '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>В работе <white>%claimed%'
+      - '<gray>Закрытых <white>%closed%</white> <dark_gray>| <gray>Просрочено <red>%overdue%'
+      - '<gray>Фильтр: <white>%filter%'
+      - '<gray>Поиск: <white>%query%'
+      - ''
+      - '<yellow>Кликните жалобу, чтобы открыть её'
+      - '<gray>Верхняя строка: 0 фильтр / 1 просроченные / 2 статистика / 6 поиск / 8 следующая'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · Просрочено</red>'
+
+    queue-item-quick-claim: '<yellow>ПКМ — сразу взять в работу</yellow>'
+
+    filter-header-name: '<gold>Фильтр и поиск <dark_gray>| <gray>жалоб: %total%'
+    filter-header-lore:
+      - '<gray>Текущий фильтр: <white>%filter%'
+      - '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>В работе <white>%claimed%'
+      - '<gray>Просрочено <red>%overdue%'
+      - ''
+      - '<yellow>Клик по статусам на слотах 10-16 для переключения'
+      - '<gray>Используйте кнопки внизу для категорий, своих жалоб, сортировки и приоритетов'
+    refresh-name: '<green>Обновить'
+    refresh-lore:
+      - '<yellow>Клик, чтобы перечитать страницу'
+    back: '<gray>Назад'
+    hub-back: '<gray>Назад в пульт'
+    disabled: '<red>Пульт управления отключён (gui.admin.enabled=false).'
+    online: '<green>В сети'
+    offline: '<gray>Офлайн'
+    no-open: '<gray>Сейчас нет ожидающих жалоб.'
+    players-title: '<dark_aqua>Список игроков <dark_gray>» <gray>Стр. %page% / %pages%'
+    players-header-name: '<gold>Список игроков <dark_gray>| <gray>игроков: %count%'
+    players-header-lore:
+      - '<gray>Поиск: <white>%query%'
+      - '<gray>Сейчас в сети: <white>%online%'
+      - '<gray>Стр. <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Клик по портрету открывает карточку игрока'
+      - '<gray>Поиск — по изумруду справа вверху'
+    players-search-name: '<yellow>Поиск игроков'
+    players-search-lore:
+      - '<gray>Текущий поиск: <white>%query%'
+      - '<yellow>Клик, чтобы ввести слово'
+    players-search-prompt: '<yellow>Введите имя игрока для поиска, либо напишите <white>cancel</white>.'
+    players-empty: '<gray>Совпадений нет.'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>Жалоб как цель: <white>%target%</white> <dark_gray>| <gray>Открытых <red>%open%'
+      - '<gray>Как подавший: <white>%reporter%'
+      - '<gray>Подтверждено: <white>%resolved%'
+      - '<gray>Последняя активность: <white>%last%'
+      - ''
+      - '<yellow>Клик, чтобы открыть карточку'
+    player-title: '<dark_aqua>Игрок <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>Жалоб как цель: <white>%target%</white> (открытых <red>%open%</red>)'
+      - '<gray>Как подавший: <white>%reporter%'
+      - '<gray>Подтверждено: <white>%resolved%'
+      - '<gray>Последняя активность: <white>%last%'
+      - '<gray>В наблюдении: <white>%watching%'
+    player-open-name: '<green>Открытые жалобы'
+    player-open-lore:
+      - '<gray>Только незакрытые жалобы по этому игроку'
+      - '<yellow>Клик, чтобы открыть'
+    player-all-name: '<aqua>Все связанные жалобы'
+    player-all-lore:
+      - '<gray>Все жалобы как цели или подавшего'
+      - '<yellow>Клик, чтобы открыть'
+    player-verdict-name: '<gold>Обработанные жалобы'
+    player-verdict-lore:
+      - '<gray>Полная история как цели'
+      - '<yellow>Клик, чтобы открыть'
+    player-reporter-name: '<yellow>Полученные жалобы'
+    player-reporter-lore:
+      - '<gray>Жалобы, поданные этим игроком'
+      - '<yellow>Клик, чтобы открыть'
+    player-tp-name: '<light_purple>Телепорт к игроку'
+    player-tp-lore:
+      - '<gray>Работает, только если игрок в сети'
+      - '<yellow>Клик, чтобы телепортироваться'
+    player-watch-name: '<red>Наблюдать за игроком'
+    player-watch-lore:
+      - '<gray>Получать оповещения при жалобах на него'
+      - '<yellow>Клик, чтобы начать наблюдение'
+    player-unwatch-name: '<gray>Убрать с наблюдения'
+    player-unwatch-lore:
+      - '<yellow>Клик, чтобы прекратить'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>Стр. %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>Совпадений жалоб: <white>%count%</white>'
+      - '<gray>Стр. <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Клик по записи открывает её'
+    scope-all: 'Все связанные жалобы'
+    scope-open: 'Незакрытые жалобы'
+    scope-target: 'Как цель'
+    scope-reporter: 'Как подавший'
+    stats-title: '<dark_aqua>Статистика <dark_gray>» <gray>Живые данные'
+    stats-overview-name: '<aqua>Обзор'
+    stats-overview-lore:
+      - '<gray>Всего жалоб: <white>%total%'
+      - '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>В работе <white>%claimed%'
+      - '<gray>Закрытых <white>%closed%</white> <dark_gray>| <gray>Просрочено <red>%overdue%'
+      - '<gray>Среднее время обработки: <white>%average%'
+    stats-status-name: '<yellow>По статусам'
+    stats-categories-name: '<gold>Топ категорий'
+    stats-targets-name: '<red>Топ целей'
+    stats-staff-name: '<green>Актив команды'
+    stats-overdue-name: '<red>Просроченные жалобы'
+    stats-overdue-lore:
+      - '<gray>Сейчас просрочено: <red>%overdue%</red>'
+      - '<yellow>Клик, чтобы показать список'
+    stats-avg-name: '<aqua>Среднее время'
+    stats-avg-lore:
+      - '<gray>Среднее: <white>%average%'
+    stats-per-staff-name: '<aqua>Нагрузка на одного'
+    stats-per-staff-lore:
+      - '<gray>Закрытых жалоб на исполнителя: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>Данных пока нет'
+    watchlist-title: '<dark_aqua>Список наблюдения <dark_gray>» <gray>Стр. %page% / %pages%'
+    watchlist-header-name: '<gold>Список наблюдения <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>В наблюдении: <white>%count%</white> игроков'
+      - '<gray>Лимит: <white>%max%</white>'
+      - '<gray>Стр. <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Клик по портрету убирает из наблюдения'
+      - '<gray>Добавление — по изумруду справа вверху'
+    watchlist-add-name: '<green>Добавить в список'
+    watchlist-add-lore:
+      - '<yellow>Клик, чтобы ввести имя игрока'
+    watchlist-add-prompt: '<yellow>Введите имя игрока для наблюдения, либо напишите <white>cancel</white>.'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>С: <white>%created%'
+      - '<yellow>Клик, чтобы убрать с наблюдения'
+    watchlist-empty: '<gray>Вы пока никого не наблюдаете.'
+    watchlist-disabled: '<red>Список наблюдения отключён (notifications.watchlist.enabled=false).'
+    watchlist-already: '<gray>Вы уже наблюдаете за <white>%target%</white>.'
+    config-title: '<dark_aqua>Конфиг в игре <dark_gray>» <gray>Выберите раздел'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% ключей <dark_gray>| <gray>%modified% изменено'
+    config-section-lore:
+      - '<gray>В этом разделе <white>%count%</white> ключей'
+      - '<gray><white>%modified%</white> отличаются от значений по умолчанию'
+      - '<gray>Редактор: %ready%'
+      - '<gray>Левый клик для открытия'
+    config-keys-title: '<dark_aqua>Конфиг в игре <dark_gray>» <gray>%scope% <dark_gray>| <gray>Стр. %page%/%pages%'
+    config-search-title: '<dark_aqua>Конфиг в игре <dark_gray>» <gray>Поиск %query% <dark_gray>| <gray>Стр. %page%/%pages%'
+    config-search-scope: '<gray>Поиск «%query%»'
+    config-search-empty: '<gray>По запросу «%query%» совпадений нет.'
+    config-search-name: '<aqua>Поиск настроек'
+    config-search-lore:
+      - '<gray>Найдите настройку по имени или текущему значению'
+      - '<gray>Текущий запрос: <white>%query%'
+      - '<yellow>Клик, чтобы ввести слово'
+    config-search-prompt: '<yellow>Введите слово для поиска, либо <white>cancel</white> для отмены.'
+    config-filter-changed-name: '<aqua>Только изменённые <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>Показывать только настройки, отличающиеся от стандартных'
+      - '<gray>Изменено в этом представлении: <white>%modified%</white>'
+      - '<yellow>Нажмите, чтобы переключить этот фильтр'
+    config-filter-restart-name: '<gold>Нужен перезапуск <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>Показывать только настройки, требующие перезапуска сервера'
+      - '<gray>Требуют перезапуска в этом представлении: <white>%restart%</white>'
+      - '<yellow>Нажмите, чтобы переключить этот фильтр'
+    config-filter-empty: '<gray>Нет настроек, соответствующих активным фильтрам.'
+    config-state-on: '<green>ВКЛ'
+    config-state-off: '<gray>ВЫКЛ'
+    config-list-header-name: '<gold>Конфигурация <dark_gray>| <gray>%count% ключей <dark_gray>| <gray>%modified% изменено'
+    config-list-header-lore:
+      - '<gray>В этом представлении: <white>%count%</white> настроек'
+      - '<gray>Изменено: <white>%modified%</white>'
+      - '<gray>Нужен рестарт: <white>%restart%</white>'
+      - '<gray>Редактор: %ready%'
+      - ''
+      - '<yellow>ЛКМ: переключить / далее / ввести значение'
+      - '<yellow>Shift+ЛКМ: точная правка'
+      - '<yellow>ПКМ: вернуть значение по умолчанию'
+    config-sections-header-name: '<gold>Конфиг в игре <dark_gray>| <gray>%count% ключей'
+    config-sections-header-lore:
+      - '<gray>Доступно настроек: <white>%count%</white>'
+      - '<gray>Изменено: <white>%modified%</white>'
+      - '<gray>Нужен рестарт: <white>%restart%</white>'
+      - '<gray>Редактор: %ready%'
+      - ''
+      - '<yellow>Клик по разделу открывает его'
+      - '<yellow>Буссоль ниже ищет по всем разделам'
+    config-ready: '<green>готов'
+    config-not-ready: '<yellow>загружается'
+    config-changed-name: '<green>Изменённые настройки <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>Просмотрите все настройки, отличающиеся от стандартных'
+      - '<gray>Требуют перезапуска: <white>%restart%</white>'
+      - '<yellow>Нажмите, чтобы открыть список изменённых настроек'
+    config-scope-changed: '<gray>Изменённые настройки'
+    config-scope-restart: '<gray>Настройки, требующие перезапуска'
+    config-scope-changed-restart: '<gray>Изменённые настройки, требующие перезапуска'
+    config-reload-name: '<green>Перезагрузить конфиг'
+    config-reload-lore:
+      - '<gray>Перечитать config.yml и языковые файлы'
+      - '<yellow>Клик, чтобы перезагрузить'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>Текущее: <white>%value%'
+      - '<gray>По умолчанию: <white>%default%'
+      - '<gray>Тип: <white>%type%'
+    config-key-state-default: '<green>Состояние: по умолчанию'
+    config-key-state-modified: '<yellow>Состояние: изменено'
+    config-key-hint-boolean: '<yellow>ЛКМ для переключения'
+    config-key-hint-choice: '<yellow>ЛКМ для перехода к следующему варианту'
+    config-key-hint-value: '<yellow>ЛКМ, чтобы ввести значение'
+    config-key-hint-shift: '<yellow>Shift+ЛКМ для точной правки'
+    config-key-hint-reset: '<yellow>ПКМ для сброса к умолчанию'
+    config-key-prompt: '<yellow>Введите новое значение для <white>%key%</white> (сейчас %value%), либо напишите <white>cancel</white>.'
+    config-type: '<gray>Тип: <white>%type%'
+    config-value-true: 'Включено (true)'
+    config-value-false: 'Отключено (false)'
+    config-detail-title: '<dark_aqua>Конфиг в игре <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>Текущее: <white>%value%'
+      - '<gray>По умолчанию: <white>%default%'
+      - '<gray>Тип: <white>%type%'
+    config-detail-toggle-name: '<green>Задавать как <white>%next%'
+    config-detail-toggle-lore:
+      - '<gray>Сейчас: <white>%value%'
+      - '<yellow>Клик для переключения'
+    config-detail-next-name: '<aqua>Следующее значение: <white>%next%'
+    config-detail-next-lore:
+      - '<gray>Сейчас: <white>%value%'
+      - '<yellow>Клик, чтобы перейти к следующему варианту'
+    config-detail-exact-name: '<yellow>Ввести точное значение'
+    config-detail-exact-lore:
+      - '<gray>Сейчас: <white>%value%'
+      - '<yellow>Клик и введите значение в чат'
+    config-detail-reset-name: '<red>Сбросить к умолчанию'
+    config-detail-reset-lore:
+      - '<gray>По умолчанию: <white>%default%</white>'
+      - '<yellow>Клик, чтобы сбросить'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>Сейчас: <white>%value%'
+      - '<yellow>Клик, чтобы сдвинуть <white>%key%</white> на %amount%'
+    config-detail-adjust-failed: '<red>Эту настройку нельзя сдвинуть на такой шаг.'
+    config-detail-adjust-preview: '<gray>Результат: <white>%after%</white>'
+    config-detail-number-hint: '<gray>Текущее значение: <white>%value%'
+    config-detail-back: '<gray>Назад к списку'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>Правится ключей <white>%count%</white>'
+      - '<gray>Изменено <white>%modified%</white> <dark_gray>| <gray>Рестарт <white>%restart%</white>'
+      - '<gray>Редактор %ready%'
+      - '<gray>ЛКМ, чтобы открыть раздел'
+    config-entry-search-lore:
+      - '<gray>Найти настройку по метке, пути, описанию или значению'
+      - '<gray>Текущий запрос: <white>%query%'
+      - '<yellow>Клик, чтобы ввести слово'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Путь <gray>%key%'
+      - '<gray>Текущее <white>%value%'
+      - '<gray>По умолчанию <dark_gray>%default%'
+      - '<gray>Тип <dark_gray>%type%'
+    config-entry-prompt: '<yellow>Введите новое значение для <white>%label%</white> (сейчас %value%), либо напишите <white>cancel</white>.'
+    config-entry-detail-title: '<dark_aqua>Конфиг в игре <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Путь <gray>%key%'
+      - '<gray>Текущее <white>%value%'
+      - '<gray>По умолчанию <dark_gray>%default%'
+      - '<gray>Тип <dark_gray>%type%'
+    config-entry-detail-adjust-lore:
+      - '<gray>Сейчас <white>%value%'
+      - '<yellow>Клик, чтобы сдвинуть <white>%label%</white> на %amount%'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>Варианты <dark_gray>%choices%'
+    config-entry-current-name: '<white>Сейчас <dark_gray>| <green>%value%'
+    config-entry-state-default: '<green>● Используется значение по умолчанию'
+    config-entry-state-modified: '<yellow>● Изменено'
+    config-type-name:
+      boolean: 'Переключатель'
+      integer: 'Целое'
+      long: 'Длинное целое'
+      string: 'Текст'
+      choice: 'Вариант'
+    section-desc:
+      language-detection: "Автоматическое определение языка клиента и откат."
+      general: 'Имя сервера, язык интерфейса и прочее.'
+      storage: 'Где хранятся жалобы, резервные копии и ожидание при выключении.'
+      limits: 'Периоды ожидания, дневные лимиты и дубликаты.'
+      reports: 'Пагинация, автозакрытие, хранение, приоритеты и ответы.'
+      gui: 'Параметры интерфейса, звуки и поведение пульта.'
+      notifications: 'Оповещения команды, подавшим, наблюдение и вебхуки.'
+      evidence: 'Какие доказательства снимать и как долго хранить.'
+      punishments: 'Запускать ли настраиваемые наказания при закрытии.'
+      audit: 'Параметры журнала аудита, хранение и пагинация.'
+      security: 'Ограничения по длине, лимиты заметок и проверка имён.'
+      config-editor: 'Параметры, резервные копии и ограничения онлайн-редактора.'
+      smart-priority: 'Необязательное умное оценивание, ранжирующее рапорты и отсекающее мусор.'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+Язык по игроку
+"
+        detect-java: "
+Определять язык Java-клиента
+"
+      server-name: 'Имя сервера'
+      language: 'Язык интерфейса'
+      storage:
+        directory: 'Каталог данных'
+        backup-on-save: 'Резервная копия перед записью'
+        max-backups: 'Максимум копий'
+        backup-interval-minutes: 'Интервал копий (минут)'
+        shutdown-timeout-seconds: 'Ожидание при выключении (сек)'
+        compact-after-entries: 'Порог сжатия журнала (записей)'
+        compact-interval-minutes: 'Интервал сжатия журнала (мин)'
+      limits:
+        command-cooldown-millis: 'Период ожидания команд (мс)'
+        cooldown-seconds: 'Период ожидания жалоб (с)'
+        daily-limit: 'Дневной лимит жалоб'
+        same-target-interval-seconds: 'Интервал по цели (с)'
+        duplicate-window-seconds: 'Окно дубликатов (с)'
+        max-open-per-target: 'Максимум открытых по цели'
+        min-account-age-minutes: 'Мин. возраст аккаунта (мин)'
+        block-self-report: 'Блок саможалоб'
+        allow-offline-target: 'Разрешить цели в офлайне'
+        require-target-online: 'Цель должна быть в сети'
+        bypass-permission: 'Право обхода'
+      reports:
+        text-page-size: 'Размер страницы в тексте'
+        gui-page-size: 'Размер страницы в GUI'
+        auto-close-enabled: 'Автозакрытие'
+        auto-close-days: 'Дней до автозакрытия'
+        retention-days: 'Дней хранения жалоб'
+        maintenance-interval-minutes: 'Интервал обслуживания (мин)'
+        stats-top-targets: 'Топ целей в статистике'
+        staff-stats-top: 'Топ команды в статистике'
+        bulk-max: 'Лимит пакетных операций'
+        stats-trend-days: 'Дни тренда статистики'
+        default-category: 'Категория по умолчанию'
+        priority:
+          enabled: 'Приоритеты включены'
+          repeat-offender-threshold: 'Порог повторного нарушителя'
+          repeat-offender-level: 'Приоритет повторного нарушителя'
+          overdue-check-minutes: 'Интервал проверки сроков (мин)'
+          overdue-alert-enabled: 'Оповещения о просрочке'
+          sla-hours:
+            urgent: 'Срок «срочный» (ч)'
+            high: 'Срок «высокий» (ч)'
+            normal: 'Срок «обычный» (ч)'
+            low: 'Срок «низкий» (ч)'
+        replies:
+          enabled: 'Ответы включены'
+          allow-player-replies: 'Разрешить ответы игроков'
+          max-length: 'Макс. длина ответа'
+          max-per-report: 'Лимит ответов по жалобе'
+          notify: 'Оповещения об ответах'
+        chat-report:
+          enabled: 'Жалобы по чату включены'
+          category: 'Категория жалоб по чату'
+          max-selected: 'Макс. выбранных сообщений'
+      gui:
+        enabled: 'GUI включён'
+        fill-empty-slots: 'Заполнять пустые слоты'
+        close-on-action: 'Закрывать GUI после действия'
+        sounds:
+          enabled: 'Звуки GUI включены'
+          click: 'Звук клика'
+          success: 'Звук успеха'
+          error: 'Звук ошибки'
+        admin:
+          enabled: 'GUI команды включён'
+          confirm-destructive: 'Подтверждать опасные действия'
+      notifications:
+        assign-notify-enabled: 'Уведомлять Назначенного Администратора'
+        staff:
+          enabled: 'Оповещения команде'
+          permission: 'Право команды'
+          sound-enabled: 'Звук команде'
+          sound: 'Звук команде'
+        reporter:
+          enabled: 'Оповещения подавшему'
+          queue-offline: 'Очередь при офлайне'
+          max-queued: 'Лимит очереди офлайна'
+          queue-retention-days: 'Хранение очереди (дней)'
+        watchlist:
+          enabled: 'Список наблюдения включён'
+          max-targets: 'Лимит списка наблюдения'
+          notify-on-report: 'Алерты при жалобах из списка'
+        broadcast:
+          enabled: 'Объявлять новые жалобы'
+        webhook:
+          enabled: 'Вебхук включён'
+          url: 'URL вебхука'
+          timeout-seconds: 'Таймаут вебхука (с)'
+          username: 'Имя пользователя вебхука'
+          avatar-url: 'URL аватара вебхука'
+          events:
+            created: 'Вебхук при создании'
+            claimed: 'Вебхук при взятии'
+            closed: 'Вебхук при закрытии'
+          retry-count: 'Повторные отправки webhook'
+          retry-base-seconds: 'Базовый интервал повторов'
+          failure-alert-enabled: 'Оповещение staff об ошибке webhook'
+          secondary-url: 'Вторичный Webhook URL'
+          sla-events-enabled: 'Отправлять SLA-события в Webhook'
+        sla:
+          weekly-enabled: 'Еженедельный SLA-отчёт'
+          interval-hours: 'Интервал SLA-отчёта'
+      evidence:
+        enabled: 'Съёмка доказательств включена'
+        capture-on-report: 'Снимать при подаче'
+        retention-days: 'Дней хранения доказательств'
+        chat-log-size: 'Строк лога чата'
+        chat-max-length: 'Макс. длина строки чата'
+        capture:
+          location: 'Снимать координаты'
+          game-mode: 'Снимать игровой режим'
+          health: 'Снимать здоровье'
+          inventory: 'Снимать инвентарь'
+          inventory-max-items: 'Макс. слотов инвентаря'
+          display-name-max-length: 'Макс. длина отображаемого имени'
+          chat-log: 'Снимать лог чата'
+          ping: 'Снимать пинг'
+        block-break:
+          enabled: 'Снимать разрушение блоков'
+          max-per-player: 'Лимит разрушений на игрока'
+        movement:
+          enabled: 'Снимать движение'
+          min-interval-ticks: 'Мин. интервал (тиков)'
+          max-samples: 'Лимит проб движения'
+        auto-detect:
+          enabled: 'Автодетект включён'
+          check-interval-seconds: 'Интервал проверки (с)'
+          window-seconds: 'Окно детекта (с)'
+          block-break-threshold: 'Порог разрушений'
+          cooldown-seconds: 'Период ожидания детекта (с)'
+          create-report: 'Автоматически создавать жалобы'
+          notify-staff: 'Сообщать команде при детекте'
+          chat-spam-enabled: 'Обнаруживать спам/рекламу в чате'
+          chat-spam-threshold: 'Порог спама (сообщений в окне)'
+      punishments:
+        enabled: 'Наказания включены'
+      audit:
+        enabled: 'Журнал аудита включён'
+        retention-days: 'Дней хранения журнала'
+        page-size: 'Размер страницы журнала'
+        max-size-mb: 'Лимит размера аудита (МБ)'
+      security:
+        admin-cooldown-millis: 'Период действия команды (мс)'
+        pending-timeout-seconds: 'Ожидание ввода команды (с)'
+        detail-min-length: 'Мин. длина описания'
+        detail-max-length: 'Макс. длина описания'
+        note-max-length: 'Макс. длина заметки'
+        max-notes-per-report: 'Макс. заметок по жалобе'
+        detail-required: 'Описание обязательно'
+        allow-color-codes: 'Разрешить коды цвета'
+        player-name-pattern: 'Шаблон имени игрока'
+        ip-hash-enabled: 'Хеш IP заявителя'
+        ip-hash-salt: 'Соль хеша IP'
+      config-editor:
+        enabled: 'Онлайн-редактор включён'
+        backup-on-save: 'Резервная копия конфига'
+        max-backups: 'Лимит копий конфига'
+        max-value-length: 'Макс. длина значения'
+      smart-priority:
+        enabled: 'Включить умный приоритет'
+        weights:
+          reporter-credibility: 'Вес доверия к заявителю'
+          target-history: 'Вес истории цели'
+          detail-quality: 'Вес качества описания'
+          chat-evidence: 'Вес доказательств в чате'
+          category-severity: 'Вес серьёзности категории'
+        thresholds:
+          urgent-score: 'Порог срочного'
+          high-score: 'Порог высокого'
+          garbage-score: 'Порог мусора'
+        garbage-action: 'Действие для мусора'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+Определяет язык клиента каждого игрока и показывает этот язык.
+"
+        detect-java: "
+Определяет системный региональный язык Java-клиентов (по возможности).
+"
+      server-name: 'Имя сервера в сообщениях и в GUI.'
+      language: 'Код языка плагина, например zh_CN, en_US, es_ES, ru_RU или de_DE.'
+      storage:
+        directory: 'Каталог файлов жалоб. После смены нужен рестарт.'
+        backup-on-save: 'Делать копию файла перед записью, чтобы падение записи не уничтожало его.'
+        max-backups: 'Сколько копий файла хранить.'
+        backup-interval-minutes: 'Интервал (в минутах) автокопий.'
+        shutdown-timeout-seconds: 'Сколько секунд выключать ждёт завершения записи.'
+        compact-after-entries: 'Сколько записей журнала накопить, прежде чем встроить их в reports.json.'
+        compact-interval-minutes: 'Максимум минут между авто-сжатиями журнала.'
+      limits:
+        command-cooldown-millis: 'Минимальные миллисекунды между командами /report одного игрока.'
+        cooldown-seconds: 'Секунды, которые игрок ждёт между жалобами.'
+        daily-limit: 'Максимум жалоб игрока в день.'
+        same-target-interval-seconds: 'Минимум секунд между жалобами на одного игрока.'
+        duplicate-window-seconds: 'Одинаковые жалобы в этом окне считаются дубликатами.'
+        max-open-per-target: 'Максимум незакрытых жалоб на одну цель.'
+        min-account-age-minutes: 'Сколько минут аккаунту должно быть для подачи жалобы.'
+        block-self-report: 'Если включено, игрок не может жаловаться на себя.'
+        allow-offline-target: 'Если включено, жаловаться можно на оффлайн-игрока.'
+        require-target-online: 'Если включено, цель должна быть в сети при подаче.'
+        bypass-permission: 'Право, игнорирующее ожидания и лимиты жалоб.'
+      reports:
+        text-page-size: 'Сколько жалоб на страницу в /reports list.'
+        gui-page-size: 'Сколько записей на страницу в GUI.'
+        auto-close-enabled: 'Автоматически закрывать жалобы, которые висят слишком долго.'
+        auto-close-days: 'Сколько дней жалоба открыта, прежде чем закроется.'
+        retention-days: 'Сколько дней закрытые жалобы хранятся.'
+        maintenance-interval-minutes: 'Интервал (в минутах) обслуживания.'
+        stats-top-targets: 'Сколько игроков в топ целей.'
+        staff-stats-top: 'Сколько сотрудников в статистике.'
+        bulk-max: 'Максимум жалоб, на которые может повлиять одна пакетная операция (закрытие/экспорт); защита от массовых ошибок.'
+        stats-trend-days: 'Сколько дней показывает тренд /reports stats (создано и закрыто в день).'
+        default-category: 'Категория, если игрок её не выбрал.'
+        priority:
+          enabled: 'Считать приоритет из повторных нарушений и сроков.'
+          repeat-offender-threshold: 'Сколько жалоб на цель, чтобы она стала повторным нарушителем.'
+          repeat-offender-level: 'Приоритет при достижении порога повторных нарушений.'
+          overdue-check-minutes: 'Интервал (в минутах) проверки сроков.'
+          overdue-alert-enabled: 'Сигналить команде, когда жалоба просрочена.'
+          sla-hours:
+            urgent: 'Часов на обработку срочных жалоб.'
+            high: 'Часов на обработку жалоб с высоким приоритетом.'
+            normal: 'Часов на обработку жалоб с обычным приоритетом.'
+            low: 'Часов на обработку жалоб с низким приоритетом.'
+        replies:
+          enabled: 'Позволять добавлять ответы по жалобам.'
+          allow-player-replies: 'Если включено, обычные игроки могут отвечать по своим жалобам.'
+          max-length: 'Максимум символов в одном ответе.'
+          max-per-report: 'Максимум ответов в одной жалобе.'
+          notify: 'Сообщать участникам, когда жалоба получает ответ.'
+        chat-report:
+          enabled: 'Позволять выбирать сообщения чата как доказательство.'
+          category: 'Категория жалоб, созданных из сообщений чата.'
+          max-selected: 'Максимум выбранных сообщений на жалобу.'
+      gui:
+        enabled: 'Включена ли графическая панель плагина.'
+        fill-empty-slots: 'Закрывать свободные слоты декором.'
+        close-on-action: 'Закрывать меню после действия.'
+        sounds:
+          enabled: 'Играть звук при кликах по GUI.'
+          click: 'Звук по клику.'
+          success: 'Звук при успехе.'
+          error: 'Звук при ошибке.'
+        admin:
+          enabled: 'Позволяет команде открыть полный пульт.'
+          confirm-destructive: 'Просить подтверждение перед опасными действиями.'
+      notifications:
+        assign-notify-enabled: 'Отправить целевое уведомление администратору, получившему назначенную или переданную жалобу (только если групповые уведомления выключены; администраторы без права staff остаются без уведомлений).'
+        staff:
+          enabled: 'Сигналить команде в сети о новых жалобах.'
+          permission: 'Только команда с этим правом получает оповещения.'
+          sound-enabled: 'Играть звук при оповещении.'
+          sound: 'Звук оповещений команды.'
+        reporter:
+          enabled: 'Сообщать подавшему при смене статуса.'
+          queue-offline: 'Кладёт оповещения в очередь при офлайне и выдаёт при входе.'
+          max-queued: 'Максимум оповещений в очереди на игрока.'
+          queue-retention-days: 'Сколько дней хранить оповещения в очереди.'
+        watchlist:
+          enabled: 'Позволяет команде наблюдать за игроками и получать их жалобы.'
+          max-targets: 'Максимум игроков, за которыми наблюдает сотрудник.'
+          notify-on-report: 'Сигналить команде, когда наблюдаемый игрок стал целью жалобы.'
+        broadcast:
+          enabled: 'Объявлять новые жалобы всем сервером.'
+        webhook:
+          enabled: 'Слать события жалоб во внешний вебхук.'
+          url: 'URL вебхука, принимающего события.'
+          timeout-seconds: 'Максимум секунд ожидания ответа вебхука.'
+          username: 'Имя пользователя в сообщениях вебхука.'
+          avatar-url: 'URL аватара для сообщений вебхука.'
+          events:
+            created: 'Вебхук при создании жалобы.'
+            claimed: 'Вебхук при взятии жалобы.'
+            closed: 'Вебхук при закрытии жалобы.'
+          retry-count: 'Сколько раз повторяется неудачная отправка webhook (экспоненциальная задержка). 0 — без повторов.'
+          retry-base-seconds: 'Базовые секунды экспоненциальной задержки между повторами webhook.'
+          failure-alert-enabled: 'После исчерпания повторов предупредить онлайн-персонал в игре.'
+          secondary-url: 'Необязательный второй Webhook URL; сводки по SLA и сигналы об ошибках направляются сюда при конфигурации.'
+          sla-events-enabled: 'При включении события просрочки SLA отправляются в Webhook.'
+        sla:
+          weekly-enabled: 'Еженедельно присылать сводку SLA в webhook. По умолчанию выключено.'
+          interval-hours: 'Часы между отправками сводки SLA (168 = раз в неделю).'
+      evidence:
+        enabled: 'Снимать доказательства при подаче жалобы.'
+        capture-on-report: 'Снимать сразу после подачи.'
+        retention-days: 'Сколько дней хранить файлы доказательств.'
+        chat-log-size: 'Сколько последних сообщений чата попадать в доказательства.'
+        chat-max-length: 'Максимум символов на сообщение чата.'
+        capture:
+          location: 'Записывать координаты обоих игроков на момент жалобы.'
+          game-mode: 'Записывать игровой режим обоих игроков.'
+          health: 'Записывать здоровье и голод обоих игроков.'
+          inventory: 'Записывать инвентарь цели.'
+          inventory-max-items: 'Максимум слотов инвентаря в доказательствах.'
+          display-name-max-length: 'Максимум символов в отображаемом имени.'
+          chat-log: 'Добавлять свежие сообщения чата в доказательства.'
+          ping: 'Записывать сетевую задержку обоих игроков.'
+        block-break:
+          enabled: 'Снимать разрушение блоков (дополнительный слой, по умолчанию выключен).'
+          max-per-player: 'Максимум записей разрушений на игрока.'
+        movement:
+          enabled: 'Снимать движение игрока (дополнительный слой, по умолчанию выключен).'
+          min-interval-ticks: 'Минимум тиков между пробами движения.'
+          max-samples: 'Максимум проб движения на игрока.'
+        auto-detect:
+          enabled: 'Создавать подозрительные жалобы по порогам (дополнительный слой, по умолчанию выключен).'
+          check-interval-seconds: 'Интервал (в секундах) задания автодетекта.'
+          window-seconds: 'Окно (в секундах), в котором считается активность.'
+          block-break-threshold: 'Сколько разрушений в окне срабатывает детект.'
+          cooldown-seconds: 'Минимум секунд между двумя автодетектами одного игрока.'
+          create-report: 'Автоматически создавать жалобы при подозрительной активности.'
+          notify-staff: 'Сообщать команде в сети о подозрительной активности.'
+          chat-spam-enabled: 'Необязательное обнаружение частого чата (усовершенств. слой, по умолчанию выкл.). Срабатывает, когда игрок превышает порог в окне.'
+          chat-spam-threshold: 'Число сообщений в окне автообнаружения, при котором срабатывает детектор спама.'
+      punishments:
+        enabled: 'Позволяет запускать настроенные наказания при закрытии жалобы.'
+      audit:
+        enabled: 'Зapisывать действия команды и изменения конфига.'
+        retention-days: 'Сколько дней хранить записи журнала.'
+        page-size: 'Сколько записей журнала на страницу.'
+        max-size-mb: 'Максимальный суммарный размер файлов аудита в МБ. Сначала удаляются самые старые; 0 — только хранение по дням.'
+      security:
+        admin-cooldown-millis: 'Минимальные миллисекунды между действиями команды.'
+        pending-timeout-seconds: 'Сколько секунд ждать незавершённые вводы команды.'
+        detail-min-length: 'Минимум символов в описании жалобы.'
+        detail-max-length: 'Максимум символов в описании жалобы.'
+        note-max-length: 'Максимум символов в заметке команды.'
+        max-notes-per-report: 'Максимум заметок в одной жалобе.'
+        detail-required: 'Требовать текст описания при подаче.'
+        allow-color-codes: 'Разрешать коды цвета в тексте жалобы.'
+        player-name-pattern: 'Регулярное выражение для проверки имени цели.'
+        ip-hash-enabled: 'Собирает солевой SHA-256-хеш IP заявителя для прослеживания банов. Чистый IP никогда не хранится. По умолчанию выключено.'
+        ip-hash-salt: 'Соль хеша IP; делитесь ею с инструментами бан-листов для сопоставления.'
+      config-editor:
+        enabled: 'Позволять менять config.yml через команды и GUI.'
+        backup-on-save: 'Создавать копию перед правкой config.yml.'
+        max-backups: 'Сколько копий config.yml хранить.'
+        max-value-length: 'Максимум символов в значении конфига.'
+      smart-priority:
+        enabled: 'Включает слой умного оценивания. Когда выключен, подача не требует дополнительной работы.'
+        weights:
+          reporter-credibility: 'Вес фактора истории заявителя (0-100).'
+          target-history: 'Вес фактора истории цели (0-100).'
+          detail-quality: 'Вес фактора качества описания (0-100).'
+          chat-evidence: 'Вес фактора выбранных доказательств в чате (0-100).'
+          category-severity: 'Вес фактора серьёзности категории (0-100).'
+        thresholds:
+          urgent-score: 'Оценка, повышающая рапорт до срочного приоритета.'
+          high-score: 'Оценка, повышающая рапорт хотя бы до высокого приоритета.'
+          garbage-score: 'Оценка, не выше которой применяется мусорное действие.'
+        garbage-action: 'Что делать с рапортами из мусорной зоны: пометить, понизить или закрыть автоматически.'
+    misc-title: '<dark_aqua>Прочие инструменты <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>О плагине'
+    misc-info-lore:
+      - '<gray>Версия: <white>%version%'
+      - '<gray>Язык: <white>%language%'
+      - '<gray>Хранилище: <white>%storage%'
+      - '<gray>Игроков онлайн: <white>%online%'
+    misc-audit-name: '<gold>Журнал аудита'
+    misc-audit-lore:
+      - '<gray>Читать действия сотрудников'
+      - '<yellow>Клик, чтобы перейти'
+    misc-export-name: '<aqua>Экспорт CSV'
+    misc-export-lore:
+      - '<gray>Асинхронно выгружать все жалобы'
+      - '<yellow>Клик, чтобы выгрузить'
+    misc-maintenance-name: '<yellow>Запустить обслуживание'
+    misc-maintenance-lore:
+      - '<gray>Закрывать просроченные и чистить старые данные'
+      - '<yellow>Клик, чтобы запустить'
+    misc-purge-name: '<red>Удалить старые данные'
+    misc-purge-lore:
+      - '<gray>Удаляет жалобы и доказательства старше %days% дней'
+      - '<yellow>Клик, чтобы очистить'
+    misc-reload-name: '<green>Перезагрузить конфиг'
+    misc-reload-lore:
+      - '<gray>Перечитать config.yml и языковые файлы'
+      - '<yellow>Клик, чтобы перезагрузить'
+    misc-help-name: '<white>Справка по командам'
+    misc-help-lore:
+      - '<gray>Показать всю справку в чат'
+      - '<yellow>Клик, чтобы посмотреть'
+    misc-data-name: '<aqua>Состояние данных'
+    misc-data-lore:
+      - '<gray>Всего: <white>%total%'
+      - '<gray>Открыто: <white>%open%</white> <dark_gray>| <gray>Закрыто: <white>%closed%'
+      - '<gray>Просрочено: <red>%overdue%</red>'
+      - '<gray>Доля помеченного мусора: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>Хранение и аудит'
+    misc-retention-lore:
+      - '<gray>Рапорты хранятся <white>%retention-days%</white> дн.'
+      - '<gray>Аудит хранится <white>%audit-retention-days%</white> дн.'
+      - '<gray>Автозакрытие: %auto-close-state%<gray> (%auto-close-days% дн.)'
+    misc-webhook-name: '<aqua>Тест вебхука'
+    misc-webhook-lore:
+      - '<gray>Состояние: %webhook-state%'
+      - '<gray>Канал задаётся в <white>notifications.webhook.url</white>'
+      - '<yellow>Нажмите, чтобы отправить тестовое сообщение'
+    misc-webhook-disabled: '<red>Вебхук отключён или без URL (notifications.webhook).'
+    misc-webhook-sent: '<green>Тестовый вебхук отправлен. Проверьте канал в Discord.'
+    misc-webhook-failed: '<red>Тестовый вебхук не удался. Проверьте журнал и URL.'
+    maintenance-started: '<yellow>Обслуживание выполняется асинхронно…'
+    maintenance-done: '<green>Обслуживание завершено: автозакрыто %auto%, удалено %reports% жалоб, %evidence% файлов доказательств и %audit% записей журнала.'
+    confirm-title: '<dark_red>Подтверждение: %action%'
+    confirm-yes-name: '<red>Подтвердить'
+    confirm-yes-lore:
+      - '<gray>Это действие необратимо'
+      - '<yellow>Клик, чтобы продолжить'
+    confirm-no-name: '<green>Отмена'
+    confirm-no-lore:
+      - '<gray>Вернуться к остальным инструментам'
+    action-purge: 'Удалить данные старше %days% дней'
+    action-maintenance: 'Сейчас запустить обслуживание'
+    audit-title: '<dark_aqua>Журнал аудита <dark_gray>» <gray>Стр. %page% / %pages%'
+    audit-header-name: '<gold>Журнал аудита <dark_gray>| <gray>%count% записей'
+    audit-header-lore:
+      - '<gray>Записей на этой странице: <white>%count%</white>'
+      - '<gray>Стр. <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>Размер страницы берётся как минимум из audit.page-size и лимита GUI'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>Когда: <white>%time%'
+      - '<gray>Жалоба: <white>#%report%'
+    audit-disabled: '<red>Журнал аудита отключён (audit.enabled=false).'
+    audit-read-failed: '<red>Не удалось прочитать журнал аудита, проверьте консоль.'
+    quick-open-name: '<green>Только открытые'
+    quick-open-lore:
+      - '<gray>Показывает только ожидающие жалобы'
+      - '<yellow>Клик, чтобы применить'
+    quick-overdue-name: '<red>Только просроченные'
+    quick-overdue-lore:
+      - '<gray>Жалобы, нарушившие срок обработки'
+      - '<yellow>Клик, чтобы применить'
+    quick-mine-name: '<aqua>Взяты мной'
+    quick-mine-lore:
+      - '<gray>Переключить фильтр «взяты мной»'
+    quick-next-name: '<green>Следующая ожидающая'
+    quick-next-lore:
+      - '<gray>Перейти к старейшей не взятой в работу жалобе'
+      - '<yellow>Клик, чтобы открыть'
+    chat-review-name: '<gold>Посмотреть лог чата'
+    chat-review-lore:
+      - '<gray>Выбор подавшего: <white>%count%</white> сообщений'
+      - '<gray>Пересмотреть все перехваченные сообщения этого игрока'
+      - '<yellow>Клик, чтобы открыть'
+    chat-title: '<dark_aqua>Лог чата <dark_gray>| <white>%target% <dark_gray>| <gray>Стр. %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>Сообщение: <white>%message%'
+    chat-selected-lore:
+      - '<gray>Сообщение: <white>%message%'
+      - ''
+      - '<gray>Это сообщение отметил подавший'
+    chat-empty: '<gray>По этой жалобе нет данных о чате.'
+    chat-summary-name: '<gold>Сводка лога чата'
+    chat-summary-lore:
+      - '<gray>Всего: <white>%total%</white> (стр. %page% / %pages%)'
+      - '<gray>Отмечено подавшим: <white>%selected%</white> сообщений'
+    section:
+      language-detection: "Определение языка"
+      config-editor: 'Редактор конфига'
+      general: 'Общие'
+      storage: 'Хранилище'
+      limits: 'Лимиты и периоды'
+      reports: 'Жалобы и пагинация'
+      security: 'Безопасность и ввод'
+      notifications: 'Уведомления'
+      gui: 'Интерфейс'
+      evidence: 'Доказательства'
+      punishments: 'Наказания'
+      audit: 'Аудит'
+
+      smart-priority: 'Умный приоритет'
+notify:
+  staff-new: '<gold>Новая жалоба <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| подавший <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>взял(а) жалобу <white>#%id%</white> (%target%).'
+  staff-closed: '<gray>%staff% <gray>закрыл(а) жалобу <white>#%id%</white>: %verdict%<gray>.'
+  staff-reopened: '<green>%staff% <gray>вернул(а) жалобу <white>#%id%</white>.'
+  reporter-claimed: '<aqua>Вашу жалобу <white>#%id%</white> взял(а) <white>%staff%</white>.'
+  reporter-closed: '<gray>Ваша жалоба <white>#%id%</white> закрыта: %verdict%<gray>.'
+  target-closed: '<gray>Жалоба (#%id%), касающаяся вас, была рассмотрена %staff%: %verdict%.'
+  reporter-reopened: '<yellow>Вашу жалобу <white>#%id%</white> вернули в работу.'
+  reporter-reply: '<aqua>Сотрудник <white>%author%</white> ответил на вашу жалобу <white>#%id%</white><gray>: <white>%text%'
+  staff-reply: '<gold>%author% <gray>ответил(а) по жалобе <white>#%id%</white><gray>: <white>%text%'
+  staff-overdue: '<red>Жалоба <white>#%id%</white> (%target%) просрочена уже <white>%overdue%</white><red>. Разберитесь.'
+  staff-watched: '<red>[Наблюдение] На <white>%target%</white> поступила жалоба <white>#%id%</white> <gray>| %category% <gray>| от <white>%reporter%</white>'
+  broadcast-new: '<gray>[Жалоба] На <white>%target%</white> <gray>поступила жалоба (%category%), id <white>#%id%</white>.'
+  staff-assigned: '<gold>Жалоба <white>#%id%</white> назначена <white>%staff%</white>.'
+  staff-transferred: '<gold>Жалоба <white>#%id%</white> передана <white>%staff%</white>.'
+
+admin:
+  help-header: '<gold>===== Справка по управлению ReportDesk ====='
+  help-list: '<gray>/reports list [статус] [страница] [mine] [oldest] [newest] [priority] [overdue] [priority:<уровень>] [cat:<категория>] <dark_gray>- <gray>Список в тексте'
+  help-search: '<gray>/reports search <ключевое...> <dark_gray>- <gray>Поиск по жалобам'
+  help-view: '<gray>/reports view <id> <dark_gray>- <gray>Открыть GUI деталей'
+  help-claim: '<gray>/reports claim <id> <dark_gray>- <gray>Взять жалобу'
+  help-release: '<gray>/reports release <id> <dark_gray>- <gray>Отпустить жалобу'
+  help-close: '<gray>/reports close <id> <вердикт> [заметка...] <dark_gray>- <gray>Закрыть жалобу'
+  help-reopen: '<gray>/reports reopen <id> <dark_gray>- <gray>Вернуть жалобу'
+  help-tp: '<gray>/reports tp <id> <dark_gray>- <gray>Телепорт к цели'
+  help-evidence: '<gray>/reports evidence <id> <dark_gray>- <gray>Посмотреть доказательства'
+  help-note: '<gray>/reports note <id> [текст...] <dark_gray>- <gray>Добавить заметку'
+  help-reply: '<gray>/reports reply <id> [текст...] <dark_gray>- <gray>Ответить подавшему'
+  help-replies: '<gray>/reports replies <id> [страница] <dark_gray>- <gray>Читать диалог'
+  help-overdue: '<gray>/reports overdue [страница] <dark_gray>- <gray>Просроченные жалобы'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>Отчёт по просрочке SLA'
+  help-watch: '<gray>/reports watch [игрок] <dark_gray>- <gray>Наблюдать за игроком'
+  help-unwatch: '<gray>/reports unwatch [игрок] <dark_gray>- <gray>Убрать с наблюдения'
+  help-watching: '<gray>/reports watching [страница] <dark_gray>- <gray>Список наблюдаемых'
+  help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>Удалить жалобу'
+  help-purge: '<gray>/reports purge [дни] <dark_gray>- <gray>Удалить старые данные'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>Показать статистику'
+  help-export: '<gray>/reports export <dark_gray>- <gray>Экспорт в CSV'
+  help-audit: '<gray>/reports audit [страница] <dark_gray>- <gray>Читать журнал аудита'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>Перезагрузить плагин'
+  help-update: '<gray>/reports update <dark_gray>- <gray>Проверить обновления плагина'
+  help-config: '<gray>/reports config <list|get|set|reset> [ключ] [значение...] <dark_gray>- <gray>Просмотр и правка конфига'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>Открыть пульт'
+  watch-added: '<green>Теперь вы наблюдаете за <white>%target%</white>. Жалобы на него будут приходить к вам.'
+  watch-removed: '<yellow>Вы убрали <white>%target%</white> из наблюдения.'
+  watch-limit: '<red>Список наблюдения полон (макс. %limit%); сначала уберите кого-нибудь.'
+  watch-disabled: '<red>Список наблюдения отключён (notifications.watchlist.enabled=false).'
+  watch-not-found: '<yellow>Вы не наблюдаете за <white>%target%</white>.'
+  watching-header: '<gold>===== Наблюдаемые игроки (%count%) ====='
+  watching-empty: '<gray>Вы пока не наблюдаете ни за кем.'
+  watching-line: '<gray>%target% <dark_gray>| <gray>с %created%'
+  claimed: '<green>Вы взяли в работу жалобу <white>#%id%</white>.'
+  already-claimed: '<yellow>Жалоба <white>#%id%</white> уже взята: <white>%staff%</white>.'
+  released: '<yellow>Вы отпустили жалобу <white>#%id%</white>.'
+  not-claimed: '<red>Вы не взяли жалобу <white>#%id%</white>.'
+  closed: '<green>Жалоба <white>#%id%</white> закрыта: <white>%verdict%</white>.'
+  already-closed: '<red>Жалоба <white>#%id%</white> уже закрыта.'
+  reopened: '<green>Жалоба <white>#%id%</white> возвращена в работу.'
+  not-closed: '<red>Жалоба <white>#%id%</white> не закрыта.'
+  deleted: '<red>Жалоба <white>#%id%</white> удалена.'
+  note-added: '<green>Заметка добавлена к жалобе <white>#%id%</white>.'
+  notes-full: '<red>По этой жалобе уже максимум заметок (%limit%).'
+  reply-sent: '<green>Вы ответили подавшему по <white>#%id%</white>.'
+  reply-disabled: '<red>Диалоги отключены (reports.replies.enabled=false).'
+  reply-full: '<red>По этой жалобе исчерпан лимит ответов (%limit%).'
+  replies-header: '<gold>===== Диалог по жалобе #%id% (%count%) ====='
+  replies-empty: '<gray>Диалог по этой жалобе ещё пуст.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green>Вы телепортированы к <white>%target%</white>.'
+  target-not-online: '<red>Цель не в сети; телепорт не удался.'
+  evidence-disabled: '<red>Слой доказательств отключён (evidence.enabled=false).'
+  evidence-empty: '<gray>По жалобе <white>#%id%</white> нет доказательств.'
+  purged: '<green>Очистка завершена: %reports% жалоб, %evidence% файлов доказательств и %audit% записей журнала.'
+  purge-none: '<gray>Нечего очищать.'
+  export-started: '<yellow>Экспорт CSV выполняется в фоне…'
+  export-done: '<green>Экспорт завершён: <white>%file%</white>'
+  export-failed: '<red>Экспорт не удался. Проверьте консоль.'
+  audit-header: '<gold>===== Журнал аудита (стр. %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>Записей аудита нет.'
+  stats-header: '<gold>===== Статистика ReportDesk ====='
+  stats-total: '<gray>Всего жалоб: <white>%total%</white>'
+  stats-status: '<gray>Открытых <white>%open%</white> <dark_gray>| <gray>В работе <white>%claimed%</white> <dark_gray>| <gray>Закрытых <white>%closed%</white>'
+  stats-verdicts: '<gray>Подтверждено <white>%resolved%</white> <dark_gray>| <gray>Отклонено <white>%rejected%</white> <dark_gray>| <gray>Дубликатов <white>%duplicate%</white>'
+  stats-avg: '<gray>Среднее время обработки: <white>%duration%</white>'
+  stats-category: '<gray>Категория <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>Топ цель: <white>%target%</white> (%count% раз)'
+  stats-staff: '<gray>Самый активный: <white>%staff%</white> (%count% раз)'
+  list-header: '<gold>===== Жалобы (фильтр %filter%, всего %count%) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>Стр. <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>Следующая страница: /reports list %next%'
+  list-unknown-filter: '<red>Неизвестный фильтр: <white>%value%</white>. Доступно: статус, страница, mine, oldest, newest, cat:<категория>'
+  info-header: '<gold>===== Жалоба #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk перезапущен.'
+  banned-word: '<red>Ввод содержит запрещённое слово: %word%.'
+  console-actor: 'Консоль'
+
+  sla-report-header: '<gold>===== Отчёт по SLA ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>: <white>%count% <dark_gray>(среднее просрочено %avg%)'
+  sla-report-empty: '<gray>Нет просроченных отчётов за выбранный период.'
+  assigned: '<green>Жалоба <white>#%id%</white> назначена <white>%staff%</white>.'
+  already-assigned: '<yellow>Жалобу <white>#%id%</white> уже разбирает <white>%staff%</white>; изменений нет.'
+  assign-target-offline: '<red>Администратор <white>%admin%</white> не в сети. Целевой администратор должен быть онлайн.'
+  assign-target-not-admin: '<red>У <white>%admin%</white> нет прав администратора (reportdesk.admin).'
+  transferred: '<green>Жалоба <white>#%id%</white> передана от <white>%from%</white> к <white>%staff%</white>.'
+  transfer-not-owner: '<red>Передать жалобу может только текущий исполнитель <white>%staff%</white> (или принудительно с правом reportdesk.admin.close).'
+  stats-per-staff: '<gray>На человека: <white>%count%</white> закрытых жалоб на исполнителя (<white>%staff%</white> исполнителей)'
+  stats-trend-header: '<aqua>===== Тренд (последние %days% дн.) ====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> новых <dark_gray>| <white>%closed%</white> закрыто <gray> %bar%'
+  stats-trend-empty: '<gray>Активности за период нет.'
+  stats-category-header: '<aqua>===== Доля по категориям ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <admin> <dark_gray>- <gray>Назначить жалобу онлайн-администратору'
+  help-transfer: '<gray>/reports transfer <id> <admin> <dark_gray>- <gray>Передать взятую в работу жалобу другому администратору'
+  smart-disabled: '<gray>Умный приоритет выключен (smart-priority.enabled=false); нечего просматривать.'
+  smart-review-header: '<gold>===== Обзор умного приоритета (%count% закрытых жалоб с оценкой) ====='
+  smart-review-invalid-days: '<red>Неверные дни: %days% (используй 0-36500, 0 = все).</red>'
+  smart-review-empty: '<gray>В окне нет закрытых жалоб с оценкой.'
+  smart-review-scores: '<gray>Оценено <white>%scored%</white> <dark_gray>| <gray>Помечено <white>%flagged%</white> <dark_gray>| <gray>Фактически мусор <white>%garbage%</white> <dark_gray>| <gray>Оба <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>Точность пометки: <white>%value%</white> (доля помеченных, оказавшихся мусором)'
+  smart-review-recall: '<gray>Полнота по мусору: <white>%value%</white> (доля мусора, попавшего в пометку)'
+  smart-review-flag-rate: '<gray>Доля помеченного мусора: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [дни] <dark_gray>- <gray>Просмотр точности/полноты умного приоритета'
+  bulk-closed: '<green>Пакетно закрыто <white>%closed%</white> жалоб с вердиктом %verdict% (<white>%skipped%</white> уже закрыто, <white>%missing%</white> не найдено).'
+  bulk-empty: '<yellow>Укажи хотя бы один id жалобы для пакетного закрытия.'
+  bulk-capped: '<yellow>Пакет обрезан до заданного лимита (<white>%capped%</white>). Разбей его на меньшие части.'
+  bulk-export-done: '<green>Пакетный экспорт завершён: <white>%file%</white> (<white>%count%</white> жалоб).'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>Пакетное закрытие / экспорт жалоб (ограничено reports.bulk-max)'
+config:
+  list-header: '<gold>===== Доступные настройки (%count% ключей, стр. %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>Совпадений нет.'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>По умолчанию: <white>%default%</white>'
+  restart: '<yellow>Эта настройка вступает в силу после перезапуска.'
+  applied: '<green>Изменено <white>%key%</white>: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green>Сброшено <white>%key%</white> к значению по умолчанию <white>%new%</white>.'
+  rejected: '<red>Настройка не изменена: <white>%reason%</white>'
+  disabled: '<red>Онлайн-редактирование отключено (config-editor.enabled=false).'
+  loading: '<yellow>Редактор конфигурации ещё загружается; повторите через несколько секунд.'
+  busy: '<yellow>Предыдущая запись ещё выполняется; повторите через несколько секунд.'
+  unknown: '<red>Неизвестная настройка <white>%key%</white>; навигируйте через /reports config list.'
+  write-failed: '<red>Запись config.yml не удалась, изменение откатилось: %reason%'
+
+evidence:
+  header: '<gold>===== Доказательства жалобы #%id% ====='
+  target: '<gray>Цель: <white>%target%</white> (в сети: %online%)'
+  captured-at: '<gray>Снято: <white>%time%</white>'
+  location: '<gray>Координаты: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>Игровой режим: <white>%mode%</white>'
+  health: '<gray>Здоровье: <white>%health%</white> <dark_gray>| <gray>Голод: <white>%food%</white> <dark_gray>| <gray>Уровень: <white>%level%</white> <dark_gray>| <gray>Пинг: <white>%ping%мс</white>'
+  inventory: '<gray>Инвентарь (%count%): <white>%items%</white>'
+  armor: '<gray>Броня: <white>%items%</white>'
+  chat: '<gray>Свежий чат:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>Пробы разрушений (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>Пробы движения (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>Цель была офлайна на момент жалобы; снимок в момент не сделан.'
+  not-captured: '<gray>По этой жалобе доказательства не снимались.'
+  inventory-empty: '<gray>(пусто)'
+  chat-empty: '<gray>(нет записей чата)'
+  auto-report-detail: 'Автодетект: %count% блоков разрушено за %seconds% с.'
+  auto-report-staff: '<gold>[Автодетект] <white>%target%</white> <gray>разрушил(а) %count% блоков за %seconds% с. Создана жалоба <white>#%id%</white>.'
+  chat-spam-detail: 'Автообнаружение: %count% сообщений в %seconds% секунд.'
+  chat-spam-staff: '<gold>[Автообнаружение] <white>%target%</white> <gray>отправил %count% сообщений за %seconds% секунд. Отчёт <white>#%id%</white> создан.'
+
+webhook:
+  title-created: 'Новая жалоба #%id%'
+  title-claimed: 'Жалоба #%id% взята'
+  title-closed: 'Жалоба #%id% закрыта'
+  field-target: 'Цель'
+  field-reporter: 'Подавший'
+  field-category: 'Категория'
+  field-status: 'Статус'
+  field-staff: 'Сотрудник'
+  field-id: 'ID'
+  field-detail: 'Описание'
+  field-server: 'Сервер'
+  content-created: 'Подана новая жалоба'
+  content-claimed: 'Жалоба взята в работу'
+  content-closed: 'Жалоба закрыта'
+  failure-alert: '<red>[ReportDesk] Webhook "%event%" не удался после всех повторных отправкок. Проверьте URL и журнал сервера.'
+  test-title: 'Тест вебхука ReportDesk'
+  test-content: 'Это тест канала от ReportDesk.'
+
+  title-sla-breach: 'Сводка по SLA'
+  content-sla-breach: 'SLA — %overdue% просрочено, в среднем %avg%. Разбивка: %breakdown%'
+time:
+  now: 'только что'
+  seconds-ago: '%value% с назад'
+  minutes-ago: '%value% мин назад'
+  hours-ago: '%value% ч назад'
+  days-ago: '%value% дн назад'
+  minute: 'мин'
+  second: 'с'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # Названия локальных категорий из config.yml.
+  # Значение display в конфиге — запасной вариант; используются эти.
+  cheating:
+    name: '<gold>Читы / Хиты'
+    description: '<gray>Флайспид, спидхаки, автоклик, X-Ray и т.п.'
+  chat:
+    name: '<gold>Нарушения в чате'
+    description: '<gray>Оскорбления, спам, троллинг и т.п.'
+  grief:
+    name: '<gold>Вандализм / Кража'
+    description: '<gray>Разрушение построек, кража и т.п.'
+  advertising:
+    name: '<gold>Реклама'
+    description: '<gray>Промо других серверов, вставка ссылок и т.п.'
+  bug:
+    name: '<gold>Эксплойты'
+    description: '<gray>Дупликат, баг-лаги, механические аномалии и т.п.'
+  inappropriate:
+    name: '<gold>Неуместный контент'
+    description: '<gray>Неуместные скины, имена или постройки и т.п.'
+  other:
+    name: '<gold>Другое'
+    description: '<gray>Прочие проблемы, требующие внимания команды.'
+
+bedrock:
+  report-title: '<dark_aqua>Подача жалобы'
+  report-content: '<gray>Выберите категорию и опишите проблему'
+  target-placeholder: 'Введите имя игрока'
+  detail-placeholder: 'Опишите, что произошло'
+  report-submitted: '<green>Жалоба отправлена через форму Bedrock.'
+  history-title: '<dark_aqua>Мои жалобы'
+  history-content: '<gray>Нажмите на жалобу, чтобы просмотреть детали'
+  admin-title: '<dark_aqua>Очередь жалоб'
+  admin-content: '<gray>Стр. %page% · всего %total%'
+  admin-btn-claim: 'Взять'
+  admin-btn-release: 'Отпустить'
+  admin-btn-reopen: 'Открыть снова'
+  admin-btn-close: 'Закрыть…'
+  admin-verdict-title: 'Выбрать исход'
+  admin-done-title: 'Готово'
+  admin-btn-back-queue: 'Вернуться в очередь'
+  admin-btn-view: 'Посмотреть этот'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "Веб-консоль управления"
+  "网页管理控制台 · 登录": "Веб-консоль · Вход"
+  "欢迎回来，管理员": "С возвращением, администратор"
+  "使用服务器管理员账户登录控制台": "Войдите с учётной записью администратора сервера"
+  "账户名": "Имя пользователя"
+  "请输入账户名": "Введите имя пользователя"
+  "密码": "Пароль"
+  "请输入密码": "Введите пароль"
+  "显示密码": "Показать пароль"
+  "账户名或密码错误，请重试": "Неверное имя пользователя или пароль, попробуйте снова"
+  "登 录": "Войти"
+  "账号在服务器 config.yml 的": "Учётные записи настраиваются в"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; если учётные записи не настроены, при первом запуске в консоль выводится временный пароль."
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · веб-консоль использует данные игровой панели администратора"
+  "网页管理控制台 v1.0.0": "Веб-консоль управления v1.0.0"
+  "总览": "Обзор"
+  "仪表盘": "Панель мониторинга"
+  "举报": "Жалобы"
+  "举报队列": "Очередь жалоб"
+  "管理": "Управление"
+  "玩家档案": "Профили игроков"
+  "关注列表": "Список наблюдения"
+  "统计报表": "Аналитика"
+  "审计日志": "Журнал аудита"
+  "系统": "Система"
+  "配置中心": "Центр настроек"
+  "维护工具": "Обслуживание"
+  "账户设置": "Настройки учётной записи"
+  "生存服 #1": "Выживание #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 онлайн · задержка 24 мс"
+  "菜单": "Меню"
+  "搜索举报编号 / 玩家 / 关键词…": "Поиск по ID жалобы / игроку / ключевому слову…"
+  "通知": "Уведомления"
+  "待受理提醒": "Оповещение о новых жалобах"
+  "0 条": "0 жалоб"
+  "查看全部待受理": "Показать все ожидающие"
+  "切换主题": "Сменить тему"
+  "超级管理员": "Суперадминистратор"
+  "退出登录": "Выйти"
+  "举报队列、处理效率与超时风险的实时概览": "Обзор очереди жалоб, эффективности обработки и рисков SLA в реальном времени"
+  "下一条待受理": "Следующая ожидающая жалоба"
+  "刷新数据": "Обновить данные"
+  "系统运行正常": "Система работает нормально"
+  "举报队列处理及时，服务器秩序稳定": "Жалобы обрабатываются вовремя, сервер работает стабильно"
+  "最近更新": "Последнее обновление"
+  "近 7 日新建 / 结案": "Создано / закрыто за последние 7 дней"
+  "状态分布": "Распределение по статусам"
+  "实时统计": "Статистика в реальном времени"
+  "分类分布": "Распределение по категориям"
+  "全部时间": "Всё время"
+  "处理人工作量": "Нагрузка модераторов"
+  "已受理举报": "Обработанные жалобы"
+  "超时预警": "Предупреждения SLA"
+  "SLA 报表": "Отчёт по SLA"
+  "最新举报": "Последние жалобы"
+  "查看全部": "Показать все"
+  "编号": "ID"
+  "被举报玩家": "Жалобщик"
+  "分类": "Категория"
+  "优先级": "Приоритет"
+  "提交": "Отправлено"
+  "状态": "Статус"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "Фильтруйте, ищите и обрабатывайте все жалобы; те же действия, что в игре"
+  "完全一致": "Полностью совпадает"
+  "导出 CSV": "Экспорт CSV"
+  "全部分类": "Все категории"
+  "全部优先级": "Все приоритеты"
+  "紧急": "Срочно"
+  "高": "Высокий"
+  "普通": "Обычный"
+  "低": "Низкий"
+  "最新提交": "Сначала новые"
+  "最早提交": "Сначала старые"
+  "SLA 剩余": "Остаток SLA"
+  "全选": "Выбрать все"
+  "举报人": "Жалобщик"
+  "受理人": "Назначен"
+  "提交时间": "Время отправки"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "То же, что страница «Игроки» в панели:Statistics по жалобам, открытым и закрытым"
+  "导出名册": "Экспорт списка"
+  "搜索玩家名…": "Поиск по имени игрока…"
+  "按被举报次数": "По количеству жалоб"
+  "按未结数": "По количеству открытых"
+  "按最近活动": "По последней активности"
+  "按名称 A→Z": "По имени A→Z"
+  "玩家": "Игрок"
+  "在线": "В сети"
+  "被举报": "Жалоба"
+  "举报他人": "Жаловался"
+  "未结": "Открыто"
+  "已成立": "Подтверждено"
+  "最近活动": "Последняя активность"
+  "等价于": "Эквивалентно"
+  "，被关注玩家收到新举报时提醒": ", отслеживаемые игроки уведомляют о новых жалобах"
+  "关注一个玩家": "Наблюдать за игроком"
+  "输入玩家名，被举报时会通知你": "Введите имя игрока: вы получите уведомление при жалобе"
+  "添加关注": "Добавить наблюдение"
+  "已关注玩家": "Отслеживаемые игроки"
+  "关注时间": "Время добавления"
+  "最近举报": "Последняя жалоба"
+  "导出报表": "Экспорт отчёта"
+  "，记录全部管理操作": ", записывает все действия администрации"
+  "搜索操作人 / 详情…": "Поиск по оператору / деталям…"
+  "全部动作": "Все действия"
+  "受理": "Взять в работу"
+  "结案": "Закрыть"
+  "配置": "Настройки"
+  "删除": "Удалить"
+  "时间": "Время"
+  "操作人": "Оператор"
+  "动作": "Действие"
+  "详情": "Подробности"
+  "，共": ", всего"
+  "项可热更新配置": "настроек с горячей перезагрузкой"
+  "全部重置": "Сбросить всё"
+  "保存并重载": "Сохранить и перезагрузить"
+  "搜索配置项（键名或说明）…": "Поиск по ключам или описаниям…"
+  "等价于管理台「维护」页与": "То же, что страница «Обслуживание» в панели и"
+  "重载配置": "Перезагрузить настройки"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "Перечитать config.yml и файлы языков без перезапуска. Несохранённые временные правки будут отброшены."
+  "执行重载": "Выполнить перезагрузку"
+  "导出全部举报": "Экспортировать все жалобы"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "Экспорт CSV по текущему фильтру (UTF-8 BOM, открывается в Excel)."
+  "清理旧数据": "Очистить старые данные"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "Удалить закрытые жалобы старше заданного числа дней. По умолчанию retention-days ("
+  "天）。": " дней)."
+  "选择天数并清理": "Выбрать дни и очистить"
+  "存储备份": "Резервная копия хранилища"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "Скопировать текущий reports.json в папку backups, храня не более"
+  "份。": " копий."
+  "立即备份": "Создать резервную копию"
+  "数据概览": "Обзор данных"
+  "运行时": "Среда выполнения"
+  "危险操作": "Опасные операции"
+  "需二次确认": "Требуется подтверждение"
+  "清空全部已结案举报": "Очистить все закрытые жалобы"
+  "清空全部举报数据": "Очистить все данные жалоб"
+  "不可撤销，操作会写入审计日志": "Необратимо; действие записывается в журнал аудита"
+  "控制台登录账户与权限说明": "Учётные записи консоли и разрешения"
+  "权限节点": "Узлы разрешений"
+  "登录方式": "Способ входа"
+  "本地账户": "Локальная учётная запись"
+  "连接状态": "Состояние соединения"
+  "已登录": "Вошёл"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "Соответствует разрешению в plugin.yml и проверке в игре"
+  "举报详情": "Подробности жалобы"
+  "关闭": "Закрыть"
+  "处理并结案": "Обработать и закрыть"
+  "选择裁决结果，备注会写入举报记录": "Выберите вердикт; заметка будет сохранена в жалобе"
+  "结案备注（可选）": "Примечание при закрытии (необязательно)"
+  "例如：已核实外挂录像，处以 7 天封禁": "Например: читерство подтверждено, выдабан на 7 дней"
+  "取消": "Отмена"
+  "确认结案": "Подтвердить закрытие"
+  "指派举报": "Назначить жалобу"
+  "指派给在线管理员": "Назначить администратору в сети"
+  "目标管理员": "Назначаемый администратор"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "После назначения жалоба переходит в работу, и администратору отправляется отдельное уведомление."
+  "确认指派": "Подтвердить назначение"
+  "确认操作": "Подтвердить действие"
+  "该操作不可撤销": "Это действие нельзя отменить"
+  "确认": "Подтвердить"
+  "已选": "Выбрано"
+  "条": "записей"
+  "批量结案": "Массовое закрытие"
+  "导出所选": "Экспортировать выбранные"
+  "取消选择": "Сбросить выбор"
+  "刚刚": "Только что"
+  "分钟前": "минут назад"
+  "小时前": "часов назад"
+  "天前": "дней назад"
+  "个月前": "месяцев назад"
+  "小时": "часов"
+  "分": "мин"
+  "天": "дней"
+  "待受理": "Ожидает"
+  "已受理": "В работе"
+  "已驳回": "Отклонено"
+  "重复举报": "Дубликат"
+  "自动关闭": "Закрыто автоматически"
+  "成立": "Подтверждено"
+  "举报属实，已按规则处理": "Жалоба подтверждена и обработана по правилам"
+  "不成立": "Не подтверждено"
+  "举报内容不属实": "Содержание жалобы не подтвердилось"
+  "重复": "Дубликат"
+  "与已有举报重复": "Дублирует существующую жалобу"
+  "证据不足": "Недостаточно доказательств"
+  "证据不足以判定": "Недостаточно данных для решения"
+  "人 · v": "чел. · v"
+  "网页控制台与游戏内管理台数据同源": "веб-консоль использует данные игровой панели"
+  "（重启后生效）": "(вступает в силу после перезапуска)"
+  "加载服务器数据失败：": "Не удалось загрузить данные сервера:"
+  "队列中": "В очереди"
+  "处理中": "В работе"
+  "今日新增": "Новых сегодня"
+  "平均处理": "Средняя обработка"
+  "分钟": "минут"
+  "超时未处理": "Просроченные нерешённые"
+  "有": "Есть"
+  "条举报已超时": "жалоб просрочено"
+  "条 · 已受理": "в работе"
+  "条，建议优先处理超时项": ", рекомендуем сначала обработать просроченные"
+  "举报队列待跟进": "Очередь жалоб требует внимания"
+  "当前": "Сейчас"
+  "条待受理，处理时限内，暂无超时": "ожидающих жалоб, все в срок и без просрочек"
+  "全部处理完毕": "Всё обработано"
+  "当前没有待受理举报，服务器秩序良好": "Нет ожидающих жалоб, сервер работает в порядке"
+  "新建": "Создано"
+  "总举报": "Всего жалоб"
+  "暂无受理记录": "Нет записей о принятии"
+  "已超时": "Просрочено"
+  "没有超时举报": "Нет просроченных жалоб"
+  "全部": "Все"
+  "我受理的": "Назначенные мне"
+  "没有符合条件的举报": "Жалобы по фильтрам не найдены"
+  "选择": "Выбрать"
+  "未受理": "Не в работе"
+  "查看": "Просмотр"
+  "显示第": "Показано"
+  "条，共": "из"
+  "共 0 条": "Нет жалоб"
+  "上一页": "Предыдущая страница"
+  "下一页": "Следующая страница"
+  "玩家总数": "Всего игроков"
+  "被举报人数": "Игроков с жалобами"
+  "未结举报涉及": "Игроки с открытыми жалобами"
+  "平均信誉分": "Средний рейтинг доверия"
+  "已关注": "Под наблюдением"
+  "高风险": "Высокий риск"
+  "离线": "Не в сети"
+  "档案": "Профиль"
+  "关注": "Наблюдать"
+  "没有符合条件的玩家": "Игроки по фильтрам не найдены"
+  "名，共": "найдено, всего"
+  "名玩家": "игроков"
+  "共 0 名玩家": "Нет игроков"
+  "位": "игроков"
+  "位玩家": "игроков"
+  "取消关注": "Снять наблюдение"
+  "还没有关注任何玩家": "Пока нет отслеживаемых игроков"
+  "均": "ср."
+  "暂无数据": "Нет данных"
+  "结案率": "Процент закрытия"
+  "召回": "Отзыв"
+  "超时 · 按优先级": "Просрочено по приоритетам"
+  "超时 · 按分类": "Просрочено по категориям"
+  "超时 · 按管理员": "Просрочено по модераторам"
+  "举报总数": "Всего жалоб"
+  "已结案": "Закрыто"
+  "平均处理时长": "Среднее время обработки"
+  "提交 → 结案": "Отправка → закрытие"
+  "当前超时": "Сейчас просрочено"
+  "超出 SLA 时限": "Превышение лимита SLA"
+  "智能分精确率": "Точность умной оценки"
+  "SLA 超时 · 按优先级": "SLA просрочено по приоритетам"
+  "已启用": "Включено"
+  "未启用": "Отключено"
+  "SLA 超时 · 按分类": "SLA просрочено по категориям"
+  "SLA 超时 · 按管理员": "SLA просрочено по модераторам"
+  "智能优先级复盘": "Проверка умного приоритета"
+  "已评分": "Оценено"
+  "判定为低质": "Помечено как низкокачественное"
+  "精确率": "Точность"
+  "召回率": "Полнота"
+  "阈值：": "Порог:"
+  "升为紧急，": "повышено до срочного,"
+  "升为高，": "повышено до высокого,"
+  "视为低质（当前动作：": "считается низкокачественным (текущее действие:"
+  "被举报最多的玩家": "Игроки с наибольшим числом жалоб"
+  "次": "раз"
+  "当前超时清单": "Список просроченных сейчас"
+  "超时": "Просрочено"
+  "没有匹配的审计记录": "Записи аудита не найдены"
+  "共": "Всего"
+  "条记录": "записей"
+  "基础信息": "Основная информация"
+  "语言": "Язык"
+  "语言检测": "Определение языка"
+  "存储": "Хранилище"
+  "举报限制": "Ограничения жалоб"
+  "举报流程": "Процесс жалоб"
+  "图形界面": "Графический интерфейс"
+  "证据采集": "Сбор доказательств"
+  "联动处罚": "Интеграция наказаний"
+  "结案后处理": "Обработка после закрытия"
+  "基岩版表单": "Формы Bedrock"
+  "智能优先级": "Умный приоритет"
+  "审计": "Аудит"
+  "在线配置": "Онлайн-настройки"
+  "安全": "Безопасность"
+  "切换": "Переключить"
+  "结构项 · 需编辑 config.yml": "Структурный элемент · измените config.yml"
+  "已修改": "Изменено"
+  "重置": "Сбросить"
+  "没有匹配的配置项": "Элементы настроек не найдены"
+  "搜索到": "Найдено"
+  "项": "элементов"
+  "项已修改（未保存）": "изменено (не сохранено)"
+  "永久": "Постоянно"
+  "审计条目": "Записи аудита"
+  "估算存储": "Оценка хранилища"
+  "备份上限": "Лимит резервных копий"
+  "释放": "Освободить"
+  "暂无备注": "Пока нет заметок"
+  "管理员": "Администратор"
+  "还没有对话": "Пока нет диалога"
+  "该举报没有采集到证据快照": "Для этой жалобы не собраны доказательства"
+  "背包快照（": "Снимок инвентаря ("
+  "坐标": "Координаты"
+  "世界": "Мир"
+  "游戏模式": "Режим игры"
+  "生命 / 饥饿": "Здоровье / голод"
+  "延迟": "Пинг"
+  "采集时间": "Время сбора"
+  "聊天记录（": "Журнал чата ("
+  "件": "записей"
+  "行为采样": "Выборки поведения"
+  "方块破坏样本": "Образцы разрушения блоков"
+  "轨迹采样": "Образцы перемещения"
+  "护甲": "Броня"
+  "举报已提交": "Жалоба отправлена"
+  "提交举报 ·": "Отправленная жалоба ·"
+  "管理员受理": "Принято администратором"
+  "接管该举报": "Взять жалобу в работу"
+  "举报已结案": "Жалоба закрыта"
+  "裁决：": "Вердикт:"
+  "添加": "Добавить"
+  "回复": "Ответить"
+  "— 未受理": "— Не в работе"
+  "处理时限": "Срок SLA"
+  "剩": "Осталось"
+  "智能分": "Умный балл"
+  "来源": "Источник"
+  "系统自动检测": "Автоматическое определение"
+  "玩家提交": "Отправка игроком"
+  "举报描述": "Описание жалобы"
+  "证据快照": "Снимок доказательств"
+  "管理员备注": "Заметки администратора"
+  "+ 添加": "+ Добавить"
+  "举报对话": "Диалог по жалобе"
+  "+ 回复": "+ Ответить"
+  "处理时间线": "Хронология обработки"
+  "备注": "Заметка"
+  "回复举报人": "Ответить жалобщику"
+  "操作失败：": "Действие не выполнено:"
+  "已受理 #": "В работе #"
+  "已释放 #": "Освобождено #"
+  "转派": "Переназначить"
+  "指派": "Назначить"
+  "已将": "Передано"
+  "给": "кому"
+  "重新打开": "Открыть заново"
+  "确认将": "Подтвердить изменение"
+  "恢复为待受理？": "на ожидающие?"
+  "已重新打开": "Открыто заново"
+  "删除举报": "Удалить жалобу"
+  "确认删除": "Подтвердить удаление"
+  "该操作不可撤销。": "Это действие нельзя отменить."
+  "已删除": "Удалено"
+  "备注已添加": "Заметка добавлена"
+  "回复已发送给举报人": "Ответ отправлен жалобщику"
+  "已更新对": "Обновлено наблюдение за"
+  "的关注": "наблюдение"
+  "已取消关注": "Наблюдение снято"
+  "你没有结案权限（reportdesk.admin.close）": "Нет разрешения на закрытие (reportdesk.admin.close)"
+  "结案 ·": "Закрыть ·"
+  "你没有结案权限": "Нет разрешения на закрытие"
+  "单次批量最多": "Максимум за массовое действие"
+  "批量结案 ·": "Массовое закрытие ·"
+  "所选举报将统一使用同一裁决": "Все выбранные жалобы_GetComment相同 вердикт"
+  "转派举报": "Переназначить жалобу"
+  "· 离线": "· не в сети"
+  "结案时间": "Время закрытия"
+  "裁决": "Вердикт"
+  "导出": "Экспорт"
+  "条举报（": "жалоб ("
+  "已导出": "Экспортировано"
+  "条举报": "жалоб"
+  "条待受理": "ожидающих жалоб"
+  "暂无待受理举报": "Нет ожидающих жалоб"
+  "完整管理权限": "Полные права администратора"
+  "结案 / 驳回": "Закрыть / отклонить"
+  "指派 / 转派": "Назначить / переназначить"
+  "查看证据快照": "Просмотр снимка доказательств"
+  "关注列表管理": "Управление списком наблюдения"
+  "在线修改配置": "Изменять настройки онлайн"
+  "接收举报通知": "Получать уведомления о жалобах"
+  "导出 / 清理 / 备份": "Экспорт / очистка / резерв"
+  "已授权": "Предоставлено"
+  "未授权": "Не предоставлено"
+  "请先完成下方人机验证": "Пройдите проверку ниже"
+  "操作员": "Оператор"
+  "登录成功，欢迎回来": "Вход выполнен, добро пожаловать"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Неверный логин или пароль, проверка не пройдена или слишком много попыток"
+  "已安全退出登录": "Безопасный выход"
+  "所选": "Выбранные"
+  "信誉分": "Рейтинг доверия"
+  "已重置": "Сброшено"
+  "你没有配置编辑权限（reportdesk.config）": "Нет разрешения на изменение настроек (reportdesk.config)"
+  "没有待保存的修改": "Нет изменений для сохранения"
+  "配置已保存并重载（": "Настройки сохранены и перезагружены ("
+  "项变更）": "изменений)"
+  "保存配置失败：": "Не удалось сохранить настройки:"
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "Восстановить все поля к текущим значениям сервера? config.yml не будет изменён."
+  "已恢复为服务器当前配置": "Восстановлено текущее состояние настроек сервера"
+  "你没有配置权限": "Нет разрешения на настройки"
+  "配置已重载": "Настройки перезагружены"
+  "你没有维护权限": "Нет разрешения на обслуживание"
+  "已触发异步存储备份": "Асинхронное резервирование хранилища запущено"
+  "清理多少天前已结案的举报？": "Закрыть жалобы старше скольких дней?"
+  "天数不合法": "Некорректное число дней"
+  "清理": "Очистить"
+  "天前的已结案举报？": "закрытых жалоб старше"
+  "已清理": "Очищено"
+  "条旧举报": "старых жалоб"
+  "清空已结案举报": "Очистить закрытые жалобы"
+  "将删除全部已结案的举报记录，不可撤销。": "Это удалит все записи закрытых жалоб и не может быть отменено."
+  "清空": "Очистить"
+  "已清空": "Очищено"
+  "条已结案举报": "закрытых жалоб"
+  "清空全部举报": "Очистить все жалобы"
+  "所有举报数据将被删除，且无法恢复。": "Все данные жалоб будут удалены и не могут быть восстановлены."
+  "全部清空": "Очистить всё"
+  "已批量结案": "Закрыто массово"
+  "数据已刷新": "Данные обновлены"
+  "当前没有待受理举报": "Нет ожидающих жалоб"
+  "指标": "Показатель"
+  "数值": "Значение"
+  "平均处理分钟": "Среднее время в минутах"
+  "报表": "Отчёт"
+  "报表已导出": "Отчёт экспортирован"
+  "队列": "Очередь"
+  "已切换到浅色主题": "Переключено на светлую тему"
+  "已切换到深色主题": "Переключено на тёмную тему"
+  "添加管理员备注（最长": "Добавить заметку администратора (макс."
+  "字）": "символов)"
+  "备注过长": "Заметка слишком длинная"
+  "回复举报人（最长": "Ответить жалобщику (макс."
+  "回复过长": "Ответ слишком длинный"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>Доступна новая версия ReportDesk: <white>%latest%</white> (сейчас <white>%current%</white>).<gray> Скачать: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk обновлён до последней версии (<white>%current%</white>).'
+  checking: '<gray>Проверка обновлений ReportDesk ...'
+  check-failed: '<red>Не удалось проверить обновления: <white>%reason%</white>'

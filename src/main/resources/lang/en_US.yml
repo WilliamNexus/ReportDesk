@@ -1,0 +1,2038 @@
+# ReportDesk messages (English)
+# MiniMessage syntax: https://docs.advntr.dev/minimessage/format.html
+# Placeholders use %name% and are inserted as unparsed text (safe against tag injection).
+
+prefix: '<aqua><bold>ReportDesk</bold></aqua> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<red>You do not have permission to do that.'
+  player-only: '<red>This command can only be used by players.'
+  unknown-command: '<red>Unknown subcommand. Use %command% help.'
+  usage: '<gray>Usage: <white>%usage%'
+  loading: '<yellow>Report data is still loading. Please try again shortly.'
+  reload-success: '<green>Configuration and messages reloaded.'
+  reload-failed: '<red>Reload failed. Check the console.'
+  invalid-input: '<red>Invalid input: %reason%'
+  player-not-found: '<red>Player <white>%player%</white> was not found.'
+  offline-target-disabled: '<red>Reporting offline players is disabled on this server.'
+  self-report: '<red>You cannot report yourself.'
+  cancelled: '<gray>Input cancelled.'
+  page: '<gray>Page <white>%page%</white> / <white>%pages%</white>'
+  none: '<gray>none'
+  'yes': 'Yes'
+  'no': 'No'
+  back: 'Back'
+  close: 'Close'
+  refresh: 'Refresh'
+  previous: '<gray>Previous'
+  previous-lore:
+    - '<yellow>Click for the previous page'
+  next: '<gray>Next'
+  next-lore:
+    - '<yellow>Click for the next page'
+  search: 'Search'
+  filter: 'Filter'
+  stats: 'Statistics'
+  confirm: 'Confirm'
+  cancel: 'Cancel'
+  enabled: '<green>enabled'
+  disabled: '<red>disabled'
+  unknown-error: '<red>An unknown error occurred. Check the console.'
+  action-cooldown: '<yellow>Too many actions. Please slow down.'
+  input-timeout: '<gray>Input timed out; the action was cancelled.'
+  target-offline: '<red>The target player is not online.'
+  report-not-found: '<red>Report <white>#%id%</white> was not found.'
+  invalid-id: '<red>Report id must be a number.'
+  invalid-verdict: '<red>Invalid verdict. Available: resolved, rejected, duplicate, insufficient.'
+  category: 'Category'
+  reporter: 'Reporter'
+  target: 'Target'
+  status: 'Status'
+  verdict: 'Verdict'
+  created: 'Created'
+  claimed-by: 'Claimed by'
+  claimed-at: 'Claimed at'
+  closed-by: 'Closed by'
+  closed-at: 'Closed at'
+  detail: 'Details'
+  note: 'Note'
+  notes: 'Notes'
+  evidence: 'Evidence'
+  system: 'System'
+  close-note: 'Close note'
+  target-history: 'Target history'
+  target-history-value: '%open% open / %total% total'
+  no-open-reports: '<gray>There are no other open reports right now.'
+  priority: 'Priority'
+  sla: 'SLA'
+  sla-none: '<gray>not tracked'
+  sla-overdue: '<red>%time% (overdue)'
+  replies: 'Conversation'
+  replies-value: '<white>%total%</white> message(s), <red>%unread%</red> unread'
+  unread: 'Unread'
+  last-reply: 'Latest reply'
+  overdue-label: 'overdue only'
+  smart-score: 'Smart Score'
+  staff: 'Staff'
+
+status:
+  open: '<yellow>Open'
+  claimed: '<aqua>Claimed'
+  resolved: '<green>Resolved'
+  rejected: '<red>Rejected'
+  duplicate: '<gray>Duplicate'
+  auto-closed: '<dark_gray>Auto-closed'
+  all: '<white>All'
+
+verdict:
+  resolved: 'Resolved'
+  rejected: 'Rejected'
+  duplicate: 'Duplicate'
+  insufficient: 'Insufficient evidence'
+  auto-closed: 'Auto-closed'
+
+priority:
+  low: '<gray>Low</gray>'
+  normal: '<white>Normal</white>'
+  high: '<gold>High</gold>'
+  urgent: '<red>Urgent</red>'
+
+report:
+  success: '<green>Report submitted as <white>#%id%</white>. Staff will review it soon.'
+  success-staff: '<gold>%reporter% <gray>reported <white>%target%</white><gray> (%category%), id <white>#%id%</white>.'
+  cooldown: '<yellow>Report cooldown: <white>%seconds%</white> seconds remaining.'
+  daily-limit: '<red>You reached the daily report limit (%limit%).'
+  same-target: '<yellow>You already reported this player. Try again in %seconds% seconds.'
+  duplicate: '<yellow>You already have an open report against this player (#%id%).'
+  max-open: '<yellow>This player already has %limit% open reports. Please wait for staff.'
+  account-too-young: '<red>Your account must be at least %minutes% minutes old before reporting.'
+  detail-short: '<red>Report details must be at least %min% characters.'
+  detail-long: '<red>Report details cannot exceed %max% characters.'
+  detail-blocked: '<red>Report details contain a blocked word: %word%.'
+  detail-required: '<red>Please provide report details.'
+  category-unknown: '<red>Unknown report category: %category%.'
+  category-disabled: '<red>That report category is disabled.'
+  target-required: '<red>Please specify the player to report.'
+  gui-disabled: '<red>The report GUI is disabled. Use /report <player> <category> <details>.'
+  help-header: '<gold>===== ReportDesk Help ====='
+  help-line-report: '<gray>/report <yellow>Open the report GUI'
+  help-line-target: '<gray>/report <player> <yellow>Choose a category'
+  help-line-direct: '<gray>/report <player> <category> <details...> <yellow>Submit directly'
+  help-line-status: '<gray>/report status <yellow>View your reports'
+  help-line-view: '<gray>/report view <id> <yellow>View one of your reports'
+  help-line-reply: '<gray>/report reply <id> <message...> <yellow>Reply to a report'
+  help-line-replies: '<gray>/report replies <id> [page] <yellow>Read a report conversation'
+  help-line-history: '<gray>/report history [status] [page] <yellow>View my report history'
+  help-line-cancel: '<gray>/report cancel <yellow>Cancel a chat input'
+  own-header: '<gold>===== Your reports (%count%) ====='
+  own-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  own-empty: '<gray>You have not submitted any reports yet.'
+  own-info-header: '<gold>===== Your report #%id% ====='
+  own-info-line: '<gray>%key%: <white>%value%</white>'
+  history-header: '<gold>===== My report history (%filter% · %count% total)====='
+  history-stats: '<gray>Unprocessed <white>%open%</white> <dark_gray>| <gray>Processed <white>%closed%</white> <dark_gray>| <gray>Unread replies <white>%unread%</white>'
+  history-hint: '<gray>Use <white>/report view <id></white> for the full detail and <white>/report replies <id></white> for the conversation.'
+  history-unknown-filter: '<red>Unknown status filter %filter%. Use: all / open / claimed / resolved / rejected / duplicate / auto-closed.'
+  menu-title-players: '<dark_aqua>Report Desk <dark_gray>» <gray>Choose a player'
+  menu-title-categories: '<dark_aqua>Report Desk <dark_gray>» <gray>Choose a category'
+  menu-title-confirm: '<dark_aqua>Report Desk <dark_gray>» <gray>Confirm report'
+  player-item-name: '<white>%player%'
+  player-item-lore:
+    - '<gray>Click to report this player'
+    - '<dark_gray>Online: %online%'
+  confirm-target: '<gray>Target: <white>%target%'
+  confirm-category: '<gray>Category: <white>%category%'
+  confirm-detail-empty: '<gray>Details: <dark_gray>(empty)'
+  confirm-detail: '<gray>Details: <white>%detail%'
+  confirm-submit: '<green>Submit report'
+  confirm-edit: '<yellow>Add / edit details'
+  confirm-cancel: '<red>Cancel'
+  search-prompt: '<yellow>Type the player name in chat, or type <white>cancel</white>.'
+  detail-prompt: '<yellow>Type report details in chat, or type <white>cancel</white>.'
+  reply-disabled: '<red>Report conversations are disabled on this server.'
+  reply-not-allowed: '<red>Player replies are disabled by staff.'
+  reply-sent: '<green>Reply sent.'
+  reply-full: '<red>This report reached the reply limit (%limit%).'
+  replies-header: '<gold>===== Conversation for report #%id% (%count%) ====='
+  replies-empty: '<gray>No replies yet.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  detail-saved: '<green>Details saved.'
+  submitted-broadcast: '<gray>[Report] <white>%target%</white> <gray>was reported (%category%), id <white>#%id%</white>.'
+  chat-title: '<dark_aqua>Select chat log <dark_gray>| <gray>%target% <dark_gray>| <gray>Page %page%'
+  chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+  chat-item-lore:
+    - '<gray>Message: <white>%message%'
+    - ''
+    - '%state%'
+  chat-state-selected: '<green>✔ Selected (click to deselect)'
+  chat-state-unselected: '<yellow>Click to select this message'
+  chat-empty: '<yellow>No captured chat was found for this player; continuing with the normal report flow.'
+  chat-select-none: '<red>Select at least one chat message.'
+  chat-limit: '<red>You can select at most %limit% chat messages per report.'
+  chat-continue: '<green>Continue (%count% selected)'
+  chat-continue-lore:
+    - '<gray>Maximum: %max% messages'
+    - '<yellow>Click to open the confirmation page'
+  chat-clear-name: '<red>Clear selection'
+  chat-clear-lore:
+    - '<gray>Deselect every selected chat message'
+  confirm-chat-name: '<yellow>Selected chat messages: %count%'
+  confirm-chat-lore:
+    - '<gray>Staff will focus on these messages:'
+  confirm-chat-line: '<dark_gray>• <gray>%time% <white>%message%'
+  confirm-chat-empty: '<gray>No chat messages selected'
+  confirm-chat-edit-name: '<yellow>Re-select chat messages'
+  confirm-chat-edit-lore:
+    - '<gray>Return to the chat multi-select page'
+
+gui:
+  list-title: '<dark_aqua>Reports <dark_gray>» <gray>Page %page%'
+  list-item-name: '<white>#%id% <dark_gray>| <white>%target%'
+  list-item-lore:
+    - '<gray>Status: %status%'
+    - '<gray>Category: <white>%category%'
+    - '<gray>Priority: %priority% <dark_gray>| <gray>SLA: %sla%'
+    - '<gray>Reporter: <white>%reporter%'
+    - '<gray>Claimed by: <white>%claimed%'
+    - '<gray>Created: <white>%created%'
+    - '<gray>Conversation: <white>%replies%</white> <dark_gray>| <gray>Unread: <red>%unread%</red>'
+    - ''
+    - '<yellow>Click for details'
+  filter-name: '<yellow>Filter / search'
+  filter-lore:
+    - '<gray>Current: %status%'
+    - '<yellow>Click to open the filter menu'
+  filter-menu-title: '<dark_aqua>Reports <dark_gray>» <gray>Filter'
+  filter-status-lore:
+    - '<gray>Click to filter by this status'
+  filter-category-name: '<yellow>Category: %category%'
+  filter-category-lore:
+    - '<gray>Click to cycle categories'
+    - '<gray>Choose "All categories" to clear this filter'
+  filter-mine-name: '<yellow>Only mine: %state%'
+  filter-mine-lore:
+    - '<gray>Show only reports claimed by you'
+    - '<yellow>Click to toggle'
+  filter-sort-name: '<yellow>Sort: %sort%'
+  filter-sort-lore:
+    - '<gray>Sort by creation time'
+    - '<yellow>Click to toggle'
+  filter-reset-name: '<red>Reset filters'
+  filter-reset-lore:
+    - '<gray>Show all reports, newest first'
+  filter-selected: '<green>Currently selected'
+  filter-mine-label: 'only mine'
+  filter-query-label: 'keyword %query%'
+  filter-all-categories: '<white>All categories'
+  filter-sort-newest: 'Newest first'
+  filter-sort-oldest: 'Oldest first'
+  filter-sort-priority: 'Priority first'
+  filter-sort-smart: '<aqua>By Smart Score'
+  filter-priority-name: '<yellow>Priority: %priority%'
+  filter-priority-lore:
+    - '<gray>Click to cycle priority filters'
+    - '<gray>Choose "All priorities" to clear this filter'
+  filter-all-priorities: '<white>All priorities'
+  filter-overdue-name: '<red>Overdue only: %state%'
+  filter-overdue-lore:
+    - '<gray>Show only open reports past their SLA'
+    - '<yellow>Click to toggle'
+  filter-overdue-label: 'overdue only'
+  stats-name: '<aqua>Report statistics'
+  stats-lore:
+    - '<gray>Total: <white>%total%'
+    - '<gray>Open: <white>%open%'
+    - '<gray>Claimed: <white>%claimed%'
+    - '<gray>Closed: <white>%closed%'
+    - ''
+    - '<yellow>Click for full statistics'
+  search-name: '<yellow>Search'
+  search-lore:
+    - '<gray>Search by id, player name or keyword'
+    - '<yellow>Click to type'
+  page-name: '<white>Page %page% / %pages%'
+  empty: '<gray>No reports match the current filter.'
+  detail-title: '<dark_aqua>Report <white>#%id% <dark_gray>| <white>%target%'
+  detail-info-name: '<white>Report #%id%'
+  detail-info-lore:
+    - '<gray>Target: <white>%target%'
+    - '<gray>Reporter: <white>%reporter%'
+    - '<gray>Category: <white>%category%'
+    - '<gray>Status: %status%'
+    - '<gray>Priority: %priority% <dark_gray>| <gray>SLA: %sla%'
+    - '<gray>Conversation: <white>%replies%</white>'
+    - '<gray>Created: <white>%created%'
+    - '<gray>Claimed by: <white>%claimed%'
+    - '<gray>Closed by: <white>%closed%'
+    - '<gray>Verdict: <white>%verdict%'
+    - '<gray>Target history: <white>%targetOpen% open / %targetTotal% total'
+  detail-detail-name: '<white>Details'
+  detail-detail-lore:
+    - '<gray>%detail%'
+  action-wrong-state: '<gray>Not available in the current report state'
+  detail-claim-name: '<aqua>Claim report'
+  detail-claim-lore:
+    - '<gray>Mark this report as claimed'
+    - '<yellow>Click to claim'
+  detail-release-name: '<yellow>Release claim'
+  detail-release-lore:
+    - '<gray>Remove your claim'
+  detail-teleport-name: '<light_purple>Teleport to target'
+  detail-teleport-lore:
+    - '<gray>Only works while the target is online'
+  detail-close-name: '<red>Resolve report'
+  detail-close-lore:
+    - '<gray>Choose a verdict and close the report'
+  detail-evidence-name: '<gold>View evidence'
+  detail-evidence-lore:
+    - '<gray>Evidence layer: %state%'
+    - '<yellow>Click to load asynchronously'
+  detail-notes-name: '<yellow>Staff notes'
+  detail-notes-lore:
+    - '<gray>%count% notes'
+    - '<yellow>Click to view'
+  detail-replies-name: '<yellow>Conversation (%count%)'
+  detail-replies-lore:
+    - '<gray>Talk to the reporter'
+    - '<gray>Unread replies: <red>%unread%</red>'
+    - '<yellow>Click to open'
+  detail-reopen-name: '<green>Reopen report'
+  detail-reopen-lore:
+    - '<gray>Only closed reports can be reopened'
+  detail-delete-name: '<dark_red>Delete report'
+  detail-delete-lore:
+    - '<gray>This cannot be undone'
+  detail-close-note-name: '<yellow>Close note'
+  detail-close-note-lore:
+    - '<gray>%note%'
+  detail-next-name: '<green>Next open report'
+  detail-next-lore:
+    - '<gray>%count% open reports in total'
+    - '<yellow>Click to jump to the oldest one'
+  history-title: '<dark_aqua>My report history <dark_gray>» <gray>page %page% / %pages% <dark_gray>(%total% reports)'
+  history-entry-name: '<white>My report history'
+  history-entry-lore:
+    - '<gray>Every report you have filed'
+    - '<dark_gray>status, outcomes and conversations included'
+  history-header-name: '<white>My report history'
+  history-header-lore:
+    - '<gray>Matching <white>%total%</white> reports'
+    - '<gray>Unprocessed <white>%open%</white> <dark_gray>| <gray>Processed <white>%closed%</white>'
+    - '<gray>Unread replies <white>%unread%</white>'
+  history-item-name: '<white>#%id% <dark_gray>» <white>%target%'
+  history-item-lore:
+    - '<gray>%status% <dark_gray>| <gray>%category%'
+    - '<gray>Filed %time%'
+    - '<gray>Outcome: %verdict%'
+    - '<gray>%replies% replies (%unread% unread)'
+    - '<yellow>Click for the full detail'
+  history-filter-title: '<dark_aqua>My report history <dark_gray>» <gray>Filters'
+  history-detail-title: '<dark_aqua>My report <white>#%id% <dark_gray>| <white>%target%'
+  history-info-name: '<white>Report #%id%'
+  history-info-lore:
+    - '<gray>Status: %status%'
+    - '<gray>Category: %category%'
+    - '<gray>Target: %target%'
+    - '<gray>Filed: %created%'
+    - '<gray>Priority: %priority% <dark_gray>| <gray>SLA: %sla%'
+  history-result-name: '<white>Outcome'
+  history-result-verdict: '<gray>Verdict: %verdict%'
+  history-result-claimed: '<gray>Claimed by %claimedBy% <dark_gray>(%claimedAt%)'
+  history-result-pending: '<gray>Pending <dark_gray>(priority %priority%, due %sla%)'
+  history-result-closed-by: '<gray>Closed by %closedBy% <dark_gray>(%closedAt%)'
+  history-result-note: '<gray>Close note: %note%'
+  history-result-target: '<gray>Same target: %open% open <dark_gray>/ %total% in total'
+  history-evidence-name: '<white>Evidence snapshot'
+  history-evidence-lore:
+    - '<gray>State: %state%'
+    - '<gray>Details: %summary%'
+  history-replies-name: '<yellow>Report conversation (%count%)'
+  history-replies-lore:
+    - '<gray>%unread% unread'
+    - '<gray>Latest: %lastReply%'
+    - '<yellow>Click to read the full thread'
+  history-reply-name: '<green>Reply to this report'
+  history-reply-lore:
+    - '<gray>Add a comment for the staff'
+    - '<yellow>Then type it in chat'
+  history-reply-disabled: '<gray>Staff has disabled player replies, or this report does not accept replies.'
+  history-reply-prompt: '<yellow>Type your reply in chat, or <white>cancel</white> to abort.'
+  history-replies-title: '<dark_aqua>Report #%id% <dark_gray>» <gray>My conversation'
+  delete-title: '<dark_red>Delete #%id%?'
+  delete-yes-name: '<red>Delete permanently'
+  delete-yes-lore:
+    - '<gray>Also deletes the evidence file'
+  delete-no-name: '<green>Cancel'
+  delete-no-lore:
+    - '<gray>Back to details'
+  verdict-title: '<dark_aqua>Resolve report #%id%'
+  verdict-resolved-name: '<green>Resolved'
+  verdict-resolved-lore:
+    - '<gray>Mark as resolved and close'
+  verdict-rejected-name: '<red>Rejected'
+  verdict-rejected-lore:
+    - '<gray>Mark as rejected and close'
+  verdict-duplicate-name: '<gray>Duplicate'
+  verdict-duplicate-lore:
+    - '<gray>Mark as duplicate and close'
+  verdict-insufficient-name: '<yellow>Insufficient evidence'
+  verdict-insufficient-lore:
+    - '<gray>Mark as insufficient and close'
+  # Post-processing action panel (P2#21): one-click punishment / reward after a RESOLVED close.
+  post-process-title: '<dark_aqua>Case #%id% <dark_gray>» <gray>Punish / Reward'
+  post-process-info-name: '<white>Report #%id%'
+  post-process-info-lore:
+    - '<gray>Reported player: <white>%target%'
+    - '<gray>Reporter: <white>%reporter%'
+    - '<gray>Run the templates below in one click, or skip'
+  post-process-punish-label: '<red>» Punish <white>%target%'
+  post-process-punish-name: '<red>Punish'
+  post-process-punish-lore:
+    - '<gray>Run against <white>%target%'
+  post-process-punish-all-name: '<red>Run All Punishments'
+  post-process-punish-all-lore:
+    - '<gray>Execute every punishment template'
+  post-process-reward-label: '<gold>» Reward <white>%reporter%'
+  post-process-reward-name: '<gold>Reward'
+  post-process-reward-lore:
+    - '<gray>Run against <white>%reporter%'
+  post-process-reward-all-name: '<gold>Run All Rewards'
+  post-process-reward-all-lore:
+    - '<gray>Execute every reward template'
+  post-process-command-line: '<gray>Command: <dark_gray>%text%'
+  post-process-command-more: '<gray>%count% more will all be executed'
+  post-process-skip-name: '<dark_gray>Skip'
+  post-process-skip-lore:
+    - '<gray>Run nothing and return'
+  post-process-skipped: '<gray>Skipped punishment / reward for report #%id%.'
+  post-process-punish-done: '<green>Queued %count% punishment(s) for #%id%.'
+  post-process-reward-done: '<green>Queued %count% reward(s) for the reporter of #%id%.'
+  post-process-already-executed: '<gray>Already executed - do not run twice.'
+  notes-title: '<dark_aqua>Report #%id% <dark_gray>» <gray>Notes'
+  notes-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  notes-item-lore:
+    - '<gray>%text%'
+  notes-empty: '<gray>No staff notes yet.'
+  notes-add-name: '<green>Add note'
+  notes-add-lore:
+    - '<gray>Type the note in chat'
+  notes-add-prompt: '<yellow>Type the staff note in chat, or type <white>cancel</white>.'
+  replies-title: '<dark_aqua>Report #%id% <dark_gray>» <gray>Conversation'
+  replies-item-name: '<white>%author% <dark_gray>| <gray>%time%'
+  replies-item-lore:
+    - '<gray>Role: <white>%role%'
+    - '<gray>%text%'
+  replies-empty: '<gray>No replies yet.'
+  replies-add-name: '<green>Reply to reporter'
+  replies-add-lore:
+    - '<gray>Type the reply in chat'
+    - '<gray>The reporter is notified in game'
+  replies-add-prompt: '<yellow>Type the reply in chat, or type <white>cancel</white>.'
+  search-prompt: '<yellow>Type a report id, player name or keyword, or type <white>cancel</white>.'
+  loading: '<yellow>Loading…'
+  evidence-loading: '<yellow>Loading evidence asynchronously…'
+  admin:
+    hub-title: '<dark_aqua>Admin Desk <dark_gray>» <gray>%server%'
+    hub-info-name: '<gold>ReportDesk Admin Desk'
+    hub-info-lore:
+      - '<gray>Server: <white>%server%'
+      - '<gray>Total reports: <white>%total%'
+      - '<gray>Open <white>%open%</white> <dark_gray>| <gray>Claimed <white>%claimed%'
+      - '<gray>Closed <white>%closed%</white> <dark_gray>| <gray>Overdue <red>%overdue%'
+      - '<gray>Players you follow: <white>%watching%'
+      - ''
+      - '<gray>Click a card to open that tool'
+    hub-reports-name: '<aqua>Report Queue'
+    hub-reports-lore:
+      - '<gray>Filter, search and browse every report'
+      - '<yellow>Click to open'
+    hub-next-name: '<green>Next Pending Report'
+    hub-next-lore:
+      - '<gray>Jump to the oldest unhandled report'
+      - '<yellow>Click to handle'
+    hub-players-name: '<yellow>Player Directory'
+    hub-players-lore:
+      - '<gray>Browse reports by player, teleport, follow'
+      - '<yellow>Click to open'
+    hub-stats-name: '<aqua>Statistics'
+    hub-stats-lore:
+      - '<gray>Status, top categories, targets and staff'
+      - '<yellow>Click to view'
+    hub-watch-name: '<red>Watchlist'
+    hub-watch-lore:
+      - '<gray>Manage the players you follow'
+      - '<yellow>Click to open'
+    hub-config-name: '<yellow>Live Config'
+    hub-config-lore:
+      - '<gray>Browse and edit settings in game'
+      - '<yellow>Click to open'
+    hub-audit-name: '<gold>Audit Log'
+    hub-audit-lore:
+      - '<gray>Read administrator actions'
+      - '<yellow>Click to browse'
+    hub-misc-name: '<gray>Other Tools'
+    hub-misc-lore:
+      - '<gray>Status, data tools, audit, webhook test and help'
+      - '<yellow>Click to open'
+    queue-title: '<dark_aqua>Report Queue <dark_gray>» <gray>Page %page% / %pages%'
+    queue-header-name: '<gold>Report Queue <dark_gray>| <gray>%total% total'
+    queue-header-lore:
+      - '<gray>Open <white>%open%</white> <dark_gray>| <gray>Claimed <white>%claimed%'
+      - '<gray>Closed <white>%closed%</white> <dark_gray>| <gray>Overdue <red>%overdue%'
+      - '<gray>Filter: <white>%filter%'
+      - '<gray>Search: <white>%query%'
+      - ''
+      - '<yellow>Click a report to open its details'
+      - '<gray>Top row: 0 filter / 1 overdue / 2 stats / 6 search / 8 next open'
+    queue-item-name: '<gray> #%id% <dark_gray>|</dark_gray> <white>%target%</white>'
+
+    queue-item-overdue: '<red> · Overdue</red>'
+
+    queue-item-quick-claim: '<yellow>Right-click to claim directly</yellow>'
+
+    filter-header-name: '<gold>Filter & Search <dark_gray>| <gray>%total% reports'
+    filter-header-lore:
+      - '<gray>Current filter: <white>%filter%'
+      - '<gray>Open <white>%open%</white> <dark_gray>| <gray>Claimed <white>%claimed%'
+      - '<gray>Overdue <red>%overdue%'
+      - ''
+      - '<yellow>Click a status icon in slots 10-16 to toggle it'
+      - '<gray>Use the buttons below for category, mine, sort and priority'
+    refresh-name: '<green>Refresh'
+    refresh-lore:
+      - '<yellow>Click to reload this page'
+    back: '<gray>Back'
+    hub-back: '<gray>Back to the admin panel'
+    disabled: '<red>The admin desk is disabled (gui.admin.enabled=false).'
+    online: '<green>Online'
+    offline: '<gray>Offline'
+    no-open: '<gray>There are no pending reports right now.'
+    players-title: '<dark_aqua>Player Directory <dark_gray>» <gray>Page %page% / %pages%'
+    players-header-name: '<gold>Player Directory <dark_gray>| <gray>%count% players'
+    players-header-lore:
+      - '<gray>Search: <white>%query%'
+      - '<gray>Online now: <white>%online%'
+      - '<gray>Page <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Click a head to open the player profile'
+      - '<gray>Use the emerald in the top-right corner to search'
+    players-search-name: '<yellow>Search Players'
+    players-search-lore:
+      - '<gray>Current search: <white>%query%'
+      - '<yellow>Click to type a keyword'
+    players-search-prompt: '<yellow>Type a player name to search, or type <white>cancel</white>.'
+    players-empty: '<gray>No matching players.'
+    player-item-name: '<white>%player% <dark_gray>| %state%'
+    player-item-lore:
+      - '<gray>Reported: <white>%target%</white> <dark_gray>| <gray>Open <red>%open%'
+      - '<gray>As reporter: <white>%reporter%'
+      - '<gray>Resolved: <white>%resolved%'
+      - '<gray>Last activity: <white>%last%'
+      - ''
+      - '<yellow>Click to open the player profile'
+    player-title: '<dark_aqua>Player <dark_gray>» <white>%player%'
+    player-info-name: '<white>%player% <dark_gray>| %state%'
+    player-info-lore:
+      - '<gray>UUID: <white>%uuid%'
+      - '<gray>Reported: <white>%target%</white> (open <red>%open%</red>)'
+      - '<gray>As reporter: <white>%reporter%'
+      - '<gray>Resolved: <white>%resolved%'
+      - '<gray>Last activity: <white>%last%'
+      - '<gray>Watching: <white>%watching%'
+    player-open-name: '<green>Open Reports'
+    player-open-lore:
+      - '<gray>Only this player''s unfinished reports'
+      - '<yellow>Click to open'
+    player-all-name: '<aqua>All Related Reports'
+    player-all-lore:
+      - '<gray>Every report as target or reporter'
+      - '<yellow>Click to open'
+    player-verdict-name: '<gold>Handled Reports'
+    player-verdict-lore:
+      - '<gray>Full history of this player as a target'
+      - '<yellow>Click to open'
+    player-reporter-name: '<yellow>Submitted Reports'
+    player-reporter-lore:
+      - '<gray>Reports this player filed'
+      - '<yellow>Click to open'
+    player-tp-name: '<light_purple>Teleport to Player'
+    player-tp-lore:
+      - '<gray>Only works while they are online'
+      - '<yellow>Click to teleport'
+    player-watch-name: '<red>Follow Player'
+    player-watch-lore:
+      - '<gray>Get alerted when they are reported'
+      - '<yellow>Click to follow'
+    player-unwatch-name: '<gray>Stop Following'
+    player-unwatch-lore:
+      - '<yellow>Click to stop following'
+    player-reports-title: '<dark_aqua>%player% <dark_gray>» <gray>%scope% <dark_gray>| <gray>Page %page% / %pages%'
+    player-reports-header-name: '<gold>%player% <dark_gray>| <gray>%scope%'
+    player-reports-header-lore:
+      - '<gray>Matching reports: <white>%count%</white>'
+      - '<gray>Page <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Click an entry to open its details'
+    scope-all: 'All related reports'
+    scope-open: 'Unfinished reports'
+    scope-target: 'As target'
+    scope-reporter: 'As reporter'
+    stats-title: '<dark_aqua>Statistics <dark_gray>» <gray>Live data'
+    stats-overview-name: '<aqua>Overview'
+    stats-overview-lore:
+      - '<gray>Total reports: <white>%total%'
+      - '<gray>Open <white>%open%</white> <dark_gray>| <gray>Claimed <white>%claimed%'
+      - '<gray>Closed <white>%closed%</white> <dark_gray>| <gray>Overdue <red>%overdue%'
+      - '<gray>Average handling time: <white>%average%'
+    stats-status-name: '<yellow>By Status'
+    stats-categories-name: '<gold>Top Categories'
+    stats-targets-name: '<red>Most Reported'
+    stats-staff-name: '<green>Most Active Staff'
+    stats-overdue-name: '<red>Overdue Reports'
+    stats-overdue-lore:
+      - '<gray>Currently overdue: <red>%overdue%</red>'
+      - '<yellow>Click to list overdue reports'
+    stats-avg-name: '<aqua>Average Handling Time'
+    stats-avg-lore:
+      - '<gray>Average: <white>%average%'
+    stats-per-staff-name: '<aqua>Per-Capita Handling'
+    stats-per-staff-lore:
+      - '<gray>Closed per active handler: <white>%per-staff%</white>'
+    stats-line: '<gray>%key%: <white>%value%'
+    stats-none: '<gray>No data yet'
+    watchlist-title: '<dark_aqua>Watchlist <dark_gray>» <gray>Page %page% / %pages%'
+    watchlist-header-name: '<gold>Watchlist <dark_gray>| <gray>%count% / %max%'
+    watchlist-header-lore:
+      - '<gray>Watching: <white>%count%</white> players'
+      - '<gray>Limit: <white>%max%</white>'
+      - '<gray>Page <white>%page%</white> / %pages%'
+      - ''
+      - '<yellow>Click a head to stop watching'
+      - '<gray>Use the emerald in the top-right corner to add a player'
+    watchlist-add-name: '<green>Add to Watchlist'
+    watchlist-add-lore:
+      - '<yellow>Click to type a player name'
+    watchlist-add-prompt: '<yellow>Type a player name to follow, or type <white>cancel</white>.'
+    watchlist-item-name: '<white>%player% <dark_gray>| %state%'
+    watchlist-item-lore:
+      - '<gray>Since: <white>%created%'
+      - '<yellow>Click to stop following'
+    watchlist-empty: '<gray>You are not following any players yet.'
+    watchlist-disabled: '<red>The watchlist is disabled (notifications.watchlist.enabled=false).'
+    watchlist-already: '<yellow>You already follow <white>%target%</white>.'
+    config-title: '<dark_aqua>Live Config <dark_gray>» <gray>Choose a section'
+    config-section-name: '<yellow>%section% <dark_gray>| <gray>%count% keys <dark_gray>| <gray>%modified% changed'
+    config-section-lore:
+      - '<gray>This section has <white>%count%</white> editable keys'
+      - '<gray><white>%modified%</white> differ from the bundled defaults'
+      - '<gray>Editor: %ready%'
+      - '<yellow>Left click to open'
+    config-keys-title: '<dark_aqua>Live Config <dark_gray>» <gray>%scope% <dark_gray>| <gray>Page %page%/%pages%'
+    config-search-title: '<dark_aqua>Live Config <dark_gray>» <gray>Search %query% <dark_gray>| <gray>Page %page%/%pages%'
+    config-search-scope: '<gray>Search "%query%"'
+    config-search-empty: '<gray>No settings match "%query%".'
+    config-search-name: '<aqua>Search settings'
+    config-search-lore:
+      - '<gray>Find a setting by name or current value'
+      - '<gray>Current query: <white>%query%'
+      - '<yellow>Click to type a keyword'
+    config-search-prompt: '<yellow>Type a config keyword, or <white>cancel</white> to abort.'
+    config-filter-changed-name: '<aqua>Changed only <dark_gray>| %state%'
+    config-filter-changed-lore:
+      - '<gray>Show only settings that differ from the bundled defaults'
+      - '<gray>Changed in this view: <white>%modified%</white>'
+      - '<yellow>Click to toggle this filter'
+    config-filter-restart-name: '<gold>Restart required <dark_gray>| %state%'
+    config-filter-restart-lore:
+      - '<gray>Show only settings that need a server restart'
+      - '<gray>Restart required in this view: <white>%restart%</white>'
+      - '<yellow>Click to toggle this filter'
+    config-filter-empty: '<gray>No settings match the active filters.'
+    config-state-on: '<green>ON'
+    config-state-off: '<gray>OFF'
+    config-list-header-name: '<gold>Settings <dark_gray>| <gray>%count% keys <dark_gray>| <gray>%modified% changed'
+    config-list-header-lore:
+      - '<gray><white>%count%</white> settings in this view'
+      - '<gray>Changed: <white>%modified%</white>'
+      - '<gray>Restart required: <white>%restart%</white>'
+      - '<gray>Editor: %ready%'
+      - ''
+      - '<yellow>Left click to toggle/cycle/enter a value'
+      - '<yellow>Shift+left click for precise editing'
+      - '<yellow>Right click to reset to default'
+    config-sections-header-name: '<gold>Live Config <dark_gray>| <gray>%count% keys'
+    config-sections-header-lore:
+      - '<gray><white>%count%</white> editable settings'
+      - '<gray>Changed: <white>%modified%</white>'
+      - '<gray>Restart required: <white>%restart%</white>'
+      - '<gray>Editor: %ready%'
+      - ''
+      - '<yellow>Click a section to open it'
+      - '<yellow>The compass at the bottom searches all sections'
+    config-ready: '<green>ready'
+    config-not-ready: '<yellow>loading'
+    config-changed-name: '<green>Changed settings <dark_gray>| <gray>%modified%'
+    config-changed-lore:
+      - '<gray>Review every setting that differs from the defaults'
+      - '<gray>Restart required: <white>%restart%</white>'
+      - '<yellow>Click to open the changed settings view'
+    config-scope-changed: '<gray>Changed settings'
+    config-scope-restart: '<gray>Settings that need a restart'
+    config-scope-changed-restart: '<gray>Changed settings that need a restart'
+    config-reload-name: '<green>Reload config'
+    config-reload-lore:
+      - '<gray>Re-read config.yml and language files'
+      - '<yellow>Click to reload'
+    config-key-name: '<white>%key%'
+    config-key-lore:
+      - '<gray>Current: <white>%value%'
+      - '<gray>Default: <white>%default%'
+      - '<gray>Type: <white>%type%'
+    config-key-state-default: '<green>State: default'
+    config-key-state-modified: '<yellow>State: modified'
+    config-key-hint-boolean: '<yellow>Left click to toggle'
+    config-key-hint-choice: '<yellow>Left click to cycle choices'
+    config-key-hint-value: '<yellow>Left click to enter a value'
+    config-key-hint-shift: '<yellow>Shift+left click for precise editing'
+    config-key-hint-reset: '<yellow>Right click to reset to default'
+    config-key-prompt: '<yellow>Type the new value for <white>%key%</white> (current %value%), or type <white>cancel</white>.'
+    config-type: '<gray>Type: <white>%type%'
+    config-value-true: 'Enabled (true)'
+    config-value-false: 'Disabled (false)'
+    config-detail-title: '<dark_aqua>Live Config <dark_gray>» <gray>%key%'
+    config-detail-info-name: '<yellow>%key%'
+    config-detail-info-lore:
+      - '<gray>Current: <white>%value%'
+      - '<gray>Default: <white>%default%'
+      - '<gray>Type: <white>%type%'
+    config-detail-toggle-name: '<green>Set to <white>%next%'
+    config-detail-toggle-lore:
+      - '<gray>Current: <white>%value%'
+      - '<yellow>Click to toggle'
+    config-detail-next-name: '<aqua>Next value: <white>%next%'
+    config-detail-next-lore:
+      - '<gray>Current: <white>%value%'
+      - '<yellow>Click to cycle to the next choice'
+    config-detail-exact-name: '<yellow>Enter an exact value'
+    config-detail-exact-lore:
+      - '<gray>Current: <white>%value%'
+      - '<yellow>Click, then type the value in chat'
+    config-detail-reset-name: '<red>Reset to default'
+    config-detail-reset-lore:
+      - '<gray>Default: <white>%default%'
+      - '<yellow>Click to reset'
+    config-detail-adjust-name: '<white>%amount%'
+    config-detail-adjust-lore:
+      - '<gray>Current: <white>%value%'
+      - '<yellow>Click to adjust <white>%key%</white> by %amount%'
+    config-detail-adjust-failed: '<red>This setting cannot be adjusted by that step.'
+    config-detail-adjust-preview: '<gray>Result: <white>%after%'
+    config-detail-number-hint: '<gray>Current value: <white>%value%'
+    config-detail-back: '<gray>Back to list'
+    config-entry-section-lore:
+      - '<gray>%description%'
+      - ''
+      - '<gray>Editable keys <white>%count%</white>'
+      - '<gray>Changed <white>%modified%</white> <dark_gray>| <gray>Restart <white>%restart%</white>'
+      - '<gray>Editor %ready%'
+      - '<yellow>Left click to open this section'
+    config-entry-search-lore:
+      - '<gray>Find a setting by label, path, description or current value'
+      - '<gray>Current query: <white>%query%'
+      - '<yellow>Click to type a keyword'
+    config-entry-name: '<white>%label% <dark_gray>| <gray>%value%'
+    config-entry-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Config path <gray>%key%'
+      - '<gray>Current <white>%value%'
+      - '<gray>Default <dark_gray>%default%'
+      - '<gray>Type <dark_gray>%type%'
+    config-entry-prompt: '<yellow>Type the new value for <white>%label%</white> (current %value%), or type <white>cancel</white>.'
+    config-entry-detail-title: '<dark_aqua>Live Config <dark_gray>» <gray>%label%'
+    config-entry-detail-info-name: '<yellow>%label%'
+    config-entry-detail-info-lore:
+      - '<gray>%description%'
+      - ''
+      - '<dark_gray>Config path <gray>%key%'
+      - '<gray>Current <white>%value%'
+      - '<gray>Default <dark_gray>%default%'
+      - '<gray>Type <dark_gray>%type%'
+    config-entry-detail-adjust-lore:
+      - '<gray>Current <white>%value%'
+      - '<yellow>Click to adjust <white>%label%</white> by %amount%'
+    config-entry-divider: '<dark_gray>────────────'
+    config-entry-choices: '<gray>Choices <dark_gray>%choices%'
+    config-entry-current-name: '<white>Current <dark_gray>| <green>%value%'
+    config-entry-state-default: '<green>● Using the default value'
+    config-entry-state-modified: '<yellow>● Modified'
+    config-type-name:
+      boolean: 'Boolean switch'
+      integer: 'Integer'
+      long: 'Long integer'
+      string: 'Text'
+      choice: 'Choice'
+    section-desc:
+      language-detection: "Per-player client language detection and fallback."
+      general: 'Server name, interface language and other basics.'
+      storage: 'Where reports are stored, automatic backups and shutdown waits.'
+      limits: 'Cooldowns, daily caps and duplicate detection for submissions.'
+      reports: 'Paging, auto-close, retention, priorities and replies.'
+      gui: 'Interface toggles, sounds and admin menu behaviour.'
+      notifications: 'Staff alerts, reporter notices, watchlist and webhooks.'
+      evidence: 'What evidence is captured, how long it is kept and auto detection.'
+      punishments: 'Whether closing a report can run configured punishment commands.'
+      post-process: 'After a report is confirmed resolved, a one-click panel to punish the reported player and/or reward the reporter (enhancement layer, off by default).'
+      bedrock-forms: 'Native Bedrock Edition form adaptation (requires Geyser + Floodgate + Cumulus; enhancement layer, off by default).'
+      audit: 'Audit log toggles, retention and paging.'
+      security: 'Input lengths, note limits and player name validation.'
+      config-editor: 'Toggles, backups and input limits for editing config.yml in game.'
+      web-api: 'Master switch, port, session and streaming settings of the browser admin console.'
+      metrics: 'bStats anonymous telemetry switch and plugin id (no player names, IPs or report content).'
+      update-check: 'Startup update check: switch, version source, timeout and admin notice.'
+      smart-priority: 'Optional smart scoring that ranks reports and filters out junk.'
+    config-label:
+      language-detection:
+        per-player-enabled: "
+Per-Player Language
+"
+        detect-java: "
+Detect Java Client Language
+"
+      server-name: 'Server Name'
+      language: 'Interface Language'
+      storage:
+        directory: 'Data Directory'
+        backup-on-save: 'Backup Before Save'
+        max-backups: 'Max Backups'
+        backup-interval-minutes: 'Backup Interval (minutes)'
+        shutdown-timeout-seconds: 'Shutdown Timeout (seconds)'
+        compact-after-entries: 'Write Log Compaction Threshold (entries)'
+        compact-interval-minutes: 'Write Log Compaction Interval (minutes)'
+      limits:
+        command-cooldown-millis: 'Command Cooldown (ms)'
+        cooldown-seconds: 'Report Cooldown (seconds)'
+        daily-limit: 'Daily Report Limit'
+        same-target-interval-seconds: 'Same-Target Interval (seconds)'
+        duplicate-window-seconds: 'Duplicate Window (seconds)'
+        max-open-per-target: 'Max Open per Target'
+        min-account-age-minutes: 'Minimum Account Age (minutes)'
+        block-self-report: 'Block Self-Report'
+        allow-offline-target: 'Allow Offline Targets'
+        require-target-online: 'Require Target Online'
+        bypass-permission: 'Bypass Permission'
+      reports:
+        text-page-size: 'Text Page Size'
+        gui-page-size: 'GUI Page Size'
+        auto-close-enabled: 'Auto-Close Reports'
+        auto-close-days: 'Auto-Close Days'
+        retention-days: 'Report Retention Days'
+        maintenance-interval-minutes: 'Maintenance Interval (minutes)'
+        stats-top-targets: 'Stats Top Targets'
+        staff-stats-top: 'Staff Stats Top'
+        bulk-max: 'Batch Operation Limit'
+        stats-trend-days: 'Stats Trend Days'
+        default-category: 'Default Category'
+        priority:
+          enabled: 'Enable Priorities'
+          repeat-offender-threshold: 'Repeat Offender Threshold'
+          repeat-offender-level: 'Repeat Offender Priority'
+          overdue-check-minutes: 'Overdue Check Interval (minutes)'
+          overdue-alert-enabled: 'Overdue Alerts'
+          sla-hours:
+            urgent: 'Urgent SLA (hours)'
+            high: 'High Priority SLA (hours)'
+            normal: 'Normal Priority SLA (hours)'
+            low: 'Low Priority SLA (hours)'
+        replies:
+          enabled: 'Enable Replies'
+          allow-player-replies: 'Allow Player Replies'
+          max-length: 'Max Reply Length'
+          max-per-report: 'Max Replies per Report'
+          notify: 'Reply Notifications'
+        chat-report:
+          enabled: 'Enable Chat Reports'
+          category: 'Chat Report Category'
+          max-selected: 'Max Selected Messages'
+      gui:
+        enabled: 'Enable GUI'
+        fill-empty-slots: 'Fill Empty Slots'
+        close-on-action: 'Close GUI on Action'
+        frame-border-material: 'Frame Border Material'
+        frame-panel-material: 'Panel Background Material'
+        frame-corner-material: 'Corner Accent Material'
+        sounds:
+          enabled: 'Enable GUI Sounds'
+          click: 'Click Sound'
+          success: 'Success Sound'
+          error: 'Error Sound'
+        admin:
+          enabled: 'Enable Admin GUI'
+          confirm-destructive: 'Confirm Destructive Actions'
+      notifications:
+        assign-notify-enabled: 'Notify Assigned Admin'
+        staff:
+          enabled: 'Staff Notifications'
+          permission: 'Staff Permission'
+          sound-enabled: 'Staff Sound'
+          sound: 'Staff Sound Effect'
+        reporter:
+          enabled: 'Reporter Notifications'
+          queue-offline: 'Queue While Offline'
+          max-queued: 'Offline Queue Limit'
+          queue-retention-days: 'Offline Queue Retention (days)'
+          notify-target-on-close: 'Notify Target on Close'
+        watchlist:
+          enabled: 'Enable Watchlist'
+          max-targets: 'Watchlist Limit'
+          notify-on-report: 'Watchlist Report Alerts'
+        broadcast:
+          enabled: 'Broadcast New Reports'
+        webhook:
+          enabled: 'Enable Webhook'
+          url: 'Webhook URL'
+          timeout-seconds: 'Webhook Timeout (seconds)'
+          username: 'Webhook Username'
+          avatar-url: 'Webhook Avatar URL'
+          events:
+            created: 'Webhook on Created'
+            claimed: 'Webhook on Claimed'
+            closed: 'Webhook on Closed'
+          retry-count: 'Webhook Retry Count'
+          retry-base-seconds: 'Webhook Retry Base Interval'
+          failure-alert-enabled: 'Alert Staff On Webhook Failure'
+          secondary-url: 'Secondary Webhook URL'
+          sla-events-enabled: 'Route SLA Events To Webhook'
+        sla:
+          weekly-enabled: 'Weekly SLA Report'
+          interval-hours: 'SLA Report Interval'
+      evidence:
+        enabled: 'Enable Evidence Capture'
+        capture-on-report: 'Capture on Report'
+        retention-days: 'Evidence Retention Days'
+        chat-log-size: 'Chat Log Lines'
+        chat-max-length: 'Max Chat Line Length'
+        capture:
+          location: 'Capture Location'
+          game-mode: 'Capture Game Mode'
+          health: 'Capture Health'
+          inventory: 'Capture Inventory'
+          inventory-max-items: 'Max Inventory Slots'
+          display-name-max-length: 'Max Display Name Length'
+          chat-log: 'Capture Chat Log'
+          ping: 'Capture Ping'
+        block-break:
+          enabled: 'Capture Block Breaks'
+          max-per-player: 'Block Break Limit per Player'
+        movement:
+          enabled: 'Capture Movement'
+          min-interval-ticks: 'Movement Sample Interval (ticks)'
+          max-samples: 'Movement Sample Limit'
+        auto-detect:
+          enabled: 'Enable Auto Detection'
+          check-interval-seconds: 'Auto Check Interval (seconds)'
+          window-seconds: 'Detection Window (seconds)'
+          block-break-threshold: 'Block Break Threshold'
+          cooldown-seconds: 'Auto Detection Cooldown (seconds)'
+          create-report: 'Auto Create Reports'
+          notify-staff: 'Notify Staff on Detection'
+          chat-spam-enabled: 'Detect Chat Spam / Advertising'
+          chat-spam-threshold: 'Chat Spam Threshold (messages per window)'
+      punishments:
+        enabled: 'Enable Punishments'
+      post-process:
+        enabled: 'Enable Post-Processing Panel'
+        max-per-command: 'Max Per-Template Length'
+      bedrock-forms:
+        enabled: 'Enable Bedrock Forms'
+      audit:
+        enabled: 'Enable Audit Log'
+        retention-days: 'Audit Retention Days'
+        page-size: 'Audit Page Size'
+        max-size-mb: 'Audit File Size Limit (MB)'
+      security:
+        admin-cooldown-millis: 'Admin Action Cooldown (ms)'
+        pending-timeout-seconds: 'Pending Timeout (seconds)'
+        detail-min-length: 'Detail Min Length'
+        detail-max-length: 'Detail Max Length'
+        note-max-length: 'Note Max Length'
+        max-notes-per-report: 'Max Notes per Report'
+        detail-required: 'Detail Required'
+        allow-color-codes: 'Allow Color Codes'
+        player-name-pattern: 'Player Name Pattern'
+        ip-hash-enabled: 'Reporter IP Hash'
+        ip-hash-salt: 'IP Hash Salt'
+      config-editor:
+        enabled: 'Enable Online Config Editor'
+        backup-on-save: 'Backup Config Before Save'
+        max-backups: 'Config Backup Limit'
+        max-value-length: 'Max Config Value Length'
+      web-api:
+        enabled: 'Enable Browser Console'
+        port: 'Console Port'
+        sse-enabled: 'Enable Live Updates'
+        sse-heartbeat-seconds: 'Heartbeat Interval (s)'
+        max-sse-clients: 'Max Stream Clients'
+        token-ttl-minutes: 'Session Lifetime (min)'
+        rate-limit-per-minute: 'Requests Per Minute'
+        login-limit-per-minute: 'Failed Logins Per Minute'
+        max-body-bytes: 'Max Body Bytes'
+        page-size: 'Default Page Size'
+        snapshot-limit: 'Snapshot Report Limit'
+      metrics:
+        enabled: 'Enable bStats Telemetry'
+        service-id: 'bStats Plugin ID'
+      update-check:
+        enabled: 'Enable Startup Update Check'
+        endpoint: 'Version Source URL'
+        timeout-seconds: 'Check Timeout (s)'
+        notify-admins: 'Notify Admins On Join'
+      smart-priority:
+        enabled: 'Enable Smart Priority'
+        weights:
+          reporter-credibility: 'Reporter Credibility Weight'
+          target-history: 'Target History Weight'
+          detail-quality: 'Detail Quality Weight'
+          chat-evidence: 'Chat Evidence Weight'
+          category-severity: 'Category Severity Weight'
+        thresholds:
+          urgent-score: 'Urgent Score Threshold'
+          high-score: 'High Score Threshold'
+          garbage-score: 'Garbage Score Threshold'
+        garbage-action: 'Garbage Action'
+    config-desc:
+      language-detection:
+        per-player-enabled: "
+Automatically detect each player's client language and show them that language.
+"
+        detect-java: "
+Probe Java clients for their system region language (best-effort).
+"
+      server-name: 'Server name shown in plugin messages and the GUI.'
+      language: 'Language code used by the plugin, for example zh_CN or en_US.'
+      storage:
+        directory: 'Directory that stores report data files. A restart is required after changing it.'
+        backup-on-save: 'Copy the existing store before writing so a failed write cannot destroy it.'
+        max-backups: 'How many backups are kept for each store file.'
+        backup-interval-minutes: 'How often the store is backed up automatically, in minutes.'
+        shutdown-timeout-seconds: 'How long shutdown waits for pending writes to finish.'
+        compact-after-entries: 'How many write-ahead log entries accumulate before they are folded into reports.json.'
+        compact-interval-minutes: 'Maximum minutes between two automatic write-ahead log compactions.'
+      limits:
+        command-cooldown-millis: 'Minimum milliseconds between two /report commands from one player.'
+        cooldown-seconds: 'Seconds a player must wait between submitting reports.'
+        daily-limit: 'Maximum reports one player may submit per day.'
+        same-target-interval-seconds: 'Minimum seconds between reports against the same player.'
+        duplicate-window-seconds: 'Identical reports inside this window are treated as duplicates.'
+        max-open-per-target: 'Maximum unresolved reports that may exist for one target.'
+        min-account-age-minutes: 'How many minutes a player account must exist before reporting.'
+        block-self-report: 'When enabled, players cannot report themselves.'
+        allow-offline-target: 'When enabled, players who are offline can be reported.'
+        require-target-online: 'When enabled, the target must be online when a report is submitted.'
+        bypass-permission: 'Players with this permission ignore report cooldowns and limits.'
+      reports:
+        text-page-size: 'Reports shown per page in text commands such as /reports list.'
+        gui-page-size: 'Entries shown per page in admin GUI lists.'
+        auto-close-enabled: 'Automatically close reports that stay open for too long.'
+        auto-close-days: 'How many days after creation a report is closed automatically.'
+        retention-days: 'How many days closed reports stay in storage.'
+        maintenance-interval-minutes: 'How often background cleanup, backup and statistics tasks run.'
+        stats-top-targets: 'How many players are shown in the most-reported leaderboard.'
+        staff-stats-top: 'How many staff members are shown in staff statistics.'
+        bulk-max: 'Maximum reports a single bulk action (close/export) may touch, guarding against mass mistakes.'
+        stats-trend-days: 'How many days the /reports stats trend shows (created and closed per day).'
+        default-category: 'Category used when a player does not choose one.'
+        priority:
+          enabled: 'Calculate report priority from repeat offenders and overdue rules.'
+          repeat-offender-threshold: 'How many reports against a target mark them as a repeat offender.'
+          repeat-offender-level: 'Priority assigned once the repeat offender threshold is reached.'
+          overdue-check-minutes: 'How often reports are checked against their handling deadline.'
+          overdue-alert-enabled: 'Alert online staff when a report passes its deadline.'
+          sla-hours:
+            urgent: 'Hours allowed to handle urgent reports.'
+            high: 'Hours allowed to handle high priority reports.'
+            normal: 'Hours allowed to handle normal priority reports.'
+            low: 'Hours allowed to handle low priority reports.'
+        replies:
+          enabled: 'Allow players and staff to add replies to reports.'
+          allow-player-replies: 'When enabled, regular players may reply to their own reports.'
+          max-length: 'Maximum characters allowed in one reply.'
+          max-per-report: 'Maximum number of replies allowed on one report.'
+          notify: 'Notify the people involved when a report receives a reply.'
+        chat-report:
+          enabled: 'Allow selecting chat messages as evidence when reporting.'
+          category: 'Category used for reports created from chat messages.'
+          max-selected: 'Maximum chat messages that can be selected for one report.'
+      gui:
+        enabled: 'Whether the plugin graphical interface is enabled.'
+        fill-empty-slots: 'Fill unused GUI slots with decorative items.'
+        close-on-action: 'Close the current menu automatically after performing an action.'
+        frame-border-material: 'Glass material name for the outer menu frame, echoing the brand accent to form a card border.'
+        frame-panel-material: 'Material name for the interior background outside the content area, giving the frame a two-tone look.'
+        frame-corner-material: 'Material name for the crisp corner bevel, the brightest tier of the frame that makes the card edges look refined.'
+        sounds:
+          enabled: 'Play sounds when GUI buttons are clicked.'
+          click: 'Sound played when a button is clicked.'
+          success: 'Sound played when an action succeeds.'
+          error: 'Sound played when an action fails.'
+        admin:
+          enabled: 'Allow staff to open the full admin interface.'
+          confirm-destructive: 'Ask for confirmation before destructive actions such as deletes.'
+      notifications:
+        assign-notify-enabled: 'Pings the admin who receives an assigned or transferred report (only when the staff broadcast is off; admins without the staff permission stay muted).'
+        staff:
+          enabled: 'Notify online staff when a new report arrives.'
+          permission: 'Only staff with this permission receive report notifications.'
+          sound-enabled: 'Play a sound when staff are notified.'
+          sound: 'Sound played for staff notifications.'
+        reporter:
+          enabled: 'Notify the reporter when a report changes state.'
+          queue-offline: 'Store notifications while the reporter is offline and deliver them on join.'
+          max-queued: 'Maximum queued notifications stored per player.'
+          queue-retention-days: 'How many days queued notifications are kept.'
+          notify-target-on-close: 'Notify the reported player that a report about them was resolved (without revealing the reporter).'
+        watchlist:
+          enabled: 'Allow staff to follow specific players and receive their reports.'
+          max-targets: 'Maximum players one staff member may follow.'
+          notify-on-report: 'Alert staff when a player on their watchlist is reported.'
+        broadcast:
+          enabled: 'Broadcast new reports to the whole server.'
+        webhook:
+          enabled: 'Send report events to an external webhook.'
+          url: 'Webhook URL that receives report events.'
+          timeout-seconds: 'Maximum seconds to wait for a webhook request.'
+          username: 'Username shown on webhook messages.'
+          avatar-url: 'Avatar image URL used by webhook messages.'
+          events:
+            created: 'Send a webhook when a report is created.'
+            claimed: 'Send a webhook when a report is claimed.'
+            closed: 'Send a webhook when a report is closed.'
+          retry-count: 'How many times a failed webhook send is retried before giving up (exponential backoff).'
+          retry-base-seconds: 'Base seconds of the exponential backoff between webhook retries.'
+          failure-alert-enabled: 'Notify online staff in game when a webhook send fails after all retries.'
+          secondary-url: 'Optional second webhook URL; SLA breach summaries and failure alerts route here when configured.'
+          sla-events-enabled: 'When enabled, SLA breach summary events are sent to the configured webhook channel.'
+        sla:
+          weekly-enabled: 'Push a weekly SLA summary to the webhook. Off by default.'
+          interval-hours: 'Hours between SLA summary pushes (168 = weekly).'
+      evidence:
+        enabled: 'Capture server evidence when a report is submitted.'
+        capture-on-report: 'Capture evidence immediately after a report is submitted.'
+        retention-days: 'How many days evidence files are kept in storage.'
+        chat-log-size: 'How many recent chat messages are included in evidence.'
+        chat-max-length: 'Maximum characters stored per chat message.'
+        capture:
+          location: 'Record the coordinates of both players when the report is made.'
+          game-mode: 'Record the game mode of both players when the report is made.'
+          health: 'Record health and hunger of both players when the report is made.'
+          inventory: 'Record the target inventory when the report is made.'
+          inventory-max-items: 'Maximum inventory slots stored as evidence.'
+          display-name-max-length: 'Maximum characters stored for a player display name.'
+          chat-log: 'Include recent chat messages in the evidence.'
+          ping: 'Record the network latency of both players.'
+        block-break:
+          enabled: 'Record block breaking as evidence (enhancement, disabled by default).'
+          max-per-player: 'Maximum block break records kept per player.'
+        movement:
+          enabled: 'Record player movement as evidence (enhancement, disabled by default).'
+          min-interval-ticks: 'Minimum game ticks between two movement samples.'
+          max-samples: 'Maximum movement samples kept per player.'
+        auto-detect:
+          enabled: 'Create suspicious reports from behaviour thresholds (enhancement, disabled by default).'
+          check-interval-seconds: 'How often the background auto detection task runs, in seconds.'
+          window-seconds: 'Time window used when counting behaviour, in seconds.'
+          block-break-threshold: 'Block breaks inside the window that trigger detection.'
+          cooldown-seconds: 'Minimum seconds between two auto detections for one player.'
+          create-report: 'Create a report automatically when suspicious behaviour is detected.'
+          notify-staff: 'Notify online staff when suspicious behaviour is detected.'
+          chat-spam-enabled: 'Optional high-frequency chat detection (enhancement layer, off by default). Triggers when a player exceeds the threshold within the window.'
+          chat-spam-threshold: 'Number of chat messages inside the auto-detect window that trigger a chat-spam detection.'
+      punishments:
+        enabled: 'Allow configured punishment commands to run when a report is closed.'
+      post-process:
+        enabled: 'After a report is confirmed resolved, show a panel that can one-click run preset punishment templates (against the reported player) and reward templates (against the reporter), or skip. Enhancement layer, off by default.'
+        max-per-command: 'Maximum length in characters of a single post-process punishment / reward template; longer text is truncated. Invalid values fall back to the default 200, capped at 2000.'
+      bedrock-forms:
+        enabled: 'Enable native Bedrock Edition form adaptation (requires Geyser + Floodgate + Cumulus on the server) so Bedrock clients can submit and view reports through native forms. Java Edition is unaffected. Enhancement layer, off by default.'
+      audit:
+        enabled: 'Record admin actions and config changes.'
+        retention-days: 'How many days audit entries stay in storage.'
+        page-size: 'Audit entries shown per page in the audit viewer.'
+        max-size-mb: 'Maximum total size of audit log files in MB. Oldest files are removed first; 0 keeps only the day-based retention.'
+      security:
+        admin-cooldown-millis: 'Minimum milliseconds between two admin actions.'
+        pending-timeout-seconds: 'How long the plugin waits for pending admin input, in seconds.'
+        detail-min-length: 'Minimum characters required in a report description.'
+        detail-max-length: 'Maximum characters allowed in a report description.'
+        note-max-length: 'Maximum characters allowed in an admin note.'
+        max-notes-per-report: 'Maximum notes allowed on one report.'
+        detail-required: 'Require a text description when submitting a report.'
+        allow-color-codes: 'Allow color codes inside report text.'
+        player-name-pattern: 'Regular expression used to validate the reported player name.'
+        ip-hash-enabled: 'Collects a salted SHA-256 hash of the reporter IP for ban provenance. The plaintext IP is never stored. Off by default.'
+        ip-hash-salt: 'Salt mixed into the IP hash; share it with ban-list tooling to correlate.'
+      config-editor:
+        enabled: 'Allow config.yml to be edited through commands and the GUI.'
+        backup-on-save: 'Create a backup before config.yml is modified.'
+        max-backups: 'How many config.yml backups are kept.'
+        max-value-length: 'Maximum characters allowed for one config value.'
+      web-api:
+        enabled: 'Start the built-in browser console. Changes rebuild the listener immediately; if you turn it off from the console, re-enable it in game with /reports config set web-api.enabled true.'
+        port: 'Browser console listen port. Changes rebuild the listener immediately (1-65535).'
+        sse-enabled: 'Enable server-sent events so the browser refreshes when reports change.'
+        sse-heartbeat-seconds: 'SSE heartbeat interval in seconds, used to pass reverse-proxy idle timeouts.'
+        max-sse-clients: 'Maximum simultaneous SSE connections, preventing one account from exhausting workers.'
+        token-ttl-minutes: 'Session token lifetime in minutes.'
+        rate-limit-per-minute: 'Requests allowed per authenticated session per minute.'
+        login-limit-per-minute: 'Failed logins allowed per source IP per minute.'
+        max-body-bytes: 'Maximum request body size in bytes.'
+        page-size: 'Default page size for API collections.'
+        snapshot-limit: 'Maximum reports returned by the dashboard snapshot in one call.'
+      metrics:
+        enabled: 'Whether to send anonymous aggregate data to bStats. When off, no client is created and no request is made.'
+        service-id: 'bStats plugin id, issued after registering the plugin on bstats.org. 0 means not registered yet, so nothing is reported.'
+      update-check:
+        enabled: 'Fetch the version source once per server start on a background thread and compare versions. When off, no request is made.'
+        endpoint: 'Version source; must be an absolute http/https URL. Accepts the GitHub release API, or any JSON document with a version field, or plain text holding just the version.'
+        timeout-seconds: 'Per-request timeout in seconds. A timeout only affects the background thread, never the server start.'
+        notify-admins: 'After an update is found, tell players with reportdesk.admin once in chat when they join.'
+      smart-priority:
+        enabled: 'Enable the smart-priority scoring layer. When off, submissions cost no extra work.'
+        weights:
+          reporter-credibility: 'Weight of the reporter history factor (0-100).'
+          target-history: 'Weight of the target history factor (0-100).'
+          detail-quality: 'Weight of the description quality factor (0-100).'
+          chat-evidence: 'Weight of the selected chat evidence factor (0-100).'
+          category-severity: 'Weight of the category severity factor (0-100).'
+        thresholds:
+          urgent-score: 'Score that upgrades a report to urgent priority.'
+          high-score: 'Score that upgrades a report to at least high priority.'
+          garbage-score: 'Score at or below which the garbage action applies.'
+        garbage-action: 'What happens to garbage-band reports: flag, demote, or auto-close.'
+    misc-title: '<dark_aqua>Other Tools <dark_gray>» <gray>%server%'
+    misc-info-name: '<gold>Plugin Info'
+    misc-info-lore:
+      - '<gray>Version: <white>%version%'
+      - '<gray>Language: <white>%language%'
+      - '<gray>Storage: <white>%storage%'
+      - '<gray>Online players: <white>%online%'
+    misc-audit-name: '<gold>Audit Log'
+    misc-audit-lore:
+      - '<gray>Read administrator actions'
+      - '<yellow>Click to browse'
+    misc-export-name: '<aqua>Export CSV'
+    misc-export-lore:
+      - '<gray>Export all reports asynchronously'
+      - '<yellow>Click to export'
+    misc-maintenance-name: '<yellow>Run Maintenance'
+    misc-maintenance-lore:
+      - '<gray>Auto-close overdue reports and purge old data'
+      - '<yellow>Click to run'
+    misc-purge-name: '<red>Purge Old Data'
+    misc-purge-lore:
+      - '<gray>Delete reports and evidence older than %days% days'
+      - '<yellow>Click to purge'
+    misc-reload-name: '<green>Reload Config'
+    misc-reload-lore:
+      - '<gray>Reload config.yml and language files'
+      - '<yellow>Click to reload'
+    misc-help-name: '<white>Command Help'
+    misc-help-lore:
+      - '<gray>Print the full command help in chat'
+      - '<yellow>Click to view'
+    misc-data-name: '<aqua>Data Status'
+    misc-data-lore:
+      - '<gray>Total: <white>%total%'
+      - '<gray>Open: <white>%open%</white> <dark_gray>| <gray>Closed: <white>%closed%'
+      - '<gray>Overdue: <red>%overdue%</red>'
+      - '<gray>Garbage flag rate: <white>%garbage-flag-rate%</white>'
+    misc-retention-name: '<aqua>Retention & Audit'
+    misc-retention-lore:
+      - '<gray>Reports kept for <white>%retention-days%</white> days'
+      - '<gray>Audit log kept for <white>%audit-retention-days%</white> days'
+      - '<gray>Auto-close: %auto-close-state%<gray> (%auto-close-days% days)'
+    misc-webhook-name: '<aqua>Webhook Test'
+    misc-webhook-lore:
+      - '<gray>State: %webhook-state%'
+      - '<gray>Channel set by <white>notifications.webhook.url</white>'
+      - '<yellow>Click to send a test message'
+    misc-webhook-disabled: '<red>The webhook is disabled or has no URL (notifications.webhook).'
+    misc-webhook-sent: '<green>Test webhook sent. Check your Discord channel.'
+    misc-webhook-failed: '<red>The test webhook failed. Check the console log and the URL.'
+    maintenance-started: '<yellow>Running maintenance asynchronously…'
+    maintenance-done: '<green>Maintenance finished: auto-closed %auto%, deleted %reports% reports, %evidence% evidence files and %audit% audit files.'
+    confirm-title: '<dark_red>Confirm: %action%'
+    confirm-yes-name: '<red>Confirm'
+    confirm-yes-lore:
+      - '<gray>This cannot be undone'
+      - '<yellow>Click to continue'
+    confirm-no-name: '<green>Cancel'
+    confirm-no-lore:
+      - '<gray>Back to other tools'
+    action-purge: 'Purge data older than %days% days'
+    action-maintenance: 'Run maintenance now'
+    audit-title: '<dark_aqua>Audit Log <dark_gray>» <gray>Page %page% / %pages%'
+    audit-header-name: '<gold>Audit Log <dark_gray>| <gray>%count% entries'
+    audit-header-lore:
+      - '<gray>Entries on this page: <white>%count%</white>'
+      - '<gray>Page <white>%page%</white> / %pages%'
+      - ''
+      - '<gray>Page size uses the smaller of audit.page-size and the GUI limit'
+    audit-item-name: '<white>%action% <dark_gray>| <gray>%actor%'
+    audit-item-lore:
+      - '<gray>Time: <white>%time%'
+      - '<gray>Report: <white>#%report%'
+    audit-disabled: '<red>The audit log is disabled (audit.enabled=false).'
+    audit-read-failed: '<red>Failed to read the audit log, see the console.'
+    quick-open-name: '<green>Open Only'
+    quick-open-lore:
+      - '<gray>Switch to pending reports'
+      - '<yellow>Click to apply'
+    quick-overdue-name: '<red>Overdue Only'
+    quick-overdue-lore:
+      - '<gray>Only reports past their handling deadline'
+      - '<yellow>Click to apply'
+    quick-mine-name: '<aqua>Claimed by Me'
+    quick-mine-lore:
+      - '<gray>Toggle the "claimed by me" filter'
+    quick-next-name: '<green>Next Pending'
+    quick-next-lore:
+      - '<gray>Jump to the oldest unhandled report'
+      - '<yellow>Click to open'
+    chat-review-name: '<gold>View Chat Log'
+    chat-review-lore:
+      - '<gray>Reporter selected: <white>%count%</white> message(s)'
+      - '<gray>Review every captured message from this player'
+      - '<yellow>Click to open'
+    chat-title: '<dark_aqua>Chat Log <dark_gray>| <white>%target% <dark_gray>| <gray>Page %page% / %pages%'
+    chat-item-name: '<white>%player% <dark_gray>| <gray>%time%'
+    chat-selected-name: '<green>★ %player% <dark_gray>| <gray>%time%'
+    chat-item-lore:
+      - '<gray>Message: <white>%message%'
+    chat-selected-lore:
+      - '<gray>Message: <white>%message%'
+      - ''
+      - '<green>The reporter highlighted this message'
+    chat-empty: '<gray>There is no chat history available for this report.'
+    chat-summary-name: '<gold>Chat Log Summary'
+    chat-summary-lore:
+      - '<gray>Total: <white>%total%</white> (page %page% / %pages%)'
+      - '<gray>Reporter highlighted: <white>%selected%</white> message(s)'
+    section:
+      language-detection: "Language Detection"
+      config-editor: 'Config Editor'
+      web-api: 'Web Console'
+      metrics: 'bStats Telemetry'
+      update-check: 'Update Check'
+      general: 'General'
+      storage: 'Storage'
+      limits: 'Limits & Cooldowns'
+      reports: 'Reports & Paging'
+      security: 'Security & Input'
+      notifications: 'Notifications'
+      gui: 'Interface'
+      evidence: 'Evidence'
+      punishments: 'Punishments'
+      post-process: 'Post-Processing Actions'
+      bedrock-forms: 'Bedrock Forms'
+      audit: 'Audit'
+      smart-priority: 'Smart Priority'
+
+notify:
+  staff-new: '<gold>New report <white>#%id%</white> <gray>| <white>%target%</white> <gray>| %category% <gray>| reporter <white>%reporter%</white>'
+  staff-claimed: '<aqua>%staff% <gray>claimed report <white>#%id%</white> (%target%).'
+  staff-closed: '<gray>%staff% <gray>resolved report <white>#%id%</white> as %verdict%<gray>.'
+  staff-reopened: '<green>%staff% <gray>reopened report <white>#%id%</white>.'
+  reporter-claimed: '<aqua>Your report <white>#%id%</white> was claimed by <white>%staff%</white>.'
+  reporter-closed: '<gray>Your report <white>#%id%</white> was closed: %verdict%<gray>.'
+  target-closed: '<gray>A report (#%id%) concerning you was resolved by %staff%: %verdict%.'
+  reporter-reopened: '<yellow>Your report <white>#%id%</white> was reopened.'
+  reporter-reply: '<aqua>Staff <white>%author%</white> replied to your report <white>#%id%</white><gray>: <white>%text%'
+  staff-reply: '<gold>%author% <gray>replied to report <white>#%id%</white><gray>: <white>%text%'
+  staff-overdue: '<red>Report <white>#%id%</white> (%target%) is <white>%overdue%</white><red> overdue. Please handle it.'
+  staff-watched: '<red>[Watch] <white>%target%</white> received report <white>#%id%</white> <gray>| %category% <gray>| by <white>%reporter%</white>'
+  broadcast-new: '<gray>[Report] <white>%target%</white> <gray>was reported (%category%), id <white>#%id%</white>.'
+  staff-assigned: '<gold>Report <white>#%id%</white> <gray>was assigned to <white>%staff%</white>.'
+  staff-transferred: '<gold>Report <white>#%id%</white> <gray>was transferred to <white>%staff%</white>.'
+
+admin:
+  help-header: '<gold>===== ReportDesk Admin Help ====='
+  help-list: '<gray>/reports list [status] [page] [mine] [oldest] [newest] [priority] [overdue] [priority:<level>] [cat:<category>] <dark_gray>- <gray>Text list'
+  help-search: '<gray>/reports search <keyword...> <dark_gray>- <gray>Search reports'
+  help-view: '<gray>/reports view <id> <dark_gray>- <gray>Open detail GUI'
+  help-claim: '<gray>/reports claim <id> <dark_gray>- <gray>Claim a report'
+  help-release: '<gray>/reports release <id> <dark_gray>- <gray>Release a claim'
+  help-close: '<gray>/reports close <id> <verdict> [note...] <dark_gray>- <gray>Close a report'
+  help-reopen: '<gray>/reports reopen <id> <dark_gray>- <gray>Reopen a report'
+  help-tp: '<gray>/reports tp <id> <dark_gray>- <gray>Teleport to the target'
+  help-evidence: '<gray>/reports evidence <id> <dark_gray>- <gray>View evidence'
+  help-note: '<gray>/reports note <id> <text...> <dark_gray>- <gray>Add a staff note'
+  help-reply: '<gray>/reports reply <id> <text...> <dark_gray>- <gray>Reply to the reporter'
+  help-replies: '<gray>/reports replies <id> [page] <dark_gray>- <gray>Read the conversation'
+  help-overdue: '<gray>/reports overdue [page] <dark_gray>- <gray>List overdue reports'
+  help-sla: '<gray>/reports sla [days] <dark_gray>- <gray>SLA overdue report by priority, category and admin'
+  help-watch: '<gray>/reports watch <player> <dark_gray>- <gray>Follow a player and get alerts'
+  help-unwatch: '<gray>/reports unwatch <player> <dark_gray>- <gray>Stop following a player'
+  help-watching: '<gray>/reports watching [page] <dark_gray>- <gray>List followed players'
+  help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>Delete a report'
+  help-purge: '<gray>/reports purge [days] <dark_gray>- <gray>Purge old data'
+  help-stats: '<gray>/reports stats <dark_gray>- <gray>Show statistics'
+  help-export: '<gray>/reports export <dark_gray>- <gray>Export CSV'
+  help-audit: '<gray>/reports audit [page] <dark_gray>- <gray>Read the audit log'
+  help-reload: '<gray>/reports reload <dark_gray>- <gray>Reload the plugin'
+  help-update: '<gray>/reports update <dark_gray>- <gray>Check for plugin updates'
+  help-config: '<gray>/reports config <list|get|set|reset> [key] [value...] <dark_gray>- <gray>View and edit settings in game'
+  help-menu: '<gray>/reports menu <dark_gray>- <gray>Open the admin management GUI'
+  watch-added: '<green>Now following <white>%target%</white>. You will be alerted when they are reported.'
+  watch-removed: '<yellow>Stopped following <white>%target%</white>.'
+  watch-limit: '<red>Your watchlist is full (max %limit% players); remove someone first.'
+  watch-disabled: '<red>The watchlist is disabled (notifications.watchlist.enabled=false).'
+  watch-not-found: '<yellow>You are not following <white>%target%</white>.'
+  watching-header: '<gold>===== Followed players (%count%) ====='
+  watching-empty: '<gray>You are not following any players yet.'
+  watching-line: '<gray>%target% <dark_gray>| <gray>since %created%'
+  claimed: '<green>You claimed report <white>#%id%</white>.'
+  already-claimed: '<yellow>Report <white>#%id%</white> is already claimed by <white>%staff%</white>.'
+  released: '<yellow>You released report <white>#%id%</white>.'
+  not-claimed: '<red>Report <white>#%id%</white> is not claimed.'
+  closed: '<green>Report <white>#%id%</white> closed as <white>%verdict%</white>.'
+  already-closed: '<red>Report <white>#%id%</white> is already closed.'
+  reopened: '<green>Report <white>#%id%</white> reopened.'
+  not-closed: '<red>Report <white>#%id%</white> is not closed.'
+  deleted: '<red>Report <white>#%id%</white> deleted.'
+  note-added: '<green>Note added to report <white>#%id%</white>.'
+  notes-full: '<red>This report already has the maximum number of notes (%limit%).'
+  reply-sent: '<green>Replied to the reporter of <white>#%id%</white>.'
+  reply-disabled: '<red>Report conversations are disabled (reports.replies.enabled=false).'
+  reply-full: '<red>This report reached the reply limit (%limit%).'
+  replies-header: '<gold>===== Conversation for report #%id% (%count%) ====='
+  replies-empty: '<gray>This report has no conversation yet.'
+  reply-line: '<dark_gray>[<gray>%time%<dark_gray>] <white>%author%<gray>: <white>%text%'
+  teleported: '<green>Teleported to <white>%target%</white>.'
+  target-not-online: '<red>The target is not online; teleport failed.'
+  evidence-disabled: '<red>The evidence layer is disabled (evidence.enabled=false).'
+  evidence-empty: '<gray>Report <white>#%id%</white> has no evidence.'
+  purged: '<green>Purge complete: %reports% reports, %evidence% evidence files, %audit% audit files removed.'
+  purge-none: '<gray>Nothing to purge.'
+  export-started: '<yellow>Exporting CSV asynchronously…'
+  export-done: '<green>Export complete: <white>%file%</white>'
+  export-failed: '<red>Export failed. Check the console.'
+  audit-header: '<gold>===== Audit log (page %page%) ====='
+  audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
+  audit-empty: '<gray>No audit entries.'
+  stats-header: '<gold>===== ReportDesk Statistics ====='
+  stats-total: '<gray>Total reports: <white>%total%</white>'
+  stats-status: '<gray>Open <white>%open%</white> <dark_gray>| <gray>Claimed <white>%claimed%</white> <dark_gray>| <gray>Closed <white>%closed%</white>'
+  stats-verdicts: '<gray>Resolved <white>%resolved%</white> <dark_gray>| <gray>Rejected <white>%rejected%</white> <dark_gray>| <gray>Duplicate <white>%duplicate%</white>'
+  stats-avg: '<gray>Average handling time: <white>%duration%</white>'
+  stats-category: '<gray>Category <white>%category%</white>: <white>%count%</white>'
+  stats-top-target: '<gray>Most reported: <white>%target%</white> (%count% times)'
+  stats-staff: '<gray>Most handled: <white>%staff%</white> (%count% times)'
+  list-header: '<gold>===== Reports (%filter%, %count% total) ====='
+  list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
+  list-footer: '<gray>Page <white>%page%</white> / <white>%pages%</white> <dark_gray>| <gray>Use /reports list %next% for the next page'
+  list-unknown-filter: '<red>Unknown filter: <white>%value%</white>. Available: status, page, mine, oldest, newest, cat:<category>'
+  info-header: '<gold>===== Report #%id% ====='
+  info-line: '<gray>%key%: <white>%value%</white>'
+  reloaded: '<green>ReportDesk reloaded.'
+  banned-word: '<red>Input contains a blocked word: %word%.'
+  console-actor: 'Console'
+
+  sla-report-header: '<gold>===== SLA Report ====='
+  sla-report-line: '<gray>%dimension% <white>%value%<gray>: <white>%count% <dark_gray>(avg overdue %avg%)'
+  sla-report-empty: '<gray>No reports over SLA in the selected period.'
+  assigned: '<green>Assigned report <white>#%id%</white> to <white>%staff%</white>.'
+  already-assigned: '<yellow>Report <white>#%id%</white> is already handled by <white>%staff%</white>; nothing changed.'
+  assign-target-offline: '<red>Admin <white>%admin%</white> is not online. The assignment target must be online.'
+  assign-target-not-admin: '<red><white>%admin%</white> does not have the admin permission (reportdesk.admin).'
+  transferred: '<green>Transferred report <white>#%id%</white> from <white>%from%</white> to <white>%staff%</white>.'
+  transfer-not-owner: '<red>Only the current handler <white>%staff%</white> can transfer this report, or use reportdesk.admin.close to override.'
+  stats-per-staff: '<gray>Per staff: <white>%count%</white> closed reports per handler (<white>%staff%</white> active handlers)'
+  stats-trend-header: '<aqua>===== Trend (last %days% days) ====='
+  stats-trend-line: '<gray>%date% <white>%created%</white> new <dark_gray>| <white>%closed%</white> closed <gray> %bar%'
+  stats-trend-empty: '<gray>No report activity in the window.'
+  stats-category-header: '<aqua>===== Category Share ====='
+  stats-share-line: '<gray>%category% <white>%percent%</white> <gray> %bar%'
+  help-assign: '<gray>/reports assign <id> <admin> <dark_gray>- <gray>Assign a report to an online admin'
+  help-transfer: '<gray>/reports transfer <id> <admin> <dark_gray>- <gray>Transfer a claimed report to another admin'
+  smart-disabled: '<gray>The smart priority layer is off (smart-priority.enabled=false); nothing to review.'
+  smart-review-header: '<gold>===== Smart Priority Review (%count% scored closed reports) ====='
+  smart-review-invalid-days: '<red>Invalid days value: %days% (use 0-36500, 0 = all history).</red>'
+  smart-review-empty: '<gray>No scored closed reports in the window.'
+  smart-review-scores: '<gray>Scored <white>%scored%</white> <dark_gray>| <gray>Flagged <white>%flagged%</white> <dark_gray>| <gray>Actually garbage <white>%garbage%</white> <dark_gray>| <gray>Both <white>%flagged-garbage%</white>'
+  smart-review-precision: '<gray>Flag precision: <white>%value%</white> (share of flagged reports that were actually garbage)'
+  smart-review-recall: '<gray>Garbage recall: <white>%value%</white> (share of garbage reports that were flagged)'
+  smart-review-flag-rate: '<gray>Garbage flag rate: <white>%value%</white>'
+  smart-review-bucket: '<gray>%range% <white>%bar% <dark_gray>(%count%)'
+  help-smart: '<gray>/reports smart review [days] <dark_gray>- <gray>Review smart-priority precision/recall'
+  bulk-closed: '<green>Bulk-closed <white>%closed%</white> report(s) as %verdict% (<white>%skipped%</white> already closed, <white>%missing%</white> not found).'
+  bulk-empty: '<yellow>Give at least one report id to bulk close.'
+  bulk-capped: '<yellow>The batch was truncated to the configured limit (<white>%capped%</white>). Split it into smaller batches.'
+  bulk-export-done: '<green>Bulk export complete: <white>%file%</white> (<white>%count%</white> reports).'
+  help-bulk: '<gray>/reports bulk close <verdict> <id...> / bulk export [status] <dark_gray>- <gray>Bulk close / export reports (capped by reports.bulk-max)'
+config:
+  list-header: '<gold>===== Editable settings (%count% keys, page %page%/%pages%) ====='
+  list-line: '<gray>%key% <dark_gray>= <white>%value%'
+  list-empty: '<gray>No matching settings.'
+  get: '<gray>%key% <dark_gray>= <white>%value% <dark_gray>(%type%)'
+  default: '<gray>Default: <white>%default%</white>'
+  restart: '<yellow>This setting takes effect after a server restart.'
+  applied: '<green>Updated <white>%key%</white>: <gray>%old% <dark_gray>→ <green>%new%'
+  reset: '<green>Reset <white>%key%</white> to its default <white>%new%</white>.'
+  rejected: '<red>Setting unchanged: <white>%reason%</white>'
+  disabled: '<red>Online config editing is disabled (config-editor.enabled=false).'
+  loading: '<yellow>The config editor is still loading; try again shortly.'
+  busy: '<yellow>The previous config write is still running; try again shortly.'
+  unknown: '<red>Unknown setting <white>%key%</white>; use /reports config list to browse.'
+  write-failed: '<red>Writing config.yml failed and the change was rolled back: %reason%'
+
+evidence:
+  header: '<gold>===== Evidence for report #%id% ====='
+  target: '<gray>Target: <white>%target%</white> (online: %online%)'
+  captured-at: '<gray>Captured at: <white>%time%</white>'
+  location: '<gray>Location: <white>%world% %x%, %y%, %z%</white>'
+  game-mode: '<gray>Game mode: <white>%mode%</white>'
+  health: '<gray>Health: <white>%health%</white> <dark_gray>| <gray>Food: <white>%food%</white> <dark_gray>| <gray>Level: <white>%level%</white> <dark_gray>| <gray>Ping: <white>%ping%ms</white>'
+  inventory: '<gray>Inventory (%count%): <white>%items%</white>'
+  armor: '<gray>Armor: <white>%items%</white>'
+  chat: '<gray>Recent chat:'
+  chat-line: '<dark_gray>  %time% <gray>%player%<dark_gray>: <white>%message%'
+  block-break: '<gray>Block break samples (%count%):'
+  block-break-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%material%'
+  movement: '<gray>Movement samples (%count%):'
+  movement-line: '<dark_gray>  %time% <gray>%world% %x%, %y%, %z% <white>%ground%'
+  offline: '<gray>The target was offline when reported; no live snapshot was captured.'
+  not-captured: '<gray>No evidence was captured for this report.'
+  inventory-empty: '<gray>(empty)'
+  chat-empty: '<gray>(no chat records)'
+  auto-report-detail: 'Auto-detection: %count% blocks broken within %seconds% seconds.'
+  auto-report-staff: '<gold>[Auto-detect] <white>%target%</white> <gray>broke %count% blocks within %seconds% seconds. Report <white>#%id%</white> created.'
+  chat-spam-detail: 'Auto-detection: %count% chat messages within %seconds% seconds.'
+  chat-spam-staff: '<gold>[Auto-detect] <white>%target%</white> <gray>sent %count% chat messages within %seconds% seconds. Report <white>#%id%</white> created.'
+
+webhook:
+  title-created: 'New report #%id%'
+  title-claimed: 'Report #%id% claimed'
+  title-closed: 'Report #%id% closed'
+  field-target: 'Target'
+  field-reporter: 'Reporter'
+  field-category: 'Category'
+  field-status: 'Status'
+  field-staff: 'Staff'
+  field-id: 'ID'
+  field-detail: 'Details'
+  field-server: 'Server'
+  content-created: 'A new report was submitted'
+  content-claimed: 'A report was claimed'
+  content-closed: 'A report was closed'
+  failure-alert: '<red>[ReportDesk] Webhook "%event%" failed after all retries. Check the URL and server log.'
+  test-title: 'ReportDesk Webhook Test'
+  test-content: 'This is a channel test from ReportDesk.'
+
+  title-sla-breach: 'SLA breach summary'
+  content-sla-breach: 'SLA summary — %overdue% overdue reports, average overrun %avg%. Breakdown: %breakdown%'
+time:
+  now: 'just now'
+  seconds-ago: '%value%s ago'
+  minutes-ago: '%value%m ago'
+  hours-ago: '%value%h ago'
+  days-ago: '%value%d ago'
+  minute: 'minute'
+  second: 'second'
+
+time-format:
+  date: 'yyyy-MM-dd HH:mm'
+
+categories:
+  # Localized names for the bundled categories from config.yml.
+  # The config display value is only a fallback; these win when set.
+  cheating:
+    name: '<gold>Cheating / Hacking'
+    description: '<gray>Flying, speed, auto-click, x-ray, etc.'
+  chat:
+    name: '<gold>Chat Violation'
+    description: '<gray>Insults, spam, harassment, etc.'
+  grief:
+    name: '<gold>Griefing / Stealing'
+    description: '<gray>Destroying builds, stealing items, etc.'
+  advertising:
+    name: '<gold>Advertising / Shilling'
+    description: '<gray>Promoting other servers, posting external links, etc.'
+  bug:
+    name: '<gold>Exploit'
+    description: '<gray>Duping, lag exploitation, abusing game mechanics, etc.'
+  inappropriate:
+    name: '<gold>Inappropriate Content'
+    description: '<gray>Inappropriate skins, names or builds, etc.'
+  other:
+    name: '<gold>Other'
+    description: '<gray>Other issues that need staff attention.'
+
+bedrock:
+  report-title: '<dark_aqua>Submit Report'
+  report-content: '<gray>Select a category and describe the issue'
+  target-placeholder: 'Enter the player to report'
+  detail-placeholder: 'Describe what happened'
+  report-submitted: '<green>Report submitted via Bedrock form.'
+  history-title: '<dark_aqua>My Reports'
+  history-content: '<gray>Tap a report to view details'
+  admin-title: '<dark_aqua>Report Queue'
+  admin-content: '<gray>Page %page% · %total% total'
+  admin-btn-claim: 'Claim'
+  admin-btn-release: 'Release'
+  admin-btn-reopen: 'Reopen'
+  admin-btn-close: 'Close…'
+  admin-verdict-title: 'Choose outcome'
+  admin-done-title: 'Done'
+  admin-btn-back-queue: 'Back to queue'
+  admin-btn-view: 'View this report'
+
+
+# ReportDesk web admin console strings (source key = Simplified Chinese text).
+web:
+  "ReportDesk · 网页管理控制台": "Web admin console"
+  "网页管理控制台 · 登录": "Web console · Sign in"
+  "欢迎回来，管理员": "Welcome back, administrator"
+  "使用服务器管理员账户登录控制台": "Sign in with your server administrator account"
+  "账户名": "Username"
+  "请输入账户名": "Enter username"
+  "密码": "Password"
+  "请输入密码": "Enter password"
+  "显示密码": "Show password"
+  "账户名或密码错误，请重试": "Incorrect username or password, please try again"
+  "登 录": "Sign in"
+  "账号在服务器 config.yml 的": "Accounts are configured in"
+  "中配置；未配置时首次启动会在控制台打印临时密码。": "; if none are configured, a temporary password is printed to the console on first start."
+  "ReportDesk v1.0.0 · 网页控制台与游戏内管理台数据同源": "ReportDesk v1.0.0 · web console shares data with the in-game admin panel"
+  "网页管理控制台 v1.0.0": "Web admin console v1.0.0"
+  "总览": "Overview"
+  "仪表盘": "Dashboard"
+  "举报": "Reports"
+  "举报队列": "Report queue"
+  "管理": "Management"
+  "玩家档案": "Player profiles"
+  "关注列表": "Watchlist"
+  "统计报表": "Analytics"
+  "审计日志": "Audit log"
+  "系统": "System"
+  "配置中心": "Config center"
+  "维护工具": "Maintenance"
+  "账户设置": "Account settings"
+  "生存服 #1": "Survival #1"
+  "在线 128 / 200 · 延迟 24ms": "128 / 200 online · 24 ms ping"
+  "菜单": "Menu"
+  "搜索举报编号 / 玩家 / 关键词…": "Search report ID / player / keyword…"
+  "通知": "Notifications"
+  "待受理提醒": "Pending reports alert"
+  "0 条": "0 reports"
+  "查看全部待受理": "View all pending"
+  "切换主题": "Switch theme"
+  "超级管理员": "Super administrator"
+  "退出登录": "Sign out"
+  "举报队列、处理效率与超时风险的实时概览": "Live overview of report queue, handling efficiency and SLA risks"
+  "下一条待受理": "Next pending report"
+  "刷新数据": "Refresh data"
+  "系统运行正常": "System running normally"
+  "举报队列处理及时，服务器秩序稳定": "Queue is handled in time, server order is stable"
+  "最近更新": "Last updated"
+  "近 7 日新建 / 结案": "New / closed in last 7 days"
+  "状态分布": "Status distribution"
+  "实时统计": "Live stats"
+  "分类分布": "Category distribution"
+  "全部时间": "All time"
+  "处理人工作量": "Staff workload"
+  "已受理举报": "Handled reports"
+  "超时预警": "SLA alerts"
+  "SLA 报表": "SLA report"
+  "最新举报": "Latest reports"
+  "查看全部": "View all"
+  "编号": "ID"
+  "被举报玩家": "Reported player"
+  "分类": "Category"
+  "优先级": "Priority"
+  "提交": "Submitted"
+  "状态": "Status"
+  "筛选、检索并处理全部玩家举报，操作与游戏内": "Filter, search and handle all player reports; same actions as in-game"
+  "完全一致": "Fully consistent"
+  "导出 CSV": "Export CSV"
+  "全部分类": "All categories"
+  "全部优先级": "All priorities"
+  "紧急": "Urgent"
+  "高": "High"
+  "普通": "Normal"
+  "低": "Low"
+  "最新提交": "Newest first"
+  "最早提交": "Oldest first"
+  "SLA 剩余": "SLA remaining"
+  "全选": "Select all"
+  "举报人": "Reporter"
+  "受理人": "Assigned to"
+  "提交时间": "Submitted at"
+  "等价于管理台「玩家」页：被举报、举报他人、未结与已结统计": "Same as the in-game \"Players\" page: reported, reported others, open and closed stats"
+  "导出名册": "Export roster"
+  "搜索玩家名…": "Search player name…"
+  "按被举报次数": "By report count"
+  "按未结数": "By open count"
+  "按最近活动": "By recent activity"
+  "按名称 A→Z": "By name A→Z"
+  "玩家": "Player"
+  "在线": "Online"
+  "被举报": "Reported"
+  "举报他人": "Reported others"
+  "未结": "Open"
+  "已成立": "Upheld"
+  "最近活动": "Last activity"
+  "等价于": "Equivalent to"
+  "，被关注玩家收到新举报时提醒": ", watched players are notified when they receive a new report"
+  "关注一个玩家": "Watch a player"
+  "输入玩家名，被举报时会通知你": "Enter a player name; you will be notified when they are reported"
+  "添加关注": "Add watch"
+  "已关注玩家": "Watched players"
+  "关注时间": "Watched at"
+  "最近举报": "Latest report"
+  "导出报表": "Export report"
+  "，记录全部管理操作": ", recording all administrative actions"
+  "搜索操作人 / 详情…": "Search operator / detail…"
+  "全部动作": "All actions"
+  "受理": "Claim"
+  "结案": "Close"
+  "配置": "Config"
+  "删除": "Delete"
+  "时间": "Time"
+  "操作人": "Operator"
+  "动作": "Action"
+  "详情": "Detail"
+  "，共": ", total"
+  "项可热更新配置": "hot-reloadable settings"
+  "全部重置": "Reset all"
+  "保存并重载": "Save and reload"
+  "搜索配置项（键名或说明）…": "Search config keys or descriptions…"
+  "等价于管理台「维护」页与": "Same as the in-game \"Maintenance\" page and"
+  "重载配置": "Reload config"
+  "重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。": "Re-read config.yml and language files without restarting. Unsaved temporary edits will be discarded."
+  "执行重载": "Execute reload"
+  "导出全部举报": "Export all reports"
+  "按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。": "Export CSV with the current filter (UTF-8 BOM, opens directly in Excel)."
+  "清理旧数据": "Purge old data"
+  "删除早于指定天数、且已结案的举报。默认使用 retention-days（": "Delete closed reports older than a chosen number of days. Defaults to retention-days ("
+  "天）。": " days)."
+  "选择天数并清理": "Choose days and purge"
+  "存储备份": "Storage backup"
+  "把当前 reports.json 备份到 backups 目录，最多保留": "Back up the current reports.json to the backups folder, keeping at most"
+  "份。": " copies."
+  "立即备份": "Back up now"
+  "数据概览": "Data overview"
+  "运行时": "Runtime"
+  "危险操作": "Danger zone"
+  "需二次确认": "Requires confirmation"
+  "清空全部已结案举报": "Clear all closed reports"
+  "清空全部举报数据": "Clear all report data"
+  "不可撤销，操作会写入审计日志": "Irreversible; the action is written to the audit log"
+  "控制台登录账户与权限说明": "Console login accounts and permission说明"
+  "权限节点": "Permission nodes"
+  "登录方式": "Login method"
+  "本地账户": "Local account"
+  "连接状态": "Connection status"
+  "已登录": "Logged in"
+  "对应 plugin.yml 的 permission，与游戏内判定一致": "Matches the permission in plugin.yml and the in-game check"
+  "举报详情": "Report details"
+  "关闭": "Close"
+  "处理并结案": "Handle and close"
+  "选择裁决结果，备注会写入举报记录": "Choose a verdict; the note will be saved to the report"
+  "结案备注（可选）": "Closing note (optional)"
+  "例如：已核实外挂录像，处以 7 天封禁": "e.g. Cheat video verified, 7-day ban issued"
+  "取消": "Cancel"
+  "确认结案": "Confirm close"
+  "指派举报": "Assign report"
+  "指派给在线管理员": "Assign to an online administrator"
+  "目标管理员": "Target administrator"
+  "指派后举报状态变为「已受理」，并单独提醒该管理员。": "After assignment the report becomes claimed and the administrator is notified separately."
+  "确认指派": "Confirm assignment"
+  "确认操作": "Confirm action"
+  "该操作不可撤销": "This action cannot be undone"
+  "确认": "Confirm"
+  "已选": "Selected"
+  "条": "items"
+  "批量结案": "Bulk close"
+  "导出所选": "Export selected"
+  "取消选择": "Clear selection"
+  "刚刚": "Just now"
+  "分钟前": "minutes ago"
+  "小时前": "hours ago"
+  "天前": "days ago"
+  "个月前": "months ago"
+  "小时": "hours"
+  "分": "min"
+  "天": "days"
+  "待受理": "Open"
+  "已受理": "Claimed"
+  "已驳回": "Rejected"
+  "重复举报": "Duplicate"
+  "自动关闭": "Auto-closed"
+  "成立": "Upheld"
+  "举报属实，已按规则处理": "The report is valid and has been handled per the rules"
+  "不成立": "Not upheld"
+  "举报内容不属实": "The report content is not valid"
+  "重复": "Duplicate"
+  "与已有举报重复": "Duplicate of an existing report"
+  "证据不足": "Insufficient evidence"
+  "证据不足以判定": "Not enough evidence to decide"
+  "人 · v": "people · v"
+  "网页控制台与游戏内管理台数据同源": "web console shares data with the in-game admin panel"
+  "（重启后生效）": "(takes effect after restart)"
+  "加载服务器数据失败：": "Failed to load server data:"
+  "队列中": "In queue"
+  "处理中": "In progress"
+  "今日新增": "New today"
+  "平均处理": "Avg. handling"
+  "分钟": "minutes"
+  "超时未处理": "Overdue unresolved"
+  "有": "There are"
+  "条举报已超时": "reports overdue"
+  "条 · 已受理": "claimed"
+  "条，建议优先处理超时项": ", please prioritize overdue items"
+  "举报队列待跟进": "Report queue needs attention"
+  "当前": "Currently"
+  "条待受理，处理时限内，暂无超时": "pending reports, all within SLA and no overdue"
+  "全部处理完毕": "All handled"
+  "当前没有待受理举报，服务器秩序良好": "No pending reports; the server is in good order"
+  "新建": "Newly created"
+  "总举报": "Total reports"
+  "暂无受理记录": "No claim records"
+  "已超时": "Overdue"
+  "没有超时举报": "No overdue reports"
+  "全部": "All"
+  "我受理的": "Claimed by me"
+  "没有符合条件的举报": "No reports match the filters"
+  "选择": "Select"
+  "未受理": "Unclaimed"
+  "查看": "View"
+  "显示第": "Showing"
+  "条，共": "of"
+  "共 0 条": "No reports"
+  "上一页": "Previous page"
+  "下一页": "Next page"
+  "玩家总数": "Total players"
+  "被举报人数": "Players reported"
+  "未结举报涉及": "Players with open reports"
+  "平均信誉分": "Average trust score"
+  "已关注": "Watched"
+  "高风险": "High risk"
+  "离线": "Offline"
+  "档案": "Profile"
+  "关注": "Watch"
+  "没有符合条件的玩家": "No players match the filters"
+  "名，共": "found, total"
+  "名玩家": "players"
+  "共 0 名玩家": "No players"
+  "位": "players"
+  "位玩家": "players"
+  "取消关注": "Unwatch"
+  "还没有关注任何玩家": "No watched players yet"
+  "均": "avg"
+  "暂无数据": "No data"
+  "结案率": "Close rate"
+  "召回": "Recall"
+  "超时 · 按优先级": "Overdue by priority"
+  "超时 · 按分类": "Overdue by category"
+  "超时 · 按管理员": "Overdue by staff"
+  "举报总数": "Total reports"
+  "已结案": "Closed"
+  "平均处理时长": "Average handling time"
+  "提交 → 结案": "Submit → close"
+  "当前超时": "Currently overdue"
+  "超出 SLA 时限": "Beyond the SLA limit"
+  "智能分精确率": "Smart score precision"
+  "SLA 超时 · 按优先级": "SLA overdue by priority"
+  "已启用": "Enabled"
+  "未启用": "Disabled"
+  "SLA 超时 · 按分类": "SLA overdue by category"
+  "SLA 超时 · 按管理员": "SLA overdue by staff"
+  "智能优先级复盘": "Smart priority review"
+  "已评分": "Scored"
+  "判定为低质": "Marked as low quality"
+  "精确率": "Precision"
+  "召回率": "Recall rate"
+  "阈值：": "Threshold:"
+  "升为紧急，": "promoted to urgent,"
+  "升为高，": "promoted to high,"
+  "视为低质（当前动作：": "considered low quality (current action:"
+  "被举报最多的玩家": "Most reported players"
+  "次": "times"
+  "当前超时清单": "Current overdue list"
+  "超时": "Overdue"
+  "没有匹配的审计记录": "No matching audit records"
+  "共": "Total"
+  "条记录": "records"
+  "基础信息": "Basic info"
+  "语言": "Language"
+  "语言检测": "Language detection"
+  "存储": "Storage"
+  "举报限制": "Report limits"
+  "举报流程": "Report flow"
+  "图形界面": "Graphical interface"
+  "证据采集": "Evidence capture"
+  "联动处罚": "Punishment integration"
+  "结案后处理": "Post-close handling"
+  "基岩版表单": "Bedrock forms"
+  "智能优先级": "Smart priority"
+  "审计": "Audit"
+  "在线配置": "Online config"
+  "安全": "Security"
+  "切换": "Toggle"
+  "结构项 · 需编辑 config.yml": "Structural item · edit config.yml"
+  "已修改": "Modified"
+  "重置": "Reset"
+  "没有匹配的配置项": "No matching config items"
+  "搜索到": "Found"
+  "项": "items"
+  "项已修改（未保存）": "items modified (unsaved)"
+  "永久": "Permanent"
+  "审计条目": "Audit entries"
+  "估算存储": "Estimated storage"
+  "备份上限": "Backup limit"
+  "释放": "Free up"
+  "暂无备注": "No notes yet"
+  "管理员": "Administrator"
+  "还没有对话": "No conversation yet"
+  "该举报没有采集到证据快照": "No evidence snapshot was captured for this report"
+  "背包快照（": "Inventory snapshot ("
+  "坐标": "Coordinates"
+  "世界": "World"
+  "游戏模式": "Game mode"
+  "生命 / 饥饿": "Health / hunger"
+  "延迟": "Ping"
+  "采集时间": "Captured at"
+  "聊天记录（": "Chat log ("
+  "件": "items"
+  "行为采样": "Behavior samples"
+  "方块破坏样本": "Block break samples"
+  "轨迹采样": "Movement samples"
+  "护甲": "Armor"
+  "举报已提交": "Report submitted"
+  "提交举报 ·": "Submitted report ·"
+  "管理员受理": "Claimed by administrator"
+  "接管该举报": "Take over this report"
+  "举报已结案": "Report closed"
+  "裁决：": "Verdict:"
+  "添加": "Add"
+  "回复": "Reply"
+  "— 未受理": "— Unclaimed"
+  "处理时限": "SLA deadline"
+  "剩": "Remaining"
+  "智能分": "Smart score"
+  "来源": "Source"
+  "系统自动检测": "Automatic detection"
+  "玩家提交": "Player submission"
+  "举报描述": "Report description"
+  "证据快照": "Evidence snapshot"
+  "管理员备注": "Administrator notes"
+  "+ 添加": "+ Add"
+  "举报对话": "Report conversation"
+  "+ 回复": "+ Reply"
+  "处理时间线": "Processing timeline"
+  "备注": "Note"
+  "回复举报人": "Reply to reporter"
+  "操作失败：": "Action failed:"
+  "已受理 #": "Claimed #"
+  "已释放 #": "Released #"
+  "转派": "Reassign"
+  "指派": "Assign"
+  "已将": "Transferred"
+  "给": "to"
+  "重新打开": "Reopen"
+  "确认将": "Confirm changing"
+  "恢复为待受理？": "back to open?"
+  "已重新打开": "Reopened"
+  "删除举报": "Delete report"
+  "确认删除": "Confirm deletion"
+  "该操作不可撤销。": "This action cannot be undone."
+  "已删除": "Deleted"
+  "备注已添加": "Note added"
+  "回复已发送给举报人": "Reply sent to reporter"
+  "已更新对": "Updated watch on"
+  "的关注": "'s watch"
+  "已取消关注": "Unwatched"
+  "你没有结案权限（reportdesk.admin.close）": "You do not have close permission (reportdesk.admin.close)"
+  "结案 ·": "Close ·"
+  "你没有结案权限": "You do not have close permission"
+  "单次批量最多": "Maximum per bulk action"
+  "批量结案 ·": "Bulk close ·"
+  "所选举报将统一使用同一裁决": "All selected reports will use the same verdict"
+  "转派举报": "Reassign report"
+  "· 离线": "· offline"
+  "结案时间": "Closed at"
+  "裁决": "Verdict"
+  "导出": "Export"
+  "条举报（": "reports ("
+  "已导出": "Exported"
+  "条举报": "reports"
+  "条待受理": "pending reports"
+  "暂无待受理举报": "No pending reports"
+  "完整管理权限": "Full admin permissions"
+  "结案 / 驳回": "Close / reject"
+  "指派 / 转派": "Assign / reassign"
+  "查看证据快照": "View evidence snapshot"
+  "关注列表管理": "Watchlist management"
+  "在线修改配置": "Edit config online"
+  "接收举报通知": "Receive report notifications"
+  "导出 / 清理 / 备份": "Export / purge / backup"
+  "已授权": "Granted"
+  "未授权": "Not granted"
+  "请先完成下方人机验证": "Please complete the human verification below"
+  "操作员": "Operator"
+  "登录成功，欢迎回来": "Login successful, welcome back"
+  "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Wrong username or password, failed verification, or too many login attempts"
+  "已安全退出登录": "Signed out securely"
+  "所选": "Selected"
+  "信誉分": "Trust score"
+  "已重置": "Reset"
+  "你没有配置编辑权限（reportdesk.config）": "You do not have config edit permission (reportdesk.config)"
+  "没有待保存的修改": "No changes to save"
+  "配置已保存并重载（": "Config saved and reloaded ("
+  "项变更）": "changes)"
+  "保存配置失败：": "Failed to save config:"
+  "将所有编辑框恢复为服务器当前值？不会写入 config.yml。": "Restore all edit boxes to the server's current values? This will not write to config.yml."
+  "已恢复为服务器当前配置": "Restored to server's current config"
+  "你没有配置权限": "You do not have config permission"
+  "配置已重载": "Config reloaded"
+  "你没有维护权限": "You do not have maintenance permission"
+  "已触发异步存储备份": "Async storage backup triggered"
+  "清理多少天前已结案的举报？": "Close reports older than how many days?"
+  "天数不合法": "Invalid number of days"
+  "清理": "Purge"
+  "天前的已结案举报？": "closed reports older than"
+  "已清理": "Purged"
+  "条旧举报": "old reports"
+  "清空已结案举报": "Clear closed reports"
+  "将删除全部已结案的举报记录，不可撤销。": "This deletes all closed report records and cannot be undone."
+  "清空": "Clear"
+  "已清空": "Cleared"
+  "条已结案举报": "closed reports"
+  "清空全部举报": "Clear all reports"
+  "所有举报数据将被删除，且无法恢复。": "All report data will be deleted and cannot be recovered."
+  "全部清空": "Clear all"
+  "已批量结案": "Bulk closed"
+  "数据已刷新": "Data refreshed"
+  "当前没有待受理举报": "No pending reports"
+  "指标": "Metric"
+  "数值": "Value"
+  "平均处理分钟": "Avg. handling minutes"
+  "报表": "Report"
+  "报表已导出": "Report exported"
+  "队列": "Queue"
+  "已切换到浅色主题": "Switched to light theme"
+  "已切换到深色主题": "Switched to dark theme"
+  "添加管理员备注（最长": "Add admin note (max"
+  "字）": "characters)"
+  "备注过长": "Note is too long"
+  "回复举报人（最长": "Reply to reporter (max"
+  "回复过长": "Reply is too long"
+# End of web admin console strings.
+
+# Update check messages (/reports update and the administrator join notice).
+update:
+  available: '<yellow>ReportDesk <white>%latest%</white> is available (this server runs <white>%current%</white>).<gray> Download: <white>%url%</white>'
+  up-to-date: '<green>ReportDesk is up to date (<white>%current%</white>).'
+  checking: '<gray>Checking for ReportDesk updates...'
+  check-failed: '<red>Update check failed: <white>%reason%</white>'
