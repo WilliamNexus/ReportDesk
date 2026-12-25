@@ -2028,12 +2028,6 @@ web:
   "备注过长": "Note is too long"
   "回复举报人（最长": "Reply to reporter (max"
   "回复过长": "Reply is too long"
-  "上一条": "Previous report"
-  "下一条": "Next report"
-  "切换举报": "Switch report"
-  "概览": "Overview"
-  "对话与备注": "Conversation & notes"
-  "相关举报": "Related reports"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

@@ -1959,12 +1959,6 @@ web:
   "备注过长": "Not çok uzun"
   "回复举报人（最长": "İhbar edene yanıt ver (en fazla"
   "回复过长": "Yanıt çok uzun"
-  "上一条": "Önceki ihbar"
-  "下一条": "Sonraki ihbar"
-  "切换举报": "İhbar değiştir"
-  "概览": "Genel bakış"
-  "对话与备注": "Sohbet ve notlar"
-  "相关举报": "İlgili ihbarlar"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

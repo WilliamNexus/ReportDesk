@@ -267,6 +267,26 @@ Rebuilt the report detail page's information architecture around categorized tab
   - 在一级分类之间来回切换（如从「对话与备注」切到「证据快照」再切回）不会重渲染 DOM，输入框草稿与二级 Tab 选择完整保留。
   - 在仅有证据元数据的视图点击「查看证据快照」（`loadFullEvidence`）补全后自动定位到「证据快照」标签；从「相关举报」列表打开另一条举报时重置为「概览」标签。
 
+### 举报详情页恢复为原全屏工作台版本（Restore original report detail workspace）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+应使用方要求，撤销本次针对举报详情页的三次界面改版尝试，将 `src/main/resources/web/index.html` 与 12 个语言包恢复至提交 `69ff97d` 时的内容：举报详情页回到带间距圆角的全屏浮层工作台，主列按顺序展示举报描述、证据快照、横向三节点处理时间线、管理员备注与举报对话五张卡片，右侧常驻「详情」栏展示当事人、受理人、SLA 处理时限、智能分与基础元数据；多语言 `web:` 区段回到 438 键，`./gradlew test build` 通过。
+
+At the requester's direction, reverted the three report detail redesign attempts from this session and restored `src/main/resources/web/index.html` and the 12 language bundles to their state at commit `69ff97d`: the detail page returns to the inset rounded full-screen workspace with five main-column cards (description, evidence snapshot, horizontal three-step timeline, staff notes, and reporter conversation) and a pinned right-hand details rail for participants, assignee, SLA meter, smart score and metadata. The `web:` locale sections return to 438 keys and `./gradlew test build` passes.
+
+#### Changed
+
+- **界面回滚**
+  - 将 `src/main/resources/web/index.html` 恢复为 `69ff97d` 版本：还原 `#drawerHero` 之前的布局，即 `.detail-topbar`（面包屑 + 标题 + 徽章行）与 `.detail-grid` 两栏（`#drawerBody` 五张主卡片 + 常驻 `aside#detailSide` 详情卡），恢复横向 `.steps` 时间线、原证据九宫格/文本胶囊样式以及独立的备注与对话内联输入区。
+  - 保留详情页之前的液态玻璃视觉层、控制台整体 UI 与其他页面功能；详情页顶部操作恢复为纯按钮布局，不再包含本次新增的队列上一条/下一条胶囊与键盘切换逻辑。
+
+#### Removed
+
+- **移除本次详情页新增的辅助入口**
+  - 移除本次改版引入的上下文概览条、一级/二级分类 Tab、`data-i18n-skip` 防混翻标记、`loadFullEvidence` 补全入口与关联举报跳转列表；数据接口与后端逻辑未做任何改动。
+  - 从全部 12 个语言包的 `web:` 区段移除本次详情页改版新增的 6 个词条（`上一条`、`下一条`、`切换举报`、`概览`、`对话与备注`、`相关举报`），所有语言包恢复为一致的 438 个键且均在 HTML 源码中存在。
+
 ---
 
 ## [1.0.0] - 2026-12-12

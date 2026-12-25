@@ -1959,12 +1959,6 @@ web:
   "备注过长": "Note trop longue"
   "回复举报人（最长": "Répondre au signalant (max."
   "回复过长": "Réponse trop longue"
-  "上一条": "Signalement précédent"
-  "下一条": "Signalement suivant"
-  "切换举报": "Changer de signalement"
-  "概览": "Aperçu"
-  "对话与备注": "Discussion et notes"
-  "相关举报": "Signalements liés"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).
