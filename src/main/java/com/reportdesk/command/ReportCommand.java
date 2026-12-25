@@ -104,6 +104,8 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       // enhancement is enabled; Java players fall through to the Inventory GUI.
       if (plugin.bedrockForm().openReportForm(player, null)) {
 
+        plugin.logPlayer("REPORT_FORM_OPEN", player, 0L, "bedrock");
+
         return true;
       }
 
@@ -116,12 +118,15 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
 
     switch (first) {
       case "help", "?" -> {
+        plugin.logPlayerView("REPORT_HELP", player, 0L, "");
         sendHelp(player);
 
         return true;
       }
 
       case "status", "list" -> {
+        plugin.logPlayerView("REPORT_LIST_VIEW", player, 0L, String.join(" ", args));
+
         // Bedrock clients get the native history form; Java players (or a
         // disabled bridge) fall through to the text list.
         if (plugin.bedrockForm().openHistoryForm(player)) {
@@ -135,6 +140,7 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       }
 
       case "history", "历史" -> {
+        plugin.logPlayerView("REPORT_HISTORY_VIEW", player, 0L, String.join(" ", args));
         showHistory(player, args);
 
         return true;
@@ -159,6 +165,7 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       }
 
       case "cancel" -> {
+        plugin.logPlayer("REPORT_CANCEL", player, 0L, "");
         plugin.chatInput().cancel(player, true);
 
         plugin.gui().forget(player.getUniqueId());
@@ -286,6 +293,8 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       return;
     }
 
+    plugin.logPlayerView("REPORT_VIEW", player, report.get().id(), "command");
+
     if (plugin.config().gui().enabled()) {
 
       plugin.gui().openHistoryDetail(player, report.get().id());
@@ -375,6 +384,8 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       }
     }
 
+    plugin.logPlayerView("REPORT_REPLIES_VIEW", player, report.id(), "");
+
     Page<ReportReply> result =
         Page.of(report.replies(), page, plugin.config().reports().textPageSize());
 
@@ -462,6 +473,8 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
 
         return;
       }
+
+      plugin.logPlayerView("REPORT_VIEW", player, report.id(), "history");
 
       if (plugin.config().gui().enabled()) {
 

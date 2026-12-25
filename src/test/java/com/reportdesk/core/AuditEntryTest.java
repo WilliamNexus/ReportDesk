@@ -37,11 +37,13 @@ class AuditEntryTest {
             "Alice",
             "report.claim",
             42L,
-            "staff claimed the report");
+            "staff claimed the report",
+            AuditEntry.ActorType.PLAYER);
     AuditEntry parsed = AuditEntry.fromLine(entry.toLine());
     assertEquals(entry, parsed);
     assertEquals("report.claim", parsed.action());
     assertEquals(42L, parsed.reportId());
+    assertEquals(AuditEntry.ActorType.PLAYER, parsed.actorType());
   }
 
   @Test
@@ -63,7 +65,7 @@ class AuditEntryTest {
     assertEquals("St aff", entry.actorName());
     assertEquals("NOTE ", entry.action());
     assertEquals("line1  line2 end", entry.detail());
-    assertEquals(6, entry.toLine().split("\t", -1).length);
+    assertEquals(7, entry.toLine().split("\t", -1).length);
   }
 
   @Test
@@ -78,8 +80,21 @@ class AuditEntryTest {
   void lineEndsWithTabSeparatorOnlyWhenDetailEmpty() {
     AuditEntry entry = new AuditEntry(2L, UUID.randomUUID(), "Bob", "close", 7L, "");
     String line = entry.toLine();
-    assertTrue(line.endsWith("\t"));
-    assertEquals(6, line.split("\t", -1).length);
+    assertTrue(line.endsWith("\tUNKNOWN"));
+    assertEquals(7, line.split("\t", -1).length);
     assertEquals("", AuditEntry.fromLine(line).detail());
+  }
+
+  @Test
+  void legacySixColumnLinesAreClassifiedByAction() {
+    String uuid = "00000000-0000-0000-0000-000000000001";
+    String staffLine = "2026-01-01T00:00:00Z\t" + uuid + "\tAdmin\tCLAIM\t1\t-";
+    String playerLine = "2026-01-01T00:00:00Z\t" + uuid + "\tSteve\tPLAYER_REPLY\t1\thello";
+    String webLine = "2026-01-01T00:00:00Z\t" + uuid + "\twebadmin\tWEB_RELOAD\t-\t";
+
+    assertEquals(AuditEntry.ActorType.STAFF, AuditEntry.fromLine(staffLine).actorType());
+    assertEquals(AuditEntry.ActorType.PLAYER, AuditEntry.fromLine(playerLine).actorType());
+    assertEquals(AuditEntry.ActorType.WEB, AuditEntry.fromLine(webLine).actorType());
+    assertEquals(AuditEntry.ActorType.UNKNOWN, AuditEntry.parseType("not-a-type"));
   }
 }

@@ -377,7 +377,14 @@ public final class ConfigLoader {
     PluginConfig.Audit auditSettings =
         new PluginConfig.Audit(
             bool(audit, "enabled", true),
+            bool(audit, "staff-enabled", true),
+            bool(audit, "player-enabled", true),
+            bool(audit, "system-enabled", true),
+            bool(audit, "log-views", true),
+            bool(audit, "log-rejected", true),
+            integer(audit, "detail-max-chars", 300, 20, 2_000),
             integer(audit, "retention-days", 180, 0, 36_500),
+            integer(audit, "player-retention-days", 90, 0, 36_500),
             integer(audit, "page-size", DEFAULT_TEXT_PAGE_SIZE, 1, 100),
             integer(audit, "max-size-mb", 0, 0, 10_240));
 

@@ -147,7 +147,7 @@
 ### 数据、审计与统计
 
 - **异步持久化**：日常增量追加 `reports.log`，按条数/时间合并回 `reports.json`；保存前可备份并限制备份数量。
-- **审计日志**：管理操作记录异步写入，可按天保留并限制总大小。
+- **操作日志**：管理员、玩家与系统操作统一异步写入，支持按角色筛选，并按保留天数与总大小清理。
 - **统计与趋势**：`/reports stats` 展示总量、热门目标、处理量 Top、新建/结案趋势；Web 控制台提供仪表盘与 SLA 概览。
 - **CSV 导出**：支持单条与批量导出，写入前对公式注入字符做转义处理。
 - **IP 哈希**：可选的加盐哈希用于封禁溯源，仅存哈希、不落明文 IP（默认关闭）。
@@ -203,7 +203,7 @@
 | `note <id> <内容>` / `reply <id> <内容>` | 添加备注 / 回复 |
 | `evidence <id>` | 查看证据 |
 | `watch <玩家>` / `unwatch <玩家>` / `watching` | 关注 / 取消关注 / 列表 |
-| `stats` / `audit [页]` | 统计 / 审计日志 |
+| `stats` / `audit [角色] [页]` | 统计 / 操作日志 |
 | `export` / `bulk close` / `bulk export` | 导出与批量操作 |
 | `purge [天数]` | 清理过期数据 |
 | `config <list|get|set|reset>` | 游戏内查看/编辑配置 |
@@ -249,7 +249,7 @@
 | `punishments` / `post-process` | 联动处罚与结案后处理面板 |
 | `bedrock-forms` | 基岩版原生表单（需 Geyser + Floodgate） |
 | `smart-priority` | 智能优先级权重与阈值 |
-| `audit` / `config-editor` / `security` | 审计日志、在线配置、输入校验与 IP 哈希 |
+| `audit` / `config-editor` / `security` | 操作日志、在线配置、输入校验与 IP 哈希 |
 | `metrics` | bStats 匿名遥测（ID 为 0 时不上报） |
 | `update-check` | 开服自动检查更新与版本提醒 |
 | `web-api` | Web 控制台端口、SSE、会话、账号、Turnstile |
@@ -416,7 +416,7 @@ api.extensions().punishmentChannels().register(myPunishmentChannel);
 2. 所有业务阈值写在 `config.yml`，代码中不得硬编码。
 3. 基础举报流程不注册 `BlockBreakEvent`、`PlayerMoveEvent` 等高频事件；只有证据增强层按开关按需注册。
 4. 增强功能默认关闭，关闭时入口一次判断立即返回。
-5. 提交与管理操作必须有权限、限流与输入校验；管理操作写异步审计日志。
+5. 提交与管理操作必须有权限、限流与输入校验；管理员、玩家与系统操作统一写异步操作日志。
 6. 主线程禁止文件/数据库 IO。
 7. 每次变更执行 `./gradlew test build`，通过后再更新 `CHANGELOG.md`、提交并推送。
 

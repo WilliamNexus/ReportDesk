@@ -130,6 +130,9 @@ public final class ReportService {
 
     if (preSubmit.isCancelled()) {
 
+      plugin.logPlayerRejected(
+          "REPORT_REJECTED", reporter, 0L, "cancelled | " + targetName + " | " + reportedFrom);
+
       return ReportSubmissionService.SubmitResult.error(
           ReportSubmissionService.SubmitReason.CANCELLED, Map.of("player", targetName));
     }
@@ -139,6 +142,8 @@ public final class ReportService {
     String effectiveDetail = detail == null ? "" : detail;
     var interceptorResult = runSubmitInterceptors(reporter, targetName, category, effectiveDetail, reportedFrom);
     if (!interceptorResult.allowed()) {
+      plugin.logPlayerRejected(
+          "REPORT_REJECTED", reporter, 0L, "interceptor | " + targetName + " | " + reportedFrom);
       return ReportSubmissionService.SubmitResult.error(
           ReportSubmissionService.SubmitReason.CANCELLED,
           Map.of("player", targetName, "reason", interceptorResult.denyMessage()));
@@ -172,6 +177,12 @@ public final class ReportService {
       return new ReportSubmissionService.SubmitResult(
           result.reason(), finalized, result.placeholders());
     }
+
+    plugin.logPlayerRejected(
+        "REPORT_REJECTED",
+        reporter,
+        0L,
+        result.reason().name() + " | " + targetName + " | " + reportedFrom);
 
     return result;
   }
@@ -864,7 +875,20 @@ public final class ReportService {
 
     update(updated);
 
-    plugin.auditActor(staff ? "REPLY" : "PLAYER_REPLY", replyActor, report.id(), text.trim());
+    if (staff) {
+
+      plugin.auditActor("REPLY", replyActor, report.id(), text.trim());
+
+    } else {
+
+      plugin.logNamed(
+          com.reportdesk.core.AuditEntry.ActorType.PLAYER,
+          authorId,
+          replyActor,
+          "PLAYER_REPLY",
+          report.id(),
+          text.trim());
+    }
 
     fireReplyAdded(updated, reply);
 
@@ -1009,11 +1033,22 @@ public final class ReportService {
 
     plugin.storage().saveReport(updated);
 
-    plugin.audit(
-        updated.systemGenerated() ? "SYSTEM_REPORT" : "REPORT_CREATE",
-        null,
-        updated.id(),
-        updated.targetName() + " | " + updated.category());
+    String summary = updated.targetName() + " | " + updated.category();
+
+    if (updated.systemGenerated()) {
+
+      plugin.logSystem("SYSTEM_REPORT", "system", updated.id(), summary);
+
+    } else {
+
+      plugin.logNamed(
+          com.reportdesk.core.AuditEntry.ActorType.PLAYER,
+          updated.reporterId(),
+          updated.reporterName(),
+          "REPORT_CREATE",
+          updated.id(),
+          summary + " | " + updated.reportedFrom());
+    }
 
     // Third-party evidence providers may attach structured facts as staff notes.
     updated = applyEvidenceProviders(updated);
@@ -1199,7 +1234,7 @@ public final class ReportService {
 
     plugin.storage().saveReport(closed);
 
-    plugin.audit("SMART_GARBAGE_CLOSE", null, closed.id(), "score=" + closed.smartScore());
+    plugin.logSystem("SMART_GARBAGE_CLOSE", "system", closed.id(), "score=" + closed.smartScore());
 
     plugin.notification().onClosed(closed, "system");
 

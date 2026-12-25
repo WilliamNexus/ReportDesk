@@ -935,6 +935,13 @@ Détecter la langue du client Java
         retention-days: 'Jours de rétention de l''audit'
         page-size: 'Taille de page de l''audit'
         max-size-mb: 'Limite de taille d''audit (Mo)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Cooldown d''action de l''équipe (ms)'
         pending-timeout-seconds: 'Temps limite d''attente des saisies (secondes)'
@@ -1115,6 +1122,13 @@ Détecte la langue du client de chaque joueur et affiche cette langue.
         retention-days: 'Nombre de jours de conservation des entrées d''audit dans le stockage.'
         page-size: 'Entrées d''audit affichées par page dans le visualiseur.'
         max-size-mb: 'Taille totale maximale des fichiers d''audit en Mo. Les plus anciens sont supprimés en premier ; 0 conserve uniquement la rétention par jours.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'Millisecondes minimum entre deux actions de l''équipe.'
         pending-timeout-seconds: 'Temps d''attente des saisies de l''équipe en attente, en secondes.'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "Profils des joueurs"
   "关注列表": "Liste de surveillance"
   "统计报表": "Statistiques"
-  "审计日志": "Journal d'audit"
+  "操作日志": "Journal d'audit"
   "系统": "Système"
   "配置中心": "Centre de configuration"
   "维护工具": "Maintenance"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "Surveillé depuis"
   "最近举报": "Dernier signalement"
   "导出报表": "Exporter le rapport"
-  "，记录全部管理操作": ", enregistre toutes les actions d'administration"
+  "，记录管理员、玩家与系统的全部操作": ", enregistre toutes les actions d'administration"
   "搜索操作人 / 详情…": "Rechercher opérateur / détail…"
   "全部动作": "Toutes les actions"
   "受理": "Prendre en charge"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "Confirmation requise"
   "清空全部已结案举报": "Effacer tous les signalements clos"
   "清空全部举报数据": "Effacer toutes les données de signalements"
-  "不可撤销，操作会写入审计日志": "Irréversible ; l'action est consignée dans le journal d'audit"
+  "不可撤销，操作会写入操作日志": "Irréversible ; l'action est consignée dans le journal d'audit"
   "控制台登录账户与权限说明": "Comptes de connexion et permissions de la console"
   "权限节点": "Nœuds de permission"
   "登录方式": "Méthode de connexion"
@@ -1792,7 +1806,7 @@ web:
   "次": "fois"
   "当前超时清单": "Liste actuelle en retard"
   "超时": "En retard"
-  "没有匹配的审计记录": "Aucun enregistrement d'audit correspondant"
+  "没有匹配的操作记录": "Aucun enregistrement d'audit correspondant"
   "共": "Total"
   "条记录": "enregistrements"
   "基础信息": "Informations de base"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "Traitement après clôture"
   "基岩版表单": "Formulaires Bedrock"
   "智能优先级": "Priorité intelligente"
-  "审计": "Audit"
+  "操作日志": "Activity"
   "在线配置": "Configuration en ligne"
   "安全": "Sécurité"
   "切换": "Basculer"
@@ -1819,7 +1833,7 @@ web:
   "项": "éléments"
   "项已修改（未保存）": "modifiés (non enregistrés)"
   "永久": "Permanent"
-  "审计条目": "Entrées d'audit"
+  "操作日志条目": "Entrées d'audit"
   "估算存储": "Stockage estimé"
   "备份上限": "Limite des sauvegardes"
   "释放": "Libérer"

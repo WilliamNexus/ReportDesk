@@ -22,6 +22,7 @@ package com.reportdesk.command;
 import com.reportdesk.ReportDeskPlugin;
 import com.reportdesk.config.ConfigKey;
 import com.reportdesk.config.ConfigKeys;
+import com.reportdesk.core.AuditEntry;
 import com.reportdesk.core.Page;
 import com.reportdesk.core.Report;
 import com.reportdesk.core.ReportFilter;
@@ -88,6 +89,8 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
           "stats",
           "export",
           "audit",
+          "log",
+          "activity",
           "reload",
           "update",
           "config",
@@ -203,7 +206,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
       case "export" -> export(sender);
 
-      case "audit" -> audit(sender, args);
+      case "audit", "log", "activity" -> audit(sender, args);
 
       case "reload" -> reload(sender);
 
@@ -1887,30 +1890,61 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
       }
     }
 
+    AuditEntry.ActorType filter = null;
     int page = 1;
 
     if (args.length >= 2) {
 
-      Integer parsed = parseInteger(args[1]);
+      String token = args[1].toLowerCase(Locale.ROOT);
 
-      if (parsed == null || parsed <= 0) {
+      if ("all".equals(token)) {
 
-        sender.sendMessage(
-            plugin
-                .messages()
-                .prefixed(MessageKeys.GENERAL_INVALID_INPUT, Map.of("reason", "invalid_page")));
+        filter = null;
 
-        return;
+      } else if (isActorTypeToken(token)) {
+
+        filter = AuditEntry.parseType(token);
+
+      } else {
+
+        Integer parsed = parseInteger(token);
+
+        if (parsed == null || parsed <= 0) {
+
+          sender.sendMessage(
+              plugin
+                  .messages()
+                  .prefixed(MessageKeys.GENERAL_INVALID_INPUT, Map.of("reason", "invalid_page")));
+
+          return;
+        }
+
+        page = parsed;
       }
 
-      page = parsed;
+      if (filter != null && args.length >= 3) {
+
+        Integer parsed = parseInteger(args[2]);
+
+        if (parsed == null || parsed <= 0) {
+
+          sender.sendMessage(
+              plugin
+                  .messages()
+                  .prefixed(MessageKeys.GENERAL_INVALID_INPUT, Map.of("reason", "invalid_page")));
+
+          return;
+        }
+
+        page = parsed;
+      }
     }
 
     int requested = page;
 
     plugin
         .auditStorage()
-        .readPage(requested, plugin.config().audit().pageSize())
+        .readPage(requested, plugin.config().audit().pageSize(), filter)
         .whenComplete(
             (lines, throwable) ->
                 runOnMain(
@@ -1931,7 +1965,16 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
                     }));
   }
 
-  /** {@code /reports audit search <keyword...>} — newest audit lines matching the keyword. */
+  private static boolean isActorTypeToken(String token) {
+
+    return switch (token) {
+      case "staff", "player", "system", "console", "web" -> true;
+
+      default -> false;
+    };
+  }
+
+  /** {@code /reports audit search <keyword...>} — newest activity lines matching the keyword. */
   private void auditSearch(CommandSender sender, String[] args) {
 
     String keyword =
@@ -2597,6 +2640,13 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
     if (args.length == 2) {
 
       String sub = args[0].toLowerCase(Locale.ROOT);
+
+      if (sub.equals("audit") || sub.equals("log") || sub.equals("activity")) {
+
+        return filter(
+            List.of("all", "staff", "player", "system", "console", "web", "search", "export"),
+            args[1]);
+      }
 
       if (sub.equals("config")) {
 

@@ -124,12 +124,12 @@ public final class MaintenanceService {
 
           if (autoClosed > 0) {
 
-            plugin.audit("AUTO_CLOSE", null, 0L, "reports=" + autoClosed);
+            plugin.logSystem("AUTO_CLOSE", "system", 0L, "reports=" + autoClosed);
           }
 
           if (purgedReports > 0) {
 
-            plugin.audit("RETENTION_PURGE", null, 0L, "reports=" + purgedReports);
+            plugin.logSystem("RETENTION_PURGE", "system", 0L, "reports=" + purgedReports);
           }
 
           long evidenceCutoff =
@@ -147,10 +147,13 @@ public final class MaintenanceService {
                   ? 0L
                   : now - config.audit().retentionDays() * 86_400_000L;
 
+          long playerAuditCutoff =
+              config.audit().playerRetentionDays() <= 0
+                  ? 0L
+                  : now - config.audit().playerRetentionDays() * 86_400_000L;
+
           CompletableFuture<Integer> auditFuture =
-              auditCutoff <= 0
-                  ? CompletableFuture.completedFuture(0)
-                  : plugin.auditStorage().purgeBefore(auditCutoff);
+              plugin.auditStorage().purgeExpired(auditCutoff, playerAuditCutoff);
 
           // Size cap (complements time-based retention; 0 disables).
           long auditMaxBytes =
@@ -222,7 +225,7 @@ public final class MaintenanceService {
 
           if (!overdue.isEmpty()) {
 
-            plugin.audit("SLA_ALERT", null, 0L, "reports=" + overdue.size());
+            plugin.logSystem("SLA_ALERT", "system", 0L, "reports=" + overdue.size());
 
             for (Report report : overdue) {
 
@@ -307,7 +310,7 @@ public final class MaintenanceService {
 
           if (purgedReports > 0) {
 
-            plugin.audit("MANUAL_PURGE", null, 0L, "days=" + days + " reports=" + purgedReports);
+            plugin.logSystem("MANUAL_PURGE", "system", 0L, "days=" + days + " reports=" + purgedReports);
           }
 
           CompletableFuture<Integer> evidenceFuture = plugin.storage().purgeEvidenceBefore(cutoff);

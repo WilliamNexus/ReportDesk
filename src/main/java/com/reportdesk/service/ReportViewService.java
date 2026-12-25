@@ -724,7 +724,7 @@ public final class ReportViewService {
               MessageKeys.ADMIN_AUDIT_LINE,
               Map.of(
                   "time", TimeText.absolute(entry.timestamp(), messages),
-                  "actor", entry.actorName(),
+                  "actor", "[" + entry.actorType().name() + "] " + entry.actorName(),
                   "action", entry.action(),
                   "report", entry.reportId() <= 0 ? "-" : String.valueOf(entry.reportId()),
                   "detail", entry.detail())));

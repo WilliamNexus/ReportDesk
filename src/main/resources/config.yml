@@ -452,17 +452,36 @@ smart-priority:
   # 垃圾举报（分数 <= garbage-score）的处理方式：
   #   flag       只标记分数（队列与详情页可见），不改变优先级
   #   demote     强制降为低优先级
-  #   auto-close 自动按"证据不足"关闭，并写审计日志
+  #   auto-close 自动按"证据不足"关闭，并写操作日志
   garbage-action: flag
 
+# ------------------------------------------------------------
+# 统一操作日志：同时记录管理员、玩家、Web 控制台与系统的操作。
+# 全部异步写入 plugins/ReportDesk/audit/audit-YYYY-MM-DD.log；
+# 升级前的 6 列历史日志仍可正常查看与导出。
+# ------------------------------------------------------------
 audit:
-  # 是否记录管理操作审计日志（异步写入）。
+  # 是否记录操作日志（异步写入）。
   enabled: true
-  # 审计日志保留天数。
+  # 是否记录管理员游戏内操作。
+  staff-enabled: true
+  # 是否记录玩家操作（提交、回复、查看、历史、表单、取消、被拒绝提交等）。
+  player-enabled: true
+  # 是否记录系统自动动作（自动关闭、到期清理、SLA 提醒等）。
+  system-enabled: true
+  # 是否记录查看类操作（查看举报详情、历史列表、回复列表等）。
+  log-views: true
+  # 是否记录被拒绝的玩家操作（冷却、非法输入、重复举报等，用于防刷分析）。
+  log-rejected: true
+  # 单条日志详情最大字符数，防止玩家输入撑爆日志文件。
+  detail-max-chars: 300
+  # 非玩家日志保留天数。0 表示永久保留。
   retention-days: 180
-  # /reports audit 每页条数。
+  # 玩家操作日志保留天数。0 表示永久保留。
+  player-retention-days: 90
+  # /reports audit 与查看界面每页条数。
   page-size: 10
-  # 审计日志总大小上限（MB），超过则从最旧文件清理。0 表示不限（只按天数保留）。
+  # 操作日志总大小上限（MB），超过则从最旧文件清理。0 表示不限（只按天数保留）。
   max-size-mb: 0
 
 config-editor:

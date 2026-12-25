@@ -466,7 +466,7 @@ gui:
     hub-config-lore:
       - '<gray>Browse and edit settings in game'
       - '<yellow>Click to open'
-    hub-audit-name: '<gold>Audit Log'
+    hub-audit-name: '<gold>Activity Log'
     hub-audit-lore:
       - '<gray>Read administrator actions'
       - '<yellow>Click to browse'
@@ -784,7 +784,7 @@ gui:
       punishments: 'Whether closing a report can run configured punishment commands.'
       post-process: 'After a report is confirmed resolved, a one-click panel to punish the reported player and/or reward the reporter (enhancement layer, off by default).'
       bedrock-forms: 'Native Bedrock Edition form adaptation (requires Geyser + Floodgate + Cumulus; enhancement layer, off by default).'
-      audit: 'Audit log toggles, retention and paging.'
+      audit: 'Activity log toggles, retention and paging.'
       security: 'Input lengths, note limits and player name validation.'
       config-editor: 'Toggles, backups and input limits for editing config.yml in game.'
       web-api: 'Master switch, port, session and streaming settings of the browser admin console.'
@@ -946,10 +946,17 @@ Detect Java Client Language
       bedrock-forms:
         enabled: 'Enable Bedrock Forms'
       audit:
-        enabled: 'Enable Audit Log'
+        enabled: 'Enable Activity Log'
         retention-days: 'Audit Retention Days'
         page-size: 'Audit Page Size'
         max-size-mb: 'Audit File Size Limit (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Admin Action Cooldown (ms)'
         pending-timeout-seconds: 'Pending Timeout (seconds)'
@@ -1155,10 +1162,17 @@ Probe Java clients for their system region language (best-effort).
       bedrock-forms:
         enabled: 'Enable native Bedrock Edition form adaptation (requires Geyser + Floodgate + Cumulus on the server) so Bedrock clients can submit and view reports through native forms. Java Edition is unaffected. Enhancement layer, off by default.'
       audit:
-        enabled: 'Record admin actions and config changes.'
-        retention-days: 'How many days audit entries stay in storage.'
+        enabled: 'Record staff, player and system actions.'
+        retention-days: 'How many days non-player activity entries stay in storage.'
         page-size: 'Audit entries shown per page in the audit viewer.'
-        max-size-mb: 'Maximum total size of audit log files in MB. Oldest files are removed first; 0 keeps only the day-based retention.'
+        max-size-mb: 'Maximum total size of activity log files in MB. Oldest files are removed first; 0 keeps only the day-based retention.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'Minimum milliseconds between two admin actions.'
         pending-timeout-seconds: 'How long the plugin waits for pending admin input, in seconds.'
@@ -1216,7 +1230,7 @@ Probe Java clients for their system region language (best-effort).
       - '<gray>Language: <white>%language%'
       - '<gray>Storage: <white>%storage%'
       - '<gray>Online players: <white>%online%'
-    misc-audit-name: '<gold>Audit Log'
+    misc-audit-name: '<gold>Activity Log'
     misc-audit-lore:
       - '<gray>Read administrator actions'
       - '<yellow>Click to browse'
@@ -1249,7 +1263,7 @@ Probe Java clients for their system region language (best-effort).
     misc-retention-name: '<aqua>Retention & Audit'
     misc-retention-lore:
       - '<gray>Reports kept for <white>%retention-days%</white> days'
-      - '<gray>Audit log kept for <white>%audit-retention-days%</white> days'
+      - '<gray>Activity log kept for <white>%audit-retention-days%</white> days'
       - '<gray>Auto-close: %auto-close-state%<gray> (%auto-close-days% days)'
     misc-webhook-name: '<aqua>Webhook Test'
     misc-webhook-lore:
@@ -1271,8 +1285,8 @@ Probe Java clients for their system region language (best-effort).
       - '<gray>Back to other tools'
     action-purge: 'Purge data older than %days% days'
     action-maintenance: 'Run maintenance now'
-    audit-title: '<dark_aqua>Audit Log <dark_gray>» <gray>Page %page% / %pages%'
-    audit-header-name: '<gold>Audit Log <dark_gray>| <gray>%count% entries'
+    audit-title: '<dark_aqua>Activity Log <dark_gray>» <gray>Page %page% / %pages%'
+    audit-header-name: '<gold>Activity Log <dark_gray>| <gray>%count% entries'
     audit-header-lore:
       - '<gray>Entries on this page: <white>%count%</white>'
       - '<gray>Page <white>%page%</white> / %pages%'
@@ -1282,8 +1296,8 @@ Probe Java clients for their system region language (best-effort).
     audit-item-lore:
       - '<gray>Time: <white>%time%'
       - '<gray>Report: <white>#%report%'
-    audit-disabled: '<red>The audit log is disabled (audit.enabled=false).'
-    audit-read-failed: '<red>Failed to read the audit log, see the console.'
+    audit-disabled: '<red>The activity log is disabled (audit.enabled=false).'
+    audit-read-failed: '<red>Failed to read the activity log, see the console.'
     quick-open-name: '<green>Open Only'
     quick-open-lore:
       - '<gray>Switch to pending reports'
@@ -1335,7 +1349,7 @@ Probe Java clients for their system region language (best-effort).
       punishments: 'Punishments'
       post-process: 'Post-Processing Actions'
       bedrock-forms: 'Bedrock Forms'
-      audit: 'Audit'
+      audit: 'Activity'
       smart-priority: 'Smart Priority'
 
 notify:
@@ -1378,7 +1392,7 @@ admin:
   help-purge: '<gray>/reports purge [days] <dark_gray>- <gray>Purge old data'
   help-stats: '<gray>/reports stats <dark_gray>- <gray>Show statistics'
   help-export: '<gray>/reports export <dark_gray>- <gray>Export CSV'
-  help-audit: '<gray>/reports audit [page] <dark_gray>- <gray>Read the audit log'
+  help-audit: '<gray>/reports audit [type] [page] <dark_gray>- <gray>Read the activity log'
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Reload the plugin'
   help-update: '<gray>/reports update <dark_gray>- <gray>Check for plugin updates'
   help-config: '<gray>/reports config <list|get|set|reset> [key] [value...] <dark_gray>- <gray>View and edit settings in game'
@@ -1417,7 +1431,7 @@ admin:
   export-started: '<yellow>Exporting CSV asynchronously…'
   export-done: '<green>Export complete: <white>%file%</white>'
   export-failed: '<red>Export failed. Check the console.'
-  audit-header: '<gold>===== Audit log (page %page%) ====='
+  audit-header: '<gold>===== Activity log (page %page%) ====='
   audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
   audit-empty: '<gray>No audit entries.'
   stats-header: '<gold>===== ReportDesk Statistics ====='
@@ -1613,7 +1627,7 @@ web:
   "玩家档案": "Player profiles"
   "关注列表": "Watchlist"
   "统计报表": "Analytics"
-  "审计日志": "Audit log"
+  "操作日志": "Activity log"
   "系统": "System"
   "配置中心": "Config center"
   "维护工具": "Maintenance"
@@ -1691,7 +1705,7 @@ web:
   "关注时间": "Watched at"
   "最近举报": "Latest report"
   "导出报表": "Export report"
-  "，记录全部管理操作": ", recording all administrative actions"
+  "，记录管理员、玩家与系统的全部操作": ", recording all staff, player and system actions"
   "搜索操作人 / 详情…": "Search operator / detail…"
   "全部动作": "All actions"
   "受理": "Claim"
@@ -1727,7 +1741,7 @@ web:
   "需二次确认": "Requires confirmation"
   "清空全部已结案举报": "Clear all closed reports"
   "清空全部举报数据": "Clear all report data"
-  "不可撤销，操作会写入审计日志": "Irreversible; the action is written to the audit log"
+  "不可撤销，操作会写入操作日志": "Irreversible; the action is written to the activity log"
   "控制台登录账户与权限说明": "Console login accounts and permission说明"
   "权限节点": "Permission nodes"
   "登录方式": "Login method"
@@ -1861,7 +1875,7 @@ web:
   "次": "times"
   "当前超时清单": "Current overdue list"
   "超时": "Overdue"
-  "没有匹配的审计记录": "No matching audit records"
+  "没有匹配的操作记录": "No matching activity records"
   "共": "Total"
   "条记录": "records"
   "基础信息": "Basic info"
@@ -1876,7 +1890,7 @@ web:
   "结案后处理": "Post-close handling"
   "基岩版表单": "Bedrock forms"
   "智能优先级": "Smart priority"
-  "审计": "Audit"
+  "操作日志": "Activity"
   "在线配置": "Online config"
   "安全": "Security"
   "切换": "Toggle"
@@ -1888,7 +1902,7 @@ web:
   "项": "items"
   "项已修改（未保存）": "items modified (unsaved)"
   "永久": "Permanent"
-  "审计条目": "Audit entries"
+  "操作日志条目": "Audit entries"
   "估算存储": "Estimated storage"
   "备份上限": "Backup limit"
   "释放": "Free up"

@@ -466,13 +466,13 @@ gui:
     hub-config-lore:
       - '<gray>在游戏内浏览并修改配置项'
       - '<yellow>点击打开'
-    hub-audit-name: '<gold>审计日志'
+    hub-audit-name: '<gold>操作日志'
     hub-audit-lore:
       - '<gray>查看管理员操作记录'
       - '<yellow>点击浏览'
     hub-misc-name: '<gray>其他工具'
     hub-misc-lore:
-      - '<gray>状态、数据工具、审计、Webhook 测试与帮助'
+      - '<gray>状态、数据工具、操作日志、Webhook 测试与帮助'
       - '<yellow>点击打开'
     queue-title: '<dark_aqua>举报队列 <dark_gray>» <gray>第 %page% / %pages% 页'
     queue-header-name: '<gold>举报队列 <dark_gray>| <gray>共 %total% 条'
@@ -784,7 +784,7 @@ gui:
       punishments: '举报结案后的联动处罚开关。'
       post-process: '举报结案（核实成立）后弹出的一键处罚 / 奖励操作面板（增强层，默认关闭）。'
       bedrock-forms: '基岩版原生表单适配（需 Geyser + Floodgate + Cumulus，增强层，默认关闭）。'
-      audit: '管理操作审计日志的开关、保留与分页。'
+      audit: '操作日志的开关、保留与分页。'
       security: '输入长度、备注上限和玩家名校验。'
       config-editor: '在线修改 config.yml 的开关、备份与输入限制。'
       web-api: '浏览器管理后台的开关、端口、会话与实时推送设置。'
@@ -946,10 +946,17 @@ gui:
       bedrock-forms:
         enabled: '启用基岩版表单'
       audit:
-        enabled: '启用审计日志'
-        retention-days: '审计保留天数'
-        page-size: '审计每页数量'
-        max-size-mb: '审计文件容量上限（MB）'
+        enabled: '启用操作日志'
+        retention-days: '操作日志保留天数（非玩家）'
+        page-size: '操作日志每页数量'
+        max-size-mb: '操作日志文件容量上限（MB）'
+        staff-enabled: '记录管理员操作'
+        player-enabled: '记录玩家操作'
+        system-enabled: '记录系统动作'
+        log-views: '记录查看类操作'
+        log-rejected: '记录被拒绝的操作'
+        detail-max-chars: '详情最大字符数'
+        player-retention-days: '玩家日志保留天数'
       security:
         admin-cooldown-millis: '管理操作冷却（毫秒）'
         pending-timeout-seconds: '待处理超时（秒）'
@@ -1155,10 +1162,17 @@ gui:
       bedrock-forms:
         enabled: '启用基岩版原生表单适配（需服务器安装 Geyser + Floodgate + Cumulus），让基岩端玩家用原生表单提交 / 查看举报；Java 端不受影响。增强层，默认关闭。'
       audit:
-        enabled: '记录管理操作和配置修改。'
-        retention-days: '审计日志在存储中保留的天数。'
-        page-size: '审计查看界面每页显示的记录数量。'
-        max-size-mb: '审计日志文件的总大小上限（MB），超出时优先删除最旧的文件；0 表示仅按天数保留。'
+        enabled: '记录管理员、玩家与系统的全部操作。'
+        retention-days: '非玩家操作日志在存储中保留的天数。'
+        page-size: '操作日志查看界面每页显示的记录数量。'
+        max-size-mb: '操作日志文件的总大小上限（MB），超出时优先删除最旧的文件；0 表示仅按天数保留。'
+        staff-enabled: '是否记录管理员游戏内操作与网页后台操作。'
+        player-enabled: '是否记录玩家提交、回复、查看、历史、表单与取消等操作。'
+        system-enabled: '是否记录自动关闭、到期清理等系统自动动作。'
+        log-views: '是否记录查看举报详情、历史列表、回复列表与帮助等查看类操作。'
+        log-rejected: '是否记录因冷却、限流或非法输入被拒绝的玩家操作。'
+        detail-max-chars: '单条操作日志详情允许的最大字符数，超出部分截断。'
+        player-retention-days: '玩家操作日志在存储中保留的天数。0 表示永久保留。'
       security:
         admin-cooldown-millis: '同一管理员两次管理操作之间至少间隔的毫秒数。'
         pending-timeout-seconds: '等待管理员输入操作内容的最长秒数。'
@@ -1216,7 +1230,7 @@ gui:
       - '<gray>语言：<white>%language%'
       - '<gray>存储：<white>%storage%'
       - '<gray>在线玩家：<white>%online%'
-    misc-audit-name: '<gold>审计日志'
+    misc-audit-name: '<gold>操作日志'
     misc-audit-lore:
       - '<gray>查看管理员操作记录'
       - '<yellow>点击浏览'
@@ -1246,10 +1260,10 @@ gui:
       - '<gray>待处理：<white>%open%</white> <dark_gray>| <gray>已关闭：<white>%closed%'
       - '<gray>逾期：<red>%overdue%</red>'
       - '<gray>垃圾标记率: <white>%garbage-flag-rate%</white>'
-    misc-retention-name: '<aqua>保留与审计'
+    misc-retention-name: '<aqua>保留与操作日志'
     misc-retention-lore:
       - '<gray>举报保留 <white>%retention-days%</white> 天'
-      - '<gray>审计日志保留 <white>%audit-retention-days%</white> 天'
+      - '<gray>操作日志保留 <white>%audit-retention-days%</white> 天'
       - '<gray>自动关闭：%auto-close-state%<gray>（%auto-close-days% 天）'
     misc-webhook-name: '<aqua>Webhook 测试'
     misc-webhook-lore:
@@ -1260,7 +1274,7 @@ gui:
     misc-webhook-sent: '<green>测试 Webhook 已发送，请查看 Discord 频道。'
     misc-webhook-failed: '<red>测试 Webhook 发送失败，请检查控制台日志与 URL。'
     maintenance-started: '<yellow>正在异步执行维护…'
-    maintenance-done: '<green>维护完成：自动关闭 %auto% 条，删除 %reports% 条举报、%evidence% 份证据、%audit% 个审计文件。'
+    maintenance-done: '<green>维护完成：自动关闭 %auto% 条，删除 %reports% 条举报、%evidence% 份证据、%audit% 个操作日志文件。'
     confirm-title: '<dark_red>确认执行：%action%'
     confirm-yes-name: '<red>确认执行'
     confirm-yes-lore:
@@ -1271,8 +1285,8 @@ gui:
       - '<gray>返回其他工具'
     action-purge: '清理超过 %days% 天的旧数据'
     action-maintenance: '立即维护'
-    audit-title: '<dark_aqua>审计日志 <dark_gray>» <gray>第 %page% / %pages% 页'
-    audit-header-name: '<gold>审计日志 <dark_gray>| <gray>%count% 条记录'
+    audit-title: '<dark_aqua>操作日志 <dark_gray>» <gray>第 %page% / %pages% 页'
+    audit-header-name: '<gold>操作日志 <dark_gray>| <gray>%count% 条记录'
     audit-header-lore:
       - '<gray>当前页记录：<white>%count%</white>'
       - '<gray>第 <white>%page%</white> / %pages% 页'
@@ -1282,8 +1296,8 @@ gui:
     audit-item-lore:
       - '<gray>时间：<white>%time%'
       - '<gray>举报：<white>#%report%'
-    audit-disabled: '<red>审计日志当前已关闭（audit.enabled=false）。'
-    audit-read-failed: '<red>读取审计日志失败，请查看控制台。'
+    audit-disabled: '<red>操作日志当前已关闭（audit.enabled=false）。'
+    audit-read-failed: '<red>读取操作日志失败，请查看控制台。'
     quick-open-name: '<green>只看未处理'
     quick-open-lore:
       - '<gray>快速切换到待处理举报'
@@ -1335,7 +1349,7 @@ gui:
       punishments: '联动处罚'
       post-process: '结案后一键处罚 / 奖励'
       bedrock-forms: '基岩版表单'
-      audit: '审计'
+      audit: '操作日志'
       smart-priority: '智能优先级'
 
 notify:
@@ -1378,7 +1392,7 @@ admin:
   help-purge: '<gray>/reports purge [天数] <dark_gray>- <gray>清理旧数据'
   help-stats: '<gray>/reports stats <dark_gray>- <gray>查看统计'
   help-export: '<gray>/reports export <dark_gray>- <gray>导出 CSV'
-  help-audit: '<gray>/reports audit [页码] <dark_gray>- <gray>查看审计日志'
+  help-audit: '<gray>/reports audit [角色] [页码] <dark_gray>- <gray>查看操作日志'
   help-reload: '<gray>/reports reload <dark_gray>- <gray>重载配置'
   help-update: '<gray>/reports update <dark_gray>- <gray>检查插件更新'
   help-config: '<gray>/reports config <list|get|set|reset> [键] [值...] <dark_gray>- <gray>在线查看与修改配置'
@@ -1412,14 +1426,14 @@ admin:
   target-not-online: '<red>目标玩家不在线，无法传送。'
   evidence-disabled: '<red>证据层当前未启用（evidence.enabled=false）。'
   evidence-empty: '<gray>举报 <white>#%id%</white> 没有证据记录。'
-  purged: '<green>清理完成：删除 %reports% 条举报、%evidence% 份证据、%audit% 个审计文件。'
+  purged: '<green>清理完成：删除 %reports% 条举报、%evidence% 份证据、%audit% 个操作日志文件。'
   purge-none: '<gray>没有需要清理的数据。'
   export-started: '<yellow>正在异步导出 CSV…'
   export-done: '<green>导出完成：<white>%file%</white>'
   export-failed: '<red>导出失败，请查看控制台。'
-  audit-header: '<gold>===== 审计日志（第 %page% 页）====='
+  audit-header: '<gold>===== 操作日志（第 %page% 页）====='
   audit-line: '<dark_gray>%time% <gray>%actor% <white>%action% <gray>#%report% <dark_gray>%detail%'
-  audit-empty: '<gray>没有审计记录。'
+  audit-empty: '<gray>没有操作记录。'
   stats-header: '<gold>===== ReportDesk 统计 ====='
   stats-total: '<gray>举报总数：<white>%total%</white>'
   stats-status: '<gray>待处理 <white>%open%</white> <dark_gray>| <gray>已受理 <white>%claimed%</white> <dark_gray>| <gray>已结束 <white>%closed%</white>'
@@ -1613,7 +1627,7 @@ web:
   "玩家档案": "玩家档案"
   "关注列表": "关注列表"
   "统计报表": "统计报表"
-  "审计日志": "审计日志"
+  "操作日志": "操作日志"
   "系统": "系统"
   "配置中心": "配置中心"
   "维护工具": "维护工具"
@@ -1691,7 +1705,7 @@ web:
   "关注时间": "关注时间"
   "最近举报": "最近举报"
   "导出报表": "导出报表"
-  "，记录全部管理操作": "，记录全部管理操作"
+  "，记录管理员、玩家与系统的全部操作": "，记录管理员、玩家与系统的全部操作"
   "搜索操作人 / 详情…": "搜索操作人 / 详情…"
   "全部动作": "全部动作"
   "受理": "受理"
@@ -1727,7 +1741,7 @@ web:
   "需二次确认": "需二次确认"
   "清空全部已结案举报": "清空全部已结案举报"
   "清空全部举报数据": "清空全部举报数据"
-  "不可撤销，操作会写入审计日志": "不可撤销，操作会写入审计日志"
+  "不可撤销，操作会写入操作日志": "不可撤销，操作会写入操作日志"
   "控制台登录账户与权限说明": "控制台登录账户与权限说明"
   "权限节点": "权限节点"
   "登录方式": "登录方式"
@@ -1861,7 +1875,7 @@ web:
   "次": "次"
   "当前超时清单": "当前超时清单"
   "超时": "超时"
-  "没有匹配的审计记录": "没有匹配的审计记录"
+  "没有匹配的操作记录": "没有匹配的操作记录"
   "共": "共"
   "条记录": "条记录"
   "基础信息": "基础信息"
@@ -1876,7 +1890,7 @@ web:
   "结案后处理": "结案后处理"
   "基岩版表单": "基岩版表单"
   "智能优先级": "智能优先级"
-  "审计": "审计"
+  "操作日志": "操作日志"
   "在线配置": "在线配置"
   "安全": "安全"
   "切换": "切换"
@@ -1888,7 +1902,7 @@ web:
   "项": "项"
   "项已修改（未保存）": "项已修改（未保存）"
   "永久": "永久"
-  "审计条目": "审计条目"
+  "操作日志条目": "操作日志条目"
   "估算存储": "估算存储"
   "备份上限": "备份上限"
   "释放": "释放"

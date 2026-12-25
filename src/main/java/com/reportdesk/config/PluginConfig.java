@@ -430,7 +430,19 @@ public record PluginConfig(
     }
   }
 
-  public record Audit(boolean enabled, int retentionDays, int pageSize, int maxFileSizeMb) {}
+  /** Unified activity log settings covering staff, player, web console and system actions. */
+  public record Audit(
+      boolean enabled,
+      boolean staffEnabled,
+      boolean playerEnabled,
+      boolean systemEnabled,
+      boolean logViews,
+      boolean logRejected,
+      int detailMaxChars,
+      int retentionDays,
+      int playerRetentionDays,
+      int pageSize,
+      int maxFileSizeMb) {}
 
   /** Optional weekly SLA summary pushed to the webhook (enhanced layer, off by default). */
   public record Sla(boolean weeklyEnabled, int weeklyIntervalHours) {}

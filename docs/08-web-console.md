@@ -87,7 +87,7 @@ web-api:
 | GET | `/api/reports/{id}` | 单条详情；有 `evidence` 权限时附带证据摘要 |
 | GET | `/api/reports/{id}/full-evidence` | 完整证据（需 `evidence`） |
 | GET | `/api/players` | 玩家目录 |
-| GET | `/api/audit` | 审计日志（需 `admin`） |
+| GET | `/api/audit` | 操作日志（需 `admin`；支持 `?q=`、`?page=`、`?type=STAFF\|PLAYER\|WEB\|SYSTEM\|CONSOLE`） |
 | GET | `/api/export` | 全量举报 CSV（需 `maintenance`） |
 
 **举报操作**（均为 POST，按操作需不同权限）

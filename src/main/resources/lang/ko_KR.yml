@@ -935,6 +935,13 @@ Java 클라이언트 언어 감지
         retention-days: '감사 보관 기간 (일)'
         page-size: '감사 페이지 크기'
         max-size-mb: '감사 파일 크기 제한 (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: '운영진 작업 쿨타임 (ms)'
         pending-timeout-seconds: '입력 대기 타임아웃 (초)'
@@ -1115,6 +1122,13 @@ Java 클라이언트의 시스템 지역 언어를 추정합니다(최선 처리
         retention-days: '감사 항목이 저장소에 보관되는 일수.'
         page-size: '뷰어에서 페이지당 표시되는 감사 항목 수.'
         max-size-mb: '감사 로그 파일의 최대 총 크기(MB)입니다. 오래된 파일부터 삭제되며, 0이면 일수 기준 보존만 적용됩니다.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: '운영진 두 작업 사이 최소 밀리초.'
         pending-timeout-seconds: '대기 중인 운영진 입력 대기 시간 (초).'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "플레이어 프로필"
   "关注列表": "관심 목록"
   "统计报表": "통계"
-  "审计日志": "감사 로그"
+  "操作日志": "감사 로그"
   "系统": "시스템"
   "配置中心": "설정 센터"
   "维护工具": "유지보수"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "관심 등록 시각"
   "最近举报": "최근 신고"
   "导出报表": "보고서 내보내기"
-  "，记录全部管理操作": ", 모든 관리 작업을 기록"
+  "，记录管理员、玩家与系统的全部操作": ", 모든 관리 작업을 기록"
   "搜索操作人 / 详情…": "운영자 / 상세 검색…"
   "全部动作": "모든 작업"
   "受理": "처리 시작"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "확인 필요"
   "清空全部已结案举报": "모든 종료 신고 삭제"
   "清空全部举报数据": "모든 신고 데이터 삭제"
-  "不可撤销，操作会写入审计日志": "되돌릴 수 없습니다. 작업은 감사 로그에 기록됩니다"
+  "不可撤销，操作会写入操作日志": "되돌릴 수 없습니다. 작업은 감사 로그에 기록됩니다"
   "控制台登录账户与权限说明": "콘솔 로그인 계정 및 권한"
   "权限节点": "권한 노드"
   "登录方式": "로그인 방식"
@@ -1792,7 +1806,7 @@ web:
   "次": "회"
   "当前超时清单": "현재 기한 초과 목록"
   "超时": "기한 초과"
-  "没有匹配的审计记录": "일치하는 감사 기록이 없습니다"
+  "没有匹配的操作记录": "일치하는 감사 기록이 없습니다"
   "共": "총"
   "条记录": "건의 기록"
   "基础信息": "기본 정보"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "종료 후 처리"
   "基岩版表单": "Bedrock 양식"
   "智能优先级": "스마트 우선순위"
-  "审计": "감사"
+  "操作日志": "감사"
   "在线配置": "온라인 설정"
   "安全": "보안"
   "切换": "전환"
@@ -1819,7 +1833,7 @@ web:
   "项": "건"
   "项已修改（未保存）": "건 수정됨 (저장 안 됨)"
   "永久": "영구"
-  "审计条目": "감사 항목"
+  "操作日志条目": "감사 항목"
   "估算存储": "예상 저장소"
   "备份上限": "백업 제한"
   "释放": "해제"

@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -40,8 +41,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * Asynchronous append-only audit log. A dedicated executor keeps audit writes off the main thread
- * and ensures lines are appended in order.
+ * Asynchronous append-only unified activity log. A dedicated executor keeps writes off the main
+ * thread and ensures lines are appended in order. Supports filtering by actor type and per-type
+ * retention cleanup while staying compatible with legacy six-column log files.
  */
 public final class AuditStorage {
 
@@ -126,7 +128,14 @@ public final class AuditStorage {
   /** Reads newest entries first and returns the requested page. */
   public CompletableFuture<List<String>> readPage(int page, int pageSize) {
 
-    return readPageInfo(page, pageSize).thenApply(AuditPage::lines);
+    return readPageInfo(page, pageSize, null).thenApply(AuditPage::lines);
+  }
+
+  /** Reads newest entries first, filtered by actor type ({@code null} means all). */
+  public CompletableFuture<List<String>> readPage(
+      int page, int pageSize, AuditEntry.ActorType filter) {
+
+    return readPageInfo(page, pageSize, filter).thenApply(AuditPage::lines);
   }
 
   /**
@@ -135,6 +144,13 @@ public final class AuditStorage {
    * <p>GUI can render correct previous/next buttons.
    */
   public CompletableFuture<AuditPage> readPageInfo(int page, int pageSize) {
+
+    return readPageInfo(page, pageSize, null);
+  }
+
+  /** Same as {@link #readPageInfo(int, int)} but restricts results to one actor type. */
+  public CompletableFuture<AuditPage> readPageInfo(
+      int page, int pageSize, AuditEntry.ActorType filter) {
 
     return CompletableFuture.supplyAsync(
         () -> {
@@ -168,7 +184,18 @@ public final class AuditStorage {
 
             try {
 
-              lines.addAll(Files.readAllLines(file, StandardCharsets.UTF_8));
+              for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+
+                if (filter == null || entryMatches(line, filter)) {
+
+                  lines.add(line);
+                }
+
+                if (lines.size() >= MAX_READ_LINES) {
+
+                  break;
+                }
+              }
 
             } catch (IOException exception) {
 
@@ -253,6 +280,13 @@ public final class AuditStorage {
    */
   public CompletableFuture<List<String>> search(String keyword, int limit) {
 
+    return search(keyword, limit, null);
+  }
+
+  /** Same as {@link #search(String, int)} but restricts results to one actor type. */
+  public CompletableFuture<List<String>> search(
+      String keyword, int limit, AuditEntry.ActorType filter) {
+
     String needle = keyword == null ? "" : keyword.trim().toLowerCase(java.util.Locale.ROOT);
 
     int cap = Math.max(1, limit);
@@ -306,7 +340,8 @@ public final class AuditStorage {
               String line = lines.get(index);
 
               if (!line.isBlank()
-                  && (needle.isEmpty() || line.toLowerCase(java.util.Locale.ROOT).contains(needle))) {
+                  && (needle.isEmpty() || line.toLowerCase(java.util.Locale.ROOT).contains(needle))
+                  && (filter == null || entryMatches(line, filter))) {
 
                 matches.add(line);
 
@@ -332,6 +367,12 @@ public final class AuditStorage {
    * @return the written file, or a failed future when the directory cannot be created
    */
   public CompletableFuture<Path> exportCsv(Path outputDirectory) {
+
+    return exportCsv(outputDirectory, null);
+  }
+
+  /** Same as {@link #exportCsv(Path)} but restricts exported rows to one actor type. */
+  public CompletableFuture<Path> exportCsv(Path outputDirectory, AuditEntry.ActorType filter) {
 
     return CompletableFuture.supplyAsync(
         () -> {
@@ -386,14 +427,14 @@ public final class AuditStorage {
 
             StringBuilder builder = new StringBuilder();
 
-            builder.append('\ufeff').append("timestamp,actor,action,report_id,detail\n");
+            builder.append('\ufeff').append("timestamp,actor,action,report_id,detail,actor_type\n");
 
             for (String line : all) {
 
               com.reportdesk.core.AuditEntry entry =
                   com.reportdesk.core.AuditEntry.fromLine(line);
 
-              if (entry == null) {
+              if (entry == null || !entry.matches(filter)) {
 
                 continue;
               }
@@ -408,6 +449,8 @@ public final class AuditStorage {
                   .append(entry.reportId() <= 0 ? "-" : entry.reportId())
                   .append(',')
                   .append(csv(entry.detail()))
+                  .append(',')
+                  .append(csv(entry.actorType().name()))
                   .append('\n');
             }
 
@@ -525,6 +568,154 @@ public final class AuditStorage {
           return deleted;
         },
         executor);
+  }
+
+  /**
+   * Removes expired entries line by line, using {@code playerCutoffMillis} for player rows and
+   * {@code staffCutoffMillis} for all other rows. A non-positive cutoff disables deletion for that
+   * group; unparseable lines are kept to avoid accidental data loss. Runs off the main thread.
+   *
+   * @return the number of log files deleted entirely
+   */
+  public CompletableFuture<Integer> purgeExpired(long staffCutoffMillis, long playerCutoffMillis) {
+
+    if (staffCutoffMillis <= 0L && playerCutoffMillis <= 0L) {
+
+      return CompletableFuture.completedFuture(0);
+    }
+
+    return CompletableFuture.supplyAsync(
+        () -> {
+          if (!Files.isDirectory(directory)) {
+
+            return 0;
+          }
+
+          List<Path> files;
+
+          try (var stream = Files.list(directory)) {
+
+            files =
+                stream
+                    .filter(path -> path.getFileName().toString().endsWith(".log"))
+                    .toList();
+
+          } catch (IOException exception) {
+
+            warn("Failed to scan audit directory: " + exception.getMessage());
+
+            return 0;
+          }
+
+          int deletedFiles = 0;
+
+          for (Path file : files) {
+
+            List<String> lines;
+
+            try {
+
+              lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+
+            } catch (IOException exception) {
+
+              warn("Failed to read audit log " + file.getFileName() + ": " + exception.getMessage());
+
+              continue;
+            }
+
+            List<String> kept = new ArrayList<>(lines.size());
+
+            for (String line : lines) {
+
+              AuditEntry entry = AuditEntry.fromLine(line);
+
+              if (entry == null) {
+
+                kept.add(line);
+
+                continue;
+              }
+
+              long cutoff =
+                  entry.actorType() == AuditEntry.ActorType.PLAYER
+                      ? playerCutoffMillis
+                      : staffCutoffMillis;
+
+              if (cutoff <= 0L || entry.timestamp() >= cutoff) {
+
+                kept.add(line);
+              }
+            }
+
+            if (kept.size() == lines.size()) {
+
+              continue;
+            }
+
+            if (kept.isEmpty()) {
+
+              try {
+
+                if (Files.deleteIfExists(file)) {
+
+                  deletedFiles++;
+                }
+
+              } catch (IOException exception) {
+
+                warn(
+                    "Failed to purge audit file "
+                        + file.getFileName()
+                        + ": "
+                        + exception.getMessage());
+              }
+
+              continue;
+            }
+
+            Path temporary = file.resolveSibling(file.getFileName().toString() + ".tmp");
+
+            try {
+
+              Files.write(
+                  temporary,
+                  kept,
+                  StandardCharsets.UTF_8,
+                  StandardOpenOption.CREATE,
+                  StandardOpenOption.TRUNCATE_EXISTING,
+                  StandardOpenOption.WRITE);
+
+              Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
+
+            } catch (IOException exception) {
+
+              warn(
+                  "Failed to rewrite audit file "
+                      + file.getFileName()
+                      + ": "
+                      + exception.getMessage());
+
+              try {
+
+                Files.deleteIfExists(temporary);
+
+              } catch (IOException ignored) {
+
+              }
+            }
+          }
+
+          return deletedFiles;
+        },
+        executor);
+  }
+
+  private static boolean entryMatches(String line, AuditEntry.ActorType filter) {
+
+    AuditEntry entry = AuditEntry.fromLine(line);
+
+    return entry != null && entry.matches(filter);
   }
 
   private static String csv(Object value) {

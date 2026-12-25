@@ -3,7 +3,7 @@
 > 本目录是 ReportDesk 的**技术文档手册**，面向服主、管理员、运维人员与二次开发者。
 > 全部内容基于当前源码、插件描述符、默认配置与资源文件编写，力求与代码行为一致。
 
-ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 Jar 内提供玩家举报 GUI、管理员受理工作流、异步持久化、审计日志、可选的证据采集层，以及基于浏览器的现代化管理后台。
+ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 Jar 内提供玩家举报 GUI、管理员受理工作流、异步持久化、操作日志、可选的证据采集层，以及基于浏览器的现代化管理后台。
 
 - 项目主页与用户向简介：见仓库根目录的 `README.md`
 - 许可证：GPL-3.0-only（见 `LICENSE`）
@@ -22,7 +22,7 @@ ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 
 | 04 | [领域模型与状态机](04-domain-model.md) | `Report` 模型、状态/结论/优先级枚举、仓库索引、限流、优先级与 SLA |
 | 05 | [命令与权限](05-commands-permissions.md) | `/report` 与 `/reports` 全部子命令、参数、权限节点与校验规则 |
 | 06 | [配置参考](06-configuration.md) | `config.yml` 全部分区逐项说明、默认值、在线编辑与热重载 |
-| 07 | [存储与数据管理](07-storage-and-data.md) | WAL + 快照机制、审计日志、证据、备份、导出、保留与清理、文件格式 |
+| 07 | [存储与数据管理](07-storage-and-data.md) | WAL + 快照机制、操作日志、证据、备份、导出、保留与清理、文件格式 |
 | 08 | [Web 控制台与 HTTP API](08-web-console.md) | 启用与登录、界面、账号与权限、完整端点清单、SSE、安全机制 |
 | 09 | [开发者 API、事件与扩展](09-api-events-extensions.md) | `com.reportdesk.api`、查询/写入/结果、`ActionStatus`、12 个事件、6 类 SPI |
 | 10 | [国际化](10-internationalization.md) | 消息引擎、语言包、按玩家语言渲染、新增语言、Web 字典 |

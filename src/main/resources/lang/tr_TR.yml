@@ -935,6 +935,13 @@ Java İstemci Dilini Algıla
         retention-days: 'Denetim Saklama Günü'
         page-size: 'Denetim Sayfa Boyutu'
         max-size-mb: 'Denetim Dosya Boyutu Sınırı (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Ekip İşlem Soğuma Süresi (ms)'
         pending-timeout-seconds: 'Bekleyen Girdi Süresi (saniye)'
@@ -1115,6 +1122,13 @@ Java istemcilerinin sistem bölge dilini tahmin eder (olası olduğunca).
         retention-days: 'Denetim girdilerinin depoda tutulacağı gün.'
         page-size: 'Görüntüleyicide sayfa başına gösterilen denetim girdisi.'
         max-size-mb: 'Denetim günlük dosyalarının toplam boyut üst sınırı (MB). Önce en eski dosyalar silinir; 0 yalnızca gün bazlı saklamayı uygular.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'İki ekip işlemi arasındaki minimum milisaniye.'
         pending-timeout-seconds: 'Bekleyen ekip girdileri için ne kadar bekleneceği (saniye olarak).'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "Oyuncu profilleri"
   "关注列表": "İzleme listesi"
   "统计报表": "Analiz"
-  "审计日志": "Denetim kaydı"
+  "操作日志": "Denetim kaydı"
   "系统": "Sistem"
   "配置中心": "Yapılandırma merkezi"
   "维护工具": "Bakım"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "İzlenme zamanı"
   "最近举报": "Son ihbar"
   "导出报表": "Raporu dışa aktar"
-  "，记录全部管理操作": ", tüm yönetici işlemlerini kaydeder"
+  "，记录管理员、玩家与系统的全部操作": ", tüm yönetici işlemlerini kaydeder"
   "搜索操作人 / 详情…": "Operatör / detay ara…"
   "全部动作": "Tüm işlemler"
   "受理": "Üstlenmek"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "Onay gerekli"
   "清空全部已结案举报": "Tüm kapalı ihbarları temizle"
   "清空全部举报数据": "Tüm ihbar verilerini temizle"
-  "不可撤销，操作会写入审计日志": "Geri alınamaz; işlem denetim kaydına yazılır"
+  "不可撤销，操作会写入操作日志": "Geri alınamaz; işlem denetim kaydına yazılır"
   "控制台登录账户与权限说明": "Konsol giriş hesapları ve izinleri"
   "权限节点": "İzin düğümleri"
   "登录方式": "Giriş yöntemi"
@@ -1792,7 +1806,7 @@ web:
   "次": "kez"
   "当前超时清单": "Mevcut süresi geçen listesi"
   "超时": "Süresi geçti"
-  "没有匹配的审计记录": "Eşleşen denetim kaydı yok"
+  "没有匹配的操作记录": "Eşleşen denetim kaydı yok"
   "共": "Toplam"
   "条记录": "kayıt"
   "基础信息": "Temel bilgiler"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "Kapatma sonrası işlem"
   "基岩版表单": "Bedrock formları"
   "智能优先级": "Akıllı öncelik"
-  "审计": "Denetim"
+  "操作日志": "Denetim"
   "在线配置": "Çevrimiçi yapılandırma"
   "安全": "Güvenlik"
   "切换": "Değiştir"
@@ -1819,7 +1833,7 @@ web:
   "项": "öğe"
   "项已修改（未保存）": "değiştirildi (kaydedilmedi)"
   "永久": "Kalıcı"
-  "审计条目": "Denetim kayıtları"
+  "操作日志条目": "Denetim kayıtları"
   "估算存储": "Tahmini depolama"
   "备份上限": "Yedek sınırı"
   "释放": "Boşalt"

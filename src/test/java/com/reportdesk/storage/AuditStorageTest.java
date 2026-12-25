@@ -253,7 +253,7 @@ class AuditStorageTest {
 
       assertTrue(content.startsWith("\ufeff"));
 
-      assertTrue(content.startsWith("\ufefftimestamp,actor,action,report_id,detail\n"));
+      assertTrue(content.startsWith("\ufefftimestamp,actor,action,report_id,detail,actor_type\n"));
 
       // Two entries: one with report id 7, one rendered as '-' (reportId <= 0).
       assertTrue(content.contains("CLAIM"));
@@ -342,6 +342,134 @@ class AuditStorageTest {
       assertEquals(0, storage.purgeOverSize(0).join());
 
       assertEquals(0, storage.purgeOverSize(-1).join());
+
+    } finally {
+
+      storage.shutdown();
+    }
+  }
+
+  @Test
+  void readPageAndSearchFilterByActorType() throws IOException {
+
+    AuditStorage storage = new AuditStorage(temp, true, 5, warnings::add);
+
+    try {
+
+      long now = System.currentTimeMillis();
+
+      storage
+          .append(
+              new AuditEntry(
+                  now - 2_000L,
+                  UUID.randomUUID(),
+                  "Admin",
+                  "CLAIM",
+                  1L,
+                  "alpha",
+                  AuditEntry.ActorType.STAFF))
+          .join();
+
+      storage
+          .append(
+              new AuditEntry(
+                  now - 1_000L,
+                  UUID.randomUUID(),
+                  "Steve",
+                  "REPORT_CREATE",
+                  2L,
+                  "beta",
+                  AuditEntry.ActorType.PLAYER))
+          .join();
+
+      storage
+          .append(
+              new AuditEntry(
+                  now,
+                  UUID.randomUUID(),
+                  "system",
+                  "AUTO_CLOSE",
+                  0L,
+                  "gamma",
+                  AuditEntry.ActorType.SYSTEM))
+          .join();
+
+      assertEquals(3, storage.readPage(1, 10).join().size());
+
+      List<String> playerLines = storage.readPage(1, 10, AuditEntry.ActorType.PLAYER).join();
+
+      assertEquals(1, playerLines.size());
+
+      assertTrue(playerLines.get(0).contains("REPORT_CREATE"));
+
+      assertEquals(1, storage.search("beta", 10, AuditEntry.ActorType.PLAYER).join().size());
+
+      assertEquals(0, storage.search("beta", 10, AuditEntry.ActorType.STAFF).join().size());
+
+      Path csv = storage.exportCsv(temp.resolve("filtered"), AuditEntry.ActorType.PLAYER).join();
+
+      String content = Files.readString(csv, java.nio.charset.StandardCharsets.UTF_8);
+
+      assertTrue(content.contains("REPORT_CREATE"));
+
+      assertFalse(content.contains("CLAIM"));
+
+      assertTrue(content.contains(",PLAYER\n"));
+
+    } finally {
+
+      storage.shutdown();
+    }
+  }
+
+  @Test
+  void purgeExpiredUsesPerTypeCutoffs() {
+
+    AuditStorage storage = new AuditStorage(temp, true, 5, warnings::add);
+
+    try {
+
+      long now = System.currentTimeMillis();
+
+      long old = now - 10_000L;
+
+      storage
+          .append(
+              new AuditEntry(
+                  old,
+                  UUID.randomUUID(),
+                  "Steve",
+                  "REPORT_CREATE",
+                  1L,
+                  "",
+                  AuditEntry.ActorType.PLAYER))
+          .join();
+
+      storage
+          .append(
+              new AuditEntry(
+                  old, UUID.randomUUID(), "Admin", "CLAIM", 1L, "", AuditEntry.ActorType.STAFF))
+          .join();
+
+      storage
+          .append(
+              new AuditEntry(
+                  now,
+                  UUID.randomUUID(),
+                  "Steve",
+                  "PLAYER_REPLY",
+                  1L,
+                  "",
+                  AuditEntry.ActorType.PLAYER))
+          .join();
+
+      assertEquals(0, storage.purgeExpired(old + 1_000L, now - 1_000L).join());
+
+      List<String> remaining = storage.readPage(1, 10).join();
+
+      assertEquals(1, remaining.size());
+
+      assertTrue(remaining.get(0).contains("PLAYER_REPLY"));
 
     } finally {
 

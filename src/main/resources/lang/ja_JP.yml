@@ -935,6 +935,13 @@ Javaクライアント言語の検出
         retention-days: '監査保持日数'
         page-size: '監査のページサイズ'
         max-size-mb: '監査ファイルサイズ上限 (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: '運営操作クールダウン (ms)'
         pending-timeout-seconds: '入力待機タイムアウト (秒)'
@@ -1115,6 +1122,13 @@ Javaクライアントのシステム地域言語を推定します（ベスト�
         retention-days: '監査エントリがストレージに保持される日数。'
         page-size: 'ビューアのページごとの監査エントリ数。'
         max-size-mb: '監査ログファイルの合計サイズ上限 (MB)。古いファイルから削除されます。0 の場合は日数保持のみ行います。'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: '運営操作 2 回間の最小ミリ秒。'
         pending-timeout-seconds: '未完了の運営入力を待つかの時間 (秒)。'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "プレイヤープロフィール"
   "关注列表": "ウォッチリスト"
   "统计报表": "分析"
-  "审计日志": "監査ログ"
+  "操作日志": "監査ログ"
   "系统": "システム"
   "配置中心": "設定センター"
   "维护工具": "メンテナンス"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "ウォッチ開始時刻"
   "最近举报": "最新の通報"
   "导出报表": "レポートエクスポート"
-  "，记录全部管理操作": "，すべての管理操作を記録"
+  "，记录管理员、玩家与系统的全部操作": "，すべての管理操作を記録"
   "搜索操作人 / 详情…": "操作者 / 詳細を検索…"
   "全部动作": "すべての操作"
   "受理": "受理"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "確認が必要"
   "清空全部已结案举报": "すべての結案済み通報を消去"
   "清空全部举报数据": "すべての通報データを消去"
-  "不可撤销，操作会写入审计日志": "取り消せません。操作は監査ログに記録されます"
+  "不可撤销，操作会写入操作日志": "取り消せません。操作は監査ログに記録されます"
   "控制台登录账户与权限说明": "コンソールのログインアカウントと権限"
   "权限节点": "権限ノード"
   "登录方式": "ログイン方法"
@@ -1792,7 +1806,7 @@ web:
   "次": "回"
   "当前超时清单": "現在の期限超過リスト"
   "超时": "期限超過"
-  "没有匹配的审计记录": "一致する監査記録がありません"
+  "没有匹配的操作记录": "一致する監査記録がありません"
   "共": "合計"
   "条记录": "件の記録"
   "基础信息": "基本情報"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "結案後の処理"
   "基岩版表单": "Bedrockフォーム"
   "智能优先级": "スマート優先度"
-  "审计": "監査"
+  "操作日志": "監査"
   "在线配置": "オンライン設定"
   "安全": "セキュリティ"
   "切换": "切り替え"
@@ -1819,7 +1833,7 @@ web:
   "项": "件"
   "项已修改（未保存）": "件の変更（未保存）"
   "永久": "永久"
-  "审计条目": "監査エントリ"
+  "操作日志条目": "監査エントリ"
   "估算存储": "推定ストレージ"
   "备份上限": "バックアップ上限"
   "释放": "解放"

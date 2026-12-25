@@ -1560,28 +1560,7 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
    */
   public void audit(String action, Player staff, long reportId, String detail) {
 
-    if (config == null || !config.audit().enabled() || auditStorage == null) {
-
-      return;
-    }
-
-    UUID actorId = staff == null ? new UUID(0L, 0L) : staff.getUniqueId();
-
-    String actorName =
-        staff == null ? messages.plain(MessageKeys.ADMIN_CONSOLE_ACTOR, Map.of()) : staff.getName();
-
-    AuditEntry entry =
-        new AuditEntry(System.currentTimeMillis(), actorId, actorName, action, reportId, detail);
-
-    auditStorage
-        .append(entry)
-        .whenComplete(
-            (ignored, throwable) -> {
-              if (throwable != null) {
-
-                warning("Failed to write audit entry: " + rootMessage(throwable));
-              }
-            });
+    logStaff(action, staff, reportId, detail);
   }
 
   public void audit(String action, Player staff, Report report, String detail) {
@@ -1595,28 +1574,149 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
    */
   public void auditActor(String action, String actorName, long reportId, String detail) {
 
-    if (config == null || !config.audit().enabled() || auditStorage == null) {
+    String name = actorName == null || actorName.isBlank() ? "console" : actorName.trim();
+
+    AuditEntry.ActorType type =
+        "console".equals(name) ? AuditEntry.ActorType.CONSOLE : AuditEntry.ActorType.STAFF;
+
+    logNamed(type, name, action, reportId, detail);
+  }
+
+  public void logStaff(String action, Player staff, long reportId, String detail) {
+
+    log(AuditEntry.ActorType.STAFF, staff, action, reportId, detail);
+  }
+
+  public void logPlayer(String action, Player player, long reportId, String detail) {
+
+    log(AuditEntry.ActorType.PLAYER, player, action, reportId, detail);
+  }
+
+  public void logPlayer(String action, Player player, Report report, String detail) {
+
+    logPlayer(action, player, report == null ? 0L : report.id(), detail);
+  }
+
+  /** Records a player view action when {@code audit.log-views} is enabled. */
+  public void logPlayerView(String action, Player player, long reportId, String detail) {
+
+    if (config != null && config.audit().logViews()) {
+
+      logPlayer(action, player, reportId, detail);
+    }
+  }
+
+  /** Records a rejected player action when {@code audit.log-rejected} is enabled. */
+  public void logPlayerRejected(String action, Player player, long reportId, String detail) {
+
+    if (config != null && config.audit().logRejected()) {
+
+      logPlayer(action, player, reportId, detail);
+    }
+  }
+
+  /** Records an automated system action (maintenance, auto-close, smart-priority, punishments). */
+  public void logSystem(String action, String actorName, long reportId, String detail) {
+
+    logNamed(AuditEntry.ActorType.SYSTEM, actorName, action, reportId, detail);
+  }
+
+  /** Records an action performed from the browser administration console. */
+  public void logWeb(String action, String username, long reportId, String detail) {
+
+    logNamed(AuditEntry.ActorType.WEB, username, action, reportId, detail);
+  }
+
+  /** Generic player-backed entry point used by the typed log methods. */
+  public void log(
+      AuditEntry.ActorType type, Player player, String action, long reportId, String detail) {
+
+    if (config == null || !config.audit().enabled() || auditStorage == null || !typeEnabled(type)) {
+
+      return;
+    }
+
+    UUID actorId = player == null ? new UUID(0L, 0L) : player.getUniqueId();
+
+    String actorName =
+        player == null ? messages.plain(MessageKeys.ADMIN_CONSOLE_ACTOR, Map.of()) : player.getName();
+
+    appendLogEntry(System.currentTimeMillis(), actorId, actorName, action, reportId, detail, type);
+  }
+
+  /** Generic non-player entry point used by the typed log methods. */
+  public void logNamed(
+      AuditEntry.ActorType type, String actorName, String action, long reportId, String detail) {
+
+    logNamed(type, new UUID(0L, 0L), actorName, action, reportId, detail);
+  }
+
+  /** Generic named-actor entry point that preserves the actor's UUID when available. */
+  public void logNamed(
+      AuditEntry.ActorType type,
+      UUID actorId,
+      String actorName,
+      String action,
+      long reportId,
+      String detail) {
+
+    if (config == null || !config.audit().enabled() || auditStorage == null || !typeEnabled(type)) {
 
       return;
     }
 
     String name = actorName == null || actorName.isBlank() ? "console" : actorName.trim();
 
+    appendLogEntry(
+        System.currentTimeMillis(),
+        actorId == null ? new UUID(0L, 0L) : actorId,
+        name,
+        action,
+        reportId,
+        detail,
+        type);
+  }
+
+  private boolean typeEnabled(AuditEntry.ActorType type) {
+
+    var settings = config.audit();
+
+    return switch (type) {
+      case STAFF, CONSOLE, WEB -> settings.staffEnabled();
+      case PLAYER -> settings.playerEnabled();
+      case SYSTEM -> settings.systemEnabled();
+      case UNKNOWN -> true;
+    };
+  }
+
+  private void appendLogEntry(
+      long timestamp,
+      UUID actorId,
+      String actorName,
+      String action,
+      long reportId,
+      String detail,
+      AuditEntry.ActorType type) {
+
+    String text = detail == null ? "" : detail;
+
+    int limit = config.audit().detailMaxChars();
+
+    if (text.length() > limit) {
+
+      text = text.substring(0, limit);
+    }
+
     AuditEntry entry =
-        new AuditEntry(
-            System.currentTimeMillis(),
-            new java.util.UUID(0L, 0L),
-            name,
-            action,
-            reportId,
-            detail == null ? "" : detail);
+        new AuditEntry(timestamp, actorId, actorName, action, reportId, text, type);
 
     auditStorage
         .append(entry)
         .whenComplete(
             (ignored, throwable) -> {
               if (throwable != null) {
-                warning("Failed to write audit entry: " + rootMessage(throwable));
+
+                warning("Failed to write activity log entry: " + rootMessage(throwable));
               }
             });
   }

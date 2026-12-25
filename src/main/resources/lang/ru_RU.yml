@@ -935,6 +935,13 @@ gui:
         retention-days: 'Дней хранения журнала'
         page-size: 'Размер страницы журнала'
         max-size-mb: 'Лимит размера аудита (МБ)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Период действия команды (мс)'
         pending-timeout-seconds: 'Ожидание ввода команды (с)'
@@ -1115,6 +1122,13 @@ gui:
         retention-days: 'Сколько дней хранить записи журнала.'
         page-size: 'Сколько записей журнала на страницу.'
         max-size-mb: 'Максимальный суммарный размер файлов аудита в МБ. Сначала удаляются самые старые; 0 — только хранение по дням.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'Минимальные миллисекунды между действиями команды.'
         pending-timeout-seconds: 'Сколько секунд ждать незавершённые вводы команды.'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "Профили игроков"
   "关注列表": "Список наблюдения"
   "统计报表": "Аналитика"
-  "审计日志": "Журнал аудита"
+  "操作日志": "Журнал аудита"
   "系统": "Система"
   "配置中心": "Центр настроек"
   "维护工具": "Обслуживание"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "Время добавления"
   "最近举报": "Последняя жалоба"
   "导出报表": "Экспорт отчёта"
-  "，记录全部管理操作": ", записывает все действия администрации"
+  "，记录管理员、玩家与系统的全部操作": ", записывает все действия администрации"
   "搜索操作人 / 详情…": "Поиск по оператору / деталям…"
   "全部动作": "Все действия"
   "受理": "Взять в работу"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "Требуется подтверждение"
   "清空全部已结案举报": "Очистить все закрытые жалобы"
   "清空全部举报数据": "Очистить все данные жалоб"
-  "不可撤销，操作会写入审计日志": "Необратимо; действие записывается в журнал аудита"
+  "不可撤销，操作会写入操作日志": "Необратимо; действие записывается в журнал аудита"
   "控制台登录账户与权限说明": "Учётные записи консоли и разрешения"
   "权限节点": "Узлы разрешений"
   "登录方式": "Способ входа"
@@ -1792,7 +1806,7 @@ web:
   "次": "раз"
   "当前超时清单": "Список просроченных сейчас"
   "超时": "Просрочено"
-  "没有匹配的审计记录": "Записи аудита не найдены"
+  "没有匹配的操作记录": "Записи аудита не найдены"
   "共": "Всего"
   "条记录": "записей"
   "基础信息": "Основная информация"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "Обработка после закрытия"
   "基岩版表单": "Формы Bedrock"
   "智能优先级": "Умный приоритет"
-  "审计": "Аудит"
+  "操作日志": "Аудит"
   "在线配置": "Онлайн-настройки"
   "安全": "Безопасность"
   "切换": "Переключить"
@@ -1819,7 +1833,7 @@ web:
   "项": "элементов"
   "项已修改（未保存）": "изменено (не сохранено)"
   "永久": "Постоянно"
-  "审计条目": "Записи аудита"
+  "操作日志条目": "Записи аудита"
   "估算存储": "Оценка хранилища"
   "备份上限": "Лимит резервных копий"
   "释放": "Освободить"

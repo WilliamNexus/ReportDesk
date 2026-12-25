@@ -23,7 +23,7 @@ plugins/ReportDesk/
 │   └── export/                      # CSV 导出
 │       ├── reports-<时间戳>.csv
 │       └── audit-export-<时间戳>.csv
-├── audit/                           # 审计日志（独立于 data 目录）
+├── audit/                           # 操作日志（独立于 data 目录）
 │   └── audit-YYYY-MM-DD.log
 └── web-console-credentials.txt      # 仅临时管理员账号时生成
 ```
@@ -61,16 +61,16 @@ plugins/ReportDesk/
 
 `reports.log` 每行为一个紧凑的 `Report` 对象或删除标记。
 
-## 7.3 审计日志
+## 7.3 操作日志
 
-`AuditStorage` 是 append-only、按天分文件的异步日志：
+`AuditStorage` 是 append-only、按天分文件的异步统一操作日志，同时记录管理员、玩家、Web 后台与系统自动动作：
 
-- 文件：`audit/audit-YYYY-MM-DD.log`，每行一条 `AuditEntry`（时间戳、操作者、动作、举报 id、详情）。
-- 所有管理操作经 `plugin.audit()` / `auditActor()` 写入；`audit.enabled=false` 时门面直接返回，不写盘。
-- `readPageInfo()`：倒序读文件、反转后分页，返回总页数供 GUI 渲染；最多读 1 万行。
-- `search(keyword, limit)`：不区分大小写子串匹配，倒序扫描，命中足够即停。
-- 清理：`purgeBefore(cutoff)` 按天数（最后修改时间）删文件；`purgeOverSize(maxBytes)` 在超过 `audit.max-size-mb` 时从最旧文件删起。
-- `exportCsv(dir)`：把全部审计按时间倒序写为带 BOM 的 CSV（`timestamp,actor,action,report_id,detail`）。
+- 文件：`audit/audit-YYYY-MM-DD.log`，每行一条 `AuditEntry`（时间戳、操作者 UUID、操作者名、动作、举报 id、详情、角色类型 `STAFF/PLAYER/CONSOLE/WEB/SYSTEM/UNKNOWN`）。升级前的 6 列历史日志仍可读取并按动作推断角色。
+- 入口：`plugin.audit()` / `logStaff()` / `auditActor()` / `logWeb()` / `logPlayer()` / `logPlayerView()` / `logPlayerRejected()` / `logSystem()`；`audit.enabled=false` 或对应角色开关关闭时直接返回，不写盘；详情按 `audit.detail-max-chars` 截断。
+- `readPageInfo(page, size, filter)`：倒序读文件、反转后分页，返回总页数供 GUI 渲染；最多读 1 万行，可按角色类型过滤。
+- `search(keyword, limit, filter)`：不区分大小写子串匹配，倒序扫描，命中足够即停。
+- 清理：`purgeExpired(staffCutoff, playerCutoff)` 按行区分保留期（`audit.retention-days` 与 `audit.player-retention-days`）重写或删除过期文件；`purgeBefore(cutoff)` 按文件最后修改时间删文件；`purgeOverSize(maxBytes)` 在超过 `audit.max-size-mb` 时从最旧文件删起。
+- `exportCsv(dir, filter)`：按时间倒序写带 BOM 的 CSV（`timestamp,actor,action,report_id,detail,actor_type`）。
 - 专用单线程 executor 保证追加顺序；关闭时 `awaitTermination`。
 
 CSV 单元格做公式注入防护：把首字符为 `= + - @` 或 tab 的单元格前置单引号，并压平 CR/LF，防止 Excel/LibreOffice 将其当作公式。

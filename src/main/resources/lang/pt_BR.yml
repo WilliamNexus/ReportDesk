@@ -935,6 +935,13 @@ Detectar idioma do cliente Java
         retention-days: 'Dias de Retenção da Auditoria'
         page-size: 'Tamanho da Página da Auditoria'
         max-size-mb: 'Limite de tamanho da auditoria (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Cooldown de Ação da Equipe (ms)'
         pending-timeout-seconds: 'Tempo Limite Pendente (segundos)'
@@ -1115,6 +1122,13 @@ Estima o idioma regional do sistema dos clientes Java (melhor esforço).
         retention-days: 'Quantos dias as entradas de auditoria são mantidas.'
         page-size: 'Entradas de auditoria exibidas por página no visualizador.'
         max-size-mb: 'Tamanho total máximo dos arquivos de auditoria em MB. Os mais antigos são removidos primeiro; 0 mantém apenas a retenção por dias.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'Milissegundos mínimos entre duas ações da equipe.'
         pending-timeout-seconds: 'Quanto tempo o plugin espera por entrada pendente da equipe, em segundos.'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "Perfis de jogadores"
   "关注列表": "Lista de observação"
   "统计报表": "Análises"
-  "审计日志": "Registro de auditoria"
+  "操作日志": "Registro de auditoria"
   "系统": "Sistema"
   "配置中心": "Central de configuração"
   "维护工具": "Manutenção"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "Observado em"
   "最近举报": "Última denúncia"
   "导出报表": "Exportar relatório"
-  "，记录全部管理操作": ", registra todas as ações administrativas"
+  "，记录管理员、玩家与系统的全部操作": ", registra todas as ações administrativas"
   "搜索操作人 / 详情…": "Pesquisar operador / detalhe…"
   "全部动作": "Todas as ações"
   "受理": "Assumir"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "Requer confirmação"
   "清空全部已结案举报": "Limpar todas as denúncias encerradas"
   "清空全部举报数据": "Limpar todos os dados de denúncias"
-  "不可撤销，操作会写入审计日志": "Irreversível; a ação é gravada no registro de auditoria"
+  "不可撤销，操作会写入操作日志": "Irreversível; a ação é gravada no registro de auditoria"
   "控制台登录账户与权限说明": "Contas de login do console e permissões"
   "权限节点": "Nós de permissão"
   "登录方式": "Método de login"
@@ -1792,7 +1806,7 @@ web:
   "次": "vezes"
   "当前超时清单": "Lista atual com SLA vencido"
   "超时": "Com SLA vencido"
-  "没有匹配的审计记录": "Nenhum registro de auditoria corresponde"
+  "没有匹配的操作记录": "Nenhum registro de auditoria corresponde"
   "共": "Total"
   "条记录": "registros"
   "基础信息": "Informações básicas"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "Tratamento pós-encerramento"
   "基岩版表单": "Formulários Bedrock"
   "智能优先级": "Prioridade inteligente"
-  "审计": "Auditoria"
+  "操作日志": "Auditoria"
   "在线配置": "Configuração online"
   "安全": "Seguridad"
   "切换": "Alternar"
@@ -1819,7 +1833,7 @@ web:
   "项": "itens"
   "项已修改（未保存）": "itens modificados (não salvos)"
   "永久": "Permanente"
-  "审计条目": "Entradas de auditoria"
+  "操作日志条目": "Entradas de auditoria"
   "估算存储": "Armazenamento estimado"
   "备份上限": "Limite de backups"
   "释放": "Liberar"

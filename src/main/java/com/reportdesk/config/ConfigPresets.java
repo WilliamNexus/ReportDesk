@@ -255,6 +255,7 @@ public final class ConfigPresets {
             update("reports.text-page-size", "50"),
             update("reports.retention-days", "180"),
             update("audit.retention-days", "365"),
+            update("audit.player-retention-days", "60"),
             update("audit.page-size", "50"),
             update("notifications.reporter.max-queued", "100"),
             update("notifications.watchlist.max-targets", "100"),

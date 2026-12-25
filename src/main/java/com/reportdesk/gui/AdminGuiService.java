@@ -83,6 +83,8 @@ public final class AdminGuiService {
 
   private static final int EMPTY_SLOT = 22;
 
+  private static final int AUDIT_FILTER_SLOT = 47;
+
   private static final int HUB_REPORTS = 19;
 
   private static final int HUB_NEXT = 21;
@@ -171,6 +173,8 @@ public final class AdminGuiService {
   private final GuiService gui;
 
   private final Map<UUID, String> playerQueries = new ConcurrentHashMap<>();
+
+  private final Map<UUID, AuditEntry.ActorType> auditFilters = new ConcurrentHashMap<>();
 
   public AdminGuiService(ReportDeskPlugin plugin, GuiService gui) {
 
@@ -1964,6 +1968,11 @@ public final class AdminGuiService {
   }
 
   public void openAudit(Player player, int requestedPage) {
+
+    openAudit(player, requestedPage, auditFilters.get(player.getUniqueId()));
+  }
+
+  public void openAudit(Player player, int requestedPage, AuditEntry.ActorType filter) {
     gui.setViewer(player);
 
     if (!require(player, "reportdesk.admin")) {
@@ -1978,13 +1987,22 @@ public final class AdminGuiService {
       return;
     }
 
+    if (filter == null) {
+
+      auditFilters.remove(player.getUniqueId());
+
+    } else {
+
+      auditFilters.put(player.getUniqueId(), filter);
+    }
+
     send(player, MessageKeys.GUI_LOADING, Map.of());
 
     int requested = Math.max(1, requestedPage);
 
     plugin
         .auditStorage()
-        .readPageInfo(requested, auditGuiPageSize())
+        .readPageInfo(requested, auditGuiPageSize(), filter)
         .whenComplete(
             (result, throwable) ->
                 gui.runSync(player,
@@ -2007,11 +2025,12 @@ public final class AdminGuiService {
                         return;
                       }
 
-                      renderAudit(player, result);
+                      renderAudit(player, result, filter);
                     }));
   }
 
-  private void renderAudit(Player player, com.reportdesk.storage.AuditStorage.AuditPage page) {
+  private void renderAudit(
+      Player player, com.reportdesk.storage.AuditStorage.AuditPage page, AuditEntry.ActorType filter) {
     gui.setViewer(player);
 
     ReportDeskHolder holder =
@@ -2052,7 +2071,7 @@ public final class AdminGuiService {
       Map<String, String> placeholders =
           Map.of(
               "action", entry.action(),
-              "actor", entry.actorName(),
+              "actor", "[" + entry.actorType().name() + "] " + entry.actorName(),
               "time", TimeText.absolute(entry.timestamp(), messages()),
               "report", entry.reportId() <= 0 ? "-" : String.valueOf(entry.reportId()));
 
@@ -2079,6 +2098,13 @@ public final class AdminGuiService {
 
     gui.refreshButton(inventory);
 
+    inventory.setItem(
+        AUDIT_FILTER_SLOT,
+        gui.item(
+            Material.HOPPER,
+            "筛选：" + auditFilterLabel(filter),
+            List.of("点击切换：全部 / 管理员 / 玩家 / 系统 / 控制台 / 网页后台")));
+
     gui.pageNavigation(inventory, page.page(), page.totalPages());
 
     gui.closeButton(inventory);
@@ -2086,6 +2112,39 @@ public final class AdminGuiService {
     gui.fill(inventory, holder);
 
     player.openInventory(inventory);
+  }
+
+  private static String auditFilterLabel(AuditEntry.ActorType filter) {
+
+    if (filter == null) {
+
+      return "全部";
+    }
+
+    return switch (filter) {
+      case STAFF -> "管理员";
+      case PLAYER -> "玩家";
+      case SYSTEM -> "系统";
+      case CONSOLE -> "控制台";
+      case WEB -> "网页后台";
+      case UNKNOWN -> "未知";
+    };
+  }
+
+  private static AuditEntry.ActorType nextAuditFilter(AuditEntry.ActorType current) {
+
+    if (current == null) {
+
+      return AuditEntry.ActorType.STAFF;
+    }
+
+    return switch (current) {
+      case STAFF -> AuditEntry.ActorType.PLAYER;
+      case PLAYER -> AuditEntry.ActorType.WEB;
+      case WEB -> AuditEntry.ActorType.SYSTEM;
+      case SYSTEM -> AuditEntry.ActorType.CONSOLE;
+      case CONSOLE, UNKNOWN -> null;
+    };
   }
 
   private List<String> auditLore(AuditEntry entry, Map<String, String> placeholders) {
@@ -3576,6 +3635,13 @@ public final class AdminGuiService {
     if (slot == REFRESH_SLOT) {
 
       openAudit(player, holder.page());
+
+      return;
+    }
+
+    if (slot == AUDIT_FILTER_SLOT) {
+
+      openAudit(player, 1, nextAuditFilter(auditFilters.get(player.getUniqueId())));
 
       return;
     }

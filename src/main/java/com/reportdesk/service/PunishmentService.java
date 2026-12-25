@@ -92,7 +92,7 @@ public final class PunishmentService {
 
               Bukkit.dispatchCommand(Bukkit.getConsoleSender(), resolved);
 
-              plugin.audit("PUNISH", null, report.id(), resolved);
+              plugin.logSystem("PUNISH", "system", report.id(), resolved);
 
             } catch (RuntimeException exception) {
 

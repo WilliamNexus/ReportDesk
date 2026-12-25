@@ -11,7 +11,7 @@
    - `config.yml`（默认配置）
    - `lang/`（12 个语言文件）
    - `data/`（举报数据、证据、备份、导出等，按需创建）
-   - `audit/`（审计日志，按需创建）
+   - `audit/`（操作日志，按需创建）
    - `web-console-credentials.txt`（仅在使用临时管理员账号时异步生成）
 4. 修改配置后执行 `/reports reload`；`/reports update` 可手动检查新版本（开服时也会自动检查一次）。
 
@@ -57,7 +57,7 @@ web-api:
 2. 查看举报列表与筛选（状态、排序、智能分、分类、优先级、超时）；`claim` 认领、`assign` 指派给在线管理员。
 3. 查看详情、证据、备注，与玩家通过 `reply` 对话；必要时 `tp` 传送到目标（Folia 下按区域调度）。
 4. 结案：`/reports close <id> <结论> [备注]`，结论为 `resolved` / `rejected` / `duplicate` / `insufficient`；可 `reopen` 重开、`delete` 删除。
-5. `/reports stats [天数]` 查看统计，`/reports audit [页]` 查看审计日志；`/reports bulk close` 批量结案、`/reports export` 导出 CSV。
+5. `/reports stats [天数]` 查看统计，`/reports audit [all|staff|player|system|console|web] [页]` 查看操作日志；`/reports bulk close` 批量结案、`/reports export` 导出 CSV。
 
 完整命令与权限见 [05 命令与权限](05-commands-permissions.md)。
 

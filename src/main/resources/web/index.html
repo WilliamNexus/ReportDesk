@@ -2154,7 +2154,7 @@ h1,h2,h3,h4{text-wrap:balance;}
       </button>
       <button class="nav-item" data-view="audit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
-        <span>审计日志</span>
+        <span>操作日志</span>
       </button>
 
       <div class="nav-section">系统</div>
@@ -2498,12 +2498,12 @@ h1,h2,h3,h4{text-wrap:balance;}
         <div id="analyticsBody"></div>
       </section>
 
-      <!-- ========== 审计日志 ========== -->
+      <!-- ========== 操作日志 ========== -->
       <section class="view" id="view-audit">
         <div class="page-head">
           <div>
-            <h2>审计日志</h2>
-            <p>等价于 <span class="mono">/reports audit</span>，记录全部管理操作</p>
+            <h2>操作日志</h2>
+            <p>等价于 <span class="mono">/reports audit</span>，记录管理员、玩家与系统的全部操作</p>
           </div>
         </div>
         <div class="panel">
@@ -2513,6 +2513,14 @@ h1,h2,h3,h4{text-wrap:balance;}
               <input type="text" id="auditSearch" placeholder="搜索操作人 / 详情…" autocomplete="off" />
             </div>
             <div style="flex:1"></div>
+            <select class="select" id="auditType">
+              <option value="all">全部角色</option>
+              <option value="STAFF">管理员</option>
+              <option value="PLAYER">玩家</option>
+              <option value="WEB">网页后台</option>
+              <option value="SYSTEM">系统</option>
+              <option value="CONSOLE">控制台</option>
+            </select>
             <select class="select" id="auditAction">
               <option value="all">全部动作</option>
               <option value="submit">提交</option>
@@ -2619,7 +2627,7 @@ h1,h2,h3,h4{text-wrap:balance;}
           <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <button class="btn btn-danger" id="mClearClosed">清空全部已结案举报</button>
             <button class="btn btn-danger" id="mClearAll">清空全部举报数据</button>
-            <span class="info" style="font-size:11.5px;color:var(--text-3)">不可撤销，操作会写入审计日志</span>
+            <span class="info" style="font-size:11.5px;color:var(--text-3)">不可撤销，操作会写入操作日志</span>
           </div>
         </div>
       </section>
@@ -3104,6 +3112,7 @@ const S = {
   playerPage: 1,
   playerPageSize: 10,
   auditQ: '',
+  auditType: 'all',
   auditAction: 'all',
   auditPage: 1,
   auditPageSize: 10,
@@ -3875,12 +3884,22 @@ function renderAnalytics(){
     </div>`;
 }
 
-/* ---------------- 渲染：审计 ---------------- */
+/* ---------------- 渲染：操作日志 ---------------- */
+async function loadAudit(){
+  try {
+    const type = S.auditType && S.auditType !== 'all' ? '&type=' + encodeURIComponent(S.auditType) : '';
+    const q = S.auditQ.trim() ? '&q=' + encodeURIComponent(S.auditQ.trim()) : '';
+    const data = await api('/api/audit?page=1' + type + q);
+    audit = data.items || [];
+  } catch (_) { audit = []; }
+  renderAudit();
+}
+
 function renderAudit(){
   let list = audit.slice();
   if (S.auditAction !== 'all') list = list.filter(a => a.action === S.auditAction);
   const q = S.auditQ.trim().toLowerCase();
-  if (q) list = list.filter(a => a.actor.toLowerCase().includes(q) || a.detail.toLowerCase().includes(q) || String(a.reportId).includes(q));
+  if (q) list = list.filter(a => a.actor.toLowerCase().includes(q) || String(a.actorType || '').toLowerCase().includes(q) || a.detail.toLowerCase().includes(q) || String(a.reportId).includes(q));
 
   const totalPages = Math.max(1, Math.ceil(list.length / S.auditPageSize));
   if (S.auditPage > totalPages) S.auditPage = totalPages;
@@ -3891,11 +3910,11 @@ function renderAudit(){
   $('#auditBody').innerHTML = items.length ? items.map(a => `
     <tr>
       <td class="mono" style="color:var(--text-3)">${fmtTime(a.at)}</td>
-      <td>${escapeHTML(a.actor)}</td>
+      <td>${escapeHTML((a.actorType ? '[' + a.actorType + '] ' : '') + a.actor)}</td>
       <td><span class="audit-act ${actCls(a.action)}">${escapeHTML(a.action)}</span></td>
       <td class="mono">${a.reportId ? '#' + a.reportId : '—'}</td>
       <td style="white-space:normal;font-size:12px">${escapeHTML(a.detail)}</td>
-    </tr>`).join('') : `<tr><td colspan="5"><div class="empty"><p>没有匹配的审计记录</p></div></td></tr>`;
+    </tr>`).join('') : `<tr><td colspan="5"><div class="empty"><p>没有匹配的操作记录</p></div></td></tr>`;
 
   $('#auditPageInfo').textContent = `共 ${list.length} 条记录`;
   const btns = [`<button class="page-btn" data-apage="prev" ${S.auditPage===1?'disabled':''} aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>`];
@@ -3926,7 +3945,7 @@ const SECTION_META = {
   'post-process':       { label:'结案后处理', icon:'gavel' },
   'bedrock-forms':      { label:'基岩版表单', icon:'phone' },
   'smart-priority':     { label:'智能优先级', icon:'cpu' },
-  'audit':              { label:'审计',     icon:'doc' },
+  'audit':              { label:'操作日志', icon:'doc' },
   'config-editor':      { label:'在线配置', icon:'sliders' },
   'web-api':            { label:'网页后台', icon:'globe' },
   'security':           { label:'安全',     icon:'lock' },
@@ -4071,7 +4090,7 @@ function renderMaintenance(){
     <div class="mini"><b>${st.total}</b><small>举报总数</small></div>
     <div class="mini"><b>${st.open + st.claimed}</b><small>未结</small></div>
     <div class="mini"><b>${st.closed}</b><small>已结案</small></div>
-    <div class="mini"><b>${audit.length}</b><small>审计条目</small></div>
+    <div class="mini"><b>${audit.length}</b><small>操作日志条目</small></div>
     <div class="mini"><b>${(JSON.stringify(reports).length / 1024).toFixed(1)} KB</b><small>估算存储</small></div>
     <div class="mini"><b>${cfgNum('storage.max-backups')}</b><small>备份上限</small></div>`;
 }
@@ -4988,7 +5007,8 @@ function bind(){
   });
 
   /* 审计 */
-  $('#auditSearch').addEventListener('input', debounce(e => { S.auditQ = e.target.value; S.auditPage = 1; renderAudit(); }, 180));
+  $('#auditSearch').addEventListener('input', debounce(e => { S.auditQ = e.target.value; S.auditPage = 1; loadAudit(); }, 180));
+  $('#auditType').addEventListener('change', e => { S.auditType = e.target.value; S.auditPage = 1; loadAudit(); });
   $('#auditAction').addEventListener('change', e => { S.auditAction = e.target.value; S.auditPage = 1; renderAudit(); });
   $('#auditPageBtns').addEventListener('click', e => {
     const b = e.target.closest('[data-apage]'); if (!b || b.disabled) return;

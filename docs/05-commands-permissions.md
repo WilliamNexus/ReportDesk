@@ -59,9 +59,9 @@
 | `bulk export [状态\|overdue]` | 批量导出 CSV | `reportdesk.admin` |
 | `stats [天数 1-90]` | 统计面板与趋势 | `reportdesk.admin` |
 | `export` | 导出全部举报为 CSV | `reportdesk.admin` |
-| `audit [页]` | 审计日志分页 | `reportdesk.admin` |
-| `audit search <关键字...>` | 审计日志搜索 | `reportdesk.admin` |
-| `audit export` | 审计日志导出 CSV | `reportdesk.admin` |
+| `audit [all\|staff\|player\|system\|console\|web] [页]` | 操作日志分页与角色筛选（别名 `log` / `activity`） | `reportdesk.admin` |
+| `audit search <关键字...>` | 操作日志搜索 | `reportdesk.admin` |
+| `audit export` | 操作日志导出 CSV（含 `actor_type` 列） | `reportdesk.admin` |
 | `reload` | 重载插件 | `reportdesk.reload` |
 | `update` | 手动检查更新 | `reportdesk.admin` |
 | `config <list\|get\|set\|reset> [key] [value...]` | 在线查看/编辑配置 | `reportdesk.config` |
@@ -102,4 +102,4 @@
 - `/report` 防刷：命令冷却 + 提交流水线的举报冷却/每日上限/同目标间隔/重复窗口/未结上限。
 - 管理操作限流：`security.admin-cooldown-millis`（默认 300ms）；控制台等非玩家发送者不受每玩家冷却限制。
 - 输入校验：目标名正则、详情长度与屏蔽词、备注长度、关键字、id 与页号解析失败都有明确提示。
-- 所有管理操作（认领、指派、结案、删除、备注、关注、导出、重载、配置修改等）通过 `plugin.audit(...)` / `auditActor(...)` 写**异步审计日志**。
+- 管理员、玩家与系统操作统一写**异步操作日志**：管理侧通过 `plugin.audit(...)` / `auditActor(...)` / `logWeb(...)`，玩家侧通过 `logPlayer(...)` / `logPlayerView(...)` / `logPlayerRejected(...)`，系统自动化通过 `logSystem(...)`。各角色开关、查看类与被拒绝操作记录、详情长度上限均在 `audit.*` 配置中。

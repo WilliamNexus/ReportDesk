@@ -486,8 +486,8 @@ public final class WebApiServer {
     }
 
     if ("/api/audit".equals(path) && "GET".equals(method)) {
-      // The audit trail records every administrative action and must not be readable by a
-      // restricted account that was only granted view/watch permissions.
+      // The unified activity log contains player report details and replies and must not be
+      // readable by a restricted account that was only granted view/watch permissions.
       require(session, "admin");
       sendJson(exchange, 200, audit(exchange));
       return;
@@ -1142,7 +1142,7 @@ public final class WebApiServer {
       response.put("result", outcome.name());
       response.put("ok", outcome == com.reportdesk.service.WatchlistService.ToggleResult.ADDED
           || outcome == com.reportdesk.service.WatchlistService.ToggleResult.REMOVED);
-      plugin.auditActor("WEB_WATCH", session.username(), 0L, outcome + " " + target);
+      plugin.logWeb("WEB_WATCH", session.username(), 0L, outcome + " " + target);
       broadcast("watchlist", "{}");
       sendJson(exchange, 200, response);
       return;
@@ -1151,7 +1151,7 @@ public final class WebApiServer {
     if (path.startsWith("/api/watchlist/") && "DELETE".equals(method)) {
       String target = path.substring("/api/watchlist/".length());
       var outcome = plugin.watchlist().remove(staffId, target);
-      plugin.auditActor("WEB_UNWATCH", session.username(), 0L, outcome + " " + target);
+      plugin.logWeb("WEB_UNWATCH", session.username(), 0L, outcome + " " + target);
       broadcast("watchlist", "{}");
       sendJson(exchange, 200, Map.of("result", outcome.name()));
       return;
@@ -1172,12 +1172,20 @@ public final class WebApiServer {
     Map<String, String> query = query(exchange);
     int page = parseInt(query.get("page"), 1);
     String q = query.getOrDefault("q", "");
+    String rawType = query.get("type");
+    AuditEntry.ActorType filter =
+        rawType == null || rawType.isBlank() || "all".equalsIgnoreCase(rawType)
+            ? null
+            : AuditEntry.parseType(rawType);
+    if (filter == AuditEntry.ActorType.UNKNOWN) {
+      filter = null;
+    }
     int size = config.pageSize();
 
     CompletableFuture<List<String>> linesFuture =
         q.isBlank()
-            ? plugin.auditStorage().readPage(page, size)
-            : plugin.auditStorage().search(q, size * 20);
+            ? plugin.auditStorage().readPage(page, size, filter)
+            : plugin.auditStorage().search(q, size * 20, filter);
 
     List<String> lines;
     try {
@@ -1195,6 +1203,8 @@ public final class WebApiServer {
       Map<String, Object> row = new LinkedHashMap<>();
       row.put("at", entry.timestamp());
       row.put("actor", entry.actorName());
+      row.put("actorId", entry.actorId().toString());
+      row.put("actorType", entry.actorType().name());
       row.put("action", entry.action());
       row.put("reportId", entry.reportId() <= 0 ? 0L : entry.reportId());
       row.put("detail", entry.detail());
@@ -1245,7 +1255,7 @@ public final class WebApiServer {
       response.put("status", result.status().name());
       response.put("reason", result.reason());
       if (result.ok()) {
-        plugin.auditActor("WEB_CONFIG_SET", session.username(), 0L, keyPath + " = " + value);
+        plugin.logWeb("WEB_CONFIG_SET", session.username(), 0L, keyPath + " = " + value);
         broadcast("config", "{}");
       }
       sendJson(exchange, 200, response);
@@ -1256,7 +1266,7 @@ public final class WebApiServer {
       require(session, "config");
       try {
         runOnMain(plugin::reloadAll);
-        plugin.auditActor("WEB_RELOAD", session.username(), 0L, "");
+        plugin.logWeb("WEB_RELOAD", session.username(), 0L, "");
         broadcast("config", "{}");
         sendJson(exchange, 200, Map.of("ok", true));
       } catch (RuntimeException exception) {
@@ -1299,7 +1309,7 @@ public final class WebApiServer {
         sendJson(exchange, 500, Map.of("error", "purge_failed"));
         return;
       }
-      plugin.auditActor("WEB_PURGE", session.username(), 0L, "days=" + days + " removed=" + purged);
+      plugin.logWeb("WEB_PURGE", session.username(), 0L, "days=" + days + " removed=" + purged);
       broadcast("reports", "{}");
       sendJson(exchange, 200, Map.of("purged", purged));
       return;
@@ -1309,7 +1319,7 @@ public final class WebApiServer {
       runOnMain(
           () -> {
             plugin.reportService().flush();
-            plugin.auditActor("WEB_BACKUP", session.username(), 0L, "");
+            plugin.logWeb("WEB_BACKUP", session.username(), 0L, "");
           });
       sendJson(exchange, 200, Map.of("ok", true));
       return;
@@ -1356,7 +1366,7 @@ public final class WebApiServer {
       plugin.storage().deleteEvidence(report.id());
       removed++;
     }
-    plugin.auditActor(
+    plugin.logWeb(
         terminalOnly ? "WEB_CLEAR_CLOSED" : "WEB_CLEAR_ALL", actor, 0L, "removed=" + removed);
     return removed;
   }

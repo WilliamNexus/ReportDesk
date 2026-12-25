@@ -65,7 +65,7 @@ api.actions().addNote(id, "MyPlugin", "Followed up from my plugin")
 | `delete(id, actorName)` | 删除 |
 | `flush()` | 把待写举报刷盘 |
 
-`String actorName` 表示非玩家操作者（控制台/Web/其它插件），使用可识别名如 `"MyPlugin"`，会出现在审计日志。`ReportActions.CONSOLE_UUID` 为零 UUID 常量。
+`String actorName` 表示非玩家操作者（控制台/Web/其它插件），使用可识别名如 `"MyPlugin"`，会出现在操作日志。`ReportActions.CONSOLE_UUID` 为零 UUID 常量。
 
 ## 9.4 结果 `ActionResult` 与 `ActionStatus`
 

@@ -409,6 +409,8 @@ public final class GuiService {
 
     flows.put(player.getUniqueId(), flow);
 
+    plugin.logPlayer("REPORT_FORM_OPEN", player, 0L, "gui");
+
     openPlayerSelect(player, 1);
   }
 
@@ -433,6 +435,8 @@ public final class GuiService {
     flow.resetChat();
 
     flows.put(player.getUniqueId(), flow);
+
+    plugin.logPlayer("REPORT_FORM_OPEN", player, 0L, flow.target + " | gui");
 
     openCategorySelect(player);
   }

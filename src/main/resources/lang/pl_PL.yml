@@ -935,6 +935,13 @@ Wykrywanie języka klienta Java
         retention-days: 'Dni retencji audytu'
         page-size: 'Rozmiar strony audytu'
         max-size-mb: 'Limit rozmiaru audytu (MB)'
+        staff-enabled: 'Enable Staff Activity Log'
+        player-enabled: 'Enable Player Activity Log'
+        system-enabled: 'Enable System Activity Log'
+        log-views: 'Log View Actions'
+        log-rejected: 'Log Rejected Actions'
+        detail-max-chars: 'Detail Max Characters'
+        player-retention-days: 'Player Log Retention Days'
       security:
         admin-cooldown-millis: 'Chłodnia akcji zespołu (ms)'
         pending-timeout-seconds: 'Limit oczekiwania na wejścia (sekundy)'
@@ -1115,6 +1122,13 @@ Szacuje systemowy język regionalny klientów Java (dołożenie starań).
         retention-days: 'Liczba dni, przez które wpisy audytu pozostają w pamięci.'
         page-size: 'Liczba wpisów audytu wyświetlanych na stronę w przeglądarce.'
         max-size-mb: 'Maksymalny łączny rozmiar plików audytu w MB. Najstarsze pliki są usuwane jako pierwsze; 0 oznacza tylko retencję według dni.'
+        staff-enabled: 'Whether to record staff and web console actions.'
+        player-enabled: 'Whether to record player submissions, replies, views, history, forms and cancellations.'
+        system-enabled: 'Whether to record automated system actions such as auto-close and retention purge.'
+        log-views: 'Whether to record read-only actions such as viewing reports, history and replies.'
+        log-rejected: 'Whether to record player actions rejected by cooldowns, limits or input validation.'
+        detail-max-chars: 'Maximum characters kept in one activity log detail; longer text is truncated.'
+        player-retention-days: 'How many days player activity entries stay in storage. 0 keeps them forever.'
       security:
         admin-cooldown-millis: 'Minimalna liczba milisekund między dwiema akcjami zespołu.'
         pending-timeout-seconds: 'Liczba sekund oczekiwania na nierozstrzygnięte wejścia zespołu.'
@@ -1544,7 +1558,7 @@ web:
   "玩家档案": "Profile graczy"
   "关注列表": "Lista obserwacyjna"
   "统计报表": "Statystyki"
-  "审计日志": "Rejestr audytu"
+  "操作日志": "Rejestr audytu"
   "系统": "System"
   "配置中心": "Centrum konfiguracji"
   "维护工具": "Konserwacja"
@@ -1622,7 +1636,7 @@ web:
   "关注时间": "Data dodania"
   "最近举报": "Ostatnie zgłoszenie"
   "导出报表": "Eksportuj raport"
-  "，记录全部管理操作": ", rejestruje wszystkie czynności administracyjne"
+  "，记录管理员、玩家与系统的全部操作": ", rejestruje wszystkie czynności administracyjne"
   "搜索操作人 / 详情…": "Szukaj operatora / szczegółu…"
   "全部动作": "Wszystkie czynności"
   "受理": "Przejąć"
@@ -1658,7 +1672,7 @@ web:
   "需二次确认": "Wymaga potwierdzenia"
   "清空全部已结案举报": "Wyczyść wszystkie zamknięte zgłoszenia"
   "清空全部举报数据": "Wyczyść wszystkie dane zgłoszeń"
-  "不可撤销，操作会写入审计日志": "Nieodwracalne; czynność jest zapisywana w rejestrze audytu"
+  "不可撤销，操作会写入操作日志": "Nieodwracalne; czynność jest zapisywana w rejestrze audytu"
   "控制台登录账户与权限说明": "Konta logowania do konsoli i uprawnienia"
   "权限节点": "Węzły uprawnień"
   "登录方式": "Sposób logowania"
@@ -1792,7 +1806,7 @@ web:
   "次": "razy"
   "当前超时清单": "Lista przeterminowanych"
   "超时": "Przeterminowane"
-  "没有匹配的审计记录": "Brak pasujących wpisów audytu"
+  "没有匹配的操作记录": "Brak pasujących wpisów audytu"
   "共": "Razem"
   "条记录": "wpisów"
   "基础信息": "Informacje podstawowe"
@@ -1807,7 +1821,7 @@ web:
   "结案后处理": "Obsługa po zamknięciu"
   "基岩版表单": "Formularze Bedrock"
   "智能优先级": "Inteligentny priorytet"
-  "审计": "Audyt"
+  "操作日志": "Audyt"
   "在线配置": "Konfiguracja online"
   "安全": "Bezpieczeństwo"
   "切换": "Przełącz"
@@ -1819,7 +1833,7 @@ web:
   "项": "elementów"
   "项已修改（未保存）": "zmienione (niezapisane)"
   "永久": "Stałe"
-  "审计条目": "Wpisy audytu"
+  "操作日志条目": "Wpisy audytu"
   "估算存储": "Szacowane miejsce"
   "备份上限": "Limit kopii"
   "释放": "Zwolnij"

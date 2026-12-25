@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.1.0] | 2026-12-25 | 功能更新 | 统一操作日志（管理员 + 玩家 + 系统） |
 | [1.0.0] | 2026-12-12 | 基线版本 | 单 Jar 完整举报中心 |
 
 ## 关键规模
@@ -39,6 +40,40 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.1.0] - 2026-12-25
+
+**统一操作日志 / Unified activity log**
+
+将原有的管理操作审计日志升级为统一操作日志，同时记录管理员、玩家、Web 控制台与系统自动动作；对外界面统一命名为「操作日志」，并保留 `audit.*` 配置节、`/reports audit` 命令与 `audit/` 目录以确保历史日志和既有配置零迁移。
+
+The former staff-only audit trail is upgraded to a unified activity log covering staff, player, web console and system actions. All player-facing and administrative surfaces are renamed to "Activity Log", while the `audit.*` configuration section, `/reports audit` command and `audit/` directory remain compatible so existing configurations and historical log files require no migration.
+
+### Added
+
+- **玩家操作记录（默认开启，高粒度）**
+  - 新增 `REPORT_CREATE`（携带真实举报人 UUID 与提交来源）、`PLAYER_REPLY`、`REPORT_FORM_OPEN`、`REPORT_CANCEL`、`REPORT_VIEW`、`REPORT_HISTORY_VIEW`、`REPORT_LIST_VIEW`、`REPORT_REPLIES_VIEW`、`REPORT_HELP` 与 `REPORT_REJECTED` 等玩家动作。
+  - `AuditEntry` 增加第 7 列 `actorType`（`STAFF/PLAYER/CONSOLE/WEB/SYSTEM/UNKNOWN`）；旧 6 列历史日志按动作推断角色，保持兼容。
+  - `AuditStorage` 新增按角色过滤的 `readPage*`、`search`、`exportCsv`，以及按角色分别保留的 `purgeExpired(staffCutoff, playerCutoff)`；CSV 导出增加 `actor_type` 列。
+  - `/reports audit` 新增 `all|staff|player|system|console|web` 角色筛选与 `log` / `activity` 别名；管理 GUI 与 `/api/audit?type=` 支持角色筛选与角色标签；Web 控制台同步显示角色标签与筛选器。
+  - `config.yml` 新增 `audit.staff-enabled`、`player-enabled`、`system-enabled`、`log-views`、`log-rejected`、`detail-max-chars`、`player-retention-days`，并在 `ConfigKeys`、在线配置编辑器与 12 个语言包中补齐配置标签与描述。
+
+### Changed
+
+- **统一命名与入口**
+  - 命令、GUI、Web 控制台、语言包、README 与 `docs/` 中的用户可见名称统一改为「操作日志」，不再以「管理日志 / 管理操作审计日志」指代。
+  - 新增 `plugin.logStaff` / `logPlayer` / `logPlayerView` / `logPlayerRejected` / `logSystem` / `logWeb` 入口，原 `audit` / `auditActor` 保留委托；玩家、Web 与系统动作按各自角色开关写入。
+  - 维护任务改用 `purgeExpired` 按行清理，玩家日志默认保留 90 天、非玩家日志默认保留 180 天。
+
+### Fixed
+
+- `ReportService.finalizeNewReport` 中 `REPORT_CREATE` 此前以 `console` 身份记录，现改为写入真实举报人 UUID、名称与提交来源（command/gui/bedrock）。
+- 玩家回复此前与管理员回复共用 `auditActor` 入口，现明确归类为 `PLAYER` 并保留回复者 UUID。
+
+### Security
+
+- 玩家操作日志详情按 `audit.detail-max-chars`（默认 300）截断，并沿用制表符/换行清洗，防止日志注入与磁盘膨胀。
+- `/api/audit` 与 `/reports audit` 继续要求 `admin` 权限：玩家操作日志可能包含举报详情与回复内容，不向低权限账号开放。
 
 ## [Unreleased]
 
@@ -499,5 +534,6 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0
