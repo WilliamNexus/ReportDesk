@@ -177,6 +177,40 @@ Rebuilt the report handling view from a narrow right-hand drawer into a full-scr
   - 390px 视口下重新排列顶栏顺序，返回按钮、标题与关闭按钮保持同一行，操作按钮单独换行，避免关闭按钮错位；1280 / 1024 / 900 / 768 / 390px 宽度均无横向溢出。
   - 浅色主题补充 `.detail-topbar` / `.detail-foot` 等覆盖规则，统一详情页卡片边框、阴影与层次。
 
+### 举报详情页卷宗工作台重做（Report detail dossier workspace redesign）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+对网页管理控制台的举报详情页进行整体版式与信息架构重做：改为整页铺满的案件卷宗工作台，新增四格概览带（被举报玩家、举报人、受理人、SLA 处理时限），将已结案的裁决结论与结案说明前置到举报描述下方；证据快照重构为 Minecraft 风格的坐标调试条、生命/饥饿与延迟状态行、背包格子槽位与护甲条、游戏聊天终端及行为采样栏；举报对话与管理员备注合并为带独立草稿的双 Tab 卡片；右栏重组为案件详情与智能分、被举报玩家风险统计与关联举报跳转、竖向处理时间线三张卡片。控制台仍为零外部依赖单文件，全部 438 条 i18n 词典键保持覆盖，`./gradlew test build` 通过。
+
+Redesigned the report detail page layout and information architecture as a full-viewport case dossier workspace: added a four-cell summary strip (reported player, reporter, assignee, SLA deadline), surfaced verdict and close notes directly beneath the report description for closed cases, and rebuilt the evidence view into a Minecraft-inspired coordinate debug strip, vitals row, inventory slot grid with armor strip, game-chat console and behavior sampling bar. Merged reporter conversation and staff notes into one dual-tab card with draft preservation, and reorganized the right rail into three cards covering case metadata and smart score, target risk stats with clickable related reports, and a vertical processing timeline. The console remains a zero-dependency single file, all 438 i18n dictionary keys stay covered, and `./gradlew test build` passes.
+
+#### Added
+
+- **案件概览与裁决摘要**
+  - 新增 `#drawerHero` 四格概览带：被举报玩家（含累计被举报次数与未结次数、档案入口）、举报人（含历史举报次数）、受理人（含编号与服务器）、处理时限（SLA 状态文案、进度条与到期 / 结案时间）。
+  - 已结案举报在「举报描述」下方直接展示裁决横幅（`裁决`、裁决结果、`closeNote` 结案说明、结案人与结案时间），顶部色线与背景光晕按当前状态色（`--case-c`）着色。
+- **Minecraft 风格证据台**
+  - 坐标调试条采用 X / Y / Z 语义配色（红 / 绿 / 蓝）与等宽数字，附带一键复制坐标按钮（`data-xyz`，`copyCoords` 写入剪贴板并提示）。
+  - 背包物品解析名称与数量后渲染为带色相图标、数量角标与名称的 `.mc-slot` 格子槽位，附护甲列表；聊天记录以深色游戏终端 `.mc-chat` 呈现并按发言者着色、自动换行展示完整内容，不再单行省略截断。
+  - 支持仅有证据元数据（`evidence.full === false`）时的降级视图，点击「查看证据快照」调用 `GET /api/reports/{id}/full-evidence`（`loadFullEvidence`）补全完整背包与聊天记录。
+
+#### Changed
+
+- **双栏均衡与信息架构**
+  - `.detail-page` 由带外间距的浮层改为 `inset:0` 整页铺满工作台，顶部操作按流程主从排列（「结案」改用 `gavel` 图标，「删除」弱化为幽灵危险按钮并以分隔线与主操作隔开）。
+  - 主列收敛为「举报描述（含裁决）」「证据快照」「对话与备注」三张卡片；「举报对话」与「管理员备注」合并为 `#chatPane` / `#notePane` 双 Tab（`switchDetailTab`），各自保留内联输入框、字数统计与 `Ctrl/Cmd + Enter` 提交。
+  - 右栏新增被举报玩家风险三格统计（被举报 / 未结 / 已成立）与最近关联举报列表（`data-rel-id` 点击切换举报并重置滚动位置）；处理时间线改为右栏竖向节点 `.vtl`；「详情」卡精简重复字段并保留智能分进度条。
+  - 点击当事人名字或「档案」（`data-detail-player`）关闭详情页并跳转至玩家档案页按该玩家筛选。
+  - 移动端概览带采用 2×2 紧凑网格、顶栏标题与返回/关闭按钮顶部对齐，底部保留快捷操作条。
+
+#### Fixed
+
+- **刷新草稿丢失与重复按钮焦点问题**
+  - 同一举报后台刷新（如 SSE 触发 `openDrawer`）时保留 `#noteInput` 与 `#replyInput` 未提交草稿、当前激活 Tab 及字数/按钮状态，避免正在输入的内容被覆盖。
+  - `focusComposer(kind)` 在定位输入框前先自动切换到对应 Tab，修复移动端底部「备注 / 回复举报人」按钮在另一 Tab 激活时无法聚焦的问题。
+  - 同步更新浅色主题下新增容器、格子槽位、时间线与 Tab 的边框和底色覆盖规则，确保深浅主题对比度一致。
+
 ---
 
 ## [1.0.0] - 2026-12-12
