@@ -238,6 +238,35 @@ Added sequential triage navigation to the report detail page (previous/next cont
   - 修复控制台切换至英文等非中文语言时，`translateMixed` 按词典子串替换把举报正文、证据聊天与对话内容误译的问题（例如「公共」「天」「玩家」「有人」等片段被替换进句中导致中英文混杂错乱）。
   - `translateTextNode` 与 `translateAttributes` 新增 `[data-i18n-skip]` 祖先检测并跳过整棵子树；详情页中的 `.desc-box`、`.dp-verdict-note`、`.mc-slots`、`.armor-items`、`.mc-chat`、`.chat-bubble`、备注正文以及玩家名节点均已标注该属性，界面标签与状态徽章仍正常翻译。
 
+### 详情页分类分页信息架构（Categorized tab-based detail information architecture）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+针对举报详情页信息全部平铺导致杂乱的问题，重构为「精简常驻上下文 + 四个一级分类 Tab + 单栏互斥面板」的信息架构：移除右侧常驻信息栏与四格大卡片，固定一条单行上下文条（被举报玩家、举报人、受理人、处理时限）和四个分类标签；概览、证据快照、对话与备注、相关举报一次只展示其中一个分类，切换为纯前端 DOM 显示切换且不丢失输入草稿。12 个语言包的 `web:` 区段同步新增 `概览`、`对话与备注`、`相关举报` 词条（共 444 键），键集合一致并在 HTML 源码中完整覆盖，`./gradlew test build` 通过。
+
+Rebuilt the report detail page's information architecture around categorized tabs instead of flat everything-on-one-page stacking: removed the always-visible right sidebar and large four-cell hero in favor of a pinned single-line context strip (reported player, reporter, assignee, SLA deadline) and four primary tabs (Overview, Evidence snapshot, Conversation & notes, Related reports) rendered in a single centered column where only one category is visible at a time. Switching tabs toggles DOM visibility without refetching or losing drafts. Added `概览`, `对话与备注` and `相关举报` to all 12 language bundles (444 keys total, identical key sets and full HTML source coverage); `./gradlew test build` passes.
+
+#### Added
+
+- **一级分类导航与上下文条**
+  - 新增固定在顶栏下方的 `.dp-subhead`（`#drawerContext` 单行上下文条 + `#detailSectionTabs` 标签栏），四个 Tab 分别为「概览」「证据快照」「对话与备注」（带消息与备注合计计数）、「相关举报」（带关联条数计数）。
+  - 新增 `switchDetailSection(sec, resetScroll)`：通过 `data-dsec` / `data-dsec-go` / `data-dsec-panel` 专属属性控制四个面板互斥显示，避免与配置中心的 `data-sec` 属性冲突；切换标签时回到面板顶部，同一举报后台刷新时保留当前分类。
+- **独立的「相关举报」分类列表**
+  - 「相关举报」标签页以完整列表行 `.rel-line` 展示该被举报玩家的全部其他举报（状态徽章、编号、分类、优先级、举报人、提交时间与跳转箭头），顶部配三格风险统计与档案入口，替代原先塞在侧栏的四行小列表。
+
+#### Changed
+
+- **各分类内容归位**
+  - 「概览」默认只呈现举报描述（含已结案裁决横幅）与下方两栏的「处理时间线」「详情（智能分、三格风险统计、来源/编号/时间）」，在 1440×960 视口下一屏完整容纳无需纵向滚动；详情卡中的风险统计可点击直达「相关举报」标签。
+  - 「证据快照」独立整宽展示坐标 HUD、背包槽位与护甲、聊天终端和行为采样；「对话与备注」保留「举报对话 / 管理员备注」二级分段切换，并为消息列表设置最大高度滚动区，保证回复/备注输入框始终紧随可见。
+  - 移除右侧常驻 `aside#detailSide` 与 `.detail-grid` 双栏布局，内容统一收敛到最大宽度 1120px 的单栏容器 `.detail-panels`；移动端底部「备注 / 回复举报人」按钮会先切换到「对话与备注」标签再聚焦对应输入框，窄屏下四个一级标签等宽铺满一行。
+
+#### Fixed
+
+- **跨标签输入与证据补全状态保持**
+  - 在一级分类之间来回切换（如从「对话与备注」切到「证据快照」再切回）不会重渲染 DOM，输入框草稿与二级 Tab 选择完整保留。
+  - 在仅有证据元数据的视图点击「查看证据快照」（`loadFullEvidence`）补全后自动定位到「证据快照」标签；从「相关举报」列表打开另一条举报时重置为「概览」标签。
+
 ---
 
 ## [1.0.0] - 2026-12-12

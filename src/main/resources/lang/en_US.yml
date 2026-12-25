@@ -2031,6 +2031,9 @@ web:
   "上一条": "Previous report"
   "下一条": "Next report"
   "切换举报": "Switch report"
+  "概览": "Overview"
+  "对话与备注": "Conversation & notes"
+  "相关举报": "Related reports"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

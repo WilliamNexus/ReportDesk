@@ -1962,6 +1962,9 @@ web:
   "上一条": "Предыдущая жалоба"
   "下一条": "Следующая жалоба"
   "切换举报": "Переключить жалобу"
+  "概览": "Обзор"
+  "对话与备注": "Диалог и заметки"
+  "相关举报": "Связанные жалобы"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

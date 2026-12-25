@@ -1962,6 +1962,9 @@ web:
   "上一条": "前の通報"
   "下一条": "次の通報"
   "切换举报": "通報を切り替え"
+  "概览": "概要"
+  "对话与备注": "会話と備考"
+  "相关举报": "関連通報"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

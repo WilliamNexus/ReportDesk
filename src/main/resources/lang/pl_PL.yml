@@ -1962,6 +1962,9 @@ web:
   "上一条": "Poprzednie zgłoszenie"
   "下一条": "Następne zgłoszenie"
   "切换举报": "Przełącz zgłoszenie"
+  "概览": "Przegląd"
+  "对话与备注": "Rozmowa i notatki"
+  "相关举报": "Powiązane zgłoszenia"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).
