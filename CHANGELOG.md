@@ -300,6 +300,30 @@ Following clarification from the requester, the target state is the first redesi
 - **恢复第一版卷宗工作台**
   - 将 `src/main/resources/web/index.html` 还原为 `43cdfa2` 的版本（`dossier` 全屏工作台），保持 438 个多语言 `web:` 词条键不变，后端接口与插件逻辑无任何改动。
 
+### 举报详情页液态玻璃视觉层（Liquid Glass layer for report detail page）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+在保留举报详情页现有四格概览带、五类主卡片区与右侧三卡栏布局不变的前提下，为详情页引入与主控制台一致的液态玻璃视觉质感：新增随时间缓慢漂移的四色极光背景层，将概览带、卡片、卡片头部、坐标 HUD、背包槽位、子面板、标签分段控件、对话气泡、备注卡、输入框与风险统计块改为半透明玻璃填充、`backdrop-filter` 磨砂模糊、顶部镜面高光线与内外高光阴影，并为深色和浅色主题分别调校通透度；提供移动端降模糊、无 `backdrop-filter` 回退与 `prefers-reduced-motion` 静态背景兜底。本次仅修改 CSS，全部 438 个 i18n 词典键保持不变，`./gradlew test build` 通过。
+
+Applied a Liquid Glass visual layer to the report detail page while keeping its current layout unchanged (four-cell summary strip, main cards and three-card right rail). Added a slowly drifting four-color aurora backdrop behind frosted surfaces and converted the summary strip, cards, card headers, coordinate HUD, inventory slots, sub-panels, segmented tabs, chat bubbles, note items, textareas and risk stat tiles to translucent glass fills with `backdrop-filter` blur, specular top rim highlights and inner/outer glass shadows, tuned separately for dark and light themes. Includes reduced mobile blur, non-`backdrop-filter` fallbacks and a static `prefers-reduced-motion` backdrop. Changes are CSS-only, all 438 i18n dictionary keys remain intact, and `./gradlew test build` passes.
+
+#### Added
+
+- **极光折射背景层与玻璃令牌适配**
+  - 在 `.detail-page` 新增 `::after` 极光层（`inset:0`、`z-index:0`、`pointer-events:none`），以翠绿、`--case-c` 状态色、紫色与青色四组径向渐变在 26 秒周期内缓慢漂移（`dpGlassAurora` 动画）；`.detail-page` 设置 `isolation:isolate` 与 `overflow:hidden` 限制在页面边界内，并令 `.detail-scroll` 位于其上（`z-index:1`）。
+  - 浅色主题新增对应的青绿、状态色、紫、蓝 pastel 极光配色，使白色磨砂面板背后的色彩扩散可见。
+- **全套详情组件玻璃材质**
+  - `.dp-hero`、`.detail-card` 改用 `var(--glass-sheen), var(--glass-bg)` 背景、`var(--glass-line)` 描边、`var(--glass-shadow)` 阴影、`var(--glass-blur)` 磨砂，并增加居中渐隐的顶部镜面高光 `::before` 细线；顶栏 `.detail-topbar` 改为半透明毛玻璃。
+  - `.ev-hud`、`.ev-panel`、`.mc-slot`、`.risk-stat`、`.dp-tabs`、`.note-item`、`.chat-bubble`、`.composer`、`.detail-chip` 等次级组件统一改用 `--glass-fill`、`--glass-line` 与 `--glass-inner` 内高光；`.mc-slot` 增加轻微悬停上浮与边框提亮过渡。
+  - `.dp-verdict` 裁决横幅改为带内高光的彩色磨砂玻璃；`.mc-chat` 改为带内发光与半透明玻璃质感的深色控制台窗口；`.composer textarea` 使用玻璃内凹填充并强化聚焦光晕。
+
+#### Changed
+
+- **浅色主题玻璃细节调校与性能兜底**
+  - 重写 `:root[data-theme="light"]` 下的详情覆盖规则：白色半透卡片描边与外投影、子面板（`.ev-hud` / `.ev-panel`）半透明填充、激活 Tab 白玻璃质感，保留 `.mc-chat` 深色控制台对比。
+  - 移动端（≤720px）降低玻璃模糊半径以减轻渲染负担；`@supports not (backdrop-filter: blur(1px))` 回退为不透明玻璃渐变背景；`prefers-reduced-motion: reduce` 下关闭极光动画与槽位过渡。
+
 ---
 
 ## [1.0.0] - 2026-12-12
