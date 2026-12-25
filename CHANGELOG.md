@@ -86,6 +86,39 @@ Added publishing copy for Modrinth and Hangar, with Chinese and English summary/
   - 发布文案定稿为纯英文单语版本：移除中文长/短版，仅保留 `Short Summary`、`Long Description` 与 `Publishing checklist`；长简介按「Core workflow / Monitoring & alerts / Compatibility & extension」三组重排卖点，并新增面向 tagline 字段的一句话标语（One-Liner）。
   - 文案中补充高优先级卖点：Discord Webhook 推送、SLA 跟踪与周报、玩家关注列表与玩家目录、结案重开（reopen）；并降低技术黑话密度、弱化对竞品的贬低表述，使普通服主更易读。
 
+### 网页管理控制台 UI 全面优化（Web console UI overhaul）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+对插件内置网页管理控制台（`src/main/resources/web/index.html`）进行设计系统重构与交互修复：统一深色 / 浅色主题令牌、卡片、表格、抽屉、模态框、登录页与响应式断点；修复玩家档案页因未定义变量导致渲染中断、深色主题语义色变量自引用失效、退出登录提示被登录页遮挡等问题；并新增主题偏好持久化、移动端侧栏遮罩、趋势图图例与空状态图标等可用性改进。控制台仍为零外部依赖单文件，全部 438 条 i18n 词典键保持覆盖，`./gradlew test build` 通过。
+
+Rebuilt the bundled web admin console (`src/main/resources/web/index.html`) with a unified design system and interaction fixes: consolidated dark/light theme tokens, cards, tables, drawer, modals, login page and responsive breakpoints; fixed the player profiles page crash caused by an undefined variable, the broken self-referencing semantic colour variables in the dark theme, and the logout toast hidden behind the login screen; added persisted theme preference, a mobile sidebar scrim, a trend-chart legend and empty-state icons. The console remains a zero-dependency single file, all 438 i18n dictionary keys stay covered, and `./gradlew test build` passes.
+
+#### Added
+
+- **设计系统与视觉重构**
+  - 重写 `index.html` 内联样式表：拆分设计令牌（背景、表面、描边、文本、语义色、圆角、阴影、焦点环）并统一深色与浅色主题，修复原深色主题 `--rose-text` / `--amber-text` / `--blue-text` 自引用导致语义色失效的问题。
+  - 重做侧边栏、顶栏、KPI 统计卡、仪表盘状态横幅、面板、图表图例、状态分布环图、分类条形、工作量与超时列表、数据表格、抽屉、模态框、Toast、批量操作条、通知面板、登录页与账户页的版式与层级。
+  - 统一徽章、优先级、分类标签、开关、按钮、输入框、下拉框、分页与空状态的交互态与焦点可见性；为通用空状态增加占位图标，为趋势图增加「新建 / 结案」图例。
+  - 优化响应式断点：1280px 下队列表格不再横向溢出；窄屏下 KPI 卡片改为两列紧凑布局、面板标题自动换行并隐藏重复的图例合计；新增移动端侧边栏遮罩层，点击遮罩或按 `Esc` 可关闭侧栏。
+
+#### Changed
+
+- **交互与主题**
+  - 主题选择持久化到 `localStorage`（`reportdesk.theme`），首次访问按系统 `prefers-color-scheme` 选择深浅主题，并在 `<head>` 内提前写入 `data-theme` 避免闪烁；同步更新 `meta[name="theme-color"]`。
+  - 仪表盘状态横幅按队列状态着色（正常 / 待跟进 / 超时）；平均处理时长卡片移除重复的「分钟」标签。
+  - 举报详情抽屉仅保留一个主操作按钮：待受理状态突出「受理」，已受理状态突出「结案」；移除玩家档案页名称下方与「在线」徽章重复的状态文字。
+  - 登录页密码可见性按钮切换为对应的睁眼 / 闭眼图标；图标按钮补充 `title` 提示，模态框与抽屉补充 `role="dialog"`、`aria-modal` 与 `aria-labelledby`，Toast 容器补充 `aria-live="polite"`。
+
+#### Fixed
+
+- **渲染与可用性缺陷**
+  - 修复 `computePlayers()` 引用未定义变量 `playerPool` 导致玩家档案页空白、并在登录后中断 `rerender()` 后续渲染的问题；改为基于玩家名哈希的稳定在线判定。
+  - 修复深色主题语义色变量自引用失效，导致超时、优先级、审计动作等文字颜色丢失的问题。
+  - 修复浅色主题选择器 `body[data-theme="light"] body::before` 无效的问题，改用 `:root[data-theme="light"]`。
+  - 修复退出登录成功提示被登录页（`z-index` 更高）遮挡的问题，提升 Toast 层级。
+  - 修复账户设置页个人卡片右侧留白与权限面板错位的问题，改为两栏自适应布局。
+
 ---
 
 ## [1.0.0] - 2026-12-12
