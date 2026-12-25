@@ -119,6 +119,31 @@ Rebuilt the bundled web admin console (`src/main/resources/web/index.html`) with
   - 修复退出登录成功提示被登录页（`z-index` 更高）遮挡的问题，提升 Toast 层级。
   - 修复账户设置页个人卡片右侧留白与权限面板错位的问题，改为两栏自适应布局。
 
+### 液态玻璃界面（Liquid Glass UI）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+为网页管理控制台新增液态玻璃视觉层：在慢速漂移的极光背景之上，以半透明磨砂材质、镜面高光边、玻璃内填充与更强的弹层模糊重塑侧边栏、顶栏、卡片、面板、表格、抽屉、模态框、通知、Toast 与登录页；深浅主题各自维护完整的玻璃令牌，并提供不支持 `backdrop-filter` 时的降级方案与 `prefers-reduced-motion` 下的静态背景。控制台仍为零外部依赖单文件，全部 438 条 i18n 词典键保持覆盖，`./gradlew test build` 通过。
+
+Added a Liquid Glass visual layer to the web admin console: over a slowly drifting aurora backdrop, translucent frosted materials, specular rim highlights, glass inner fills and stronger overlay blur reshape the sidebar, topbar, cards, panels, tables, drawer, modals, notifications, toasts and login page. Dark and light themes each keep a complete set of glass tokens, with a no-`backdrop-filter` fallback and a static backdrop under `prefers-reduced-motion`. The console remains a zero-dependency single file, all 438 i18n dictionary keys stay covered, and `./gradlew test build` passes.
+
+#### Added
+
+- **液态玻璃视觉层**
+  - 新增动态极光背景：`body::before` 以五组径向渐变（翠绿、靛蓝、青色、紫色、玫红）在 26 秒内缓慢漂移、旋转与缩放，为玻璃表面提供可折射的色彩；登录页通过独立的 `::after` 极光层呈现同样效果。
+  - 新增深色 / 浅色两套玻璃令牌：`--glass-bg`、`--glass-bg-2`、`--glass-line`、`--glass-line-2`、`--glass-spec`、`--glass-sheen`、`--glass-shadow`、`--glass-shadow-hover`、`--glass-blur`、`--glass-blur-strong`、`--glass-fill`、`--glass-fill-hover`、`--glass-inner`、`--glass-head`、`--glass-solid`、`--drawer-shadow`。
+  - 侧边栏、顶栏、面板、KPI 统计卡、状态横幅、玩家汇总卡、配置统计卡、工具卡、账户卡、配置分类侧栏均使用半透明渐变 + `backdrop-filter: blur() saturate()` + 镜面内高光；面板、模态框、抽屉增加独立的 1px 镜面高光边。
+  - 按钮、输入框、下拉框、搜索框、图标按钮、用户胶囊、语言选择器、标签页、开关、配置行、权限项、信息卡、对话气泡、统计小卡等控件改用玻璃填充与内高光。
+  - 抽屉、模态框、通知面板、用户菜单、Toast、批量操作条改用强模糊玻璃材质；遮罩层模糊提升至 9px，表格表头使用半透明玻璃底色，选中行增加左侧强调线。
+  - 品牌徽标、主按钮与登录按钮增加顶部高光层；登录页新增玻璃卡片与极光背景层。
+
+#### Changed
+
+- **适配与降级**
+  - 移动端（≤720px）自动降低玻璃模糊半径（16px / 20px）以减轻渲染压力；`@supports not (backdrop-filter)` 场景下自动回退为高不透明度表面，保证可读性。
+  - `prefers-reduced-motion: reduce` 下关闭极光漂移动画并复位变换。
+  - 浅色主题同步调整极光色值、玻璃边框、阴影与选中态，移除旧的纯色表面覆盖规则。
+
 ---
 
 ## [1.0.0] - 2026-12-12
