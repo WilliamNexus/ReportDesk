@@ -287,6 +287,19 @@ At the requester's direction, reverted the three report detail redesign attempts
   - 移除本次改版引入的上下文概览条、一级/二级分类 Tab、`data-i18n-skip` 防混翻标记、`loadFullEvidence` 补全入口与关联举报跳转列表；数据接口与后端逻辑未做任何改动。
   - 从全部 12 个语言包的 `web:` 区段移除本次详情页改版新增的 6 个词条（`上一条`、`下一条`、`切换举报`、`概览`、`对话与备注`、`相关举报`），所有语言包恢复为一致的 438 个键且均在 HTML 源码中存在。
 
+### 举报详情页恢复至第一版重做成果（Restore first detail redesign 43cdfa2）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+经使用方澄清，目标是保留第一次重做的举报详情页版本（提交 `43cdfa2`），撤下的是后续第二次、第三次迭代。现将 `src/main/resources/web/index.html` 精确恢复至 `43cdfa2` 内容（`src/` 目录与该提交完全一致）：恢复四格案件概览带、Minecraft 格子背包与游戏聊天终端证据台、对话与管理员备注双 Tab 合并卡片，以及右侧「详情 / 被举报玩家风险与关联举报 / 竖向处理时间线」三栏布局；不保留后续新增的上一条/下一条连续审单导航、键盘切换和四个一级分类 Tab。`./gradlew test build` 通过。
+
+Following clarification from the requester, the target state is the first redesign of the report detail page (commit `43cdfa2`), while the subsequent second and third iterations are the ones being rolled back. `src/main/resources/web/index.html` has been restored byte-for-byte to `43cdfa2` (the entire `src/` tree now matches that commit): restoring the four-cell summary strip, Minecraft slot-grid inventory and game-chat console evidence view, the dual-tab conversation/notes card, and the right-hand cards for details/smart score, target risk with related reports and vertical timeline. Later additions (previous/next triage navigation, keyboard shortcuts, and the four primary category tabs) remain removed. `./gradlew test build` passes.
+
+#### Changed
+
+- **恢复第一版卷宗工作台**
+  - 将 `src/main/resources/web/index.html` 还原为 `43cdfa2` 的版本（`dossier` 全屏工作台），保持 438 个多语言 `web:` 词条键不变，后端接口与插件逻辑无任何改动。
+
 ---
 
 ## [1.0.0] - 2026-12-12
