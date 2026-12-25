@@ -64,6 +64,7 @@ The former staff-only audit trail is upgraded to a unified activity log covering
   - 命令、GUI、Web 控制台、语言包、README 与 `docs/` 中的用户可见名称统一改为「操作日志」，不再以「管理日志 / 管理操作审计日志」指代。
   - 新增 `plugin.logStaff` / `logPlayer` / `logPlayerView` / `logPlayerRejected` / `logSystem` / `logWeb` 入口，原 `audit` / `auditActor` 保留委托；玩家、Web 与系统动作按各自角色开关写入。
   - 维护任务改用 `purgeExpired` 按行清理，玩家日志默认保留 90 天、非玩家日志默认保留 180 天。
+  - 插件版本同步升级至 `1.1.0`。
 
 ### Fixed
 
