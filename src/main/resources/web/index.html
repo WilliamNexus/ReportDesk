@@ -4107,14 +4107,14 @@ async function openDrawer(id){
 
   /* 顶部操作：主流程优先，删除弱化为次级危险按钮 */
   const acts = [];
-  if (r.status === 'open') acts.push(`<button class="btn btn-primary" data-act="claim">${ICON.check}受理</button>`);
+  if (r.status === 'open') acts.push(`<button class="btn" data-act="claim">${ICON.check}受理</button>`);
   if (r.status === 'claimed'){
     if (r.claimedBy === currentUser.name) acts.push(`<button class="btn" data-act="release">${ICON.x}释放</button>`);
     acts.push(`<button class="btn" data-act="transfer">${ICON.user}转派</button>`);
   }
   if (isOpen(r)){
     acts.push(`<button class="btn" data-act="assign">${ICON.user}指派</button>`);
-    acts.push(`<button class="btn ${r.status === 'claimed' ? 'btn-primary' : ''}" data-act="close">${ICON.gavel}结案</button>`);
+    acts.push(`<button class="btn" data-act="close">${ICON.gavel}结案</button>`);
   } else {
     if (can('close')) acts.push(`<button class="btn" data-act="reopen">${ICON.refresh}重新打开</button>`);
   }

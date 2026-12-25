@@ -324,6 +324,19 @@ Applied a Liquid Glass visual layer to the report detail page while keeping its 
   - 重写 `:root[data-theme="light"]` 下的详情覆盖规则：白色半透卡片描边与外投影、子面板（`.ev-hud` / `.ev-panel`）半透明填充、激活 Tab 白玻璃质感，保留 `.mc-chat` 深色控制台对比。
   - 移动端（≤720px）降低玻璃模糊半径以减轻渲染负担；`@supports not (backdrop-filter: blur(1px))` 回退为不透明玻璃渐变背景；`prefers-reduced-motion: reduce` 下关闭极光动画与槽位过渡。
 
+### 详情页顶栏流程按钮样式统一（Uniform workflow action buttons in detail top bar）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+将举报详情页顶栏的流程处置按钮统一为同一种玻璃按钮样式：「受理」不再使用绿色主按钮高亮，「结案」在已受理状态下也不再切换为 `btn-primary`；「受理」「指派」「结案」「释放」「转派」「重新打开」均统一使用 `class="btn"`，尺寸、背景、边框、字重完全一致，仅文字与图标不同；「删除」继续保持分隔后的低调危险样式。`./gradlew test build` 通过。
+
+Unified the workflow action buttons in the report detail top bar to one shared glass button style: claim no longer uses the bright primary green button, and close no longer switches to `btn-primary` when a report is claimed. Claim, assign, close, release, transfer and reopen all use `class="btn"` with identical size, background, border and weight, differing only in text and icon; delete remains the separated low-emphasis danger button. `./gradlew test build` passes.
+
+#### Changed
+
+- **统一顶栏操作按钮样式**
+  - 移除 `data-act="claim"` 按钮上的 `btn-primary` 类，以及 `data-act="close"` 按钮随 `status === 'claimed'` 动态添加的 `btn-primary` 类，所有非危险流程操作按钮统一为普通 `.btn` 样式，避免「受理」在视觉上过度突出。
+
 ---
 
 ## [1.0.0] - 2026-12-12
