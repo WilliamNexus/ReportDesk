@@ -144,6 +144,39 @@ Added a Liquid Glass visual layer to the web admin console: over a slowly drifti
   - `prefers-reduced-motion: reduce` 下关闭极光漂移动画并复位变换。
   - 浅色主题同步调整极光色值、玻璃边框、阴影与选中态，移除旧的纯色表面覆盖规则。
 
+### 举报详情页完整重做（Report detail page rebuild）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+将网页管理控制台的举报处理界面由右侧窄抽屉完整重做为覆盖主内容区的全屏举报详情工作台：顶部固定标题栏展示面包屑、状态/分类/优先级徽章与受理、指派、转派、结案、重开、删除等操作；主列以卡片化呈现举报描述、证据快照、处理时间线、管理员备注与举报对话；侧栏集中展示被举报玩家、举报人、受理人、SLA 处理时限进度条、智能分进度条及基础元数据。备注与回复改为内联输入框并支持字数统计与 `Ctrl/Cmd + Enter` 提交，移动端提供单列布局与底部操作条。控制台仍为零外部依赖单文件，全部 438 条 i18n 词典键保持覆盖，`./gradlew test build` 通过。
+
+Rebuilt the report handling view from a narrow right-hand drawer into a full-screen report detail workspace covering the main content area: a pinned top bar shows breadcrumbs, status/category/priority badges and claim, assign, transfer, close, reopen and delete actions; the main column presents the report description, evidence snapshot, processing timeline, staff notes and reporter conversation as cards; the side column groups the reported player, reporter, assignee, SLA deadline meter, smart-score meter and core metadata. Notes and replies now use inline composers with character counts and `Ctrl/Cmd + Enter` submission, while narrow screens get a single-column layout and a bottom action bar. The console remains a zero-dependency single file, all 438 i18n dictionary keys stay covered, and `./gradlew test build` passes.
+
+#### Added
+
+- **全屏举报详情工作台**
+  - 以 `.detail-page` 替换旧 `.drawer` 结构，包含顶部 `.detail-topbar`、面包屑与标题行（`#drawerTitle` / `#drawerSub`）、顶部操作区 `#drawerActions`、独立滚动区 `#detailScroll`、主列 `#drawerBody`、侧栏 `#detailSide` 与移动端底部操作条 `#drawerFoot`。
+  - 新增返回按钮 `#drawerBack` 与关闭按钮 `#drawerClose`，二者均可关闭详情页；保留 `role="dialog"`、`aria-modal="true"` 与 `aria-labelledby` 无障碍属性。
+  - 主列新增五张卡片：举报描述（含玩家提交 / 系统自动检测来源标签）、证据快照（坐标、世界、游戏模式、生命/饥饿、延迟、采集时间、背包与聊天记录、行为采样）、三阶段处理时间线、管理员备注、举报对话；无证据或无记录时显示空状态占位。
+  - 侧栏新增「详情」卡片，以键值对展示被举报玩家、举报人、受理人、来源、编号、分类、优先级、提交时间与已结案时的结案时间，并加入 SLA 处理时限进度条与 0–100 智能分进度条。
+  - 新增 `focusComposer(kind)` 与 `submitComposer(kind)`：备注与回复改为页面内输入框，支持实时字数统计、空内容禁用提交、基于 `security.note-max-length` / `reports.replies.max-length` 的长度校验、`Ctrl/Cmd + Enter` 快捷提交与提交中禁用按钮。
+  - 新增 `cfgDef(path)` 与 `cfgLimit(path)` 辅助函数，输入上限与配置默认值均取自运行时配置，未在代码中硬编码业务阈值。
+  - 移动端底部操作条提供「备注」「回复举报人」与未结案时的「结案」快捷入口。
+
+#### Changed
+
+- **详情加载与交互**
+  - `openDrawer(id)` 合并 `/api/reports/{id}` 详情接口与快照数据，接口失败时自动回退到快照；同一举报刷新时保留 `#detailScroll` 滚动位置。
+  - 「备注」「回复」操作由浏览器 `prompt()` 改为定位并聚焦页面内输入框，避免阻塞主线程与打断上下文。
+  - 顶部操作按钮按状态与权限动态呈现，结案弹窗等模态层始终显示在详情页之上。
+
+#### Fixed
+
+- **样式与响应式清理**
+  - 删除旧窄抽屉的 `.drawer` 样式及响应式残留规则，消除与新详情页并存的冗余样式。
+  - 390px 视口下重新排列顶栏顺序，返回按钮、标题与关闭按钮保持同一行，操作按钮单独换行，避免关闭按钮错位；1280 / 1024 / 900 / 768 / 390px 宽度均无横向溢出。
+  - 浅色主题补充 `.detail-topbar` / `.detail-foot` 等覆盖规则，统一详情页卡片边框、阴影与层次。
+
 ---
 
 ## [1.0.0] - 2026-12-12
