@@ -1151,6 +1151,41 @@ h1,h2,h3,h4{text-wrap:balance;}
 .vtl-body p b{color:var(--text);font-weight:600;}
 .vtl-body p.pending-txt{color:var(--text-3);}
 
+/* Triage queue navigation & shortcut hints */
+.detail-nav{
+  display:flex;align-items:center;gap:2px;padding:2px;border-radius:10px;flex-shrink:0;
+  background:color-mix(in srgb,var(--surface-3) 42%,transparent);border:1px solid var(--line);
+}
+.detail-nav:empty{display:none;}
+.dp-nav-btn{
+  display:grid;place-items:center;width:28px;height:28px;border-radius:7px;
+  border:0;background:transparent;color:var(--text-2);cursor:pointer;transition:background .14s,color .14s;
+}
+.dp-nav-btn svg{width:15px;height:15px;}
+.dp-nav-btn:hover:not(:disabled){background:var(--hover-2);color:var(--text);}
+.dp-nav-btn:disabled{opacity:.32;cursor:default;}
+.dp-nav-pos{
+  min-width:48px;padding:0 6px;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:600;
+  color:var(--text-3);font-variant-numeric:tabular-nums;
+}
+.dp-kbd-hint{
+  display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;
+  margin-top:22px;padding:10px 14px;font-size:11px;color:var(--text-3);
+}
+.dp-kbd-item{display:inline-flex;align-items:center;gap:5px;}
+.dp-kbd-item kbd{
+  display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:5px;
+  font-family:ui-monospace,monospace;font-size:10px;font-weight:600;color:var(--text-2);
+  background:color-mix(in srgb,var(--surface-3) 50%,transparent);border:1px solid var(--line-2);
+  box-shadow:0 1px 0 var(--line-2);
+}
+.detail-empty .empty-ico{width:34px;height:34px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;background:var(--glass-fill);color:var(--text-3);}
+.detail-empty .empty-ico svg{width:17px;height:17px;}
+@media (max-width:920px){
+  .dp-kbd-hint{display:none;}
+  .detail-crumb{white-space:nowrap;}
+}
 .detail-foot{display:none;}
 
 @media (max-width:1200px){
@@ -1170,9 +1205,12 @@ h1,h2,h3,h4{text-wrap:balance;}
   .dp-cell:nth-child(1),.dp-cell:nth-child(2){border-bottom:1px solid var(--line);}
   .detail-topbar{flex-wrap:wrap;padding:10px 14px;gap:10px;}
   #drawerBack{order:1;}
-  .detail-heading{order:2;}
+  .detail-heading{order:2;flex:1 1 calc(100% - 92px);}
   #drawerClose{order:3;}
-  .detail-top-actions{order:4;flex-basis:100%;width:100%;justify-content:flex-start;padding-top:8px;border-top:1px solid var(--line);}
+  .detail-nav{order:4;align-self:center;margin-top:8px;}
+  .detail-top-actions{order:5;flex:1 1 0;min-width:0;width:auto;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:8px;}
+  .detail-top-actions::-webkit-scrollbar{display:none;}
+  .detail-top-actions .btn{flex:0 0 auto;}
   .detail-foot{
     display:flex;gap:8px;padding:10px 14px;flex-shrink:0;
     border-top:1px solid var(--line);background:var(--surface);
@@ -1200,7 +1238,7 @@ h1,h2,h3,h4{text-wrap:balance;}
   .ev-stat:nth-child(odd){border-right:1px solid var(--line);}
   .ev-stat:nth-child(even){border-right:0;}
   .ev-stat:last-child{border-right:0;}
-  .detail-top-actions .btn{flex:1;padding:0 10px;}
+  .detail-top-actions .btn{flex:0 0 auto;padding:0 11px;}
   .detail-top-actions .act-sep{display:none;}
   .dp-verdict{flex-wrap:wrap;}
   .dp-verdict-meta{text-align:left;width:100%;padding-left:46px;}
@@ -1888,6 +1926,7 @@ h1,h2,h3,h4{text-wrap:balance;}
 :root[data-theme="light"] .dp-tab.active{background:#fff;}
 :root[data-theme="light"] .vtl-dot{background:#fff;border-color:rgba(15,23,42,.18);}
 :root[data-theme="light"] .vtl-item:not(:last-child)::before{background:rgba(15,23,42,.14);}
+:root[data-theme="light"] .dp-kbd-item kbd{background:#f8fafc;box-shadow:0 1px 0 rgba(15,23,42,.08);}
 
 /* ---------- 11. Responsive ---------- */
 @media (max-width:1180px){
@@ -2579,6 +2618,7 @@ h1,h2,h3,h4{text-wrap:balance;}
       <div class="detail-crumb" id="drawerCrumb"><span>举报队列</span><i>/</i><span>举报详情</span></div>
     </div>
     <div class="detail-top-actions" id="drawerActions"></div>
+    <div class="detail-nav" id="drawerNav"></div>
     <button class="icon-btn" id="drawerClose" aria-label="关闭" title="关闭">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
@@ -2589,6 +2629,12 @@ h1,h2,h3,h4{text-wrap:balance;}
       <div class="detail-grid">
         <main class="detail-main" id="drawerBody"></main>
         <aside class="detail-side" id="detailSide"></aside>
+      </div>
+      <div class="dp-kbd-hint">
+        <span class="dp-kbd-item"><kbd>←</kbd><kbd>→</kbd><span>切换举报</span></span>
+        <span class="dp-kbd-item"><kbd>N</kbd><span>备注</span></span>
+        <span class="dp-kbd-item"><kbd>R</kbd><span>回复</span></span>
+        <span class="dp-kbd-item"><kbd>Esc</kbd><span>关闭</span></span>
       </div>
     </div>
   </div>
@@ -2714,6 +2760,7 @@ function translateMixed(text) {
 
 function translateTextNode(node) {
   if (!node.nodeValue || !/[\u4e00-\u9fff]/.test(node.nodeValue)) return;
+  if (node.parentElement && node.parentElement.closest('[data-i18n-skip]')) return;
   let original = I18N.textRecords.find(r => r.node === node);
   if (!original) {
     original = { node: node, text: node.nodeValue };
@@ -2724,6 +2771,7 @@ function translateTextNode(node) {
 }
 
 function translateAttributes(el) {
+  if (el.closest && el.closest('[data-i18n-skip]')) return;
   for (const attr of ['placeholder', 'title', 'aria-label', 'alt']) {
     if (!el.hasAttribute || !el.hasAttribute(attr)) continue;
     let record = I18N.attrRecords.find(r => r.node === el && r.attr === attr);
@@ -4028,6 +4076,15 @@ async function openDrawer(id){
   if (can('delete')) acts.push(`<span class="act-sep"></span><button class="btn btn-danger" data-act="delete">${ICON.trash}删除</button>`);
   $('#drawerActions').innerHTML = acts.join('');
 
+  /* 连续审单导航 */
+  const navList = detailNavList();
+  const navIdx = navList.findIndex(x => x.id === r.id);
+  const navPos = navIdx >= 0 ? `${navIdx + 1} / ${navList.length}` : `1 / ${navList.length}`;
+  $('#drawerNav').innerHTML = `
+    <button type="button" class="dp-nav-btn" data-nav="-1" title="上一条" aria-label="上一条"${navIdx <= 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="dp-nav-pos">${navPos}</span>
+    <button type="button" class="dp-nav-btn" data-nav="1" title="下一条" aria-label="下一条"${navIdx < 0 || navIdx >= navList.length - 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`;
+
   /* 顶部四格概览带 */
   const targetStats = computePlayers().find(p => p.name === r.target);
   const tCount = targetStats ? targetStats.asTarget : reports.filter(x => x.target === r.target).length;
@@ -4053,7 +4110,7 @@ async function openDrawer(id){
       <div class="dp-person">
         ${avatar(r.target, 36)}
         <div class="dp-person-main">
-          <div class="dp-pname linklike" data-detail-player="${escapeHTML(r.target)}" title="档案">${escapeHTML(r.target)}</div>
+          <div class="dp-pname linklike" data-i18n-skip data-detail-player="${escapeHTML(r.target)}" title="档案">${escapeHTML(r.target)}</div>
           <div class="dp-psub">被举报 ${tCount} 次 · 未结 ${tOpen}</div>
         </div>
         <button type="button" class="detail-link" data-detail-player="${escapeHTML(r.target)}">档案</button>
@@ -4064,7 +4121,7 @@ async function openDrawer(id){
       <div class="dp-person">
         ${avatar(r.reporter, 34)}
         <div class="dp-person-main">
-          <div class="dp-pname">${escapeHTML(r.reporter)}</div>
+          <div class="dp-pname" data-i18n-skip>${escapeHTML(r.reporter)}</div>
           <div class="dp-psub">举报他人 ${reporterCount} 次</div>
         </div>
       </div>
@@ -4074,7 +4131,7 @@ async function openDrawer(id){
       <div class="dp-person">
         ${r.claimedBy ? avatar(r.claimedBy, 32) : `<span class="dp-unassign-ico">${ICON.user}</span>`}
         <div class="dp-person-main">
-          <div class="dp-pname ${r.claimedBy ? '' : 'muted'}">${r.claimedBy ? escapeHTML(r.claimedBy) : '— 未受理'}</div>
+          <div class="dp-pname ${r.claimedBy ? '' : 'muted'}"${r.claimedBy ? ' data-i18n-skip' : ''}>${r.claimedBy ? escapeHTML(r.claimedBy) : '— 未受理'}</div>
           <div class="dp-psub"><span class="mono">#${r.id}</span>${r.server ? ` · ${escapeHTML(r.server)}` : ''}</div>
         </div>
       </div>
@@ -4154,17 +4211,17 @@ async function openDrawer(id){
           <div class="ev-panel">
             <div class="ev-panel-head"><span>背包快照（${inv.length}）</span></div>
             <div class="ev-panel-body">
-              ${inv.length ? `<div class="mc-slots">${slotHtml}</div>` : '<span class="detail-chip">—</span>'}
+              ${inv.length ? `<div class="mc-slots" data-i18n-skip>${slotHtml}</div>` : '<span class="detail-chip">—</span>'}
               <div class="armor-strip">
                 <span class="armor-label">${ICON.shield}护甲</span>
-                <div class="armor-items">${armor.length ? armor.map(a => `<span class="armor-chip" style="--ih:${hueFor(String(a))}"><i></i>${escapeHTML(String(a))}</span>`).join('') : '<span class="detail-chip">—</span>'}</div>
+                <div class="armor-items" data-i18n-skip>${armor.length ? armor.map(a => `<span class="armor-chip" style="--ih:${hueFor(String(a))}"><i></i>${escapeHTML(String(a))}</span>`).join('') : '<span class="detail-chip">—</span>'}</div>
               </div>
             </div>
           </div>
           <div class="ev-panel">
             <div class="ev-panel-head"><span>聊天记录（${chat.length}）</span></div>
             <div class="ev-panel-body">
-              ${chat.length ? `<div class="mc-chat">${chatLines}</div>` : '<span class="detail-chip">—</span>'}
+              ${chat.length ? `<div class="mc-chat" data-i18n-skip>${chatLines}</div>` : '<span class="detail-chip">—</span>'}
             </div>
           </div>
         </div>`;
@@ -4196,7 +4253,7 @@ async function openDrawer(id){
       <div class="dp-verdict-ico">${ICON.gavel}</div>
       <div class="dp-verdict-body">
         <div class="dp-verdict-head"><span class="lbl">裁决</span><b>${VERDICT_LABEL[r.verdict] || st.label}</b></div>
-        ${r.closeNote ? `<div class="dp-verdict-note">${escapeHTML(r.closeNote)}</div>` : ''}
+        ${r.closeNote ? `<div class="dp-verdict-note" data-i18n-skip>${escapeHTML(r.closeNote)}</div>` : ''}
       </div>
       <div class="dp-verdict-meta">
         ${r.closedBy ? `<div>${escapeHTML(r.closedBy)}</div>` : ''}
@@ -4238,16 +4295,16 @@ async function openDrawer(id){
   /* 备注与对话（同一卡片双 Tab，共享位置但保留各自草稿） */
   const noteHtml = notes.length ? `<div class="note-list">${notes.map(n => `
     <div class="note-item">
-      <div class="nhead">${avatar(n.by, 22)}<b>${escapeHTML(n.by)}</b><time title="${fmtTime(n.at)}">${timeAgo(n.at)}</time></div>
-      <div class="nbody">${escapeHTML(n.text)}</div>
+      <div class="nhead">${avatar(n.by, 22)}<b data-i18n-skip>${escapeHTML(n.by)}</b><time title="${fmtTime(n.at)}">${timeAgo(n.at)}</time></div>
+      <div class="nbody" data-i18n-skip>${escapeHTML(n.text)}</div>
     </div>`).join('')}</div>` : '<div class="empty detail-empty"><p>暂无备注</p></div>';
 
   const chatHtml = replies.length ? `<div class="chat">${replies.map(m => `
     <div class="chat-row ${m.by === currentUser.name ? 'mine' : ''}">
       ${avatar(m.by, 28)}
       <div class="chat-main">
-        <div class="chat-meta"><b>${escapeHTML(m.by)}</b><span class="chat-role ${m.staff ? '' : 'user'}">${m.staff ? '管理员' : '举报人'}</span><span title="${fmtTime(m.at)}">${timeAgo(m.at)}</span></div>
-        <div class="chat-bubble">${escapeHTML(m.text)}</div>
+        <div class="chat-meta"><b data-i18n-skip>${escapeHTML(m.by)}</b><span class="chat-role ${m.staff ? '' : 'user'}">${m.staff ? '管理员' : '举报人'}</span><span title="${fmtTime(m.at)}">${timeAgo(m.at)}</span></div>
+        <div class="chat-bubble" data-i18n-skip>${escapeHTML(m.text)}</div>
       </div>
     </div>`).join('')}</div>` : '<div class="empty detail-empty"><p>还没有对话</p></div>';
 
@@ -4263,7 +4320,7 @@ async function openDrawer(id){
         <span class="detail-chip">${sourceLabel}</span>
       </div>
       <div class="detail-card-body">
-        <div class="desc-box" style="--cat-c:${safeColor(c.color)}">${escapeHTML(r.detail)}</div>
+        <div class="desc-box" data-i18n-skip style="--cat-c:${safeColor(c.color)}">${escapeHTML(r.detail)}</div>
         ${verdictHtml}
       </div>
     </section>
@@ -4312,6 +4369,7 @@ async function openDrawer(id){
 
   /* 侧栏：案件详情 + 目标风险与关联举报 + 处理时间线 */
   const score = clamp(Number(r.smartScore) || 0, 0, 100);
+  const highScoreCfg = Number(cfgNum('smart-priority.thresholds.high-score')) || 0;
   const targetReports = reports.filter(x => x.target === r.target);
   const targetOpen = targetReports.filter(x => isOpen(x)).length;
   const targetResolved = targetReports.filter(x => x.status === 'resolved').length;
@@ -4326,7 +4384,7 @@ async function openDrawer(id){
       <div class="detail-card-body">
         <div class="score-block">
           <div class="score-top"><span>智能分</span><b>${score}<small> / 100</small></b></div>
-          <div class="meter score"><span style="width:${score}%"></span></div>
+          <div class="meter ${highScoreCfg > 0 && score >= highScoreCfg ? 'over' : 'score'}"><span style="width:${score}%"></span></div>
         </div>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">来源</span><span class="kv-v">${sourceLabel}</span></div>
@@ -4415,6 +4473,21 @@ async function copyCoords(xyz){
     }
     toast('success', xyz);
   } catch (_) { toast('info', xyz); }
+}
+
+function detailNavList(){
+  const filtered = filteredReports();
+  if (S.detail && filtered.some(x => x.id === S.detail.id)) return filtered;
+  return reports.slice().sort((a, b) => b.createdAt - a.createdAt || b.id - a.id);
+}
+function navDetail(step){
+  if (!S.detail) return;
+  const list = detailNavList();
+  if (!list.length) return;
+  const i = list.findIndex(x => x.id === S.detail.id);
+  const nextIdx = i < 0 ? 0 : i + step;
+  if (nextIdx < 0 || nextIdx >= list.length) return;
+  openDrawer(list[nextIdx].id);
 }
 
 function closeDrawer(){
@@ -5001,6 +5074,8 @@ function bind(){
   $('#drawerBack').addEventListener('click', closeDrawer);
   $('#drawerOverlay').addEventListener('click', closeDrawer);
   $('#drawer').addEventListener('click', e => {
+    const nb = e.target.closest('[data-nav]');
+    if (nb){ if (!nb.disabled) navDetail(+nb.dataset.nav); return; }
     const dt = e.target.closest('[data-dtab]');
     if (dt){ switchDetailTab(dt.dataset.dtab); return; }
     const rel = e.target.closest('[data-rel-id]');
@@ -5141,6 +5216,12 @@ function bind(){
     if (tag === 'input' || tag === 'textarea' || tag === 'select'){
       if (e.key === 'Escape') e.target.blur();
       return;
+    }
+    if ($('#drawer').classList.contains('open') && !$('#confirmModal').classList.contains('open') && !$('#verdictModal').classList.contains('open') && !$('#assignModal').classList.contains('open') && !e.ctrlKey && !e.metaKey && !e.altKey){
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); navDetail(-1); return; }
+      if (e.key === 'ArrowRight'){ e.preventDefault(); navDetail(1); return; }
+      if (e.key === 'n' || e.key === 'N'){ e.preventDefault(); focusComposer('note'); return; }
+      if (e.key === 'r' || e.key === 'R'){ e.preventDefault(); focusComposer('reply'); return; }
     }
     if (e.key === 'Escape'){
       if ($('#confirmModal').classList.contains('open') || $('#verdictModal').classList.contains('open') || $('#assignModal').classList.contains('open')) closeModals();

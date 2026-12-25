@@ -211,6 +211,33 @@ Redesigned the report detail page layout and information architecture as a full-
   - `focusComposer(kind)` 在定位输入框前先自动切换到对应 Tab，修复移动端底部「备注 / 回复举报人」按钮在另一 Tab 激活时无法聚焦的问题。
   - 同步更新浅色主题下新增容器、格子槽位、时间线与 Tab 的边框和底色覆盖规则，确保深浅主题对比度一致。
 
+### 详情页连续审单导航与用户内容防混翻（Detail triage navigation and i18n content guard）
+
+**版本：Unreleased（基于 v1.0.0 交付） · 日期：2026-12-25**
+
+为举报详情页加入连续审单导航（顶栏上一条/下一条与队列位置计数、键盘方向键切换、`N`/`R` 快速聚焦备注或回复）与 12 语言词条；新增 `data-i18n-skip` 机制保护举报正文、证据聊天、背包物品、结案说明、备注与对话内容不被运行时子串翻译替换破坏；修正移动端顶栏加入导航控件后的多行挤压换行问题。全部 441 条 i18n 词典键在 12 种语言中保持键集合一致并在 HTML 源码中覆盖，`./gradlew test build` 通过。
+
+Added sequential triage navigation to the report detail page (previous/next controls and position counter in the top bar, arrow-key switching, and `N`/`R` shortcuts for note/reply composers) with entries in all 12 language bundles, and introduced a `data-i18n-skip` guard so player-generated report descriptions, evidence chat, item names, close notes, staff notes and conversation messages are no longer mangled by mixed-substring translation. Also fixed mobile topbar wrapping after adding the navigation control. All 441 i18n dictionary keys stay consistent across the 12 languages and present in the HTML source, and `./gradlew test build` passes.
+
+#### Added
+
+- **连续审单导航与快捷键**
+  - 顶栏新增 `#drawerNav` 上一条/下一条胶囊控件与位置计数（如 `9 / 32`）：`detailNavList()` 优先沿用当前队列筛选与排序结果（`filteredReports()`），当前举报不在筛选列表时回退到按提交时间倒序的全部举报；到达首条/末条自动禁用对应按钮（`navDetail(step)`）。
+  - 键盘快捷键：详情页打开且模态框未打开时，`←` / `→` 切换上一条/下一条，`N` 切换至管理员备注 Tab 并聚焦输入框，`R` 切换至举报对话 Tab 并聚焦输入框；`Esc` 关闭逻辑保持不变。桌面端底部新增 `.dp-kbd-hint` 快捷键提示条。
+  - `zh_CN`、`zh_TW`、`en_US`、`de_DE`、`es_ES`、`fr_FR`、`ja_JP`、`ko_KR`、`pl_PL`、`pt_BR`、`ru_RU`、`tr_TR` 共 12 个语言包的 `web:` 区段同步新增 `上一条`、`下一条`、`切换举报` 词条，术语对齐各语言既有译法。
+
+#### Changed
+
+- **智能分配色与移动端顶栏**
+  - 侧栏智能分进度条在读取到 `smart-priority.thresholds.high-score` 配置阈值且分数达到阈值时改用红色警示渐变（`over`），未配置时使用原有蓝紫渐变，未在代码中硬编码业务阈值。
+  - 移动端（≤920px / ≤680px）顶栏第一行固定为返回、标题/徽章/面包屑与关闭按钮，第二行放置上一条/下一条导航胶囊与可横向滑动的操作按钮，快捷键提示条在窄屏隐藏。
+
+#### Fixed
+
+- **混合语言翻译污染用户内容**
+  - 修复控制台切换至英文等非中文语言时，`translateMixed` 按词典子串替换把举报正文、证据聊天与对话内容误译的问题（例如「公共」「天」「玩家」「有人」等片段被替换进句中导致中英文混杂错乱）。
+  - `translateTextNode` 与 `translateAttributes` 新增 `[data-i18n-skip]` 祖先检测并跳过整棵子树；详情页中的 `.desc-box`、`.dp-verdict-note`、`.mc-slots`、`.armor-items`、`.mc-chat`、`.chat-bubble`、备注正文以及玩家名节点均已标注该属性，界面标签与状态徽章仍正常翻译。
+
 ---
 
 ## [1.0.0] - 2026-12-12

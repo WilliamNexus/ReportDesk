@@ -1959,6 +1959,9 @@ web:
   "备注过长": "Заметка слишком длинная"
   "回复举报人（最长": "Ответить жалобщику (макс."
   "回复过长": "Ответ слишком длинный"
+  "上一条": "Предыдущая жалоба"
+  "下一条": "Следующая жалоба"
+  "切换举报": "Переключить жалобу"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

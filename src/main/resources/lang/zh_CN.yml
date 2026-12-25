@@ -2028,6 +2028,9 @@ web:
   "备注过长": "备注过长"
   "回复举报人（最长": "回复举报人（最长"
   "回复过长": "回复过长"
+  "上一条": "上一条"
+  "下一条": "下一条"
+  "切换举报": "切换举报"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

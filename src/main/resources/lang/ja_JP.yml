@@ -1959,6 +1959,9 @@ web:
   "备注过长": "備考が長すぎます"
   "回复举报人（最长": "通報者に返信（最大"
   "回复过长": "返信が長すぎます"
+  "上一条": "前の通報"
+  "下一条": "次の通報"
+  "切换举报": "通報を切り替え"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

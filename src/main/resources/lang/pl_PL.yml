@@ -1959,6 +1959,9 @@ web:
   "备注过长": "Notatka jest za długa"
   "回复举报人（最长": "Odpowiedz zgłaszającemu (max."
   "回复过长": "Odpowiedź jest za długa"
+  "上一条": "Poprzednie zgłoszenie"
+  "下一条": "Następne zgłoszenie"
+  "切换举报": "Przełącz zgłoszenie"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).

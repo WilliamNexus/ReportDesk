@@ -1959,6 +1959,9 @@ web:
   "备注过长": "메모가 너무 깁니다"
   "回复举报人（最长": "신고자에게 답글 (최대"
   "回复过长": "답글이 너무 깁니다"
+  "上一条": "이전 신고"
+  "下一条": "다음 신고"
+  "切换举报": "신고 전환"
 # End of web admin console strings.
 
 # Update check messages (/reports update and the administrator join notice).
