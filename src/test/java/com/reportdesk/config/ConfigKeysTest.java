@@ -220,7 +220,8 @@ class ConfigKeysTest {
             "web-api",
             "metrics",
             "update-check",
-            "network");
+            "network",
+            "native-forms");
 
     assertEquals(expected, first, "section order must follow KEYS registration order");
     assertEquals(first, ConfigKeys.sections(), "section order must not drift between calls");

@@ -91,7 +91,14 @@
 - 哈希值存入 `Report.ipHash`，会随 CSV 导出（因此 Web `/api/export` 需 `maintenance` 权限）。
 - 修改盐值后新举报的哈希随之变化，与旧哈希不再可比。
 
-## 11.12 开启增强层的建议顺序
+## 11.12 Java 原生自定义表单 `native-forms`
+
+- `enabled`（默认 `false`）：开启后，满足要求的 Java Edition 1.21.6+ 客户端可使用官方原生对话框（文本/多行输入、分类下拉、多列按钮）提交举报、查看历史与回复、处理管理队列与结案；其他客户端回退原 Inventory GUI / 文本视图。
+- 支持矩阵：客户端需 Java **1.21.6+**（协议 `>= min-client-protocol`，默认 771）；服务端需 **Paper 系 1.21.7+**（提供 `io.papermc.paper.dialog` API；Paper 1.21.6 服务端尚无该 API）。插件用纯反射桥 `NativeDialogBridge` 调用服务端原生 Dialog 与 MiniMessage，不在字节码签名中链接 Paper/Kyori 类，因此 Spigot 1.20.1 与低版本 Paper 仍可正常加载。
+- 回调安全：按钮闭包在服务端绑定动作；权限/举报归属二次复核，下拉值白名单映射，一次性表单令牌 + 可配置提交冷却防双击；动态文本统一做 MiniMessage 转义。持久化与审计全部复用 `ReportService`（异步）。
+- 命令：`/report native [玩家|list]` 与 `/reports native [queue|list|view <id>|help]`。完整说明见 [14 Java 原生自定义表单](14-native-forms.md)。
+
+## 11.13 开启增强层的建议顺序
 
 1. 先确认基础流程稳定、异步存储正常；
 2. 逐项开启，每次只开一个功能并观察 TPS 与日志；

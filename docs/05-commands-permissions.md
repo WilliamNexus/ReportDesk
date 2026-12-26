@@ -13,16 +13,17 @@
 
 | 用法 | 说明 |
 | --- | --- |
-| `/report` | 打开举报 GUI（开启基岩表单时基岩玩家打开原生表单） |
-| `/report <玩家>` | 进入分类选择（GUI 关闭时用默认分类直接提交空详情） |
+| `/report` | 打开举报 GUI（开启基岩表单时基岩玩家打开原生表单；开启 `native-forms` 且客户端/服务端满足原生 Dialog 要求时打开 Java 原生自定义表单） |
+| `/report <玩家>` | 进入分类选择（GUI 关闭时用默认分类直接提交空详情；开启 `native-forms` 且支持时优先原生举报表单） |
 | `/report <玩家> <分类> <详情...>` | 直接提交；分类可用 ID 或别名，未识别时当作默认分类并把第二个参数并入详情 |
-| `/report help` / `?` | 帮助 |
-| `/report status` / `list [页]` | 查看自己提交的举报（基岩玩家打开原生历史表单） |
+| `/report help` / `?` | 帮助（含 `/report native` 提示） |
+| `/report status` / `list [页]` | 查看自己提交的举报（基岩玩家打开基岩历史表单；开启 `native-forms` 且支持时打开 Java 原生历史表单） |
 | `/report history [all\|状态] [页]` | 分页查看自己的历史与统计；`history view\|info <id>` 查看单条 |
 | `/report view <id>` / `info` | 查看自己的单条举报详情（仅举报人本人） |
 | `/report reply <id> <内容...>` | 回复自己的举报对话 |
 | `/report replies <id> [页]` / `thread` | 查看对话记录并标记为已读 |
 | `/report cancel` | 取消当前聊天输入并清理 GUI 状态 |
+| `/report native [玩家\|list] [页]`（别名 `form`、`dialog`） | 显式打开 Java 原生自定义表单（默认举报表单，`list` 打开我的举报分页表单）；需 `native-forms.enabled=true`、Paper 1.21.7+ API 与 Java 1.21.6+ 客户端，不满足时直接给出提示而不打开箱子 GUI |
 
 - 历史状态 token：`open`、`claimed`、`resolved`、`rejected`、`duplicate`、`auto-closed`。
 - `/report` 与 `/report reply` 各有独立的命令冷却（复用 `limits.command-cooldown-millis`），二者互不阻塞。
@@ -35,10 +36,10 @@
 | 子命令 | 说明 | 主要权限 |
 | --- | --- | --- |
 | `help` | 完整帮助 | `reportdesk.admin` |
-| `menu` / `gui` / `admin` | 打开管理 GUI（基岩管理员打开原生队列表单） | `reportdesk.admin` |
+| `menu` / `gui` / `admin` | 打开管理 GUI（基岩管理员打开基岩队列表单；开启 `native-forms` 且支持时 Java 管理员打开原生队列） | `reportdesk.admin` |
 | `list [筛选] [页]` | 举报列表与筛选/排序 | `reportdesk.admin` |
 | `search <关键字...>` | 文本搜索（标题、详情、玩家、id 等字段） | `reportdesk.admin` |
-| `view <id>` / `info` | 查看详情（GUI 或文本） | `reportdesk.admin` |
+| `view <id>` / `info` | 查看详情（GUI 或文本；开启 `native-forms` 且支持时打开原生处理详情表单） | `reportdesk.admin` |
 | `claim <id>` | 认领未结举报 | `reportdesk.admin` |
 | `release <id>` | 释放认领，回到 OPEN | `reportdesk.admin` |
 | `assign <id> <管理员>` | 指派给在线管理员（幂等） | `reportdesk.admin.assign` |
@@ -67,6 +68,7 @@
 | `config <list\|get\|set\|reset> [key] [value...]` | 在线查看/编辑配置 | `reportdesk.config` |
 | `watch <玩家>` / `unwatch <玩家>` / `watching [页]` | 关注玩家 / 取消 / 列表 | `reportdesk.watch` |
 | `network [status\|nodes\|find <玩家>\|sync]`（别名 `net`） | 群组服状态、活跃节点列表、跨服在线玩家查询与手动触发异步同步；需 `network.enabled: true`（`find` 在关闭时也可查本服在线玩家） | `reportdesk.admin` |
+| `native [queue [页]\|list\|view <id>\|help]`（别名 `dialog`） | Java 原生表单管理工作台：未结队列分页、全部举报队列、按编号打开原生详情与操作表单（认领/释放/结案多选+备注表单/重开/回复）；需 `native-forms.enabled: true`、Paper 1.21.7+ Dialog API 与 Java 1.21.6+ 客户端；结案/重开另需 `reportdesk.admin.close` | `reportdesk.admin` |
 
 **筛选 token（`list`）**：`all`、`mine`（自己认领）、`oldest`、`newest`、`priority`、`smart`、`overdue`、`priority:<low|normal|high|urgent>`、`cat:<分类ID>`、任意状态名，以及页号。
 

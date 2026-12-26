@@ -399,7 +399,32 @@ public final class ConfigKeys {
           longKey(
               "network.notice-retention-hours",
               config -> config.network().noticeRetentionHours()),
-          intKey("network.max-dedup-entries", config -> config.network().maxDedupEntries()));
+          intKey("network.max-dedup-entries", config -> config.network().maxDedupEntries()),
+          bool("native-forms.enabled", config -> config.nativeForms().enabled()),
+          intKey(
+              "native-forms.callback-lifetime-minutes",
+              config -> config.nativeForms().callbackLifetimeMinutes()),
+          intKey(
+              "native-forms.callback-max-uses",
+              config -> config.nativeForms().callbackMaxUses()),
+          intKey(
+              "native-forms.submit-cooldown-millis",
+              config -> config.nativeForms().submitCooldownMillis()),
+          intKey(
+              "native-forms.min-client-protocol",
+              config -> config.nativeForms().minClientProtocol()),
+          intKey(
+              "native-forms.text-input-width",
+              config -> config.nativeForms().textInputWidth()),
+          intKey(
+              "native-forms.input-max-chars",
+              config -> config.nativeForms().inputMaxChars()),
+          bool("native-forms.multiline-detail", config -> config.nativeForms().multilineDetail()),
+          intKey("native-forms.detail-max-lines", config -> config.nativeForms().detailMaxLines()),
+          intKey("native-forms.detail-height", config -> config.nativeForms().detailHeight()),
+          intKey("native-forms.body-max-chars", config -> config.nativeForms().bodyMaxChars()),
+          intKey("native-forms.menu-columns", config -> config.nativeForms().menuColumns()),
+          intKey("native-forms.list-page-size", config -> config.nativeForms().listPageSize()));
 
   private ConfigKeys() {}
 

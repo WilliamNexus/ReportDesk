@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.0] | 2026-12-26 | 功能更新 | Java 1.21.6+ 客户端原生自定义表单（官方 Dialog）支持 |
 | [1.2.0] | 2026-12-26 | 功能更新 | 可选群组服（Velocity / BungeeCord 跨服）支持与描述符版本对齐 |
 | [1.1.0] | 2026-12-25 | 功能更新 | 统一操作日志（管理员 + 玩家 + 系统） |
 | [1.0.0] | 2026-12-12 | 基线版本 | 单 Jar 完整举报中心 |
@@ -35,14 +36,62 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 内置举报分类 | 7 类 |
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
-| 技术文档 | `docs/` 14 篇（含索引） |
-| 测试类 | 76 个 |
+| 技术文档 | `docs/` 15 篇（含索引） |
+| 测试类 | 78 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
 
-## [1.2.0] - 2026-12-26
+## [1.3.0] - 2026-12-26
+
+新增可选的 Minecraft Java **1.21.6+ 客户端原生自定义表单（官方 Dialog / Custom Form）** 支持：在支持条件满足时使用客户端原生的文本输入、多行输入、下拉单选与多列按钮界面完成举报提交、我的举报分页/详情/回复以及管理员队列/详情/认领/释放/重开/结案表单，取代对应流程的箱子 GUI。本层属于默认关闭的增强功能（`native-forms.enabled: false`），关闭时所有公开入口第一行一次布尔判断直接返回，不新增任何事件监听器。支持矩阵经服务端 API 与字节码核实为「客户端 Minecraft Java 1.21.6+（协议 >= 771）+ 服务端提供 `io.papermc.paper.dialog` API 的 Paper 系核心（Paper 1.21.7+）」——Paper 1.21.6 服务端核心尚无 Dialog API，与其他不支持环境一样自动回退原箱子 GUI 或文本流程。为保证 Spigot 1.20.1 编译基线与重定位 Adventure 的兼容性，对话框桥采用纯反射（`Class.forName` + JDK `Proxy`）调用服务端原生类。构建与描述符版本统一升级为 `1.3.0`，`api-version` 保持 `'1.20'` 不变；全部 502 个 JUnit 测试（78 个测试类）与 `./gradlew test build` 通过。
+
+Added opt-in native custom dialog (form) support for Minecraft Java Edition 1.21.6+ clients using the official Dialog system (text/multiline inputs, single-option dropdowns, multi-column action buttons) for report submission, paginated own-history viewing/replies, and admin queue/detail/claim/release/reopen/close workflows instead of inventory chest GUIs. This enhancement layer is disabled by default (`native-forms.enabled: false`) and short-circuits on a single boolean check at every entry point without registering any extra listeners. The verified support matrix requires a Java 1.21.6+ client (protocol >= 771) and a Paper-family server exposing the `io.papermc.paper.dialog` API (Paper 1.21.7+); Paper 1.21.6 server builds do not ship that API and, like all unsupported environments, automatically fall back to the standard chest GUI or text flows. A pure-reflection bridge (using `Class.forName` and JDK dynamic proxies, with server-side MiniMessage deserialization) keeps Spigot 1.20.1 compilation and relocated Adventure compatibility intact. Versions in `build.gradle.kts`, `plugin.yml` and `paper-plugin.yml` are aligned to `1.3.0` while `api-version` remains `'1.20'`. All 502 JUnit tests (across 78 test classes) and `./gradlew test build` pass.
+
+### Added
+
+- **`native-forms` 配置分区（默认关闭，13 个标量键，全部支持在线编辑与热重载）**
+  - `config.yml` 新增带中文注释的 `native-forms:` 块：`enabled`（默认 `false`）、`callback-lifetime-minutes`（15，1~120）、`callback-max-uses`（8，1~64）、`submit-cooldown-millis`（1500，200~10000）、`min-client-protocol`（771，1~5000）、`text-input-width`（320，100~1024）、`input-max-chars`（256，16~1024）、`multiline-detail`（`true`）、`detail-max-lines`（4，1~32）、`detail-height`（72，32~512）、`body-max-chars`（600，100~2000）、`menu-columns`（2，1~6）、`list-page-size`（8，1~24）。
+  - `PluginConfig` 新增第 23 个组件 `NativeForms nativeForms`（紧凑构造器做空值兜底与范围二次钳制，`defaults()` 提供安全默认值）；`ConfigLoader.readNativeForms` 逐项读取并对越界值告警钳制；13 个键全部注册进 `ConfigKeys`（均 `restartRequired=false`）。
+  - `ReportDeskPlugin.ensureConfigDefaults` 自动为已有 `config.yml` 补齐缺失的 `native-forms` 键而不覆盖已有配置；热重载与 `/reports config set` 后下次打开表单即生效。
+- **纯 Java 核心包 `com.reportdesk.nativeform`（无 Bukkit / Paper / Adventure 编译依赖，可单测）**
+  - `NativeFormSpec`：不可变纯数据模型（`ScreenKind`、`InputKind`、`OptionSpec`、`InputSpec`、`ButtonSpec`、`DialogSpec`），紧凑构造器校验键名/宽度/下拉非空并防御性复制集合。
+  - `NativeFormSupport`：客户端协议号兼容判定（`771` 默认基线，未知协议 `-1` 在服务端 API 存在时允许）、`escapeMm` MiniMessage 转义（转义 `\` 与 `<`）、`truncate` 与 `cleanLabel` 单行控制字符清洗。
+  - `NativeFormGuards`：有界 LRU 一次性表单令牌表（上限 8192 条，防 `uses > 1` 下双击重复提交）与基于 `ConcurrentHashMap.compute` 的原子每玩家提交冷却，提供 `forget` 与 `pruneCooldowns` 清理。
+- **纯反射对话框桥 `com.reportdesk.service.NativeDialogBridge`**
+  - 类签名零 Paper / `net.kyori` 类型引用；启动时在服务端 classloader 上反射解析 `Dialog.create`、`DialogBase.create`、`DialogBody.plainMessage`、`ActionButton.create`、`DialogType.notice/multiAction`、`DialogInput.text/singleOption`、`TextDialogInput$MultilineOptions.create`、`SingleOptionDialogInput$OptionEntry.create`、`DialogAction.customClick`、`ClickCallback.Options` 构造器链、`MiniMessage.deserialize` 与 `Audience.showDialog`；任一缺失则 `available=false` 不阻断插件启动。
+  - 按钮动作通过 `Proxy.newProxyInstance` 实现服务端 `DialogActionCallback`，在闭包内直接绑定服务端业务 handler 并按输入控件类型读取 `DialogResponseView` 快照；`single_option` 兼容字符串 ID 与索引数字两种返回。
+  - 客户端协议号优先经 ViaVersion API（`getPlayerVersion`）获取，回退到 Paper `getProtocolVersion()`；未识别时不阻断桥调用而交由客户端握手能力兜底。
+- **原生表单业务服务 `com.reportdesk.service.NativeFormService`**
+  - 玩家举报自定义表单：`target` 文本输入、`category` 服务端启用分类下拉、`detail` 多行/单行文本输入；提交复用 `ReportService.submit(..., "native-form")`（保留原有限流、校验与异步落盘/审计），失败将原因发至聊天栏并带原输入重新打开表单（新令牌），成功后显示含「查看我的举报」入口的结果框。
+  - 我的举报分页列表、详情与回复：强制 `withReporter(playerUuid)` 并在点击时复核 `reporterId` 归属，按 `hasPrevious`/`hasNext` 提供翻页按钮，详情自动 `markReporterRead`，在回复开关允许时提供原生回复表单并复用 `ReportService.addReply`。
+  - 管理工作台：未结/全部队列分页、实时重读最新举报详情（含状态/结论/优先级/认领人/所在子服/详情摘要），按状态与权限显示认领、释放认领、结案、重新打开、回复、聊天栏完整详情与返回队列按钮；结案表单使用固定 `Verdict` 白名单下拉与备注多行输入，复用 `ReportService.claim/release/close/reopen` 并发送对应结果消息。
+  - 所有回调业务统一通过 `taskScheduler.forPlayer` 调度回玩家区域/主线程后重新查询在线 `Player`、复核权限与举报归属再执行业务；所有动态文本拼入 MiniMessage 模板前经 `escapeMm` 转义。
+- **命令、生命周期与多语言接线**
+  - 玩家侧：`/report`（无参）与 `/report <玩家>` 在基岩表单判断之后优先尝试原生表单（不支持自动回退箱子 GUI）；`/report status`/`list` 支持原生历史列表；新增显式子命令 `/report native [玩家|list] [页]`（别名 `form`、`dialog`），开关关闭或不兼容时发送明确提示而非静默打开箱子 GUI；补全与 `/report help` 同步更新。
+  - 管理侧：`/reports native [queue [页]|list|view <id>|help]`（别名 `dialog`）显式管理工作台；`/reports menu` 与 `/reports view <id>` 在开关开启且客户端支持时优先原生界面；Tab 补全覆盖子命令与举报编号。
+  - `ReportDeskPlugin` 装配 `nativeFormBridge` / `nativeForm` 并输出单行启动状态日志，提供 `nativeForm()` 访问器；复用已有 `PlayerSessionListener.onQuit` 清理冷却状态，未注册任何新监听器。
+  - `MessageKeys` 新增 43 个 `NATIVE_FORM_*` 常量；12 个内置语言包全部新增本地化的顶层 `nativeform:` 消息块（43 键）；`zh_CN` 与 `en_US` 额外补齐 `gui.admin` 下 `section` / `section-desc` / `config-label` / `config-desc` 的全部 `native-forms` 配置标签与描述。
+- **文档与测试**
+  - 新增 `docs/14-native-forms.md`（支持矩阵与回退规则、纯反射原因、玩家与管理流程、命令表、13 项配置全表、安全模型与故障排查）；同步更新 `README.md`、`docs/README.md`、`docs/05-commands-permissions.md`、`docs/06-configuration.md`（新增 6.15 节，在线编辑顺延为 6.16 并标明 211 个在线键）、`docs/11-enhancements.md`（新增 11.12 节）。
+  - 新增 `NativeFormsConfigTest`（5 个方法）与 `NativeFormCoreTest`（8 个方法），覆盖默认关闭、配置钳制与告警、`ConfigKeys` 注册与 getter 映射、协议判定与 MiniMessage 转义、Spec 校验与不可变性、一次性令牌/LRU 与冷却边界、无 Paper API 环境下桥安全降级；`ConfigKeysTest` 预期分区列表加入 `native-forms`，`NetworkConfigTest` 分区断言改为包含式校验。
+
+### Changed
+
+- **插件版本号升级为 `1.3.0`**
+  - `build.gradle.kts`、`src/main/resources/plugin.yml` 与 `src/main/resources/paper-plugin.yml` 的 `version` 同步为 `1.3.0`；`paper-plugin.yml` 与 `plugin.yml` 的 `api-version` 均保持 `'1.20'` 不变。
+
+### Security
+
+- **原生表单回调防伪造、防重放与输入防注入**
+  - 按钮业务动作只由服务端闭包绑定，不解析客户端传来的动作名或命令字符串；分类与结论下拉值在服务端做白名单/枚举映射，绝不直接信任客户端返回值。
+  - 每次表单渲染生成独立 UUID 一次性令牌（消费一次后拒绝重放），叠加按玩家 UUID 的提交冷却（默认 1500ms）与 `ReportService` 既有举报限流；状态变更回调均二次检查权限与举报归属，全部经异步持久化与审计路径执行。
+  - 玩家输入的详情、昵称与备注等动态文本在生成 MiniMessage 前统一转义 `\` 与 `<`，阻断通过表单字段或详情伪造 `<click>`、`<open_url>` 标签注入。
+
+---
+
+
 
 新增可选的群组服（跨服）支持：在 Velocity / BungeeCord 代理下，多个子服可通过共享目录中的追加式同步日志与原生 BungeeCord 插件消息加速，共享举报副本、跨服在线名单、玩家通知、跨服传送与联动处罚路由，全程不引入数据库，代理端也无需安装额外插件。群组服总开关 `network.enabled` 默认 `false`，关闭时不读写同步文件、不注册插件消息通道、不调度同步任务；开启时强制要求 16~256 位共享密钥并对全部信封与实时消息做 HMAC-SHA256 验签。同时将 `plugin.yml` 与 `paper-plugin.yml` 中此前停留在 `1.0.0` 的描述符版本与构建版本统一对齐为 `1.2.0`，修复更新检测把自身识别为旧版的问题。全量 489 个 JUnit 测试与 `./gradlew test build` 通过。
 
@@ -600,7 +649,8 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0

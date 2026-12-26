@@ -138,6 +138,10 @@ public final class PlayerSessionListener implements Listener {
     plugin.playerLanguage().clear(playerId);
 
     plugin.updates().forget(playerId);
+
+    if (plugin.nativeForm() != null) {
+      plugin.nativeForm().forget(playerId);
+    }
   }
 
   private void resolveLanguage(Player player) {

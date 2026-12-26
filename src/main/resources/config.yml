@@ -664,3 +664,37 @@ network:
   notice-retention-hours: 24
   # 跨服事件幂等去重缓存的最大条数（针对通知、处罚与传送请求），1000~200000。
   max-dedup-entries: 20000
+
+# Java 版 1.21.6+ 原生自定义表单（Dialog 对话框）增强层，默认关闭。
+# 支持矩阵：客户端需 Minecraft Java 1.21.6+（协议号 >= 771）；服务端需 Paper 系核心并提供
+# io.papermc.paper.dialog API（Paper / Purpur 等 1.21.7+）。Paper 1.21.6 服务端尚无 Dialog API，
+# Spigot 1.20 等核心或不满足协议的低版本客户端会自动回退到原有箱子 GUI / 文本流程。
+# 关闭时所有入口第一行一次布尔判断直接返回；不注册任何额外监听器，回调由服务端闭包绑定并通过
+# 一次性令牌与冷却防重复提交。
+native-forms:
+  # 原生表单总开关，默认 false。
+  enabled: false
+  # 按钮回调有效分钟数（ClickCallback.Options.lifetime），1~120。建议略大于一次表单填写时长。
+  callback-lifetime-minutes: 15
+  # 单个按钮回调最多可被服务端接收的次数（uses），1~64；配合服务端一次性令牌防双击重复提交。
+  callback-max-uses: 8
+  # 表单提交纯内存冷却毫秒数（按玩家 UUID 记录），200~10000。
+  submit-cooldown-millis: 1500
+  # 客户端最低协议号，1~5000。默认 771 对应 Minecraft Java 1.21.6。
+  min-client-protocol: 771
+  # 文本与单行输入框宽度（像素），100~1024。
+  text-input-width: 320
+  # 文本控件允许输入的最大字符数上限（与 security.detail-max-length 等取较小值），16~1024。
+  input-max-chars: 256
+  # 举报详情是否使用多行文本框（DialogInput MultilineOptions），true/false。
+  multiline-detail: true
+  # 多行文本框最大行数，1~32（仅 multiline-detail=true 时生效）。
+  detail-max-lines: 4
+  # 多行文本框高度（像素），32~512（仅 multiline-detail=true 时生效）。
+  detail-height: 72
+  # 对话框正文（举报详情、摘要等）展示的最大字符数，100~2000，超出截断防撑爆界面。
+  body-max-chars: 600
+  # multiAction 按钮列数，1~6。
+  menu-columns: 2
+  # 原生表单列表（我的举报 / 管理队列）每页显示的条目数，1~24。
+  list-page-size: 8

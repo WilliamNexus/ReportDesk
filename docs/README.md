@@ -29,6 +29,7 @@ ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 
 | 11 | [增强功能层](11-enhancements.md) | 证据采集、自动检测、联动处罚、结案后处理、智能优先级、SLA 周报、基岩表单 |
 | 12 | [开发指南](12-development-guide.md) | 源码构建、测试、编码约定、硬性约束、变更流程、目录结构 |
 | 13 | [群组服支持](13-network.md) | Velocity / BungeeCord 跨服同步架构、共享日志合并、跨服通知/传送/处罚路由、`network` 配置与安全模型 |
+| 14 | [Java 原生自定义表单](14-native-forms.md) | Java 1.21.6+ 客户端官方 Dialog 表单、Paper 1.21.7+ API 反射桥、支持矩阵、自动回退、`native-forms` 配置与安全模型 |
 
 ---
 
@@ -49,5 +50,6 @@ ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 
 - Java 类型与类名使用代码格式，例如 `ReportService`、`ReportStatus`。
 - 标注「增强层」的功能默认关闭，开启方式见对应章节与 [11 增强功能层](11-enhancements.md)。
 - 群组服（Velocity / BungeeCord 多子服联动）默认关闭（`network.enabled: false`），部署与配置说明见 [13 群组服支持](13-network.md)。
+- Java 1.21.6+ 原生自定义表单默认关闭（`native-forms.enabled: false`），需 Paper 1.21.7+ Dialog API 服务端核心，说明见 [14 Java 原生自定义表单](14-native-forms.md)。
 
 > 注意：插件遵循 `AGENTS.md` 中的强制开发约束（例如 `api-version` 固定为 `'1.20'`、业务阈值全部进 `config.yml`、主线程禁止 IO）。修改源码前请先阅读 [12 开发指南](12-development-guide.md) 与仓库根目录的 `AGENTS.md`。

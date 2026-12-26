@@ -291,8 +291,30 @@
 
 其中除 `secret` 外的 23 个标量键均已注册进 `ConfigKeys`，在线修改后通过 `NetworkService.reconfigure` 热生效。
 
-## 6.15 在线编辑的键范围
+## 6.15 Java 原生表单 `native-forms`（增强层，默认关闭）
 
-`ConfigKeys` 注册了全部可在线查看/编辑的**标量**键（约 190 个）。结构项（分类、处罚命令列表、屏蔽词、`web-api.accounts`、`web-api.bind`）与敏感密钥（`network.secret`）不在其中，只能改文件。带 `restartRequired=true` 的键（`storage.*` 多项）在线修改后会提示需重启。
+用于 Minecraft Java **1.21.6+** 客户端的官方自定义对话框（Dialog / Custom Form）支持，需服务端提供 Paper Dialog API（**Paper 系 1.21.7+**；Paper 1.21.6 服务端本身尚无 `Dialog` API）。关闭或不兼容时自动回退箱子 GUI / 文本视图。完整支持矩阵、流程与安全设计见 [14 Java 原生自定义表单](14-native-forms.md)。
+
+| 键 | 默认值 | 说明（范围） |
+| --- | --- | --- |
+| `enabled` | `false` | 总开关；关闭时所有入口第一行一次判断直接返回 |
+| `callback-lifetime-minutes` | `15` | 按钮回调有效分钟数（1~120） |
+| `callback-max-uses` | `8` | 回调最大触发次数（1~64；另有一次性令牌防双击） |
+| `submit-cooldown-millis` | `1500` | 每玩家表单提交冷却毫秒（200~10000） |
+| `min-client-protocol` | `771` | 最低客户端协议号（1~5000，默认 771 = 1.21.6） |
+| `text-input-width` | `320` | 文本/下拉输入框宽度像素（100~1024） |
+| `input-max-chars` | `256` | 文本控件字符上限（16~1024，另与业务长度取小） |
+| `multiline-detail` | `true` | 详情/备注/回复是否用多行文本控件 |
+| `detail-max-lines` | `4` | 多行输入最大行数（1~32） |
+| `detail-height` | `72` | 多行输入框高度像素（32~512） |
+| `body-max-chars` | `600` | 正文详情/备注摘要最大字符数（100~2000） |
+| `menu-columns` | `2` | `multiAction` 菜单按钮列数（1~6） |
+| `list-page-size` | `8` | 原生列表每页条目数（1~24） |
+
+全部 13 个标量键已注册进 `ConfigKeys`，支持在线编辑并热重载。
+
+## 6.16 在线编辑的键范围
+
+`ConfigKeys` 注册了全部可在线查看/编辑的**标量**键（211 个）。结构项（分类、处罚命令列表、屏蔽词、`web-api.accounts`、`web-api.bind`）与敏感密钥（`network.secret`）不在其中，只能改文件。带 `restartRequired=true` 的键（`storage.*` 多项）在线修改后会提示需重启。
 
 编辑流程：`/reports config set` → `ConfigKey.parse` 复用与文件加载相同的校验 → `ConfigEditService` 异步写回（保留注释、可选备份、轮转）→ 校验通过后热应用；被钳制或忽略的值会被拒绝而非静默写入。`web-api.*` 的编辑会延迟重建 HTTP 监听器，但不使会话失效。

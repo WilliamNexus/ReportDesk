@@ -53,7 +53,8 @@ public record PluginConfig(
     com.reportdesk.web.WebApiConfig webApi,
     Metrics metrics,
     UpdateCheck updateCheck,
-    Network network) {
+    Network network,
+    NativeForms nativeForms) {
 
   public PluginConfig {
 
@@ -80,6 +81,8 @@ public record PluginConfig(
     updateCheck = updateCheck == null ? UpdateCheck.defaults() : updateCheck;
 
     network = network == null ? Network.defaults() : network;
+
+    nativeForms = nativeForms == null ? NativeForms.defaults() : nativeForms;
   }
 
   /** Convenience accessor for the optional browser console settings. */
@@ -695,6 +698,51 @@ public record PluginConfig(
     /** True when cross-server maintenance is delegated to a single designated node. */
     public boolean maintenanceAllowedOnThisNode() {
       return maintenanceNode.isBlank() || maintenanceNode.equalsIgnoreCase(nodeId);
+    }
+  }
+
+  /**
+   * Minecraft Java 1.21.6+ native custom dialog (form) support. Enhancement layer, disabled by
+   * default. Requires a Paper-family server exposing the {@code io.papermc.paper.dialog} API
+   * (Paper 1.21.7+) and a Java client running protocol 1.21.6+ (771+).
+   */
+  public record NativeForms(
+      boolean enabled,
+      int callbackLifetimeMinutes,
+      int callbackMaxUses,
+      int submitCooldownMillis,
+      int minClientProtocol,
+      int textInputWidth,
+      int inputMaxChars,
+      boolean multilineDetail,
+      int detailMaxLines,
+      int detailHeight,
+      int bodyMaxChars,
+      int menuColumns,
+      int listPageSize) {
+
+    public NativeForms {
+      callbackLifetimeMinutes = clamp(callbackLifetimeMinutes, 1, 120);
+      callbackMaxUses = clamp(callbackMaxUses, 1, 64);
+      submitCooldownMillis = clamp(submitCooldownMillis, 200, 10_000);
+      minClientProtocol = clamp(minClientProtocol, 1, 5_000);
+      textInputWidth = clamp(textInputWidth, 100, 1_024);
+      inputMaxChars = clamp(inputMaxChars, 16, 1_024);
+      detailMaxLines = clamp(detailMaxLines, 1, 32);
+      detailHeight = clamp(detailHeight, 32, 512);
+      bodyMaxChars = clamp(bodyMaxChars, 100, 2_000);
+      menuColumns = clamp(menuColumns, 1, 6);
+      listPageSize = clamp(listPageSize, 1, 24);
+    }
+
+    /** Safe defaults used when the {@code native-forms} section is absent. */
+    public static NativeForms defaults() {
+      return new NativeForms(
+          false, 15, 8, 1500, 771, 320, 256, true, 4, 72, 600, 2, 8);
+    }
+
+    private static int clamp(int value, int min, int max) {
+      return Math.max(min, Math.min(max, value));
     }
   }
 

@@ -126,6 +126,8 @@ public final class ConfigLoader {
 
     ConfigSource network = root.section("network");
 
+    ConfigSource nativeForms = root.section("native-forms");
+
     ConfigSource smartRoot = root.section("smart-priority");
 
     ConfigSource smartWeights = smartRoot.section("weights");
@@ -461,7 +463,29 @@ public final class ConfigLoader {
         webApiSettings,
         metricsSettings,
         updateCheckSettings,
-        readNetwork(network, serverName));
+        readNetwork(network, serverName),
+        readNativeForms(nativeForms));
+  }
+
+  /**
+   * Reads the optional Java 1.21.6+ native dialog form settings. Disabled by default; every numeric
+   * threshold is clamped to a safe range (with a warning on out-of-range values).
+   */
+  private PluginConfig.NativeForms readNativeForms(ConfigSource section) {
+    return new PluginConfig.NativeForms(
+        bool(section, "enabled", false),
+        integer(section, "callback-lifetime-minutes", 15, 1, 120),
+        integer(section, "callback-max-uses", 8, 1, 64),
+        integer(section, "submit-cooldown-millis", 1500, 200, 10_000),
+        integer(section, "min-client-protocol", 771, 1, 5_000),
+        integer(section, "text-input-width", 320, 100, 1_024),
+        integer(section, "input-max-chars", 256, 16, 1_024),
+        bool(section, "multiline-detail", true),
+        integer(section, "detail-max-lines", 4, 1, 32),
+        integer(section, "detail-height", 72, 32, 512),
+        integer(section, "body-max-chars", 600, 100, 2_000),
+        integer(section, "menu-columns", 2, 1, 6),
+        integer(section, "list-page-size", 8, 1, 24));
   }
 
   /**

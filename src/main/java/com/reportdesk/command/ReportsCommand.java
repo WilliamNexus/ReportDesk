@@ -95,6 +95,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
           "reload",
           "update",
           "network",
+          "native",
           "config",
           "watch",
           "unwatch",
@@ -216,6 +217,8 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
       case "network", "net" -> network(sender, args);
 
+      case "native", "dialog" -> nativeForms(sender, args);
+
       case "config" -> config(sender, args);
 
       default ->
@@ -253,6 +256,13 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
     // Bedrock admin clients get the native queue form; Java admins keep the Inventory hub.
     if (plugin.bedrockForm().openAdminQueueForm(player, ReportFilter.unclosed())) {
+
+      return;
+    }
+
+    // Java 1.21.6+ native dialog queue when enabled and supported (default off).
+    if (plugin.nativeForm() != null
+        && plugin.nativeForm().openAdminQueueForm(player, ReportFilter.unclosed(), 1)) {
 
       return;
     }
@@ -463,6 +473,12 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
       // Bedrock admin clients get the native detail + action form; Java players
       // keep the Inventory detail GUI (or a text dump when the GUI is off).
       if (plugin.bedrockForm().openAdminDetailForm(player, report.id())) {
+
+        return;
+      }
+
+      if (plugin.nativeForm() != null
+          && plugin.nativeForm().openAdminDetailForm(player, report.id())) {
 
         return;
       }
@@ -2189,6 +2205,89 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
     }
   }
 
+  /** /reports native [queue|view <id>|help] - Java 1.21.6+ native dialog workbench. */
+  private void nativeForms(CommandSender sender, String[] args) {
+
+    if (!(sender instanceof Player player)) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.GENERAL_PLAYER_ONLY, Map.of()));
+
+      return;
+    }
+
+    if (!require(player, "reportdesk.admin")) {
+
+      return;
+    }
+
+    if (plugin.nativeForm() == null || !plugin.nativeForm().enabled()) {
+
+      player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.disabled", Map.of()));
+
+      return;
+    }
+
+    if (!plugin.nativeForm().supportsClient(player)) {
+
+      player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+
+      return;
+    }
+
+    String sub = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : "queue";
+
+    switch (sub) {
+      case "queue", "menu", "open" -> {
+        int page = 1;
+        if (args.length >= 3) {
+          try {
+            page = Math.max(1, Integer.parseInt(args[2]));
+          } catch (NumberFormatException ignored) {
+            page = 1;
+          }
+        }
+        if (!plugin.nativeForm().openAdminQueueForm(player, ReportFilter.unclosed(), page)) {
+          player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+        }
+      }
+
+      case "list" -> {
+        if (!plugin.nativeForm().openAdminQueueForm(player, ReportFilter.all(), 1)) {
+          player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+        }
+      }
+
+      case "view", "info", "detail" -> {
+        if (args.length < 3) {
+          usage(sender, "/reports native view <id>");
+          return;
+        }
+        long id;
+        try {
+          id = Long.parseLong(args[2].trim());
+        } catch (NumberFormatException ex) {
+          player.sendMessage(
+              plugin.messagesFor(player).prefixed(MessageKeys.GENERAL_INVALID_ID, Map.of()));
+          return;
+        }
+        if (id <= 0) {
+          player.sendMessage(
+              plugin.messagesFor(player).prefixed(MessageKeys.GENERAL_INVALID_ID, Map.of()));
+          return;
+        }
+        if (!plugin.nativeForm().openAdminDetailForm(player, id)) {
+          player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+        }
+      }
+
+      case "help" ->
+          player.sendMessage(
+              plugin.messagesFor(player).component(MessageKeys.NATIVE_FORM_HELP_ADMIN, Map.of()));
+
+      default -> usage(sender, "/reports native [queue|list|view <id>|help]");
+    }
+  }
+
   private void networkStatus(CommandSender sender) {
 
     if (plugin.network() == null || !plugin.network().active()) {
@@ -2889,6 +2988,11 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
         return filter(List.of("status", "nodes", "find", "sync"), args[1]);
       }
 
+      if (sub.equals("native") || sub.equals("dialog")) {
+
+        return filter(List.of("queue", "list", "view", "help"), args[1]);
+      }
+
       if (sub.equals("list")) {
 
         return filter(listSuggestions(), args[1]);
@@ -2950,6 +3054,15 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
         && args[1].equalsIgnoreCase("find")) {
 
       return filter(onlinePlayerNames(), args[2]);
+    }
+
+    if (args.length == 3
+        && (args[0].equalsIgnoreCase("native") || args[0].equalsIgnoreCase("dialog"))
+        && (args[1].equalsIgnoreCase("view")
+            || args[1].equalsIgnoreCase("info")
+            || args[1].equalsIgnoreCase("detail"))) {
+
+      return filter(reportIds(), args[2]);
     }
 
     if (args.length == 3 && args[0].equalsIgnoreCase("close")) {

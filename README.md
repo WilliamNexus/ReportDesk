@@ -80,6 +80,7 @@
 | API 版本 | `1.20`（[paper-plugin.yml](src/main/resources/paper-plugin.yml) 与 [plugin.yml](src/main/resources/plugin.yml) 一致） |
 | 编译依赖 | Spigot API 1.20.1（仅编译期，运行时由服务端提供） |
 | 可选集成 | Geyser + Floodgate（基岩版原生表单，需手动开启增强层） |
+| Java 原生表单（可选） | 客户端 Minecraft Java 1.21.6+（协议 771+）且服务端为提供 Dialog API 的 Paper 系核心（Paper 1.21.7+；Paper 1.21.6 服务端无 Dialog API，自动回退原 GUI）；`native-forms.enabled` 默认关闭 |
 
 > Paper 系列核心从 `paper-plugin.yml` 读取元数据，Spigot 读取 `plugin.yml`；命令在两者下均通过 descriptors 或运行时 `CommandMap` 回退注册。
 
@@ -135,6 +136,7 @@
 - **优先级与 SLA**：按分类严重度、重复违规目标等维度提升优先级；超时提醒在线管理员（每举报仅一次）。
 - **批量操作**：`/reports bulk close`、`/reports bulk export`，单次处理上限由 `reports.bulk-max` 控制。
 - **基岩版表单**：开启 `bedrock-forms.enabled` 后，Geyser/Floodgate 玩家可使用原生表单，Java 玩家不受影响。
+- **Java 1.21.6+ 原生自定义表单**：开启 `native-forms.enabled` 后，满足条件的客户端可使用官方原生对话框自定义表单（文本/多行输入、分类下拉）提交举报、查看历史与管理队列；采用纯反射桥接，不支持的环境自动回退箱子 GUI。详见 [docs/14-native-forms.md](docs/14-native-forms.md)。
 
 ### 通知与关注
 
@@ -164,6 +166,7 @@
 | 结案后处理面板 | `post-process.enabled` | 人工确认的处罚/奖励模板，与自动联动相互独立 |
 | 智能优先级 | `smart-priority.enabled` | 五维加权评分，可提升优先级或标记垃圾举报 |
 | SLA 周报 | `notifications.sla.weekly-enabled` | 周期推送超时统计摘要 |
+| Java 原生自定义表单 | `native-forms.enabled` | Java 1.21.6+ 客户端官方 Dialog 举报表单、历史与管理队列（需服务端 Paper 1.21.7+ Dialog API） |
 
 ### 群组服支持（默认关闭）
 
@@ -195,6 +198,7 @@
 | `/report reply <id> <内容>` | 回复举报对话 |
 | `/report replies <id> [页]` / `thread` | 查看对话记录 |
 | `/report cancel` | 取消当前聊天输入 |
+| `/report native [玩家\|list]` | 显式打开 Java 原生自定义表单（别名 `form`、`dialog`；需 `native-forms.enabled` 与兼容环境） |
 
 别名：`/rdreport`、`/jb`。
 
@@ -219,6 +223,7 @@
 | `purge [天数]` | 清理过期数据 |
 | `config <list|get|set|reset>` | 游戏内查看/编辑配置 |
 | `network [status|nodes|find|sync]` | 群组服状态、活跃节点、在线查询与手动同步（需 `network.enabled`） |
+| `native [queue\|list\|view <id>\|help]` | Java 原生表单管理工作台（别名 `dialog`，需 `native-forms.enabled` 与兼容环境） |
 | `reload` / `update` | 重载插件 / 检查更新 |
 | `smart review [天数]` | 智能优先级准确率复盘（需开启增强层） |
 
@@ -260,6 +265,7 @@
 | `evidence` | 证据层、快照字段、方块/轨迹采样、自动检测 |
 | `punishments` / `post-process` | 联动处罚与结案后处理面板 |
 | `bedrock-forms` | 基岩版原生表单（需 Geyser + Floodgate） |
+| `native-forms` | Java 1.21.6+ 原生自定义表单（需服务端 Paper 1.21.7+ Dialog API，默认关闭，详见 `docs/14-native-forms.md`） |
 | `smart-priority` | 智能优先级权重与阈值 |
 | `audit` / `config-editor` / `security` | 操作日志、在线配置、输入校验与 IP 哈希 |
 | `metrics` | bStats 匿名遥测（ID 为 0 时不上报） |

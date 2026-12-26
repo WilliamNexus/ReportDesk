@@ -156,6 +156,10 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
   private com.reportdesk.service.BedrockFormService bedrockForm;
 
+  private com.reportdesk.service.NativeDialogBridge nativeFormBridge;
+
+  private com.reportdesk.service.NativeFormService nativeForm;
+
   private volatile WebApiServer webApiServer;
 
   // Public integration API. Created in onEnable, registered with ServicesManager so other
@@ -286,6 +290,19 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
                 + bedrockBridge.backend()
                 + ", available="
                 + bedrockBridge.available());
+
+    // Java 1.21.6+ native dialog form enhancement layer (default off). Pure reflection bridge:
+    // never links Paper Dialog or server Adventure classes at compile time, so Spigot 1.20.1 and
+    // Paper 1.20.x stay fully compatible and fall back to the Inventory GUI.
+    nativeFormBridge = new com.reportdesk.service.NativeDialogBridge(getLogger());
+    nativeForm = new com.reportdesk.service.NativeFormService(this, nativeFormBridge);
+
+    getLogger()
+        .info(
+            "Java native dialog bridge: available="
+                + nativeFormBridge.available()
+                + ", detail="
+                + nativeFormBridge.statusDetail());
 
     // Per-player language detection: resolve on join, serve cached Messages per player. The
     // 12 bundled languages are pre-warmed asynchronously so the first join never pays file IO.
@@ -560,6 +577,7 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
             });
 
     changed |= applyDefaults(yaml, "network", networkDefaultPairs());
+    changed |= applyDefaults(yaml, "native-forms", nativeFormDefaultPairs());
 
     if (changed) {
       try {
@@ -597,6 +615,25 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
       {"tombstone-retention-hours", defaults.tombstoneRetentionHours()},
       {"notice-retention-hours", defaults.noticeRetentionHours()},
       {"max-dedup-entries", defaults.maxDedupEntries()}
+    };
+  }
+
+  private Object[][] nativeFormDefaultPairs() {
+    PluginConfig.NativeForms defaults = PluginConfig.NativeForms.defaults();
+    return new Object[][] {
+      {"enabled", defaults.enabled()},
+      {"callback-lifetime-minutes", defaults.callbackLifetimeMinutes()},
+      {"callback-max-uses", defaults.callbackMaxUses()},
+      {"submit-cooldown-millis", defaults.submitCooldownMillis()},
+      {"min-client-protocol", defaults.minClientProtocol()},
+      {"text-input-width", defaults.textInputWidth()},
+      {"input-max-chars", defaults.inputMaxChars()},
+      {"multiline-detail", defaults.multilineDetail()},
+      {"detail-max-lines", defaults.detailMaxLines()},
+      {"detail-height", defaults.detailHeight()},
+      {"body-max-chars", defaults.bodyMaxChars()},
+      {"menu-columns", defaults.menuColumns()},
+      {"list-page-size", defaults.listPageSize()}
     };
   }
 
@@ -1560,6 +1597,12 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
   public com.reportdesk.service.BedrockFormService bedrockForm() {
 
     return bedrockForm;
+  }
+
+  /** Native Java 1.21.6+ custom dialog dispatch layer (default off; falls back to GUI/text). */
+  public com.reportdesk.service.NativeFormService nativeForm() {
+
+    return nativeForm;
   }
 
   /**

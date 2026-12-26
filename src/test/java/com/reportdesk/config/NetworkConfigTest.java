@@ -165,7 +165,7 @@ class NetworkConfigTest {
 
   @Test
   void networkSectionRegisteredInConfigKeysWithLabels() {
-    assertEquals("network", ConfigKeys.sections().get(ConfigKeys.sections().size() - 1));
+    assertTrue(ConfigKeys.sections().contains("network"));
     assertEquals(23, ConfigKeys.inSection("network").size());
     assertTrue(ConfigKeys.find("network.enabled").isPresent());
     assertTrue(ConfigKeys.find("network.secret").isEmpty(), "secret is never exposed in GUI/chat editor");

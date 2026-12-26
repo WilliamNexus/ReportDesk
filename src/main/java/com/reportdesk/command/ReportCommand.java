@@ -109,6 +109,15 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
         return true;
       }
 
+      // Java 1.21.6+ native custom dialog enhancement (default off). Falls back to the chest GUI
+      // automatically on older clients or servers without Paper's Dialog API (1.21.7+).
+      if (plugin.nativeForm() != null && plugin.nativeForm().openReportForm(player, null)) {
+
+        plugin.logPlayer("REPORT_FORM_OPEN", player, 0L, "native-form");
+
+        return true;
+      }
+
       plugin.gui().beginReport(player);
 
       return true;
@@ -130,6 +139,12 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
         // Bedrock clients get the native history form; Java players (or a
         // disabled bridge) fall through to the text list.
         if (plugin.bedrockForm().openHistoryForm(player)) {
+
+          return true;
+        }
+
+        if (plugin.nativeForm() != null
+            && plugin.nativeForm().openHistoryForm(player, firstIntArg(args, 2))) {
 
           return true;
         }
@@ -173,6 +188,12 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
         return true;
       }
 
+      case "native", "form", "dialog" -> {
+        handleNative(player, args);
+
+        return true;
+      }
+
       default -> {
 
         // Fall through to a target name.
@@ -203,6 +224,13 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
 
     if (args.length == 1) {
 
+      if (plugin.nativeForm() != null && plugin.nativeForm().openReportForm(player, target)) {
+
+        plugin.logPlayer("REPORT_FORM_OPEN", player, 0L, "native-form");
+
+        return true;
+      }
+
       if (plugin.config().gui().enabled()) {
 
         plugin.gui().beginReport(player, target);
@@ -227,6 +255,66 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
     }
 
     return true;
+  }
+
+  /** Explicit /report native [target|list] entry point. */
+  private void handleNative(Player player, String[] args) {
+
+    if (plugin.nativeForm() == null || !plugin.nativeForm().enabled()) {
+
+      player.sendMessage(
+          plugin.messagesFor(player).prefixed("nativeform.disabled", Map.of()));
+
+      return;
+    }
+
+    if (!plugin.nativeForm().supportsClient(player)) {
+
+      player.sendMessage(
+          plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+
+      return;
+    }
+
+    if (args.length >= 2) {
+
+      String sub = args[1].toLowerCase(Locale.ROOT);
+
+      if (sub.equals("list") || sub.equals("status") || sub.equals("history") || sub.equals("mine")) {
+
+        if (!plugin.nativeForm().openHistoryForm(player, firstIntArg(args, 3))) {
+
+          player.sendMessage(
+              plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+        }
+
+        return;
+      }
+    }
+
+    String preset = args.length >= 2 ? args[1].trim() : null;
+
+    if (!plugin.nativeForm().openReportForm(player, preset)) {
+
+      player.sendMessage(plugin.messagesFor(player).prefixed("nativeform.unavailable", Map.of()));
+    }
+  }
+
+  private static int firstIntArg(String[] args, int oneBasedIndex) {
+
+    if (args.length >= oneBasedIndex) {
+
+      try {
+
+        return Math.max(1, Integer.parseInt(args[oneBasedIndex - 1]));
+
+      } catch (NumberFormatException ignored) {
+
+        return 1;
+      }
+    }
+
+    return 1;
   }
 
   private void submit(Player player, String target, String category, String detail) {
@@ -598,7 +686,8 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
             MessageKeys.REPORT_HELP_LINE_REPLY,
             MessageKeys.REPORT_HELP_LINE_REPLIES,
             MessageKeys.REPORT_HELP_LINE_HISTORY,
-            MessageKeys.REPORT_HELP_LINE_CANCEL)) {
+            MessageKeys.REPORT_HELP_LINE_CANCEL,
+            MessageKeys.NATIVE_FORM_HELP_PLAYER)) {
 
       player.sendMessage(plugin.messagesFor(player).component(key, Map.of()));
     }
@@ -725,7 +814,7 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
 
       List<String> suggestions =
           new ArrayList<>(
-              List.of("help", "status", "history", "cancel", "view", "reply", "replies"));
+              List.of("help", "status", "history", "cancel", "view", "reply", "replies", "native"));
 
       for (Player online : Bukkit.getOnlinePlayers()) {
 
@@ -745,6 +834,21 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
       if (first.equals("help") || first.equals("status") || first.equals("cancel")) {
 
         return List.of();
+      }
+
+      if (first.equals("native") || first.equals("form") || first.equals("dialog")) {
+
+        List<String> suggestions = new ArrayList<>(List.of("list"));
+
+        for (Player online : Bukkit.getOnlinePlayers()) {
+
+          if (!online.getUniqueId().equals(player.getUniqueId())) {
+
+            suggestions.add(online.getName());
+          }
+        }
+
+        return filter(suggestions, args[1]);
       }
 
       if (first.equals("view")

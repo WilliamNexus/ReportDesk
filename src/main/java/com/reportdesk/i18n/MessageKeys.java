@@ -1592,4 +1592,92 @@ public final class MessageKeys {
   public static final String BEDROCK_ADMIN_BTN_BACK_QUEUE = "bedrock.admin-btn-back-queue";
 
   public static final String BEDROCK_ADMIN_BTN_VIEW = "bedrock.admin-btn-view";
+
+  // Java 1.21.6+ native custom dialog forms (Paper Dialog API 1.21.7+, default off).
+
+  public static final String NATIVE_FORM_HELP_PLAYER = "nativeform.help-player";
+
+  public static final String NATIVE_FORM_HELP_ADMIN = "nativeform.help-admin";
+
+  public static final String NATIVE_FORM_DISABLED = "nativeform.disabled";
+
+  public static final String NATIVE_FORM_UNAVAILABLE = "nativeform.unavailable";
+
+  public static final String NATIVE_FORM_TOO_FAST = "nativeform.too-fast";
+
+  public static final String NATIVE_FORM_TITLE_REPORT = "nativeform.title-report";
+
+  public static final String NATIVE_FORM_TITLE_REPORT_DONE = "nativeform.title-report-done";
+
+  public static final String NATIVE_FORM_BODY_REPORT = "nativeform.body-report";
+
+  public static final String NATIVE_FORM_SUBMIT_SUCCESS = "nativeform.submit-success";
+
+  public static final String NATIVE_FORM_LABEL_TARGET = "nativeform.label-target";
+
+  public static final String NATIVE_FORM_LABEL_CATEGORY = "nativeform.label-category";
+
+  public static final String NATIVE_FORM_LABEL_DETAIL = "nativeform.label-detail";
+
+  public static final String NATIVE_FORM_BTN_SUBMIT = "nativeform.btn-submit";
+
+  public static final String NATIVE_FORM_BTN_CANCEL = "nativeform.btn-cancel";
+
+  public static final String NATIVE_FORM_BTN_CLOSE = "nativeform.btn-close";
+
+  public static final String NATIVE_FORM_BTN_MY_REPORTS = "nativeform.btn-my-reports";
+
+  public static final String NATIVE_FORM_TITLE_HISTORY = "nativeform.title-history";
+
+  public static final String NATIVE_FORM_BODY_HISTORY = "nativeform.body-history";
+
+  public static final String NATIVE_FORM_BODY_EMPTY = "nativeform.body-empty";
+
+  public static final String NATIVE_FORM_BTN_REPORT_ENTRY = "nativeform.btn-report-entry";
+
+  public static final String NATIVE_FORM_BTN_PREV = "nativeform.btn-prev";
+
+  public static final String NATIVE_FORM_BTN_NEXT = "nativeform.btn-next";
+
+  public static final String NATIVE_FORM_BTN_REPLY = "nativeform.btn-reply";
+
+  public static final String NATIVE_FORM_BTN_BACK = "nativeform.btn-back";
+
+  public static final String NATIVE_FORM_TITLE_OWN_DETAIL = "nativeform.title-own-detail";
+
+  public static final String NATIVE_FORM_LABEL_CLAIMED_BY = "nativeform.label-claimed-by";
+
+  public static final String NATIVE_FORM_TITLE_ADMIN_QUEUE = "nativeform.title-admin-queue";
+
+  public static final String NATIVE_FORM_BODY_ADMIN_QUEUE = "nativeform.body-admin-queue";
+
+  public static final String NATIVE_FORM_TITLE_ADMIN_DETAIL = "nativeform.title-admin-detail";
+
+  public static final String NATIVE_FORM_BTN_CLAIM = "nativeform.btn-claim";
+
+  public static final String NATIVE_FORM_BTN_RELEASE = "nativeform.btn-release";
+
+  public static final String NATIVE_FORM_BTN_CLOSE_REPORT = "nativeform.btn-close-report";
+
+  public static final String NATIVE_FORM_BTN_REOPEN = "nativeform.btn-reopen";
+
+  public static final String NATIVE_FORM_BTN_CHAT_DETAIL = "nativeform.btn-chat-detail";
+
+  public static final String NATIVE_FORM_BTN_BACK_QUEUE = "nativeform.btn-back-queue";
+
+  public static final String NATIVE_FORM_TITLE_CLOSE_REPORT = "nativeform.title-close-report";
+
+  public static final String NATIVE_FORM_BODY_CLOSE_REPORT = "nativeform.body-close-report";
+
+  public static final String NATIVE_FORM_LABEL_VERDICT = "nativeform.label-verdict";
+
+  public static final String NATIVE_FORM_LABEL_CLOSE_NOTE = "nativeform.label-close-note";
+
+  public static final String NATIVE_FORM_BTN_CONFIRM_CLOSE = "nativeform.btn-confirm-close";
+
+  public static final String NATIVE_FORM_LABEL_REPLY = "nativeform.label-reply";
+
+  public static final String NATIVE_FORM_BTN_SEND_REPLY = "nativeform.btn-send-reply";
+
+  public static final String NATIVE_FORM_TITLE_REPLY = "nativeform.title-reply";
 }
