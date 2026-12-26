@@ -56,6 +56,12 @@ public record ReportStats(
             : java.util.Collections.unmodifiableMap(new LinkedHashMap<>(byStaff));
   }
 
+  /**
+   * Single-pass statistics result also carrying the time-relative overdue count and the earliest
+   * future SLA deadline (0 when none), so caches can refresh exactly when time crosses a deadline.
+   */
+  public record Computed(ReportStats stats, int overdue, long nextDueAt) {}
+
   /** Backwards-compatible constructor without the staff map. */
   public ReportStats(
       int total,
@@ -160,6 +166,15 @@ public record ReportStats(
 
   public static ReportStats compute(Collection<Report> reports) {
 
+    return computeWithOverdue(reports, Long.MIN_VALUE).stats();
+  }
+
+  /**
+   * Same single pass as {@link #compute}, additionally counting overdue reports at {@code now} and
+   * recording the nearest future SLA deadline so a cached result can detect deadline crossings.
+   */
+  public static Computed computeWithOverdue(Collection<Report> reports, long now) {
+
     int open = 0;
 
     int claimed = 0;
@@ -175,6 +190,10 @@ public record ReportStats(
     long handledTotal = 0L;
 
     int handledCount = 0;
+
+    int overdue = 0;
+
+    long nextDueAt = 0L;
 
     Map<String, Integer> categories = new LinkedHashMap<>();
 
@@ -214,6 +233,19 @@ public record ReportStats(
           handledCount++;
         }
 
+        if (!report.status().isTerminal() && report.slaDueAt() > 0L) {
+
+          long dueAt = report.slaDueAt();
+
+          if (now > dueAt) {
+
+            overdue++;
+          } else if (nextDueAt <= 0L || dueAt < nextDueAt) {
+
+            nextDueAt = dueAt;
+          }
+        }
+
         categories.merge(report.category(), 1, Integer::sum);
 
         if (report.targetName() != null && !report.targetName().isBlank()) {
@@ -240,18 +272,21 @@ public record ReportStats(
 
     int total = open + claimed + resolved + rejected + duplicate + autoClosed;
 
-    return new ReportStats(
-        total,
-        open,
-        claimed,
-        resolved,
-        rejected,
-        duplicate,
-        autoClosed,
-        average,
-        sortedCategories,
-        sortedTargets,
-        sortedStaff);
+    return new Computed(
+        new ReportStats(
+            total,
+            open,
+            claimed,
+            resolved,
+            rejected,
+            duplicate,
+            autoClosed,
+            average,
+            sortedCategories,
+            sortedTargets,
+            sortedStaff),
+        overdue,
+        nextDueAt);
   }
 
   public int closed() {

@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.2] | 2026-12-26 | 性能优化 | 提交判分与玩家历史二级索引、主线程统计精确缓存失效 |
 | [1.3.1] | 2026-12-26 | 性能优化 | Web 聚合主线程减负、精确缓存失效与内存索引清理 |
 | [1.3.0] | 2026-12-26 | 功能更新 | Java 1.21.6+ 客户端原生自定义表单（官方 Dialog）支持 |
 | [1.2.0] | 2026-12-26 | 功能更新 | 可选群组服（Velocity / BungeeCord 跨服）支持与描述符版本对齐 |
@@ -38,11 +39,41 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 80 个 |
+| 测试类 | 82 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.2] - 2026-12-26
+
+对举报提交判分、玩家历史查询与主线程统计渲染的热路径继续做性能与缓存加固：内存仓库新增按举报人及已结案维度的二级索引，使智能判分因子、玩家历史分页与过滤不再扫描全量举报；统计、逾期计数与趋势聚合改为按仓库修订号与精确时间边界（SLA 截止时刻、UTC 日界）失效的共享快照，取代此前 60 秒时间窗缓存，同时收敛管理 GUI 中重复的统计与逾期遍历。新增 6 个回归测试，全部 515 个 JUnit 测试（82 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.2`，`api-version` 保持 `'1.20'`，配置键、权限模型、命令与对外行为契约不变。
+
+Continued performance and cache hardening on the report submission scoring, player history and main-thread statistics hot paths: the in-memory repository gains secondary indexes by reporter and resolved status, so smart-priority factors and player history queries no longer scan every report; statistics, overdue counts and daily trends now use a shared snapshot invalidated by repository revision and exact time boundaries (SLA deadlines and UTC day boundaries) instead of a 60-second wall-clock TTL, and duplicate statistics/overdue traversals in the admin GUIs are consolidated. Six regression tests were added; all 515 JUnit tests (82 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.2`, `api-version` stays `'1.20'`, and configuration keys, permissions, commands and external behaviour contracts are unchanged.
+
+### Changed
+
+- **内存仓库二级索引**
+  - `ReportRepository` 新增 `byReporter`（按举报人 UUID 分组的举报 ID 集合）、`resolvedByReporter` 与 `resolvedByTarget`（按归一化目标名统计已结案数），并提供 `countByReporter`、`countResolvedByReporter`、`countResolvedForTarget` 常数级查询。
+  - `byReporter(UUID)` 与 `filter(ReportFilter)` 在过滤器携带 `reporter` 时只遍历该举报人的索引条目，不再扫描全量仓库；`byReporter` 结果按创建时间与 ID 倒序稳定排序。
+  - 索引在 `seed`、`put`、`remove` 中同步维护，计数归零时移除空键；`put` 覆盖同一 ID 且举报人变化时会防御性迁移索引，避免索引漂移。
+- **提交判分因子读取**
+  - `ReportService.scoreFactors` 由对仓库快照的单次全表遍历改为四次二级索引查询；被评分举报在调用时尚未入库，因此举报人总数仍精确排除其自身，评分口径不变。
+- **主线程统计、逾期与趋势缓存**
+  - `ReportStats` 新增 `computeWithOverdue(reports, now)`，在既有 `compute` 的同一遍遍历中同时产出统计、逾期数与最近的未来 SLA 截止时刻；`compute` 委托至该方法，保证两份口径完全一致。
+  - 新增纯 Java 类 `com.reportdesk.core.ReportAggregateCache`：统计快照按仓库修订号与 `nextDueAt` 失效，趋势快照按修订号、窗口天数与 UTC 日序失效；`ReportViewService` 以该缓存取代原先的 60 秒 TTL 缓存，并新增 `overdue()` 入口与 `cachedStats()` 共享同一次计算。
+  - `GuiService` 的队列/筛选菜单与 `AdminGuiService` 的主页、统计页和杂项页改为复用 `cachedStats()` / `overdue()`，移除重复的 `ReportStats.computeCounts`、快照复制与逐页 `overdueCount` 遍历。
+- **构建与描述符版本对齐**
+  - `build.gradle.kts`、`plugin.yml` 与 `paper-plugin.yml` 的 `version` 统一为 `1.3.2`；`api-version` 继续为 `'1.20'`。
+
+### Fixed
+
+- 修复玩家历史分页、智能判分与管理 GUI 渲染中每次操作都要 O(N) 扫描全量举报的问题。
+- 修复统计与趋势的 60 秒时间窗缓存会在仓库变更后短暂返回陈旧结果的问题；逾期计数与 SLA 截止时间跨越同步精确刷新。
+
+### Security
+
+- 统计与趋势缓存仅暴露不可变记录及其不可变内部 Map；权限校验、输入校验、限流与异步持久化/审计路径未做任何放宽。
 
 ## [1.3.1] - 2026-12-26
 
@@ -675,7 +706,8 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...v1.2.0

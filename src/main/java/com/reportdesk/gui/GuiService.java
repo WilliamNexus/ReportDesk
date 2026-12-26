@@ -1133,12 +1133,10 @@ public final class GuiService {
 
     ReportDeskHolder holder = ReportDeskHolder.list(state.filter, page.page());
 
-    // One unsorted snapshot feeds both the stats and the overdue count; the
-    // full breakdown maps are not shown on this screen, so only the counts
-    // are computed (no per-category/target/staff map merges or sorts).
-    List<Report> snapshot = plugin.repository().snapshot();
-
-    ReportStats stats = ReportStats.computeCounts(snapshot);
+    // One revision-keyed cached pass feeds both the stats and the overdue count; the
+    // full breakdown maps are not shown on this screen but cost nothing after the first
+    // computation while the repository is unchanged.
+    ReportStats stats = plugin.view().cachedStats();
 
     String filterLabel = plugin.view().filterLabel(state.filter, currentMessages());
 
@@ -1152,7 +1150,7 @@ public final class GuiService {
 
     placeholders.put("closed", String.valueOf(stats.total() - stats.open() - stats.claimed()));
 
-    placeholders.put("overdue", String.valueOf(overdueCount(snapshot)));
+    placeholders.put("overdue", String.valueOf(plugin.view().overdue()));
 
     placeholders.put("filter", filterLabel);
 
@@ -1321,24 +1319,6 @@ public final class GuiService {
     player.openInventory(inventory);
   }
 
-  /** Counts overdue reports within a single snapshot instead of re-copying the whole map. */
-  private static int overdueCount(Collection<Report> reports) {
-
-    long now = System.currentTimeMillis();
-
-    int count = 0;
-
-    for (Report report : reports) {
-
-      if (report.isOverdue(now)) {
-
-        count++;
-      }
-    }
-
-    return count;
-  }
-
   /**
    * Filter menu used by the admin list. Every click updates the working filter
    *
@@ -1371,9 +1351,7 @@ public final class GuiService {
 
     ReportDeskHolder holder = ReportDeskHolder.filter(state.filter, state.page);
 
-    List<Report> snapshot = plugin.repository().snapshot();
-
-    ReportStats stats = ReportStats.computeCounts(snapshot);
+    ReportStats stats = plugin.view().cachedStats();
 
     Map<String, String> placeholders = new LinkedHashMap<>();
 
@@ -1383,7 +1361,7 @@ public final class GuiService {
 
     placeholders.put("claimed", String.valueOf(stats.claimed()));
 
-    placeholders.put("overdue", String.valueOf(overdueCount(snapshot)));
+    placeholders.put("overdue", String.valueOf(plugin.view().overdue()));
 
     placeholders.put("filter", plugin.view().filterLabel(state.filter, currentMessages()));
 

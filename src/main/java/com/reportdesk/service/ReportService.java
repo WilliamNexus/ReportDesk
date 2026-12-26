@@ -1186,46 +1186,20 @@ public final class ReportService {
     return updated;
   }
 
-  /** Single in-memory pass over the repository snapshot; no storage IO. */
+  /**
+   * Secondary-index lookups on the submission hot path; no repository scan and no storage IO. The
+   * report being scored has not yet been inserted into the repository, so its reporter's total
+   * excludes it exactly as before.
+   */
   private SmartPriorityPolicy.Factors scoreFactors(Report report) {
 
-    int reporterTotal = 0;
-
-    int reporterResolved = 0;
-
-    int targetResolved = 0;
-
-    String target = report.targetName().toLowerCase(java.util.Locale.ROOT);
-
-    for (Report other : plugin.repository().snapshot()) {
-
-      if (other.id() == report.id()) {
-
-        continue;
-      }
-
-      if (other.reporterId().equals(report.reporterId())) {
-
-        reporterTotal++;
-
-        if (other.status() == com.reportdesk.core.ReportStatus.RESOLVED) {
-
-          reporterResolved++;
-        }
-      }
-
-      if (other.status() == com.reportdesk.core.ReportStatus.RESOLVED
-          && other.targetName().toLowerCase(java.util.Locale.ROOT).equals(target)) {
-
-        targetResolved++;
-      }
-    }
+    var repository = plugin.repository();
 
     return new SmartPriorityPolicy.Factors(
-        reporterTotal,
-        reporterResolved,
-        plugin.repository().countOpenForTarget(report.targetName()),
-        targetResolved);
+        repository.countByReporter(report.reporterId()),
+        repository.countResolvedByReporter(report.reporterId()),
+        repository.countOpenForTarget(report.targetName()),
+        repository.countResolvedForTarget(report.targetName()));
   }
 
   /**

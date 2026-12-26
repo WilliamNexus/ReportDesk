@@ -41,12 +41,18 @@ import java.util.concurrent.atomic.AtomicLong;
  *       (lower-cased) target name, so {@link #countOpenForTarget} and {@link
  *       #findOpenDuplicate} only touch one target's handful of open reports;
  *   <li>{@code totalByTarget} — the total number of reports ever recorded per target, so {@link
- *       #countForTarget} is a map lookup.
+ *       #countForTarget} is a map lookup;
+ *   <li>{@code resolvedByTarget} — the resolved report count per target, so smart-priority scoring
+ *       needs no full scan;
+ *   <li>{@code byReporter} / {@code resolvedByReporter} — the ids and resolved count per reporter,
+ *       so player history views and smart-priority scoring stay proportional to one player's
+ *       reports instead of the whole repository.
  * </ul>
  *
- * <p>Both are maintained on every {@code put} / {@code remove} / {@code seed}; the target name of a
- * report never changes for a given report id (all {@code with*} copies in {@link Report} preserve
- * it), so the indexes cannot drift from the primary map.
+ * <p>All are maintained on every {@code put} / {@code remove} / {@code seed}; the target name and
+ * reporter id of a report never change for a given report id (all {@code with*} copies in {@link
+ * Report} preserve them), so the indexes cannot drift from the primary map. {@code put} still
+ * migrates the reporter index defensively if an id is ever replaced with a different reporter.
  *
  * <p>Filtering additionally reuses a small per-id cache of lower-cased query fields (see {@code
  * queryFields}), so a text query over an unchanged repository costs no lower-casing at all; the
@@ -83,6 +89,18 @@ public final class ReportRepository {
 
   /** Total report count per normalised target name (open and terminal alike). */
   private final ConcurrentHashMap<String, AtomicInteger> totalByTarget =
+      new ConcurrentHashMap<>();
+
+  /** Resolved report count per normalised target name; used by smart-priority scoring. */
+  private final ConcurrentHashMap<String, AtomicInteger> resolvedByTarget =
+      new ConcurrentHashMap<>();
+
+  /** Report ids grouped by reporter UUID, so player-history filters avoid a full scan. */
+  private final ConcurrentHashMap<UUID, ConcurrentHashMap<Long, Boolean>> byReporter =
+      new ConcurrentHashMap<>();
+
+  /** Resolved report count per reporter UUID; used by smart-priority scoring. */
+  private final ConcurrentHashMap<UUID, AtomicInteger> resolvedByReporter =
       new ConcurrentHashMap<>();
 
   /**
@@ -180,16 +198,40 @@ public final class ReportRepository {
     if (old == null) {
 
       indexAdded(report);
-    } else if (old.isOpen() != report.isOpen()) {
+    } else {
 
-      // Same report id, same target: only the open state changed.
-      //
-      if (report.isOpen()) {
+      if (old.isOpen() != report.isOpen()) {
 
-        indexOpenAdd(report.id(), report.targetName());
-      } else {
+        // Same report id, same target: only the open state changed.
+        //
+        if (report.isOpen()) {
 
-        indexOpenRemove(report.id(), report.targetName());
+          indexOpenAdd(report.id(), report.targetName());
+        } else {
+
+          indexOpenRemove(report.id(), report.targetName());
+        }
+      }
+
+      if (!java.util.Objects.equals(old.reporterId(), report.reporterId())) {
+
+        indexReporterRemove(report.id(), old.reporterId());
+        indexReporterAdd(report.id(), report.reporterId());
+      }
+
+      boolean wasResolved = old.status() == ReportStatus.RESOLVED;
+
+      boolean isResolved = report.status() == ReportStatus.RESOLVED;
+
+      if (wasResolved != isResolved) {
+
+        if (isResolved) {
+
+          indexResolvedAdd(report);
+        } else {
+
+          indexResolvedRemove(report);
+        }
       }
     }
   }
@@ -259,9 +301,12 @@ public final class ReportRepository {
 
     ReportFilter effective = filter == null ? ReportFilter.all() : filter;
 
+    Collection<Report> source =
+        effective.reporter() == null ? reports.values() : reportsOfReporter(effective.reporter());
+
     List<Report> matches = new ArrayList<>();
 
-    for (Report report : reports.values()) {
+    for (Report report : source) {
 
       if (effective.matches(report, queryFields(report))) {
 
@@ -302,20 +347,84 @@ public final class ReportRepository {
 
   public List<Report> byReporter(UUID reporterId) {
 
-    List<Report> matches = new ArrayList<>();
+    if (reporterId == null) {
 
-    if (reporterId != null) {
-
-      for (Report report : reports.values()) {
-
-        if (reporterId.equals(report.reporterId())) {
-
-          matches.add(report);
-        }
-      }
+      return List.of();
     }
 
-    matches.sort(Comparator.comparingLong(Report::createdAt).reversed());
+    List<Report> matches = reportsOfReporter(reporterId);
+
+    if (!matches.isEmpty()) {
+
+      matches.sort(
+          Comparator.comparingLong(Report::createdAt)
+              .reversed()
+              .thenComparing(Comparator.comparingLong(Report::id).reversed()));
+    }
+
+    return matches;
+  }
+
+  /** Number of reports filed by one reporter; a secondary-index lookup, not a full scan. */
+  public int countByReporter(UUID reporterId) {
+
+    if (reporterId == null) {
+
+      return 0;
+    }
+
+    ConcurrentHashMap<Long, Boolean> ids = byReporter.get(reporterId);
+
+    return ids == null ? 0 : ids.size();
+  }
+
+  /** Number of resolved reports filed by one reporter; a secondary-index lookup. */
+  public int countResolvedByReporter(UUID reporterId) {
+
+    if (reporterId == null) {
+
+      return 0;
+    }
+
+    AtomicInteger count = resolvedByReporter.get(reporterId);
+
+    return count == null ? 0 : count.get();
+  }
+
+  /** Number of resolved reports against a target (case-insensitive); a secondary-index lookup. */
+  public int countResolvedForTarget(String targetName) {
+
+    if (targetName == null) {
+
+      return 0;
+    }
+
+    AtomicInteger count = resolvedByTarget.get(normalizeTarget(targetName));
+
+    return count == null ? 0 : count.get();
+  }
+
+  /** Resolves the reporter index to a weakly-consistent list of current reports. */
+  private List<Report> reportsOfReporter(UUID reporterId) {
+
+    ConcurrentHashMap<Long, Boolean> ids = byReporter.get(reporterId);
+
+    if (ids == null || ids.isEmpty()) {
+
+      return List.of();
+    }
+
+    List<Report> matches = new ArrayList<>(ids.size());
+
+    for (Long id : ids.keySet()) {
+
+      Report report = reports.get(id);
+
+      if (report != null) {
+
+        matches.add(report);
+      }
+    }
 
     return matches;
   }
@@ -406,6 +515,13 @@ public final class ReportRepository {
 
     indexTotalAdd(report.targetName());
 
+    indexReporterAdd(report.id(), report.reporterId());
+
+    if (report.status() == ReportStatus.RESOLVED) {
+
+      indexResolvedAdd(report);
+    }
+
     if (report.isOpen()) {
 
       indexOpenAdd(report.id(), report.targetName());
@@ -415,6 +531,13 @@ public final class ReportRepository {
   private void indexRemoved(Report report) {
 
     indexTotalRemove(report.targetName());
+
+    indexReporterRemove(report.id(), report.reporterId());
+
+    if (report.status() == ReportStatus.RESOLVED) {
+
+      indexResolvedRemove(report);
+    }
 
     if (report.isOpen()) {
 
@@ -476,6 +599,72 @@ public final class ReportRepository {
         totalByTarget.remove(key, count);
       }
     }
+  }
+
+  private void indexResolvedAdd(Report report) {
+
+    resolvedByTarget
+        .computeIfAbsent(normalizeTarget(report.targetName()), ignored -> new AtomicInteger(0))
+        .incrementAndGet();
+
+    if (report.reporterId() != null) {
+
+      resolvedByReporter
+          .computeIfAbsent(report.reporterId(), ignored -> new AtomicInteger(0))
+          .incrementAndGet();
+    }
+  }
+
+  private void indexResolvedRemove(Report report) {
+
+    decrementAndEvict(resolvedByTarget, normalizeTarget(report.targetName()));
+
+    if (report.reporterId() != null) {
+
+      decrementAndEvict(resolvedByReporter, report.reporterId());
+    }
+  }
+
+  private static <K> void decrementAndEvict(ConcurrentHashMap<K, AtomicInteger> map, K key) {
+
+    AtomicInteger count = map.get(key);
+
+    if (count != null) {
+
+      int remaining = count.updateAndGet(current -> current - 1);
+
+      if (remaining <= 0) {
+
+        map.remove(key, count);
+      }
+    }
+  }
+
+  private void indexReporterAdd(long reportId, UUID reporterId) {
+
+    if (reporterId == null) {
+
+      return;
+    }
+
+    byReporter
+        .computeIfAbsent(reporterId, ignored -> new ConcurrentHashMap<>())
+        .put(reportId, Boolean.TRUE);
+  }
+
+  private void indexReporterRemove(long reportId, UUID reporterId) {
+
+    if (reporterId == null) {
+
+      return;
+    }
+
+    byReporter.computeIfPresent(
+        reporterId,
+        (ignored, ids) -> {
+          ids.remove(reportId);
+          return ids.isEmpty() ? null : ids;
+        });
   }
 
   /** Normalises a target name the same way the reports store it (blank-safe, case-folded). */

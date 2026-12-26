@@ -250,10 +250,6 @@ public final class AdminGuiService {
 
     ReportStats stats = plugin.view().cachedStats();
 
-    // The overdue badge is time-relative (depends on the wall clock), so it is
-    // recomputed from a fresh snapshot rather than read from the cached aggregate.
-    List<Report> snapshot = plugin.repository().snapshot();
-
     Map<String, String> placeholders = new LinkedHashMap<>();
 
     placeholders.put("server", plugin.config().serverName());
@@ -266,7 +262,7 @@ public final class AdminGuiService {
 
     placeholders.put("closed", String.valueOf(stats.closed()));
 
-    int overdue = overdueCount(snapshot);
+    int overdue = plugin.view().overdue();
 
     placeholders.put("overdue", String.valueOf(overdue));
 
@@ -791,12 +787,9 @@ public final class AdminGuiService {
     }
 
     // This screen shows the full breakdown. The aggregation is shared with the /reports stats
-    // command through a 60-second cache, so opening the page does not re-scan the repository.
+    // command and the overdue badge through a revision-keyed cache, so opening the page does not
+    // re-scan the repository while its data and SLA deadlines are unchanged.
     ReportStats stats = plugin.view().cachedStats();
-
-    // The overdue badge is time-relative (depends on the current wall clock), so it is recomputed
-    // from a fresh snapshot rather than taken from the cached aggregation.
-    List<Report> snapshot = plugin.repository().snapshot();
 
     Map<String, String> placeholders = new LinkedHashMap<>();
 
@@ -818,7 +811,7 @@ public final class AdminGuiService {
 
     placeholders.put("average", TimeText.duration(stats.averageHandlingMillis(), messages()));
 
-    placeholders.put("overdue", String.valueOf(overdueCount(snapshot)));
+    placeholders.put("overdue", String.valueOf(plugin.view().overdue()));
 
     placeholders.put("targets", String.valueOf(plugin.config().reports().statsTopTargets()));
 
@@ -1867,7 +1860,7 @@ public final class AdminGuiService {
 
     placeholders.put("closed", String.valueOf(stats.closed()));
 
-    placeholders.put("overdue", String.valueOf(overdueCount(snapshot)));
+    placeholders.put("overdue", String.valueOf(plugin.view().overdue()));
 
     placeholders.put(
         "garbage-flag-rate",
@@ -3743,24 +3736,6 @@ public final class AdminGuiService {
     Player online = Bukkit.getPlayerExact(name);
 
     return online == null ? "-" : online.getUniqueId().toString();
-  }
-
-  /** Counts overdue reports within a single snapshot instead of re-copying the whole map. */
-  private static int overdueCount(Collection<Report> reports) {
-
-    long now = System.currentTimeMillis();
-
-    int count = 0;
-
-    for (Report report : reports) {
-
-      if (report.isOverdue(now)) {
-
-        count++;
-      }
-    }
-
-    return count;
   }
 
   /**

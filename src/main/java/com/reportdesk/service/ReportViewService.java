@@ -22,6 +22,7 @@ package com.reportdesk.service;
 import com.reportdesk.ReportDeskPlugin;
 import com.reportdesk.core.AuditEntry;
 import com.reportdesk.core.ChatSample;
+import com.reportdesk.core.ReportAggregateCache;
 import com.reportdesk.core.Evidence;
 import com.reportdesk.core.Page;
 import com.reportdesk.core.Report;
@@ -46,17 +47,8 @@ public final class ReportViewService {
 
   private final ReportDeskPlugin plugin;
 
-  /** 60-second TTL cache of the trend aggregation (roadmap P2#9); guarded by {@code this}. */
-  private volatile TrendStats.Trend lastTrendReport;
-
-  private volatile int lastTrendDays;
-
-  private volatile long lastTrendComputedAt;
-
-  /** 60-second TTL cache of the full statistics aggregation; guarded by {@code this}. */
-  private volatile ReportStats cachedStats;
-
-  private volatile long cachedStatsAt;
+  /** Revision-keyed cache shared by the statistics, overdue count and daily trend views. */
+  private final ReportAggregateCache aggregateCache = new ReportAggregateCache();
 
   public ReportViewService(ReportDeskPlugin plugin) {
 
@@ -288,33 +280,24 @@ public final class ReportViewService {
   }
 
   /**
-   * Renders the statistics block. {@code trendDaysOverride} optionally overrides the configured
-   * trend window (roadmap P2#9); the trend aggregation itself is cached for 60 seconds so
-   * repeated invocations do not re-scan the snapshot.
-   */
-  /**
-   * The full statistics aggregation, cached for 60 seconds so repeated {@code /reports stats}
-   * calls and admin-GUI stat-page opens do not re-scan the whole repository. Same pattern and
-   * invalidation as the trend cache; a repository change that matters here is itself a write that
-   * resets the 60-second window, so a stale read is at most 60s old.
+   * The full statistics aggregation, cached by repository revision and SLA deadline so repeated
+   * {@code /reports stats} calls and admin-GUI renders do not re-scan the whole repository. Unlike
+   * a time-based TTL, the result refreshes immediately after any report mutation and stays exact
+   * across deadline crossings.
    */
   public ReportStats cachedStats() {
 
-    long now = System.currentTimeMillis();
+    return aggregateCache
+        .stats(plugin.repository().revision(), plugin.repository().snapshot())
+        .stats();
+  }
 
-    synchronized (this) {
+  /** Time-relative overdue count from the same cached pass as {@link #cachedStats()}. */
+  public int overdue() {
 
-      if (cachedStats != null && now - cachedStatsAt < 60_000L) {
-
-        return cachedStats;
-      }
-
-      cachedStats = ReportStats.compute(plugin.repository().snapshot());
-
-      cachedStatsAt = now;
-
-      return cachedStats;
-    }
+    return aggregateCache
+        .stats(plugin.repository().revision(), plugin.repository().snapshot())
+        .overdue();
   }
 
   public void sendStats(CommandSender sender, Integer trendDaysOverride) {
@@ -475,26 +458,11 @@ public final class ReportViewService {
     }
   }
 
-  /** 60-second TTL cache of the trend aggregation, keyed by the window size. */
+  /** Revision- and UTC-day-keyed cache of the trend aggregation, keyed by the window size. */
   private TrendStats.Trend trendFor(int days, long now) {
 
-    synchronized (this) {
-
-      if (lastTrendReport != null
-          && lastTrendDays == days
-          && now - lastTrendComputedAt < 60_000L) {
-
-        return lastTrendReport;
-      }
-
-      lastTrendReport = TrendStats.compute(plugin.repository().snapshot(), days, now);
-
-      lastTrendDays = days;
-
-      lastTrendComputedAt = now;
-
-      return lastTrendReport;
-    }
+    return aggregateCache.trend(
+        plugin.repository().revision(), plugin.repository().snapshot(), days, now);
   }
 
   /**
