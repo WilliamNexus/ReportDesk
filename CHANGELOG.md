@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.2.0] | 2026-12-26 | 功能更新 | 可选群组服（Velocity / BungeeCord 跨服）支持与描述符版本对齐 |
 | [1.1.0] | 2026-12-25 | 功能更新 | 统一操作日志（管理员 + 玩家 + 系统） |
 | [1.0.0] | 2026-12-12 | 基线版本 | 单 Jar 完整举报中心 |
 
@@ -34,12 +35,76 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 内置举报分类 | 7 类 |
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
-| 技术文档 | `docs/` 13 篇（含索引） |
-| 测试类 | 约 70 个 |
+| 技术文档 | `docs/` 14 篇（含索引） |
+| 测试类 | 76 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.2.0] - 2026-12-26
+
+新增可选的群组服（跨服）支持：在 Velocity / BungeeCord 代理下，多个子服可通过共享目录中的追加式同步日志与原生 BungeeCord 插件消息加速，共享举报副本、跨服在线名单、玩家通知、跨服传送与联动处罚路由，全程不引入数据库，代理端也无需安装额外插件。群组服总开关 `network.enabled` 默认 `false`，关闭时不读写同步文件、不注册插件消息通道、不调度同步任务；开启时强制要求 16~256 位共享密钥并对全部信封与实时消息做 HMAC-SHA256 验签。同时将 `plugin.yml` 与 `paper-plugin.yml` 中此前停留在 `1.0.0` 的描述符版本与构建版本统一对齐为 `1.2.0`，修复更新检测把自身识别为旧版的问题。全量 489 个 JUnit 测试与 `./gradlew test build` 通过。
+
+Added opt-in cross-server (server network) support for Velocity / BungeeCord backends. Each node keeps its local WAL + JSON storage and exchanges append-only per-node journals in a shared directory, accelerated by native BungeeCord `Forward` / `Connect` plugin messages without requiring a proxy-side plugin or a database. Cross-server capabilities include synchronized report replicas with last-write-wins and delete tombstones, remote online presence and cross-server target validation, player notices with cluster-wide acknowledgements, cross-server staff teleportation and safe punishment routing. Network mode stays disabled by default (`network.enabled: false`), fail-closed unless a 16-256 character shared secret is configured, and HMAC-SHA256 authenticated on every journal envelope and live plugin message. This release also aligns the plugin descriptor versions in `plugin.yml` and `paper-plugin.yml` (previously `1.0.0`) with `build.gradle.kts` at `1.2.0`, fixing false update-available warnings. All 489 JUnit tests pass via `./gradlew test build`.
+
+### Added
+
+- **群组服同步配置与安全默认值**
+  - `config.yml` 新增 `network:` 分区（24 个配置项），默认 `enabled: false`、`punish-routing: 'local'`；`ReportDeskPlugin.ensureConfigDefaults` 会为旧配置自动补齐缺失的 `network` 键而不覆盖已有值。
+  - `ConfigLoader` 新增 `readNetwork` 校验：`node-id`（`^[A-Za-z0-9_-]{1,32}$`）、`proxy-server-name`（`^[A-Za-z0-9_.-]{1,64}$`）、`shared-directory`（非空且禁止 `..`）、`punish-routing` 白名单、`maintenance-node` 及全部数值范围校验与钳制；启用网络但 `secret` 不在 16~256 字符时打印警告并强制 `enabled=false`（fail-closed）。
+  - 23 个非敏感标量键注册进 `ConfigKeys` 并支持在线编辑与热重载（`NetworkService.reconfigure`）；`network.secret` 刻意不注册到 `ConfigKeys`、GUI 编辑器与聊天回显中，防止密钥泄露。
+- **纯 Java 同步核心包 `com.reportdesk.network`（无 Bukkit 依赖）**
+  - `NetworkProtocol` / `NetworkEnvelope` / `NetworkCodec`：协议常量、键名清洗与 UUID 解析；基于 JDK `HmacSHA256` 与常量时间比较的签名验签；对象键排序的规范化 JSON 保证签名不受键序影响；紧凑构造器对 `payload` 深拷贝并做空值归一。
+  - `NetworkJournal`：在 `<shared>/nodes/<nodeId>.log` 上按节点各自追加写各自文件（不共享 `reports.log` WAL，避免多 JVM 清空覆盖丢数据）；单守护线程执行器串行处理全部磁盘 IO；32KB 固定缓冲流式读取，只推进到最后一个换行符，超长行丢弃保护，文件缩小（对端压缩原子替换）自动从 0 重读并靠单调 `seq` 去重；`compactSync` 以临时文件加原子移动压缩本节点日志，保留每报告最新 `UPSERT`、未过期删除墓碑、最新一条 `HEARTBEAT` 与未过期任务，绝不重置 `seq`；本节点日志也会回读以消费自身写入的 `NOTICE` / `ACK`。
+  - `NetworkMerger`：`updatedAt` 最后写入者胜出（相等时按来源 `nodeId` 字典序决胜），删除墓碑防 ID 复用与旧数据复活；心跳在线名单按本地接收时间与 `node-offline-seconds` 判定活跃；`NOTICE` 入队与 `ACK` 确认、有界 `BoundedIds` 去重缓存防止压缩残留或乱序 ACK/NOTICE 造成重复投递；`PUNISH` 与 `TP_REQUEST` 按 `targetNode` 过滤并校验 TTL 与时钟窗口，忽略自身非 `NOTICE`/`ACK` 回声。
+  - `NetworkIdGenerator`：20 位节点哈希前缀 + 32 位本地序列生成小于 `2^52` 的正 ID，启动扫描同前缀已有最大值并避开仓库已占用 ID；关闭网络模式恢复默认顺序 ID。
+  - `PunishmentReceipts`：本机数据目录下的 `network-punish-receipts.log` 持久化回执台账，采用原子移动写盘，按 `punish-retention-seconds` 过期，防止节点在执行处罚后于保留窗口内重启而重复执行命令。
+- **网络编排服务与 Bukkit 集成**
+  - 新增 `NetworkService` 与 `NetworkMessagingBridge`（`com.reportdesk.service`）：出站使用原生 `BungeeCord` 通道 `Forward` 到内通道 `reportdesk:net` 发送 `PING`（立即唤醒对端轮询）与 `HEARTBEAT`（实时在线心跳），跨服切服使用标准 `Connect`；代理端无需安装插件，无在线玩家中转消息时共享日志轮询仍独立保证最终一致。
+  - 生命周期接入：`loadData()` 返回 `CompletableFuture<Void>` 并在初始数据加载完成后于主线程启动网络层；`reloadAll()` 与在线配置热应用后重配网络运行时；`onDisable` 在存储关闭前调用 `networkService.shutdown()` 排空同步写队列。
+  - 本地持久化钩子 `plugin.persistReport` / `persistDelete` 替代 `ReportService`、`MaintenanceService`、`WebApiServer` 中直接落盘调用，本地保存完成后异步追加 `UPSERT`/`DELETE` 并向对端发 `SYNC_PING`；远端合并直接调 `FileStorage.saveReport`/`deleteReport` 避免回环重发，新同步到的开放举报按 `staff-notifications` 在本服提醒在线管理员且不重复触发 Webhook。
+  - 跨服在线判定（`cross-server-online-check`）：远端在线玩家可令 `limits.require-target-online` / `allow-offline-target` 视为在线通过，并自动补全目标 UUID 与 `targetServer`。
+  - 跨服玩家通知（`player-notices`）：目标不在本服时投递通知经共享队列到玩家当前所在子服发送（Folia 实体调度安全），成功后回传 `ACK` 全群移除；暂存期间在任意子服上线均可收到，关闭时回退本服 `offlineNotices()`。
+  - 证据同步（`sync-evidence`）：带证据举报异步以临时文件加原子移动写入 `<shared>/evidence/evidence-<id>.json` 并在其他子服合并时拉取到本地证据目录。
+  - 跨服传送（`cross-server-teleport`）：`/reports tp` 在目标于远端在线时写入持久化 `TP_REQUEST` 并通过 `Connect` 切换管理员到 `proxy-server-name` 对应子服；目标子服主线程二次校验管理员 `reportdesk.admin` 权限与目标在线后先出队再经 `taskScheduler.forPlayer` 完成传送，写异步审计 `TELEPORT`。
+  - 跨服处罚路由（`punish-routing` 支持 `local` / `target-server` / `all`）：`PunishmentService.apply` 接入 `routePunishment`，拆出 `applyInternal` 与 `applyRemote`；远端执行先检查本机 `punishments.enabled`，只执行本机 `punishments.*-commands` 模板并跳过第三方 `punishmentChannelRegistry` 防外部接口重复调用；执行前先在 `journal` 线程异步落盘 `PunishmentReceipts` 回执再回主线程派发命令。
+  - 维护委派（`maintenance-node`）：非空且与本机 `node-id` 不匹配（不区分大小写）时跳过 `maintenance.runOnce()`、SLA 超时提醒 `alertOverdue()` 与 `SLA 周报 pushSlaWeekly()`；留空保持各服原有维护行为。
+  - 在线玩家变化钩子复用已有 `PlayerSessionListener` 的 `onJoin`/`onQuit` 通知 `NetworkService`，未新增任何监听器注册，也未监听 `PlayerMoveEvent` / `BlockBreakEvent`。
+- **领域字段与多端展示**
+  - `Report` 新增第 34 个组件 `targetServer`（紧凑构造器 `null` 归一为 `""`），保留原 21 参数与 33 参数兼容构造器，所有 `with*` 复制保留该字段；旧版 JSON 无此字段时反序列化为 `""`。
+  - `ReportSubmissionService.SubmitRequest` 新增第 14 个组件 `targetServer` 并保留 13/11 参数兼容构造器。
+  - `/report view` 文本详情输出 `general.server` 与 `general.target-server`（空时回退 `server`）；`gui.detail-info-lore` 增加目标所在服行；`NotificationService` 占位符新增 `%server%` 与 `%target_server%`；Web API `WebDto` 输出 `targetServer`。
+- **`/reports network` 管理命令**
+  - 新增子命令 `network`（别名 `net`，帮助条目 `admin.help-network`），需 `reportdesk.admin` 权限：`status`/`info`、`nodes`、`find <玩家>`（别名 `where`）、`sync`，附带 Tab 补全。
+  - `network find` 校验玩家名格式并受管理操作冷却限流，写异步操作日志 `NETWORK_FIND`；`network sync` 受限流保护、触发异步 `requestPoll` 并写 `NETWORK_SYNC` 审计；网络未开启时明确提示 `network.disabled`。
+- **多语言资源**
+  - `MessageKeys` 新增 `ADMIN_HELP_NETWORK`、`GENERAL_SERVER`、`GENERAL_TARGET_SERVER` 与全部 `NETWORK_*` 常量。
+  - 12 个内置语言包全部补齐 `MessageKeys` 要求的键：`zh_CN`/`en_US` 另含全部 `gui.admin.section.network`、`section-desc.network`、`config-label.network.*` 与 `config-desc.network.*`；其余 10 种语言补齐本地化后的 `general.server`、`general.target-server`、`admin.help-network` 与顶层 `network.*` 消息块（GUI 配置标签按既有机制回退英文）。
+- **文档与测试**
+  - 新增 `docs/13-network.md`（架构原理、LWW 与墓碑、部署步骤、功能行为、命令与 24 项配置全表、安全模型与故障排查），并在 `docs/README.md`、`docs/03-architecture.md`、`docs/05-commands-permissions.md`、`docs/06-configuration.md`（新增 6.14 节）、`README.md`、`ROADMAP.md`（更新「明确不做」中不再成立的跨服边界描述）与 `PLATFORM_DESCRIPTION.md` 同步群组服说明。
+  - 新增 6 个单元测试类共 27 个测试方法：`NetworkCodecTest`、`NetworkIdGeneratorTest`、`NetworkJournalTest`（`@TempDir` 多实例交互、半截尾行、伪造签名/冒名 origin、压缩与序号延续、自身 `NOTICE` 回读）、`NetworkMergerTest`、`PunishmentReceiptsTest` 与 `NetworkConfigTest`；同步把 `ConfigKeysTest` 预期分区列表补上 `network`。
+
+### Changed
+
+- **插件版本号统一升级并对齐**
+  - `build.gradle.kts` 的 `version` 由 `1.1.0` 升至 `1.2.0`（SemVer minor：新增向后兼容的可选功能）。
+  - `src/main/resources/plugin.yml` 与 `src/main/resources/paper-plugin.yml` 的 `version` 由 `'1.0.0'` 改为 `'1.2.0'`（同时修复 1.1.0 发布时描述符版本未同步的问题），保证 `UpdateService.currentVersion()` 读取 `plugin.getDescription().getVersion()` 得到真实运行版本。
+- **兼容底线与性能约束保持不变**
+  - `paper-plugin.yml` 与 `plugin.yml` 的 `api-version` 继续保持 `'1.20'`；网络层关闭路径入口只做一次布尔判断，不读写文件、不注册插件消息通道与任务。
+
+### Fixed
+
+- 修复 `plugin.yml` 与 `paper-plugin.yml` 描述符版本停留在 `1.0.0`、而构建版本与变更日志已到 `1.1.0` 导致启动更新检查误报「当前为 1.0.0 存在新版」的版本不一致缺陷。
+- 修复配置热编辑（`ConfigEditService`）对 `node-id` / `maintenance-node` 的解析一致性：加载与记录中保留用户配置的大小写，仅在文件路径归一与比较时使用忽略大小写，避免混合大小写输入因 `ConfigKey.matches` 区分大小写而被误判拒绝。
+
+### Security
+
+- 所有跨服同步信封与实时内部插件消息均强制使用 `network.secret` 做 HMAC-SHA256 签名并常量时间验签；验签失败或 `origin` 与日志文件名不匹配的行不会推进 `lastSeqByOrigin`，伪造坏行无法阻塞后续合法高序号事件。
+- 实时消息入口第一行短路检查网络开关，限制单包不超过 32767 字节，忽略自身来源广播，校验 `clock-skew-seconds` 时间窗并通过有界 LRU 缓存防重放。
+- 跨服协议绝不传输命令字符串：跨服处罚仅传 `reportId`、白名单枚举 `verdict`、处理人名称与目标 `nodeId`；离线节点过期任务（超 `punish-retention-seconds`）直接丢弃，重启重放由持久化回执拦截。
+- `network.secret` 不进入 `ConfigKeys` 与在线配置编辑器，避免在聊天、管理 GUI 列表与 Web 配置面板中回显明文密钥；`shared-directory` 拒绝 `..` 防止目录穿越到任意路径。
+- 跨服传送在目标子服执行前重新校验管理员仍在线且具备 `reportdesk.admin` 权限，防止代理切换期间权限被撤销后仍执行传送；`network find`、`network sync` 及跨服传送动作均写入异步操作日志，主线程零文件 IO。
 
 ## [1.1.0] - 2026-12-25
 
@@ -535,6 +600,7 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0

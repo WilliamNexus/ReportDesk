@@ -358,7 +358,48 @@ public final class ConfigKeys {
           bool("update-check.enabled", config -> config.updateCheck().enabled()),
           string("update-check.endpoint", config -> config.updateCheck().endpoint()),
           intKey("update-check.timeout-seconds", config -> config.updateCheck().timeoutSeconds()),
-          bool("update-check.notify-admins", config -> config.updateCheck().notifyAdmins()));
+          bool("update-check.notify-admins", config -> config.updateCheck().notifyAdmins()),
+          bool("network.enabled", config -> config.network().enabled()),
+          string("network.node-id", config -> config.network().nodeId()),
+          string("network.proxy-server-name", config -> config.network().proxyServerName()),
+          string("network.shared-directory", config -> config.network().sharedDirectory()),
+          intKey("network.sync-interval-seconds", config -> config.network().syncIntervalSeconds()),
+          intKey(
+              "network.heartbeat-interval-seconds",
+              config -> config.network().heartbeatIntervalSeconds()),
+          intKey("network.node-offline-seconds", config -> config.network().nodeOfflineSeconds()),
+          intKey("network.clock-skew-seconds", config -> config.network().clockSkewSeconds()),
+          bool(
+              "network.cross-server-online-check",
+              config -> config.network().crossServerOnlineCheck()),
+          bool("network.staff-notifications", config -> config.network().staffNotifications()),
+          bool("network.player-notices", config -> config.network().playerNotices()),
+          choice(
+              "network.punish-routing",
+              List.of(
+                  PluginConfig.Network.PUNISH_LOCAL,
+                  PluginConfig.Network.PUNISH_TARGET_SERVER,
+                  PluginConfig.Network.PUNISH_ALL),
+              config -> config.network().punishRouting()),
+          bool("network.cross-server-teleport", config -> config.network().crossServerTeleport()),
+          intKey(
+              "network.teleport-timeout-seconds",
+              config -> config.network().teleportTimeoutSeconds()),
+          intKey(
+              "network.punish-retention-seconds",
+              config -> config.network().punishRetentionSeconds()),
+          bool("network.plugin-messaging", config -> config.network().pluginMessaging()),
+          bool("network.sync-evidence", config -> config.network().syncEvidence()),
+          string("network.maintenance-node", config -> config.network().maintenanceNode()),
+          intKey("network.compact-after-events", config -> config.network().compactAfterEvents()),
+          intKey("network.max-journal-size-mb", config -> config.network().maxJournalSizeMb()),
+          longKey(
+              "network.tombstone-retention-hours",
+              config -> config.network().tombstoneRetentionHours()),
+          longKey(
+              "network.notice-retention-hours",
+              config -> config.network().noticeRetentionHours()),
+          intKey("network.max-dedup-entries", config -> config.network().maxDedupEntries()));
 
   private ConfigKeys() {}
 

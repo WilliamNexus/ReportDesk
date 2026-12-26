@@ -59,7 +59,8 @@ public record Report(
     List<ReportChatSelection> chatSelections,
     int smartScore,
     String reportedFrom,
-    String ipHash) {
+    String ipHash,
+    String targetServer) {
 
   public Report {
 
@@ -107,6 +108,9 @@ public record Report(
     reportedFrom = reportedFrom == null ? "" : reportedFrom;
 
     ipHash = ipHash == null ? "" : ipHash;
+
+    // Sub-server display name where the target was online when reported (empty for legacy files).
+    targetServer = targetServer == null ? "" : targetServer;
   }
 
   /**
@@ -169,6 +173,76 @@ public record Report(
         List.of(),
         0,
         "",
+        "",
+        "");
+  }
+
+  /** Convenience constructor keeping the pre-network field list (no {@code targetServer}). */
+  public Report(
+      long id,
+      UUID reporterId,
+      String reporterName,
+      UUID targetId,
+      String targetName,
+      String category,
+      String detail,
+      ReportStatus status,
+      long createdAt,
+      long updatedAt,
+      UUID claimedBy,
+      String claimedByName,
+      long claimedAt,
+      UUID closedBy,
+      String closedByName,
+      long closedAt,
+      String verdict,
+      String closeNote,
+      List<ReportNote> notes,
+      EvidenceMeta evidence,
+      boolean systemGenerated,
+      String server,
+      ReportPriority priority,
+      long slaDueAt,
+      long slaAlertedAt,
+      List<ReportReply> replies,
+      long reporterReadAt,
+      List<ReportChatSelection> chatSelections,
+      int smartScore,
+      String reportedFrom,
+      String ipHash) {
+
+    this(
+        id,
+        reporterId,
+        reporterName,
+        targetId,
+        targetName,
+        category,
+        detail,
+        status,
+        createdAt,
+        updatedAt,
+        claimedBy,
+        claimedByName,
+        claimedAt,
+        closedBy,
+        closedByName,
+        closedAt,
+        verdict,
+        closeNote,
+        notes,
+        evidence,
+        systemGenerated,
+        server,
+        priority,
+        slaDueAt,
+        slaAlertedAt,
+        replies,
+        reporterReadAt,
+        chatSelections,
+        smartScore,
+        reportedFrom,
+        ipHash,
         "");
   }
 
@@ -719,6 +793,7 @@ public record Report(
         newChatSelections,
         newSmartScore,
         newReportedFrom,
-        newIpHash);
+        newIpHash,
+        targetServer);
   }
 }

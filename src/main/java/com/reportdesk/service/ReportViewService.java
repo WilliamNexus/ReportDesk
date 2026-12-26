@@ -83,6 +83,16 @@ public final class ReportViewService {
 
     infoLine(sender, MessageKeys.GENERAL_TARGET, report.targetName());
 
+    if (!report.server().isBlank()) {
+
+      infoLine(sender, MessageKeys.GENERAL_SERVER, report.server());
+    }
+
+    infoLine(
+        sender,
+        MessageKeys.GENERAL_TARGET_SERVER,
+        report.targetServer().isBlank() ? report.server() : report.targetServer());
+
     infoLine(sender, MessageKeys.GENERAL_REPORTER, report.reporterName());
 
     infoLine(sender, MessageKeys.GENERAL_CATEGORY, plugin.categoryDisplay(report.category()));

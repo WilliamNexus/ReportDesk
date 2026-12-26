@@ -35,6 +35,7 @@ import com.reportdesk.core.ReportStatus;
 import com.reportdesk.core.ReportSubmissionService;
 import com.reportdesk.core.SmartPriorityPolicy;
 import com.reportdesk.core.Verdict;
+import com.reportdesk.network.NetworkMerger;
 import com.reportdesk.api.SubmitInterceptor;
 import com.reportdesk.event.ReportPreSubmitEvent;
 import com.reportdesk.event.ReportBulkClosedEvent;
@@ -122,6 +123,20 @@ public final class ReportService {
 
     String normalizedTarget = plugin.validator().normalizeName(targetName);
 
+    NetworkMerger.NetworkPlayer remoteTarget = findRemoteTarget(normalizedTarget, onlineTarget);
+
+    UUID resolvedTargetId =
+        onlineTarget != null
+            ? onlineTarget.getUniqueId()
+            : (remoteTarget != null ? remoteTarget.uuid() : null);
+
+    boolean targetOnline = onlineTarget != null || remoteTarget != null;
+
+    String targetServerName =
+        onlineTarget != null
+            ? plugin.config().serverName()
+            : (remoteTarget != null ? remoteTarget.displayName() : "");
+
     ReportPreSubmitEvent preSubmit =
         new ReportPreSubmitEvent(
             reporter.getUniqueId(), reporter.getName(), targetName, category, detail);
@@ -154,9 +169,9 @@ public final class ReportService {
         new ReportSubmissionService.SubmitRequest(
             reporter.getUniqueId(),
             reporter.getName(),
-            onlineTarget == null ? null : onlineTarget.getUniqueId(),
+            resolvedTargetId,
             normalizedTarget,
-            onlineTarget != null,
+            targetOnline,
             reporter.getFirstPlayed(),
             category,
             effectiveDetail,
@@ -164,7 +179,8 @@ public final class ReportService {
             false,
             chatSelections,
             reportedFrom,
-            reporterIpHash(reporter));
+            reporterIpHash(reporter),
+            targetServerName);
 
     ReportSubmissionService.SubmitResult result = plugin.submissionService().submit(request);
 
@@ -198,13 +214,22 @@ public final class ReportService {
 
     Player onlineTarget = Bukkit.getPlayerExact(normalized);
 
+    NetworkMerger.NetworkPlayer remoteTarget = findRemoteTarget(normalized, onlineTarget);
+
+    String targetServerName =
+        onlineTarget != null
+            ? plugin.config().serverName()
+            : (remoteTarget != null ? remoteTarget.displayName() : "");
+
     ReportSubmissionService.SubmitRequest request =
         new ReportSubmissionService.SubmitRequest(
             new java.util.UUID(0L, 0L),
             SYSTEM_NAME,
-            onlineTarget == null ? null : onlineTarget.getUniqueId(),
+            onlineTarget != null
+                ? onlineTarget.getUniqueId()
+                : (remoteTarget != null ? remoteTarget.uuid() : null),
             normalized,
-            onlineTarget != null,
+            onlineTarget != null || remoteTarget != null,
             0L,
             category,
             detail,
@@ -212,7 +237,8 @@ public final class ReportService {
             true,
             List.of(),
             "auto",
-            null);
+            null,
+            targetServerName);
 
     ReportSubmissionService.SubmitResult result = plugin.submissionService().submit(request);
 
@@ -717,7 +743,7 @@ public final class ReportService {
 
     plugin.repository().remove(report.id());
 
-    plugin.storage().deleteReport(report.id());
+    plugin.persistDelete(report.id());
 
     plugin.storage().deleteEvidence(report.id());
 
@@ -1009,7 +1035,7 @@ public final class ReportService {
 
                     // Persist the merged state too: the evidence meta lives on the report, and
                     // the synchronous path below has already written the pre-evidence version.
-                    plugin.storage().saveReport(withEvidence);
+                    plugin.persistReport(withEvidence);
 
                     fireEvidenceCaptured(withEvidence, captured);
                   }
@@ -1031,7 +1057,7 @@ public final class ReportService {
 
     plugin.repository().put(updated);
 
-    plugin.storage().saveReport(updated);
+    plugin.persistReport(updated);
 
     String summary = updated.targetName() + " | " + updated.category();
 
@@ -1098,7 +1124,7 @@ public final class ReportService {
       return report;
     }
     plugin.repository().put(result);
-    plugin.storage().saveReport(result);
+    plugin.persistReport(result);
     return result;
   }
 
@@ -1232,7 +1258,7 @@ public final class ReportService {
 
     plugin.repository().put(closed);
 
-    plugin.storage().saveReport(closed);
+    plugin.persistReport(closed);
 
     plugin.logSystem("SMART_GARBAGE_CLOSE", "system", closed.id(), "score=" + closed.smartScore());
 
@@ -1245,7 +1271,17 @@ public final class ReportService {
 
     plugin.repository().put(report);
 
-    plugin.storage().saveReport(report);
+    plugin.persistReport(report);
+  }
+
+  /** Cross-server presence fallback used when {@code network.cross-server-online-check} is on. */
+  private NetworkMerger.NetworkPlayer findRemoteTarget(String name, Player onlineLocal) {
+    if (onlineLocal != null
+        || plugin.network() == null
+        || !plugin.network().crossServerOnlineCheckEnabled()) {
+      return null;
+    }
+    return plugin.network().findRemoteOnline(name);
   }
 
   private void fireSubmitted(Report report, UUID reporterId, String source) {

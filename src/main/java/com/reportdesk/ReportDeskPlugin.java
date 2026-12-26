@@ -140,6 +140,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
   private ReportService reportService;
 
+  private volatile com.reportdesk.service.NetworkService networkService;
+
   private com.reportdesk.core.ReportAssignmentService assignmentService;
 
   private AutoDetectService autoDetect;
@@ -263,6 +265,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
     reportService = new ReportService(this);
 
+    networkService = new com.reportdesk.service.NetworkService(this);
+
     assignmentService =
         new com.reportdesk.core.ReportAssignmentService(this.repository, java.time.Clock.systemUTC());
 
@@ -303,7 +307,25 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
     scheduleTasks();
 
-    loadData();
+    CompletableFuture<Void> initialDataLoad = loadData();
+
+    // Cross-server mode starts only after local storage seeding finished, and only on the main
+    // thread (Bukkit messenger/task registration). With network.enabled=false this is a no-op.
+    initialDataLoad.thenRun(
+        () -> {
+          try {
+            Bukkit.getScheduler()
+                .runTask(
+                    this,
+                    () -> {
+                      if (networkService != null) {
+                        networkService.reconfigure(config.network());
+                      }
+                    });
+          } catch (RuntimeException exception) {
+            warning("Could not start network service: " + exception.getMessage());
+          }
+        });
 
     offlineNotices.load();
 
@@ -364,6 +386,13 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     }
 
     cancelTasks();
+
+    if (networkService != null) {
+
+      networkService.shutdown();
+
+      networkService = null;
+    }
 
     if (chatInput != null) {
 
@@ -523,12 +552,14 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
         applyDefaults(
             yaml,
             "update-check",
-            new Object[][] {
+            new Object[][]             {
               {"enabled", Boolean.TRUE},
               {"endpoint", PluginConfig.UpdateCheck.DEFAULT_ENDPOINT},
               {"timeout-seconds", PluginConfig.UpdateCheck.DEFAULT_TIMEOUT_SECONDS},
               {"notify-admins", Boolean.TRUE}
             });
+
+    changed |= applyDefaults(yaml, "network", networkDefaultPairs());
 
     if (changed) {
       try {
@@ -537,6 +568,36 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
         warning("Could not add missing defaults to config.yml: " + exception.getMessage());
       }
     }
+  }
+
+  private Object[][] networkDefaultPairs() {
+    PluginConfig.Network defaults = PluginConfig.Network.defaults();
+    return new Object[][] {
+      {"enabled", defaults.enabled()},
+      {"node-id", ""},
+      {"proxy-server-name", ""},
+      {"secret", ""},
+      {"shared-directory", defaults.sharedDirectory()},
+      {"sync-interval-seconds", defaults.syncIntervalSeconds()},
+      {"heartbeat-interval-seconds", defaults.heartbeatIntervalSeconds()},
+      {"node-offline-seconds", defaults.nodeOfflineSeconds()},
+      {"clock-skew-seconds", defaults.clockSkewSeconds()},
+      {"cross-server-online-check", defaults.crossServerOnlineCheck()},
+      {"staff-notifications", defaults.staffNotifications()},
+      {"player-notices", defaults.playerNotices()},
+      {"punish-routing", defaults.punishRouting()},
+      {"cross-server-teleport", defaults.crossServerTeleport()},
+      {"teleport-timeout-seconds", defaults.teleportTimeoutSeconds()},
+      {"punish-retention-seconds", defaults.punishRetentionSeconds()},
+      {"plugin-messaging", defaults.pluginMessaging()},
+      {"sync-evidence", defaults.syncEvidence()},
+      {"maintenance-node", defaults.maintenanceNode()},
+      {"compact-after-events", defaults.compactAfterEvents()},
+      {"max-journal-size-mb", defaults.maxJournalSizeMb()},
+      {"tombstone-retention-hours", defaults.tombstoneRetentionHours()},
+      {"notice-retention-hours", defaults.noticeRetentionHours()},
+      {"max-dedup-entries", defaults.maxDedupEntries()}
+    };
   }
 
   /** Writes every key of {@code defaults} that the file does not have yet. */
@@ -789,9 +850,9 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
         });
   }
 
-  private void loadData() {
+  private CompletableFuture<Void> loadData() {
 
-    storage
+    return storage
         .loadReports()
         .whenComplete(
             (loaded, throwable) -> {
@@ -809,7 +870,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
               rateLimiter.seed(loaded);
 
               getLogger().info("Loaded " + loaded.size() + " reports");
-            });
+            })
+        .thenApply(ignored -> null);
   }
 
   public void reloadAll() {
@@ -830,6 +892,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     warmLanguageCache();
 
     rebuildCoreServices();
+
+    reconfigureNetwork();
 
     applyEvidenceListeners();
 
@@ -894,6 +958,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
     rebuildCoreServices();
 
+    reconfigureNetwork();
+
     applyEvidenceListeners();
 
     scheduleTasks();
@@ -911,6 +977,21 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     if (updateService != null) {
 
       updateService.reload();
+    }
+  }
+
+  private void reconfigureNetwork() {
+    if (networkService == null) {
+      return;
+    }
+    if (com.reportdesk.util.PrimaryThread.isPrimaryThread()) {
+      networkService.reconfigure(config.network());
+    } else if (taskScheduler != null) {
+      taskScheduler.mainTask(() -> {
+        if (networkService != null) {
+          networkService.reconfigure(config.network());
+        }
+      });
     }
   }
 
@@ -1080,6 +1161,10 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
                 () -> {
                   try {
 
+                    if (networkService != null && !networkService.allowsMaintenance()) {
+                      return;
+                    }
+
                     maintenance
                         .runOnce()
                         .whenComplete(
@@ -1123,6 +1208,10 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
                   this,
                   () -> {
                     try {
+
+                      if (networkService != null && !networkService.allowsMaintenance()) {
+                        return;
+                      }
 
                       maintenance
                           .alertOverdue()
@@ -1187,6 +1276,10 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
                   this,
                   () -> {
                     try {
+
+                      if (networkService != null && !networkService.allowsMaintenance()) {
+                        return;
+                      }
 
                       maintenance
                           .pushSlaWeekly()
@@ -1328,6 +1421,34 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
   public FileStorage storage() {
 
     return storage;
+  }
+
+  /** Cross-server (群组服) coordinator; never null once onEnable assigned it. */
+  public com.reportdesk.service.NetworkService network() {
+    return networkService;
+  }
+
+  /**
+   * Persists a local report modification asynchronously and publishes it to the cluster journal
+   * when network mode is active. Remote-merged reports must call {@link FileStorage#saveReport}
+   * directly to avoid publishing loops.
+   */
+  public CompletableFuture<Void> persistReport(Report report) {
+    CompletableFuture<Void> future = storage.saveReport(report);
+    if (networkService != null) {
+      networkService.onLocalReportSaved(report, future);
+    }
+    return future;
+  }
+
+  /** Persists a local report deletion and publishes a cross-server delete tombstone. */
+  public CompletableFuture<Void> persistDelete(long reportId) {
+    long deletedAt = System.currentTimeMillis();
+    CompletableFuture<Void> future = storage.deleteReport(reportId);
+    if (networkService != null) {
+      networkService.onLocalReportDeleted(reportId, deletedAt);
+    }
+    return future;
   }
 
   public AuditStorage auditStorage() {

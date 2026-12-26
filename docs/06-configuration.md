@@ -258,8 +258,41 @@
 
 各值在 `WebApiConfig` 中被钳制到安全范围（例如端口 1–65535、token 1–10080 分钟、body 512–4194304 字节），损坏的配置不会打开无界端口或接受无限请求。详见 [08 Web 控制台](08-web-console.md)。
 
-## 6.14 在线编辑的键范围
+## 6.14 群组服 `network`
 
-`ConfigKeys` 注册了全部可在线查看/编辑的**标量**键（约 170 个）。结构项（分类、处罚命令列表、屏蔽词、`web-api.accounts`、`web-api.bind`）不在其中，只能改文件。带 `restartRequired=true` 的键（`storage.*` 多项）在线修改后会提示需重启。
+用于 Velocity / BungeeCord 代理下多个子服之间的可选联动，**默认整体关闭**（`enabled: false`），不引入数据库。完整的共享日志架构、HMAC 安全模型、部署步骤与故障排查见 [13 群组服支持](13-network.md)。
+
+| 键 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enabled` | `false` | 群组服总开关；`secret` 长度不在 16~256 时强制保持 `false`（fail-closed） |
+| `node-id` | `''`（按 `server-name` 生成） | 本节点唯一标识（1~32 位字母/数字/`_`/`-`），群组内不可重复 |
+| `proxy-server-name` | `''`（按 `server-name` 清洗） | 代理端配置中的服务器名（用于 `Connect` 跨服切服） |
+| `secret` | `''` | 共享 HMAC-SHA256 密钥（16~256 字符）；**不进入 `ConfigKeys`**，不可在聊天/GUI 中查看或编辑 |
+| `shared-directory` | `'network-sync'` | 共享同步目录；禁止 `..`，相对路径基于各子服 `plugins/ReportDesk/` 解析，多子服互通应填共同绝对路径或挂载点 |
+| `sync-interval-seconds` | `5` | 后台轮询共享日志间隔（1~300 秒） |
+| `heartbeat-interval-seconds` | `15` | 写节点心跳间隔（5~600 秒） |
+| `node-offline-seconds` | `60` | 超过多少秒无心跳视为节点离线（15~3600） |
+| `clock-skew-seconds` | `120` | 插件消息与任务时间戳允许的最大时钟偏差（10~3600 秒） |
+| `cross-server-online-check` | `true` | 跨服在线目标识别（补全 UUID 与 `targetServer`，联动 `limits.require-target-online` / `allow-offline-target`） |
+| `staff-notifications` | `true` | 收到远端同步来的新举报时在本服提醒在线管理员 |
+| `player-notices` | `true` | 启用跨服玩家通知队列与全群 ACK 确认 |
+| `punish-routing` | `'local'` | `local` / `target-server` / `all`；需 `punishments.enabled: true` 才生效 |
+| `cross-server-teleport` | `true` | `/reports tp` 跨服切服并自动传送 |
+| `teleport-timeout-seconds` | `60` | 跨服传送请求最长等待时间（5~600 秒） |
+| `punish-retention-seconds` | `120` | 跨服处罚任务有效期（10~3600 秒），过期离线节点不再补执行 |
+| `plugin-messaging` | `true` | BungeeCord / Velocity 插件消息实时唤醒与心跳加速；关闭后仅靠共享日志轮询 |
+| `sync-evidence` | `true` | 在共享目录同步并拉取证据 JSON |
+| `maintenance-node` | `''` | 定时维护（自动关闭/保留清理、SLA 超时提醒、SLA 周报）专属执行 `node-id`；留空各子服都执行 |
+| `compact-after-events` | `500` | 追加多少条事件后压缩本节点日志（50~100000） |
+| `max-journal-size-mb` | `16` | 本节点日志超过多少 MB 触发压缩（2~1024） |
+| `tombstone-retention-hours` | `168` | 删除墓碑保留小时数（1~8760） |
+| `notice-retention-hours` | `24` | 未投递跨服通知保留小时数（1~720） |
+| `max-dedup-entries` | `20000` | 跨服幂等去重缓存最大条数（1000~200000） |
+
+其中除 `secret` 外的 23 个标量键均已注册进 `ConfigKeys`，在线修改后通过 `NetworkService.reconfigure` 热生效。
+
+## 6.15 在线编辑的键范围
+
+`ConfigKeys` 注册了全部可在线查看/编辑的**标量**键（约 190 个）。结构项（分类、处罚命令列表、屏蔽词、`web-api.accounts`、`web-api.bind`）与敏感密钥（`network.secret`）不在其中，只能改文件。带 `restartRequired=true` 的键（`storage.*` 多项）在线修改后会提示需重启。
 
 编辑流程：`/reports config set` → `ConfigKey.parse` 复用与文件加载相同的校验 → `ConfigEditService` 异步写回（保留注释、可选备份、轮转）→ 校验通过后热应用；被钳制或忽略的值会被拒绝而非静默写入。`web-api.*` 的编辑会延迟重建 HTTP 监听器，但不使会话失效。

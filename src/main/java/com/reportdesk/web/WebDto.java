@@ -62,6 +62,7 @@ public final class WebDto {
     map.put("evidence", evidenceMeta(report));
     map.put("systemGenerated", report.systemGenerated());
     map.put("server", report.server());
+    map.put("targetServer", report.targetServer());
     map.put("smartScore", report.smartScore());
     map.put("slaDueAt", report.slaDueAt());
     map.put(

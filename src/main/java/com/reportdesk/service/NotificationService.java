@@ -263,6 +263,13 @@ public final class NotificationService {
 
     if (reporter == null) {
 
+      // In network mode an offline-to-this-node reporter may be online on another backend (or
+      // later join any backend); prefer the acknowledged cluster-wide notice queue.
+      if (plugin.network() != null
+          && plugin.network().enqueueCrossServerNotice(report.reporterId(), key, placeholders)) {
+        return;
+      }
+
       plugin.offlineNotices().enqueue(report, key, placeholders);
 
       return;
@@ -296,6 +303,11 @@ public final class NotificationService {
     Player target = Bukkit.getPlayer(targetId);
 
     if (target == null) {
+
+      if (plugin.network() != null
+          && plugin.network().enqueueCrossServerNotice(targetId, key, placeholders)) {
+        return;
+      }
 
       plugin.offlineNotices().enqueueFor(targetId, report, key, placeholders);
 
@@ -513,6 +525,12 @@ public final class NotificationService {
     placeholders.put("replies", String.valueOf(report.replies().size()));
 
     placeholders.put("unread", String.valueOf(report.unreadReplies()));
+
+    placeholders.put("server", report.server());
+
+    placeholders.put(
+        "target_server",
+        report.targetServer().isBlank() ? report.server() : report.targetServer());
 
     return placeholders;
   }

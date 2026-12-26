@@ -36,7 +36,7 @@ ReportDesk 采用「入口装配 → 服务编排 → 纯领域逻辑 → 异步
 
 `ReportDeskPlugin#onEnable()` 按固定顺序装配：
 
-1. `saveDefaultResources()`：保存默认 `config.yml` 与 12 个语言文件；`ensureConfigDefaults()` 为旧安装补齐缺失的 `web-api` / `update-check` 键（只写缺失项，不覆盖管理员已改的值）。
+1. `saveDefaultResources()`：保存默认 `config.yml` 与 12 个语言文件；`ensureConfigDefaults()` 为旧安装补齐缺失的 `web-api` / `update-check` / `network` 键（只写缺失项，不覆盖管理员已改的值）。
 2. `loadConfiguration()`：`reloadConfig()` + `ConfigLoader` 校验 + 加载消息。
 3. 创建 `ReportRepository`（内存索引）、`FileStorage`、`AuditStorage`。
 4. `rebuildCoreServices()`：构建 `InputValidator`、`RateLimiter`（用仓库数据 seed）、`ReportSubmissionService`。
@@ -77,7 +77,7 @@ ReportDesk 采用「入口装配 → 服务编排 → 纯领域逻辑 → 异步
 | 存储读写 | `FileStorage` / `AuditStorage` 各自单线程 executor，主线程拿到的是 `CompletableFuture` |
 | Web HTTP worker | 不直接访问 Bukkit 状态；通过 `callOnMain` 包装；存储读走 future |
 | 后台任务 | 维护、超时检查、自动检测、SLA 周报均异步调度 |
-| 关闭 | 依次停 Web、审计、bStats、更新检查、任务、聊天输入、证据，最后 `reportService.flush()` 把 WAL 合并进快照，再关闭存储 executor（等待 `storage.shutdown-timeout-seconds`） |
+| 关闭 | 依次停 Web、审计、bStats、更新检查、任务、聊天输入、证据，随后关闭群组服网络运行时（`networkService.shutdown()` 排空同步日志写队列），最后 `reportService.flush()` 把 WAL 合并进快照，再关闭存储 executor（等待 `storage.shutdown-timeout-seconds`） |
 
 **GUI/命令异步回调**：`ReportsCommand#runOnMain` 把存储 future 的回调调度回主线程再发消息，避免跨线程调用 Bukkit API。
 

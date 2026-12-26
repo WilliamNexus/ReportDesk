@@ -143,6 +143,11 @@ public final class FileStorage {
     return exportDir;
   }
 
+  /** Absolute path of a report's local evidence JSON file (never touches disk on caller). */
+  public Path evidenceFilePath(long reportId) {
+    return evidenceFile(reportId);
+  }
+
   /**
    * Loads the reports snapshot plus any pending write-ahead log entries that have not been
    * compacted yet, so a restart after a crash (or between two compactions) never loses

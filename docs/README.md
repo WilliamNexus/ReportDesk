@@ -28,6 +28,7 @@ ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 
 | 10 | [国际化](10-internationalization.md) | 消息引擎、语言包、按玩家语言渲染、新增语言、Web 字典 |
 | 11 | [增强功能层](11-enhancements.md) | 证据采集、自动检测、联动处罚、结案后处理、智能优先级、SLA 周报、基岩表单 |
 | 12 | [开发指南](12-development-guide.md) | 源码构建、测试、编码约定、硬性约束、变更流程、目录结构 |
+| 13 | [群组服支持](13-network.md) | Velocity / BungeeCord 跨服同步架构、共享日志合并、跨服通知/传送/处罚路由、`network` 配置与安全模型 |
 
 ---
 
@@ -47,5 +48,6 @@ ReportDesk 是一个面向 Minecraft 服务器的举报中心插件：在一个 
 - 权限节点以反引号标注，例如 `reportdesk.admin`。
 - Java 类型与类名使用代码格式，例如 `ReportService`、`ReportStatus`。
 - 标注「增强层」的功能默认关闭，开启方式见对应章节与 [11 增强功能层](11-enhancements.md)。
+- 群组服（Velocity / BungeeCord 多子服联动）默认关闭（`network.enabled: false`），部署与配置说明见 [13 群组服支持](13-network.md)。
 
 > 注意：插件遵循 `AGENTS.md` 中的强制开发约束（例如 `api-version` 固定为 `'1.20'`、业务阈值全部进 `config.yml`、主线程禁止 IO）。修改源码前请先阅读 [12 开发指南](12-development-guide.md) 与仓库根目录的 `AGENTS.md`。

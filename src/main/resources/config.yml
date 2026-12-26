@@ -576,3 +576,91 @@ web-api:
   #   admin:
   #     password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
   #     permissions: [admin, close, assign, delete, config, watch, evidence, maintenance]
+
+# ------------------------------------------------------------
+# 群组服 / 跨服支持（增强层，默认关闭）
+# 适用场景：Velocity / BungeeCord 代理后挂多个子服（生存、空岛、小游戏等），
+# 每个子服都在 plugins/ReportDesk/ 下安装同一个 ReportDesk Jar。
+#
+# 工作原理：
+# 1. 每个子服继续使用自己的本地 storage.directory（切勿让多个子服共用同一个
+#    storage.directory，否则各自的 reports.log 合并会互相覆盖）。
+# 2. 开启 network.enabled 后，各子服把举报变更、删除墓碑、在线玩家心跳、跨服通知等
+#    追加写入 network.shared-directory/nodes/<node-id>.log（每行带 HMAC-SHA256 签名
+#    与单调递增序号）。每个节点只写自己的文件，因此不要求文件锁。
+# 3. 所有子服的 shared-directory 指向同一个共享目录（SMB/NFS 挂载、共享盘或同一台
+#    宿主机上的共享路径），后台按 sync-interval-seconds 异步轮询合并，主线程零 IO。
+# 4. 若开启 plugin-messaging（默认 true），还会通过 BungeeCord / Velocity 原生插件消息
+#    通道（无需在代理端额外安装插件）加速：新事件即时唤醒其他子服拉取、上下线即时
+#    广播在线状态、跨服传送时用 Connect 把管理员切到目标所在子服。没有在线玩家可中转
+#    或代理消息不可用时，共享日志同步依然独立工作。
+#
+# 安全要求：
+# - secret 必须在所有子服上完全一致，长度 16~256 字符，建议用强随机串；留空或过短时
+#   即使 enabled=true 也会拒绝启用（fail-closed）。
+# - 跨服处罚只让目标子服执行它自己 config.yml 里 punishments.*-commands 的模板命令，
+#   绝不跨服传输或执行任意命令字符串。
+# - 所有子服建议统一 clock 时区/时间（NTP 同步）；跨服合并以举报 updatedAt 最新者为准。
+# ------------------------------------------------------------
+network:
+  # 群组服总开关。false 时不创建同步目录、不注册插件消息通道、不调度同步任务，单次布尔判断即返回。
+  enabled: false
+  # 本子服唯一标识（字母/数字/下划线/短横线，1~32 字符，不区分大小写）。群组内每个子服必须不同！
+  # 留空则根据 server-name 自动生成。用于区分各自的同步日志文件与目标节点路由。
+  node-id: ''
+  # 本节点在代理端 servers 列表中的服务器名（用于 BungeeCord Connect 跨服切换）。
+  # 必须与 Velocity 的 velocity.toml 或 BungeeCord 的 config.yml 里配置的名字一致。
+  # 留空则回退到 server-name（非字母数字字符会替换为下划线）。
+  proxy-server-name: ''
+  # 群组共享密钥（16~256 字符），所有子服必须填同一个值。用于对同步事件与插件消息做 HMAC-SHA256 验签，
+  # 防止伪造日志文件或伪造客户端插件消息注入跨服指令。
+  secret: ''
+  # 共享同步目录：相对路径相对于本插件数据目录解析（此时需各子服用软链接/挂载指向同一处），
+  # 也可直接填绝对共享路径（如 /mnt/reportdesk-sync 或 //NAS/reportdesk-sync）。禁止包含 ".."。
+  # 不要指向任何子服的本地 data 目录。修改后热重载即可生效。
+  shared-directory: 'network-sync'
+  # 后台轮询其他子服同步日志的间隔（秒），1~300。有插件消息在线加速时通常远早于该间隔被唤醒。
+  sync-interval-seconds: 5
+  # 本节点向共享目录写入在线玩家与节点存活心跳的间隔（秒），5~600。
+  heartbeat-interval-seconds: 15
+  # 超过多少秒未收到某子服心跳即视为其离线，其报告的在线玩家不再用于跨服在线判定（15~3600）。
+  node-offline-seconds: 60
+  # 校验插件消息时间戳时允许的最大时钟偏差（秒），10~3600。请确保各服务器 NTP 校时。
+  clock-skew-seconds: 120
+  # 跨服在线判定：开启后 limits.require-target-online 与 limits.allow-offline-target 把代理下
+  # 其他子服在线的玩家视为「在线」，同时自动补全其 UUID 与所在子服名称（targetServer）。
+  cross-server-online-check: true
+  # 其他子服创建新举报并同步到本服时，向本服在线管理员发送提醒（不会重复触发 Webhook）。
+  staff-notifications: true
+  # 跨服玩家通知：举报人在 A 服提交、管理员在 B 服结案/回复时，通知可通过共享队列投递到举报人
+  # 当前所在的任意子服；离线则暂存至 notice-retention-hours 到期，并在其登录任意子服时投递（全群仅一次确认）。
+  player-notices: true
+  # 联动处罚路由：local（默认，在受理结案的子服本地执行）/ target-server（目标当前在其他子服在线时，
+  # 交由目标所在子服执行本机处罚模板，目标不在其他子服在线则本地执行）/ all（本机执行一次，同时广播给其他
+  # 所有子服各执行一次本地模板，适用于未做全群同步的封禁/禁言插件）。均需 punishments.enabled=true。
+  punish-routing: 'local'
+  # 跨服传送：/reports tp <编号> 时若目标在其他子服在线，先把管理员通过代理 Connect 切到目标所在子服，
+  # 再由目标子服自动完成传送并记录异步操作日志。
+  cross-server-teleport: true
+  # 跨服传送请求的有效等待秒数（等待管理员跨服加入目标子服），5~600。
+  teleport-timeout-seconds: 60
+  # 跨服处罚任务在日志中的最长保留秒数（离线子服重新上线后超过该时间的过期处罚不再补执行），10~3600。
+  punish-retention-seconds: 120
+  # 是否启用 BungeeCord / Velocity 插件消息加速（即时唤醒同步、实时在线心跳）。关闭后仅靠共享日志轮询。
+  plugin-messaging: true
+  # 是否同步证据文件：把本服采集到的 evidence-<id>.json 异步复制到共享目录，其他子服合并到对应
+  # 举报时自动拉取到本地证据目录，使跨服查看证据同样可用。
+  sync-evidence: true
+  # 定时维护（自动关闭、保留清理、SLA 超时提醒与 SLA 周报）专属执行节点 ID。留空表示每个子服都执行（与单机行为一致）；
+  # 填入某个子服的 node-id 后，仅该子服执行定时维护，避免多节点重复扫描。
+  maintenance-node: ''
+  # 本节点追加日志每累计多少条事件后自动压缩合并一次自身日志文件（50~100000）。
+  compact-after-events: 500
+  # 本节点追加日志超过多少 MB 时也触发压缩合并（2~1024）。压缩只重写本节点自己的文件，保留单调序号。
+  max-journal-size-mb: 16
+  # 删除墓碑保留时长（小时），1~8760。防止已删除的举报被其他子服的旧快照「复活」。
+  tombstone-retention-hours: 168
+  # 跨服玩家通知离线暂存时长（小时），1~720。超期未投递自动丢弃。
+  notice-retention-hours: 24
+  # 跨服事件幂等去重缓存的最大条数（针对通知、处罚与传送请求），1000~200000。
+  max-dedup-entries: 20000

@@ -66,7 +66,7 @@ Players file with a single `/report`. Staff triage, reply, and adjudicate in-gam
 
 ## Boundaries & license
 
-Single server, file-based storage, human verdicts. No database required; no support below 1.20. GPL-3.0-only. Source and full docs: <https://github.com/WilliamNexus/ReportDesk>
+Single-server, file-based storage and human verdicts by default; optional cross-server sync for Velocity / BungeeCord networks via a shared folder (no database or proxy plugin needed). No support below 1.20. GPL-3.0-only. Source and full docs: <https://github.com/WilliamNexus/ReportDesk>
 
 ---
 

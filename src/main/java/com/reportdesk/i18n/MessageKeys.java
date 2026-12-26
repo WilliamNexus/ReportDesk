@@ -1237,6 +1237,37 @@ public final class MessageKeys {
 
   public static final String ADMIN_HELP_UPDATE = "admin.help-update";
 
+  public static final String ADMIN_HELP_NETWORK = "admin.help-network";
+
+  public static final String GENERAL_SERVER = "general.server";
+
+  public static final String GENERAL_TARGET_SERVER = "general.target-server";
+
+  public static final String NETWORK_DISABLED = "network.disabled";
+
+  public static final String NETWORK_STATUS_HEADER = "network.status-header";
+
+  public static final String NETWORK_STATUS_LINE = "network.status-line";
+
+  public static final String NETWORK_STATUS_COUNTS = "network.status-counts";
+
+  public static final String NETWORK_NODE_LINE = "network.node-line";
+
+  public static final String NETWORK_NO_NODES = "network.no-nodes";
+
+  public static final String NETWORK_FIND_FOUND = "network.find-found";
+
+  public static final String NETWORK_FIND_NOT_FOUND = "network.find-not-found";
+
+  public static final String NETWORK_SYNC_QUEUED = "network.sync-queued";
+
+  public static final String NETWORK_PLAYER_NOT_ON_THIS_SERVER =
+      "network.player-not-on-this-server";
+
+  public static final String NETWORK_TELEPORT_CONNECTING = "network.teleport-connecting";
+
+  public static final String NETWORK_PUNISH_SENT = "network.punish-sent";
+
   public static final String UPDATE_AVAILABLE = "update.available";
 
   public static final String UPDATE_UP_TO_DATE = "update.up-to-date";

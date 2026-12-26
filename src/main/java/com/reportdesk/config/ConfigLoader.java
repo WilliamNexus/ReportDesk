@@ -124,6 +124,8 @@ public final class ConfigLoader {
 
     ConfigSource updateCheck = root.section("update-check");
 
+    ConfigSource network = root.section("network");
+
     ConfigSource smartRoot = root.section("smart-priority");
 
     ConfigSource smartWeights = smartRoot.section("weights");
@@ -458,7 +460,146 @@ public final class ConfigLoader {
         postProcessSettings,
         webApiSettings,
         metricsSettings,
-        updateCheckSettings);
+        updateCheckSettings,
+        readNetwork(network, serverName));
+  }
+
+  /**
+   * Reads the optional cross-server (群组服) section. Fail-closed rules: a missing or too-short
+   * shared secret disables the whole layer even when {@code network.enabled=true}, and invalid
+   * identifiers or traversal directories fall back to safe defaults with a warning so the online
+   * editor rejects bad values.
+   */
+  private PluginConfig.Network readNetwork(ConfigSource section, String serverName) {
+    boolean enabled = bool(section, "enabled", false);
+
+    String defaultNodeId = sanitizeNodeId(serverName);
+    String nodeRaw = string(section, "node-id", "").trim();
+    String nodeId = defaultNodeId;
+    if (!nodeRaw.isEmpty()) {
+      if (nodeRaw.matches("^[A-Za-z0-9_-]{1,32}$")) {
+        nodeId = nodeRaw;
+      } else {
+        warn("network.node-id='" + nodeRaw + "' is invalid; using " + defaultNodeId);
+      }
+    }
+
+    String defaultProxyName = sanitizeProxyServerName(serverName, nodeId);
+    String proxyRaw = string(section, "proxy-server-name", "").trim();
+    String proxyServerName = defaultProxyName;
+    if (!proxyRaw.isEmpty()) {
+      if (proxyRaw.matches("^[A-Za-z0-9_.-]{1,64}$")) {
+        proxyServerName = proxyRaw;
+      } else {
+        warn(
+            "network.proxy-server-name='"
+                + proxyRaw
+                + "' is invalid; using "
+                + defaultProxyName);
+      }
+    }
+
+    String secret = string(section, "secret", "");
+    if (enabled && (secret.length() < 16 || secret.length() > 256)) {
+      warn("network.secret must be 16..256 characters when network.enabled=true; network stays disabled");
+      enabled = false;
+    }
+
+    String sharedDirectory =
+        string(section, "shared-directory", PluginConfig.Network.DEFAULT_SHARED_DIRECTORY).trim();
+    if (sharedDirectory.isEmpty()
+        || sharedDirectory.replace('\\', '/').contains("..")) {
+      warn("network.shared-directory is blank or contains '..'; using "
+          + PluginConfig.Network.DEFAULT_SHARED_DIRECTORY);
+      sharedDirectory = PluginConfig.Network.DEFAULT_SHARED_DIRECTORY;
+    }
+
+    String routingRaw =
+        string(section, "punish-routing", PluginConfig.Network.PUNISH_LOCAL)
+            .trim()
+            .toLowerCase(Locale.ROOT);
+    String punishRouting =
+        switch (routingRaw) {
+          case PluginConfig.Network.PUNISH_TARGET_SERVER -> PluginConfig.Network.PUNISH_TARGET_SERVER;
+          case PluginConfig.Network.PUNISH_ALL -> PluginConfig.Network.PUNISH_ALL;
+          case PluginConfig.Network.PUNISH_LOCAL -> PluginConfig.Network.PUNISH_LOCAL;
+          default -> {
+            warn("network.punish-routing='" + routingRaw + "' is invalid; using local");
+            yield PluginConfig.Network.PUNISH_LOCAL;
+          }
+        };
+
+    String maintenanceRaw = string(section, "maintenance-node", "").trim();
+    String maintenanceNode = "";
+    if (!maintenanceRaw.isEmpty()) {
+      if (maintenanceRaw.matches("^[A-Za-z0-9_-]{1,32}$")) {
+        maintenanceNode = maintenanceRaw;
+      } else {
+        warn("network.maintenance-node='" + maintenanceRaw + "' is invalid; using all nodes");
+      }
+    }
+
+    int syncInterval = integer(section, "sync-interval-seconds", 5, 1, 300);
+    int heartbeatInterval = integer(section, "heartbeat-interval-seconds", 15, 5, 600);
+    int nodeOffline = integer(section, "node-offline-seconds", 60, 15, 3600);
+    int clockSkew = integer(section, "clock-skew-seconds", 120, 10, 3600);
+    boolean onlineCheck = bool(section, "cross-server-online-check", true);
+    boolean staffNotifications = bool(section, "staff-notifications", true);
+    boolean playerNotices = bool(section, "player-notices", true);
+    boolean crossTp = bool(section, "cross-server-teleport", true);
+    int tpTimeout = integer(section, "teleport-timeout-seconds", 60, 5, 600);
+    int punishRetention = integer(section, "punish-retention-seconds", 120, 10, 3600);
+    boolean messaging = bool(section, "plugin-messaging", true);
+    boolean syncEvidence = bool(section, "sync-evidence", true);
+    int compactAfter = integer(section, "compact-after-events", 500, 50, 100000);
+    int maxJournalMb = integer(section, "max-journal-size-mb", 16, 2, 1024);
+    long tombstoneHours = integer(section, "tombstone-retention-hours", 168, 1, 8760);
+    long noticeHours = integer(section, "notice-retention-hours", 24, 1, 720);
+    int maxDedup = integer(section, "max-dedup-entries", 20000, 1000, 200000);
+
+    return new PluginConfig.Network(
+        enabled,
+        nodeId,
+        proxyServerName,
+        secret,
+        sharedDirectory,
+        syncInterval,
+        heartbeatInterval,
+        nodeOffline,
+        clockSkew,
+        onlineCheck,
+        staffNotifications,
+        playerNotices,
+        punishRouting,
+        crossTp,
+        tpTimeout,
+        punishRetention,
+        messaging,
+        syncEvidence,
+        maintenanceNode,
+        compactAfter,
+        maxJournalMb,
+        tombstoneHours,
+        noticeHours,
+        maxDedup);
+  }
+
+  private static String sanitizeNodeId(String serverName) {
+    String base = serverName == null ? "" : serverName.toLowerCase(Locale.ROOT);
+    String cleaned = base.replaceAll("[^a-z0-9_-]+", "-").replaceAll("^[-_]+|[-_]+$", "");
+    if (cleaned.isEmpty()) {
+      return "node-1";
+    }
+    return cleaned.length() > 32 ? cleaned.substring(0, 32) : cleaned;
+  }
+
+  private static String sanitizeProxyServerName(String serverName, String fallback) {
+    String cleaned =
+        (serverName == null ? "" : serverName.trim()).replaceAll("[^A-Za-z0-9_.-]+", "_");
+    if (cleaned.isEmpty()) {
+      return fallback;
+    }
+    return cleaned.length() > 64 ? cleaned.substring(0, 64) : cleaned;
   }
 
   /**

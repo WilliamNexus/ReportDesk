@@ -52,7 +52,8 @@ public record PluginConfig(
     PostProcess postProcess,
     com.reportdesk.web.WebApiConfig webApi,
     Metrics metrics,
-    UpdateCheck updateCheck) {
+    UpdateCheck updateCheck,
+    Network network) {
 
   public PluginConfig {
 
@@ -77,6 +78,8 @@ public record PluginConfig(
     metrics = metrics == null ? Metrics.disabled() : metrics;
 
     updateCheck = updateCheck == null ? UpdateCheck.defaults() : updateCheck;
+
+    network = network == null ? Network.defaults() : network;
   }
 
   /** Convenience accessor for the optional browser console settings. */
@@ -607,6 +610,91 @@ public record PluginConfig(
     public boolean active() {
 
       return enabled && !endpoint.isBlank();
+    }
+  }
+
+  /**
+   * Cross-server (server network / 群组服) synchronization settings. Disabled by default; every
+   * cross-server feature stays inactive until {@code network.enabled} is true and a valid shared
+   * secret is configured.
+   */
+  public record Network(
+      boolean enabled,
+      String nodeId,
+      String proxyServerName,
+      String secret,
+      String sharedDirectory,
+      int syncIntervalSeconds,
+      int heartbeatIntervalSeconds,
+      int nodeOfflineSeconds,
+      int clockSkewSeconds,
+      boolean crossServerOnlineCheck,
+      boolean staffNotifications,
+      boolean playerNotices,
+      String punishRouting,
+      boolean crossServerTeleport,
+      int teleportTimeoutSeconds,
+      int punishRetentionSeconds,
+      boolean pluginMessaging,
+      boolean syncEvidence,
+      String maintenanceNode,
+      int compactAfterEvents,
+      int maxJournalSizeMb,
+      long tombstoneRetentionHours,
+      long noticeRetentionHours,
+      int maxDedupEntries) {
+
+    public static final String PUNISH_LOCAL = "local";
+    public static final String PUNISH_TARGET_SERVER = "target-server";
+    public static final String PUNISH_ALL = "all";
+    public static final String DEFAULT_SHARED_DIRECTORY = "network-sync";
+
+    public Network {
+      nodeId = blankTo(nodeId, "node-1");
+      proxyServerName = blankTo(proxyServerName, nodeId);
+      secret = secret == null ? "" : secret;
+      sharedDirectory = blankTo(sharedDirectory, DEFAULT_SHARED_DIRECTORY);
+      punishRouting = blankTo(punishRouting, PUNISH_LOCAL).trim().toLowerCase(java.util.Locale.ROOT);
+      if (!PUNISH_LOCAL.equals(punishRouting)
+          && !PUNISH_TARGET_SERVER.equals(punishRouting)
+          && !PUNISH_ALL.equals(punishRouting)) {
+        punishRouting = PUNISH_LOCAL;
+      }
+      maintenanceNode = maintenanceNode == null ? "" : maintenanceNode.trim();
+    }
+
+    /** Safe disabled defaults used when the {@code network} section is absent. */
+    public static Network defaults() {
+      return new Network(
+          false,
+          "node-1",
+          "node-1",
+          "",
+          DEFAULT_SHARED_DIRECTORY,
+          5,
+          15,
+          60,
+          120,
+          true,
+          true,
+          true,
+          PUNISH_LOCAL,
+          true,
+          60,
+          120,
+          true,
+          true,
+          "",
+          500,
+          16,
+          168L,
+          24L,
+          20000);
+    }
+
+    /** True when cross-server maintenance is delegated to a single designated node. */
+    public boolean maintenanceAllowedOnThisNode() {
+      return maintenanceNode.isBlank() || maintenanceNode.equalsIgnoreCase(nodeId);
     }
   }
 

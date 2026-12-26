@@ -1362,7 +1362,7 @@ public final class WebApiServer {
         continue;
       }
       plugin.repository().remove(report.id());
-      plugin.storage().deleteReport(report.id());
+      plugin.persistDelete(report.id());
       plugin.storage().deleteEvidence(report.id());
       removed++;
     }

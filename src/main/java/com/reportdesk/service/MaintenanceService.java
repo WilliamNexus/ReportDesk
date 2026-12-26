@@ -96,7 +96,7 @@ public final class MaintenanceService {
 
                 plugin.repository().put(closed);
 
-                plugin.storage().saveReport(closed);
+                plugin.persistReport(closed);
 
                 autoClosed++;
               }
@@ -113,7 +113,7 @@ public final class MaintenanceService {
 
                 plugin.repository().remove(report.id());
 
-                plugin.storage().deleteReport(report.id());
+                plugin.persistDelete(report.id());
 
                 plugin.storage().deleteEvidence(report.id());
 
@@ -217,7 +217,7 @@ public final class MaintenanceService {
 
               plugin.repository().put(updated);
 
-              plugin.storage().saveReport(updated);
+              plugin.persistReport(updated);
 
               overdue.add(updated);
             }
@@ -300,7 +300,7 @@ public final class MaintenanceService {
 
               plugin.repository().remove(report.id());
 
-              plugin.storage().deleteReport(report.id());
+              plugin.persistDelete(report.id());
 
               plugin.storage().deleteEvidence(report.id());
 

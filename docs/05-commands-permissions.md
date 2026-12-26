@@ -45,7 +45,7 @@
 | `transfer <id> <管理员>` | 转派认领（保留原认领时间；非认领者需 close 权限覆盖） | `reportdesk.admin.assign`（+ close 覆盖） |
 | `close <id> <结论> [备注...]` | 结案；结论 `resolved/rejected/duplicate/insufficient` | `reportdesk.admin.close` |
 | `reopen <id>` | 重开为 OPEN | `reportdesk.admin.close` |
-| `tp <id>` | 传送到被举报玩家（Folia 区域安全） | `reportdesk.admin` |
+| `tp <id>` | 传送到被举报玩家（Folia 区域安全；开启 `network.cross-server-teleport` 且目标在其他子服在线时先跨服切换再传送） | `reportdesk.admin` |
 | `evidence <id>` | 异步读取并展示证据（需证据层开启） | `reportdesk.evidence` |
 | `note <id> <内容...>` | 添加内部备注 | `reportdesk.admin` |
 | `reply <id> <内容...>` | 以管理员身份回复 | `reportdesk.admin` |
@@ -66,6 +66,7 @@
 | `update` | 手动检查更新 | `reportdesk.admin` |
 | `config <list\|get\|set\|reset> [key] [value...]` | 在线查看/编辑配置 | `reportdesk.config` |
 | `watch <玩家>` / `unwatch <玩家>` / `watching [页]` | 关注玩家 / 取消 / 列表 | `reportdesk.watch` |
+| `network [status\|nodes\|find <玩家>\|sync]`（别名 `net`） | 群组服状态、活跃节点列表、跨服在线玩家查询与手动触发异步同步；需 `network.enabled: true`（`find` 在关闭时也可查本服在线玩家） | `reportdesk.admin` |
 
 **筛选 token（`list`）**：`all`、`mine`（自己认领）、`oldest`、`newest`、`priority`、`smart`、`overdue`、`priority:<low|normal|high|urgent>`、`cat:<分类ID>`、任意状态名，以及页号。
 
@@ -103,3 +104,4 @@
 - 管理操作限流：`security.admin-cooldown-millis`（默认 300ms）；控制台等非玩家发送者不受每玩家冷却限制。
 - 输入校验：目标名正则、详情长度与屏蔽词、备注长度、关键字、id 与页号解析失败都有明确提示。
 - 管理员、玩家与系统操作统一写**异步操作日志**：管理侧通过 `plugin.audit(...)` / `auditActor(...)` / `logWeb(...)`，玩家侧通过 `logPlayer(...)` / `logPlayerView(...)` / `logPlayerRejected(...)`，系统自动化通过 `logSystem(...)`。各角色开关、查看类与被拒绝操作记录、详情长度上限均在 `audit.*` 配置中。
+- 群组服子命令 `network` 的完整参数、跨服 `tp` 双端权限复核与 `network find` / `network sync` 审计说明见 [13 群组服支持](13-network.md)。

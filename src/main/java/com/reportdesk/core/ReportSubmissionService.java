@@ -86,13 +86,49 @@ public final class ReportSubmissionService {
       boolean systemGenerated,
       List<ReportChatSelection> chatSelections,
         String reportedFrom,
-        String ipHash) {
+        String ipHash,
+        String targetServer) {
 
     public SubmitRequest {
 
       chatSelections = chatSelections == null ? List.of() : List.copyOf(chatSelections);
 
         reportedFrom = reportedFrom == null ? "" : reportedFrom;
+
+        targetServer = targetServer == null ? "" : targetServer;
+    }
+
+    /** Backwards-compatible constructor without {@code targetServer}. */
+    public SubmitRequest(
+        UUID reporterId,
+        String reporterName,
+        UUID targetId,
+        String targetName,
+        boolean targetOnline,
+        long reporterFirstPlayed,
+        String category,
+        String detail,
+        boolean bypassLimits,
+        boolean systemGenerated,
+        List<ReportChatSelection> chatSelections,
+        String reportedFrom,
+        String ipHash) {
+
+      this(
+          reporterId,
+          reporterName,
+          targetId,
+          targetName,
+          targetOnline,
+          reporterFirstPlayed,
+          category,
+          detail,
+          bypassLimits,
+          systemGenerated,
+          chatSelections,
+          reportedFrom,
+          ipHash,
+          "");
     }
 
     /**
@@ -125,7 +161,8 @@ public final class ReportSubmissionService {
           systemGenerated,
           List.of(),
           "",
-          null);
+          null,
+          "");
     }
   }
 
@@ -373,7 +410,8 @@ public final class ReportSubmissionService {
             request.chatSelections(),
             0,
             request.reportedFrom(),
-            request.ipHash());
+            request.ipHash(),
+            request.targetServer());
 
     repository.add(report);
 

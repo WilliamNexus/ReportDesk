@@ -50,6 +50,10 @@ public final class PlayerSessionListener implements Listener {
 
     plugin.offlineNotices().flush(player);
 
+    if (plugin.network() != null) {
+      plugin.network().onPlayerJoin(player);
+    }
+
     if (plugin.config().languageSettings().perPlayerEnabled()) {
 
       // Resolve this player's client language on join (best-effort, cached for the session). The
@@ -112,6 +116,10 @@ public final class PlayerSessionListener implements Listener {
 
   @EventHandler(priority = EventPriority.MONITOR)
   public void onQuit(PlayerQuitEvent event) {
+
+    if (plugin.network() != null) {
+      plugin.network().onPlayerQuit(event.getPlayer());
+    }
 
     UUID playerId = event.getPlayer().getUniqueId();
 

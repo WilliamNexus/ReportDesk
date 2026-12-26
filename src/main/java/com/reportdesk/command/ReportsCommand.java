@@ -22,6 +22,7 @@ package com.reportdesk.command;
 import com.reportdesk.ReportDeskPlugin;
 import com.reportdesk.config.ConfigKey;
 import com.reportdesk.config.ConfigKeys;
+import com.reportdesk.config.PluginConfig;
 import com.reportdesk.core.AuditEntry;
 import com.reportdesk.core.Page;
 import com.reportdesk.core.Report;
@@ -93,6 +94,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
           "activity",
           "reload",
           "update",
+          "network",
           "config",
           "watch",
           "unwatch",
@@ -211,6 +213,8 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
       case "reload" -> reload(sender);
 
       case "update" -> checkUpdate(sender);
+
+      case "network", "net" -> network(sender, args);
 
       case "config" -> config(sender, args);
 
@@ -700,6 +704,18 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
     Player target = Bukkit.getPlayerExact(report.targetName());
 
     if (target == null) {
+
+      if (plugin.network() != null && plugin.network().canCrossServerTeleport()) {
+
+        var remote = plugin.network().findRemoteOnline(report.targetName());
+
+        if (remote != null) {
+
+          plugin.network().initiateCrossServerTeleport(player, report, remote);
+
+          return;
+        }
+      }
 
       player.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.ADMIN_TARGET_NOT_ONLINE, Map.of()));
 
@@ -2151,6 +2167,220 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
     }
   }
 
+  private void network(CommandSender sender, String[] args) {
+
+    if (!require(sender, "reportdesk.admin")) {
+
+      return;
+    }
+
+    String sub = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : "status";
+
+    switch (sub) {
+      case "status", "info" -> networkStatus(sender);
+
+      case "nodes" -> networkNodes(sender);
+
+      case "find", "where" -> networkFind(sender, args);
+
+      case "sync" -> networkSync(sender);
+
+      default -> usage(sender, "/reports network [status|nodes|find <player>|sync]");
+    }
+  }
+
+  private void networkStatus(CommandSender sender) {
+
+    if (plugin.network() == null || !plugin.network().active()) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_DISABLED, Map.of()));
+
+      return;
+    }
+
+    PluginConfig.Network settings = plugin.network().settings();
+
+    long now = System.currentTimeMillis();
+
+    long last = plugin.network().lastSyncAt();
+
+    String lastText =
+        last <= 0L ? "-" : Math.max(0L, (now - last) / 1000L) + "s";
+
+    String messagingText =
+        plugin
+            .messagesFor(sender)
+            .plain(
+                plugin.network().messagingConnected()
+                    ? MessageKeys.GENERAL_ENABLED
+                    : MessageKeys.GENERAL_DISABLED);
+
+    sender.sendMessage(
+        plugin.messagesFor(sender).prefixed(
+            MessageKeys.NETWORK_STATUS_HEADER,
+            Map.of(
+                "node", plugin.network().localNodeId(),
+                "proxy", settings.proxyServerName())));
+
+    sender.sendMessage(
+        plugin.messagesFor(sender).prefixed(
+            MessageKeys.NETWORK_STATUS_LINE,
+            Map.of(
+                "dir", plugin.network().sharedDirectory().toString(),
+                "interval", String.valueOf(settings.syncIntervalSeconds()),
+                "messaging", messagingText)));
+
+    sender.sendMessage(
+        plugin.messagesFor(sender).prefixed(
+            MessageKeys.NETWORK_STATUS_COUNTS,
+            Map.of(
+                "nodes", String.valueOf(plugin.network().activeRemoteNodeCount()),
+                "players", String.valueOf(plugin.network().remoteOnlineCount()),
+                "notices", String.valueOf(plugin.network().pendingNoticeCount()),
+                "last", lastText)));
+
+    if (plugin.network().activeRemoteNodeCount() == 0) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_NO_NODES, Map.of()));
+    }
+  }
+
+  private void networkNodes(CommandSender sender) {
+
+    if (plugin.network() == null || !plugin.network().active()) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_DISABLED, Map.of()));
+
+      return;
+    }
+
+    var nodes = plugin.network().activeRemoteNodes();
+
+    if (nodes.isEmpty()) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_NO_NODES, Map.of()));
+
+      return;
+    }
+
+    long now = System.currentTimeMillis();
+
+    int max = plugin.config().reports().textPageSize();
+
+    int shown = 0;
+
+    for (var node : nodes) {
+
+      if (shown >= max) {
+
+        break;
+      }
+
+      long ago = Math.max(0L, (now - node.lastHeartbeatAt()) / 1000L);
+
+      sender.sendMessage(
+          plugin.messagesFor(sender).prefixed(
+              MessageKeys.NETWORK_NODE_LINE,
+              Map.of(
+                  "node", node.nodeId(),
+                  "proxy", node.proxyServerName(),
+                  "count", String.valueOf(node.onlineCount()),
+                  "ago", String.valueOf(ago))));
+
+      shown++;
+    }
+  }
+
+  private void networkFind(CommandSender sender, String[] args) {
+
+    if (args.length < 3) {
+
+      usage(sender, "/reports network find <player>");
+
+      return;
+    }
+
+    if (!allowAction(sender)) {
+
+      return;
+    }
+
+    String target = plugin.validator().normalizeName(args[2]);
+
+    if (!plugin.validator().validatePlayerName(target).valid()) {
+
+      sender.sendMessage(
+          plugin.messagesFor(sender).prefixed(
+              MessageKeys.GENERAL_INVALID_INPUT, Map.of("reason", "invalid_player")));
+
+      return;
+    }
+
+    plugin.auditActor(
+        "NETWORK_FIND", sender instanceof Player ? sender.getName() : "console", 0L, target);
+
+    if (plugin.network() != null && plugin.network().active()) {
+
+      var remote = plugin.network().findRemoteOnline(target);
+
+      if (remote != null) {
+
+        sender.sendMessage(
+            plugin.messagesFor(sender).prefixed(
+                MessageKeys.NETWORK_FIND_FOUND,
+                Map.of(
+                    "player", remote.name(),
+                    "server", remote.displayName(),
+                    "proxy", remote.proxyServerName(),
+                    "node", remote.nodeId())));
+
+        return;
+      }
+    }
+
+    Player local = Bukkit.getPlayerExact(target);
+
+    if (local != null) {
+
+      sender.sendMessage(
+          plugin.messagesFor(sender).prefixed(
+              MessageKeys.NETWORK_FIND_FOUND,
+              Map.of(
+                  "player", local.getName(),
+                  "server", plugin.config().serverName(),
+                  "proxy", plugin.config().network().proxyServerName(),
+                  "node", plugin.network() != null ? plugin.network().localNodeId() : "-")));
+
+      return;
+    }
+
+    sender.sendMessage(
+        plugin.messagesFor(sender).prefixed(
+            MessageKeys.NETWORK_FIND_NOT_FOUND, Map.of("player", target)));
+  }
+
+  private void networkSync(CommandSender sender) {
+
+    if (plugin.network() == null || !plugin.network().active()) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_DISABLED, Map.of()));
+
+      return;
+    }
+
+    if (!allowAction(sender)) {
+
+      return;
+    }
+
+    plugin.network().requestPoll();
+
+    plugin.auditActor(
+        "NETWORK_SYNC", sender instanceof Player ? sender.getName() : "console", 0L, "manual");
+
+    sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.NETWORK_SYNC_QUEUED, Map.of()));
+  }
+
   private void config(CommandSender sender, String[] args) {
 
     if (!require(sender, "reportdesk.config")) {
@@ -2464,6 +2694,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
             MessageKeys.ADMIN_HELP_AUDIT,
             MessageKeys.ADMIN_HELP_RELOAD,
             MessageKeys.ADMIN_HELP_UPDATE,
+            MessageKeys.ADMIN_HELP_NETWORK,
             MessageKeys.ADMIN_HELP_CONFIG,
             MessageKeys.ADMIN_HELP_MENU)) {
 
@@ -2653,6 +2884,11 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
         return filter(List.of("list", "get", "set", "reset"), args[1]);
       }
 
+      if (sub.equals("network") || sub.equals("net")) {
+
+        return filter(List.of("status", "nodes", "find", "sync"), args[1]);
+      }
+
       if (sub.equals("list")) {
 
         return filter(listSuggestions(), args[1]);
@@ -2707,6 +2943,13 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
         && (args[0].equalsIgnoreCase("assign") || args[0].equalsIgnoreCase("transfer"))) {
 
       return filter(onlineAdminNames(), args[2]);
+    }
+
+    if (args.length == 3
+        && (args[0].equalsIgnoreCase("network") || args[0].equalsIgnoreCase("net"))
+        && args[1].equalsIgnoreCase("find")) {
+
+      return filter(onlinePlayerNames(), args[2]);
     }
 
     if (args.length == 3 && args[0].equalsIgnoreCase("close")) {

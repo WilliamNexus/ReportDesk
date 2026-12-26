@@ -49,6 +49,37 @@ public final class PunishmentService {
       return;
     }
 
+    // Optional cross-server routing (network.punish-routing). Only local config command
+    // templates are ever executed on whichever node runs them.
+    if (plugin.network() != null && plugin.network().routePunishment(report, verdict, staffName)) {
+      return;
+    }
+
+    applyInternal(report, verdict, staffName, true);
+  }
+
+  /**
+   * Executes a punishment task received from another backend node. Runs only the local
+   * {@code punishments.*-commands} templates (never arbitrary commands from the wire) and skips
+   * third-party punishment channels so SPI channels only fire on the handling node. Disabled
+   * punishment layer short-circuits on its first boolean check.
+   */
+  public void applyRemote(Report report, Verdict verdict, String staffName) {
+
+    PluginConfig.Punishments settings = plugin.config().punishments();
+
+    if (!settings.enabled() || report == null || verdict == null) {
+
+      return;
+    }
+
+    applyInternal(report, verdict, staffName, false);
+  }
+
+  private void applyInternal(Report report, Verdict verdict, String staffName, boolean runChannels) {
+
+    PluginConfig.Punishments settings = plugin.config().punishments();
+
     List<String> commands =
         switch (verdict) {
           case RESOLVED -> settings.resolvedCommands();
@@ -102,10 +133,12 @@ public final class PunishmentService {
         };
 
     Runnable channelDispatch =
-        () ->
-            plugin
-                .punishmentChannelRegistry()
-                .dispatch(report, verdict, staffName == null ? "" : staffName);
+        runChannels
+            ? () ->
+                plugin
+                    .punishmentChannelRegistry()
+                    .dispatch(report, verdict, staffName == null ? "" : staffName)
+            : () -> {};
 
     if (com.reportdesk.util.PrimaryThread.isPrimaryThread()) {
 

@@ -58,6 +58,9 @@ public final class ReportRepository {
 
   private final AtomicLong nextId = new AtomicLong(1L);
 
+  /** Optional per-node ID generator installed by network mode; null keeps sequential IDs. */
+  private volatile java.util.function.LongSupplier idSupplier;
+
   /**
    * Running count of currently open reports, maintained in lock-step with {@link #openByTarget} on
    * every {@link #indexOpenAdd} / {@link #indexOpenRemove} so {@link #openCount()} is O(1) instead
@@ -138,7 +141,15 @@ public final class ReportRepository {
 
   public long nextId() {
 
-    return nextId.getAndUpdate(current -> current + 1);
+    java.util.function.LongSupplier supplier = idSupplier;
+
+    return supplier != null ? supplier.getAsLong() : nextId.getAndUpdate(current -> current + 1);
+  }
+
+  /** Sets or clears ({@code null}) a custom ID generator; used when network mode toggles. */
+  public void setIdSupplier(java.util.function.LongSupplier supplier) {
+
+    this.idSupplier = supplier;
   }
 
   public void put(Report report) {

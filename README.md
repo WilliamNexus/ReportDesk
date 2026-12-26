@@ -165,6 +165,17 @@
 | 智能优先级 | `smart-priority.enabled` | 五维加权评分，可提升优先级或标记垃圾举报 |
 | SLA 周报 | `notifications.sla.weekly-enabled` | 周期推送超时统计摘要 |
 
+### 群组服支持（默认关闭）
+
+开启 `network.enabled: true` 后，可在 Velocity / BungeeCord 代理下让多个子服共享举报副本（代理端无需安装额外插件，也不依赖数据库）：
+
+- 各子服保留本地文件存储，仅往共享目录写自己专属的同步日志，避免多服共用 WAL 丢数据；HMAC-SHA256 全量验签 + 最后写入者胜出与删除墓碑防复活。
+- 支持跨服在线名单与 `/reports network find` 查询、跨服在线目标判定（补全 `targetServer`）、跨服玩家通知与全群 ACK 确认。
+- 支持 `/reports tp` 跨服切服传送（`Connect` + 目标子服权限二次复核）和跨服联动处罚路由（只执行目标机本地配置的处罚模板）。
+- 支持证据同步、`/reports network [status|nodes|find|sync]` 状态与运维命令、定时维护单节点委派。
+
+完整部署说明见 [docs/13-network.md](docs/13-network.md)。
+
 > 设计红线：增强功能默认 `false`；关闭时入口处一次判断直接返回，不读配置、不调度异步任务、不注册高频监听器。所有业务阈值都在 `config.yml`，代码中无业务魔法数。
 
 ---
@@ -207,6 +218,7 @@
 | `export` / `bulk close` / `bulk export` | 导出与批量操作 |
 | `purge [天数]` | 清理过期数据 |
 | `config <list|get|set|reset>` | 游戏内查看/编辑配置 |
+| `network [status|nodes|find|sync]` | 群组服状态、活跃节点、在线查询与手动同步（需 `network.enabled`） |
 | `reload` / `update` | 重载插件 / 检查更新 |
 | `smart review [天数]` | 智能优先级准确率复盘（需开启增强层） |
 
@@ -253,6 +265,7 @@
 | `metrics` | bStats 匿名遥测（ID 为 0 时不上报） |
 | `update-check` | 开服自动检查更新与版本提醒 |
 | `web-api` | Web 控制台端口、SSE、会话、账号、Turnstile |
+| `network` | 群组服（Velocity / BungeeCord）共享日志同步、在线判定、跨服通知/传送/处罚路由（默认关闭，详见 `docs/13-network.md`） |
 
 ### 在线编辑与热重载
 
