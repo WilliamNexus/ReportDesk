@@ -6,7 +6,7 @@
 # back to this paper-plugin.yml, so ReportDesk runs on Leaves without any extra
 # descriptor. folia-supported is kept true so Folia loads it.
 name: ReportDesk
-version: '1.3.2'
+version: '1.3.3'
 main: com.reportdesk.ReportDeskPlugin
 api-version: '1.20'
 description: 'A full-featured player reporting desk: report GUI, admin workflow, async storage, audit log and optional evidence layer.'

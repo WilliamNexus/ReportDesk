@@ -1860,7 +1860,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
     plugin
         .storage()
-        .exportCsv(plugin.repository().all())
+        .exportCsv(plugin.repository().snapshot())
         .whenComplete(
             (path, throwable) ->
                 runOnMain(

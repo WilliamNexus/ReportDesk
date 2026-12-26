@@ -25,6 +25,7 @@ import com.reportdesk.config.ConfigKeys;
 import com.reportdesk.config.ConfigLabels;
 import com.reportdesk.core.AuditEntry;
 import com.reportdesk.core.Page;
+import com.reportdesk.core.PlayerDirectoryCache;
 import com.reportdesk.core.PlayerSummary;
 import com.reportdesk.core.Report;
 import com.reportdesk.core.ReportFilter;
@@ -175,6 +176,9 @@ public final class AdminGuiService {
   private final Map<UUID, String> playerQueries = new ConcurrentHashMap<>();
 
   private final Map<UUID, AuditEntry.ActorType> auditFilters = new ConcurrentHashMap<>();
+
+  /** Revision-keyed player directory aggregation shared by the directory and player detail views. */
+  private final PlayerDirectoryCache directoryCache = new PlayerDirectoryCache();
 
   public AdminGuiService(ReportDeskPlugin plugin, GuiService gui) {
 
@@ -404,7 +408,11 @@ public final class AdminGuiService {
     String query = playerQueries.getOrDefault(player.getUniqueId(), "");
 
     List<PlayerSummary> summaries =
-        PlayerSummary.build(plugin.repository().snapshot(), onlineNames(), query);
+        directoryCache.list(
+            plugin.repository().revision(),
+            plugin.repository().snapshot(),
+            onlineNames(),
+            query);
 
     int pageSize = Math.min(plugin.config().reports().guiPageSize(), GuiService.listCapacity());
 
@@ -2318,7 +2326,7 @@ public final class AdminGuiService {
 
     plugin
         .storage()
-        .exportCsv(plugin.repository().all())
+        .exportCsv(plugin.repository().snapshot())
         .whenComplete(
             (path, throwable) ->
                 gui.runSync(player,
@@ -3708,15 +3716,8 @@ public final class AdminGuiService {
 
   private PlayerSummary summary(String name) {
 
-    for (PlayerSummary summary : PlayerSummary.build(plugin.repository().snapshot(), onlineNames())) {
-
-      if (summary.name().equalsIgnoreCase(name)) {
-
-        return summary;
-      }
-    }
-
-    return null;
+    return directoryCache.find(
+        plugin.repository().revision(), plugin.repository().snapshot(), onlineNames(), name);
   }
 
   private List<String> onlineNames() {

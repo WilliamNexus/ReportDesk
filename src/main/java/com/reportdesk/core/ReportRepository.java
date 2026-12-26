@@ -25,6 +25,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.PriorityQueue;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -301,8 +302,7 @@ public final class ReportRepository {
 
     ReportFilter effective = filter == null ? ReportFilter.all() : filter;
 
-    Collection<Report> source =
-        effective.reporter() == null ? reports.values() : reportsOfReporter(effective.reporter());
+    Collection<Report> source = sourceFor(effective);
 
     List<Report> matches = new ArrayList<>();
 
@@ -340,9 +340,97 @@ public final class ReportRepository {
     return fields;
   }
 
-  public Page<Report> page(ReportFilter filter, int page, int pageSize) {
+  /**
+   * Bounded top-k selection equivalent to {@code Page.of(filter(filter), requestedPage, pageSize)}
+   * without building or sorting the whole list of matches. Only entries up to the requested page's
+   * end are retained, so paging costs O(N log K) with {@code K = requestedPage * pageSize} instead
+   * of O(N log N) and allocates at most K report references.
+   */
+  public Page<Report> page(ReportFilter filter, int requestedPage, int pageSize) {
 
-    return Page.of(filter(filter), page, pageSize);
+    ReportFilter effective = filter == null ? ReportFilter.all() : filter;
+
+    Comparator<Report> comparator = effective.comparator();
+
+    int size = Math.max(1, pageSize);
+
+    int startPage = Math.max(1, requestedPage);
+
+    int limit = (int) Math.min((long) startPage * size, Math.max(1L, reports.size()));
+
+    // Max-heap of the worst selected entry; tie-breaking by iteration index reproduces the
+    // stable order of List.sort over the same source collection.
+    PriorityQueue<IndexedReport> selected =
+        new PriorityQueue<>(
+            Math.max(1, Math.min(limit, reports.size())),
+            (a, b) -> {
+              int cmp = comparator.compare(b.report(), a.report());
+              return cmp != 0 ? cmp : Integer.compare(b.index(), a.index());
+            });
+
+    int total = 0;
+
+    int index = 0;
+
+    for (Report report : sourceFor(effective)) {
+
+      if (effective.matches(report, queryFields(report))) {
+
+        total++;
+
+        if (selected.size() < limit) {
+
+          selected.add(new IndexedReport(report, index));
+
+        } else if (precedes(report, index, selected.peek(), comparator)) {
+
+          selected.poll();
+          selected.add(new IndexedReport(report, index));
+        }
+      }
+
+      index++;
+    }
+
+    int pages = Math.max(1, (int) (((long) total + size - 1) / size));
+
+    int page = Math.max(1, Math.min(startPage, pages));
+
+    int from = (int) Math.min(total, (long) (page - 1) * size);
+
+    int to = (int) Math.min(total, (long) from + size);
+
+    List<IndexedReport> ordered = new ArrayList<>(selected);
+
+    ordered.sort(
+        (a, b) -> {
+          int cmp = comparator.compare(a.report(), b.report());
+          return cmp != 0 ? cmp : Integer.compare(a.index(), b.index());
+        });
+
+    List<Report> slice = new ArrayList<>(Math.max(0, to - from));
+
+    for (int i = from; i < to && i < ordered.size(); i++) {
+
+      slice.add(ordered.get(i).report());
+    }
+
+    return new Page<>(slice, page, size, total, pages);
+  }
+
+  private static boolean precedes(
+      Report candidate, int candidateIndex, IndexedReport worst, Comparator<Report> comparator) {
+
+    int cmp = comparator.compare(candidate, worst.report());
+
+    return cmp < 0 || (cmp == 0 && candidateIndex < worst.index());
+  }
+
+  private record IndexedReport(Report report, int index) {}
+
+  private Collection<Report> sourceFor(ReportFilter effective) {
+
+    return effective.reporter() == null ? reports.values() : reportsOfReporter(effective.reporter());
   }
 
   public List<Report> byReporter(UUID reporterId) {

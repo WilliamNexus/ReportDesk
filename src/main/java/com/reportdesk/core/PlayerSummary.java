@@ -44,6 +44,16 @@ public record PlayerSummary(
     long lastActivityAt,
     boolean online) {
 
+  /** Directory ordering: open targets first, then total targets, then name. */
+  public static final Comparator<PlayerSummary> ORDER =
+      Comparator.comparingInt(PlayerSummary::openAsTarget)
+          .reversed()
+          .thenComparing(Comparator.comparingInt(PlayerSummary::reportsAsTarget).reversed())
+          .thenComparing(PlayerSummary::name, String.CASE_INSENSITIVE_ORDER);
+
+  /** Report-only aggregation bound to one repository revision; online flags are merged later. */
+  record Aggregate(Map<String, PlayerSummary> byKey, List<PlayerSummary> sorted) {}
+
   private static final class Mutable {
 
     private String name;
@@ -57,8 +67,6 @@ public record PlayerSummary(
     private int resolved;
 
     private long lastActivity;
-
-    private boolean online;
   }
 
   /**
@@ -68,6 +76,34 @@ public record PlayerSummary(
    */
   public static List<PlayerSummary> build(
       Collection<Report> reports, Collection<String> onlineNames) {
+
+    return mergeOnline(aggregate(reports).sorted(), onlineNames);
+  }
+
+  public static List<PlayerSummary> build(
+      Collection<Report> reports, Collection<String> onlineNames, String query) {
+
+    return filterQuery(build(reports, onlineNames), query);
+  }
+
+  public PlayerSummary withOnline(boolean newOnline) {
+
+    return new PlayerSummary(
+        name,
+        reportsAsTarget,
+        reportsAsReporter,
+        openAsTarget,
+        resolvedAsTarget,
+        lastActivityAt,
+        newOnline);
+  }
+
+  /**
+   * Single report pass producing an immutable, offline directory keyed by normalised name. The
+   * result depends only on the report collection, so a revision-keyed cache can reuse it while the
+   * live online set is merged cheaply per render.
+   */
+  static Aggregate aggregate(Collection<Report> reports) {
 
     Map<String, Mutable> index = new LinkedHashMap<>();
 
@@ -86,64 +122,92 @@ public record PlayerSummary(
       }
     }
 
-    Set<String> online = normaliseOnline(onlineNames);
+    Map<String, PlayerSummary> byKey = new LinkedHashMap<>();
 
-    for (String name : online) {
+    for (Map.Entry<String, Mutable> entry : index.entrySet()) {
 
-      Mutable entry = index.computeIfAbsent(key(name), ignored -> new Mutable());
+      Mutable value = entry.getValue();
 
-      if (entry.name == null) {
-
-        entry.name = name;
-      }
-
-      entry.online = true;
-    }
-
-    List<PlayerSummary> result = new ArrayList<>(index.size());
-
-    for (Mutable entry : index.values()) {
-
-      if (entry.name == null || entry.name.isBlank()) {
+      if (value.name == null || value.name.isBlank()) {
 
         continue;
       }
 
-      result.add(
+      byKey.put(
+          entry.getKey(),
           new PlayerSummary(
-              entry.name,
-              entry.asTarget,
-              entry.asReporter,
-              entry.open,
-              entry.resolved,
-              entry.lastActivity,
-              entry.online));
+              value.name,
+              value.asTarget,
+              value.asReporter,
+              value.open,
+              value.resolved,
+              value.lastActivity,
+              false));
     }
 
-    result.sort(
-        Comparator.comparingInt(PlayerSummary::openAsTarget)
-            .reversed()
-            .thenComparing(Comparator.comparingInt(PlayerSummary::reportsAsTarget).reversed())
-            .thenComparing(PlayerSummary::name, String.CASE_INSENSITIVE_ORDER));
+    List<PlayerSummary> sorted = new ArrayList<>(byKey.values());
+
+    sorted.sort(ORDER);
+
+    return new Aggregate(Map.copyOf(byKey), List.copyOf(sorted));
+  }
+
+  /** Merges the current online set into a report-only directory with the same ordering as build. */
+  static List<PlayerSummary> mergeOnline(
+      List<PlayerSummary> offline, Collection<String> onlineNames) {
+
+    Set<String> online = normaliseOnline(onlineNames);
+
+    if (online.isEmpty()) {
+
+      return offline;
+    }
+
+    Map<String, PlayerSummary> merged = new LinkedHashMap<>();
+
+    for (PlayerSummary summary : offline) {
+
+      merged.put(key(summary.name()), summary);
+    }
+
+    for (String name : online) {
+
+      String key = key(name);
+
+      PlayerSummary existing = merged.get(key);
+
+      if (existing != null) {
+
+        if (!existing.online()) {
+
+          merged.put(key, existing.withOnline(true));
+        }
+
+      } else {
+
+        merged.put(key, new PlayerSummary(name.trim(), 0, 0, 0, 0, 0L, true));
+      }
+    }
+
+    List<PlayerSummary> result = new ArrayList<>(merged.values());
+
+    result.sort(ORDER);
 
     return List.copyOf(result);
   }
 
-  public static List<PlayerSummary> build(
-      Collection<Report> reports, Collection<String> onlineNames, String query) {
+  static List<PlayerSummary> filterQuery(List<PlayerSummary> summaries, String query) {
 
     String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
 
-    List<PlayerSummary> all = build(reports, onlineNames);
-
     if (needle.isEmpty()) {
 
-      return all;
+      return summaries;
     }
 
     List<PlayerSummary> matches = new ArrayList<>();
 
-    for (PlayerSummary summary : all) {
+    for (PlayerSummary summary : summaries) {
 
       if (summary.name().toLowerCase(Locale.ROOT).contains(needle)) {
 
@@ -216,7 +280,7 @@ public record PlayerSummary(
     return names;
   }
 
-  private static String key(String name) {
+  static String key(String name) {
 
     return name.trim().toLowerCase(Locale.ROOT);
   }

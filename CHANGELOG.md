@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.3] | 2026-12-26 | 性能优化 | 主线程有界分页、玩家目录修订号缓存与导出减负 |
 | [1.3.2] | 2026-12-26 | 性能优化 | 提交判分与玩家历史二级索引、主线程统计精确缓存失效 |
 | [1.3.1] | 2026-12-26 | 性能优化 | Web 聚合主线程减负、精确缓存失效与内存索引清理 |
 | [1.3.0] | 2026-12-26 | 功能更新 | Java 1.21.6+ 客户端原生自定义表单（官方 Dialog）支持 |
@@ -39,11 +40,38 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 82 个 |
+| 测试类 | 84 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.3] - 2026-12-26
+
+继续收敛主线程分页、玩家目录与导出路径的 CPU 与内存开销：`ReportRepository.page` 改为有界 top-k 选择，将分页从 O(N log N) 全排序降为 O(N log K) 且仅保留请求页所需的引用；玩家目录聚合抽离为按仓库修订号失效的 `PlayerDirectoryCache`，在线状态按在线名单轻量合并，单玩家详情查找降为 O(1)；两处全量 CSV 导出改用无序 `snapshot()`，避免多余的排序与复制。新增 4 个回归测试，全部 519 个 JUnit 测试（84 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.3`，`api-version` 保持 `'1.20'`，配置键、权限模型、命令与对外行为契约不变。
+
+Further main-thread CPU and memory reductions on paging, the player directory and CSV exports: `ReportRepository.page` now uses a bounded top-k selection, lowering paging from O(N log N) full sorting to O(N log K) while retaining only the references needed for the requested page; player directory aggregation is factored into a revision-keyed `PlayerDirectoryCache` with cheap per-read online merging and O(1) single-player lookups; two full CSV exports now read the unsorted `snapshot()` instead of the sorted `all()`. Four regression tests were added; all 519 JUnit tests (84 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.3`, `api-version` stays `'1.20'`, and configuration keys, permissions, commands and external behaviour contracts are unchanged.
+
+### Changed
+
+- **有界分页选择**
+  - `ReportRepository.page` 由 `Page.of(filter(filter), ...)` 改为单遍遍历 + 有界最大堆的 top-k 选择，保留至请求页末尾的元素并按原比较器与遍历序号稳定排序；`totalItems`、页码钳制与各排序模式的输出与旧实现严格等价，成员过滤同样复用 `byReporter` 二级索引。
+  - 通过 `sourceFor(ReportFilter)` 统一 `filter` 与 `page` 的数据源选择逻辑。
+- **玩家目录按修订号缓存**
+  - `PlayerSummary` 抽出纯数据的 `aggregate(reports)`、`mergeOnline`、`filterQuery` 与公共排序器 `ORDER`，并新增 `withOnline`；原有 `build` 重载委托至这些方法，聚合口径、名称大小写合并与展示名规则保持不变。
+  - 新增纯 Java 类 `com.reportdesk.core.PlayerDirectoryCache`：按 `ReportRepository.revision()` 缓存举报聚合快照，在线标志每次按当前在线名单 O(在线人数) 合并，单玩家查询直接命中归一化名称映射。
+  - `AdminGuiService` 的玩家目录页与单玩家详情接入该缓存，不再每次渲染都全表聚合与排序。
+- **CSV 导出与版本对齐**
+  - `ReportsCommand` 与 `AdminGuiService` 的全量导出由 `repository().all()` 改为 `repository().snapshot()`，与 Web `/api/export` 保持一致，省去主线程复制与全排序。
+  - `build.gradle.kts`、`plugin.yml` 与 `paper-plugin.yml` 的 `version` 统一为 `1.3.3`；`api-version` 继续为 `'1.20'`。
+
+### Fixed
+
+- 修复大举报量下 GUI 翻页与玩家目录每次操作都要 O(N log N) 全排序或 O(N) 全量聚合的问题，以及单玩家详情查看触发全目录构建的问题。
+
+### Security
+
+- 玩家目录缓存仅暴露不可变快照与不可变列表；权限校验、输入校验、限流与异步持久化/审计路径未做任何放宽。
 
 ## [1.3.2] - 2026-12-26
 
@@ -706,7 +734,8 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...v1.3.0
