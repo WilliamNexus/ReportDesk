@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.1] | 2026-12-26 | 性能优化 | Web 聚合主线程减负、精确缓存失效与内存索引清理 |
 | [1.3.0] | 2026-12-26 | 功能更新 | Java 1.21.6+ 客户端原生自定义表单（官方 Dialog）支持 |
 | [1.2.0] | 2026-12-26 | 功能更新 | 可选群组服（Velocity / BungeeCord 跨服）支持与描述符版本对齐 |
 | [1.1.0] | 2026-12-25 | 功能更新 | 统一操作日志（管理员 + 玩家 + 系统） |
@@ -37,13 +38,38 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 78 个 |
+| 测试类 | 80 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
 
-## [1.3.0] - 2026-12-26
+## [1.3.1] - 2026-12-26
+
+对 Web 控制台与内存仓库的热路径进行性能与稳定性加固：将状态统计、玩家目录与关注目标汇总合并为一次遍历生成的不可变快照，按仓库变更版本与最近 SLA 截止时间精确失效，消除了每次 Web 分页请求在主线程执行 O(N) 全表重统计以及关注列表对每个目标重复扫描的问题；同时收紧二级索引空键与原生表单冷却状态的生命周期。新增 7 个回归测试，全部 509 个 JUnit 测试（80 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.1`，`api-version` 保持 `'1.20'`，配置键、权限模型与对外行为契约不变。
+
+Hardened the hot paths of the web console and in-memory repository: status statistics, player directory rows and per-target summaries are now produced in a single pass into an immutable snapshot invalidated by repository revision and the nearest SLA deadline, removing the O(N) main-thread rescan on every web page request and the repeated per-target scans of the watchlist. Secondary index empty keys and native-form cooldown state are now bounded over time. Seven regression tests were added; all 509 JUnit tests (80 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.1`, `api-version` stays `'1.20'`, and configuration keys, permissions and external behaviour contracts are unchanged.
+
+### Changed
+
+- **Web 聚合快照与主线程减负**
+  - 新增纯 Java 类 `com.reportdesk.web.WebAggregates`：一次遍历 `repository.snapshot()` 同时生成状态统计、玩家目录基础行与小写归一的目标汇总，返回不可变快照并按 `ReportRepository.revision()` 与 `nextDueAt`（缓存时点之后最近的 SLA 截止时刻）双重失效；仓库无变化时复用同一份结果，跨越 SLA 截止点时自动重算，避免超时计数陈旧。
+  - `WebApiServer` 的 `/api/reports`、`/api/players`、`/api/bootstrap` 与 `/api/watchlist` 共用该快照。玩家目录的在线标记拆为「HTTP worker 线程读取聚合行 + 主线程只遍历在线玩家名集合」两步，主线程开销由 O(举报总数) 降为 O(在线人数)，保持既有 JSON 字段与口径完全一致。
+  - `/api/watchlist` 由「每个关注目标各扫描并排序一次全量举报」改为按目标汇总表 O(1) 查得总数、未结数与最近提交时间，整体复杂度由 O(W×N) 降为 O(N+W)。
+- **内存仓库变更版本与索引生命周期**
+  - `ReportRepository` 新增单调递增的 `revision()`，在 `seed` 新增、`put` 与 `remove` 时递增，为聚合缓存提供严格一致的版本键；`indexOpenRemove` 与 `indexTotalRemove` 在计数归零时移除空键，避免曾被举报的玩家名长期占用二级索引内存。
+  - `ReportDeskPlugin` 的既有异步维护任务按 `native-forms.enabled` 单次开关判断调用 `NativeFormGuards.pruneCooldowns`，以已配置的 `native-forms.callback-lifetime-minutes` 为空闲上限，清理异常断连残留的冷却条目；关闭时零额外开销，未新增任何监听器或后台任务。
+- **构建与描述符版本对齐**
+  - `build.gradle.kts`、`src/main/resources/plugin.yml` 与 `src/main/resources/paper-plugin.yml` 的 `version` 统一为 `1.3.1`；`api-version` 继续为 `'1.20'`。
+
+### Fixed
+
+- 修复 Web 控制台每次举报分页都重复执行状态统计与玩家目录全表遍历，且将玩家目录全表重统计放在主线程执行的问题（违反「主线程不做大范围重统计」的既有性能约束）。
+- 修复关注列表接口随关注目标数量线性放大全表扫描与排序的耗时问题；修复举报删除后二级索引仍为目标名保留空计数键、原生表单冷却表缺乏定期回收的问题。
+
+### Security
+
+- 聚合快照中的统计、玩家行与目标汇总均为不可变对象，在线标记只在副本上写入，避免 HTTP worker 并发请求污染共享缓存；权限校验、Bearer token 与限流逻辑未做任何放宽。
 
 新增可选的 Minecraft Java **1.21.6+ 客户端原生自定义表单（官方 Dialog / Custom Form）** 支持：在支持条件满足时使用客户端原生的文本输入、多行输入、下拉单选与多列按钮界面完成举报提交、我的举报分页/详情/回复以及管理员队列/详情/认领/释放/重开/结案表单，取代对应流程的箱子 GUI。本层属于默认关闭的增强功能（`native-forms.enabled: false`），关闭时所有公开入口第一行一次布尔判断直接返回，不新增任何事件监听器。支持矩阵经服务端 API 与字节码核实为「客户端 Minecraft Java 1.21.6+（协议 >= 771）+ 服务端提供 `io.papermc.paper.dialog` API 的 Paper 系核心（Paper 1.21.7+）」——Paper 1.21.6 服务端核心尚无 Dialog API，与其他不支持环境一样自动回退原箱子 GUI 或文本流程。为保证 Spigot 1.20.1 编译基线与重定位 Adventure 的兼容性，对话框桥采用纯反射（`Class.forName` + JDK `Proxy`）调用服务端原生类。构建与描述符版本统一升级为 `1.3.0`，`api-version` 保持 `'1.20'` 不变；全部 502 个 JUnit 测试（78 个测试类）与 `./gradlew test build` 通过。
 
@@ -649,7 +675,8 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 
 ---
 
-[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...v1.1.0

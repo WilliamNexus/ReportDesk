@@ -108,6 +108,9 @@ public final class WebApiServer {
   /** Immutable console dictionaries, loaded once at start-up from the bundled language files. */
   private final WebI18n i18n = WebI18n.bundled();
 
+  /** Revision-keyed aggregation cache shared by all read endpoints. */
+  private final WebAggregates aggregates = new WebAggregates();
+
   private final Gson gson = new Gson();
 
   private final ExecutorService workers;
@@ -476,7 +479,7 @@ public final class WebApiServer {
     }
 
     if ("/api/players".equals(path) && "GET".equals(method)) {
-      sendJson(exchange, 200, Map.of("players", callOnMain(this::players)));
+      sendJson(exchange, 200, Map.of("players", players()));
       return;
     }
 
@@ -935,8 +938,9 @@ public final class WebApiServer {
     result.put("pageSize", paged.pageSize());
     result.put("totalItems", paged.totalItems());
     result.put("totalPages", paged.totalPages());
-    result.put("stats", stats(session));
-    result.put("players", callOnMain(this::players));
+    WebAggregates.Snapshot agg = aggregateSnapshot();
+    result.put("stats", agg.stats());
+    result.put("players", playersWithOnline(agg));
     return result;
   }
 
@@ -992,103 +996,38 @@ public final class WebApiServer {
     return filter;
   }
 
-  private Map<String, Object> stats(WebAuth.Session session) {
-    Map<String, Object> st = new LinkedHashMap<>();
-    int open = 0, claimed = 0, resolved = 0, rejected = 0, duplicate = 0, autoClosed = 0;
-    int overdue = 0;
-    long sum = 0L;
-    int handled = 0;
-    Map<String, Integer> byCat = new LinkedHashMap<>();
-    Map<String, Integer> byTarget = new LinkedHashMap<>();
-    Map<String, Integer> byStaff = new LinkedHashMap<>();
-    long now = System.currentTimeMillis();
-
-    for (Report report : plugin.repository().snapshot()) {
-      switch (report.status()) {
-        case OPEN -> open++;
-        case CLAIMED -> claimed++;
-        case RESOLVED -> resolved++;
-        case REJECTED -> rejected++;
-        case DUPLICATE -> duplicate++;
-        case AUTO_CLOSED -> autoClosed++;
-      }
-      if (report.isOverdue(now)) {
-        overdue++;
-      }
-      if (report.closedAt() > 0) {
-        sum += report.closedAt() - report.createdAt();
-        handled++;
-      }
-      byCat.merge(report.category(), 1, Integer::sum);
-      byTarget.merge(report.targetName(), 1, Integer::sum);
-      if (!report.claimedByName().isBlank()) {
-        byStaff.merge(report.claimedByName(), 1, Integer::sum);
-      }
-    }
-
-    int total = open + claimed + resolved + rejected + duplicate + autoClosed;
-    st.put("total", total);
-    st.put("open", open);
-    st.put("claimed", claimed);
-    st.put("resolved", resolved);
-    st.put("rejected", rejected);
-    st.put("duplicate", duplicate);
-    st.put("autoClosed", autoClosed);
-    st.put("closed", resolved + rejected + duplicate + autoClosed);
-    st.put("overdue", overdue);
-    st.put("avg", handled == 0 ? 0L : sum / handled);
-    st.put("byCat", byCat);
-    st.put("byTarget", byTarget);
-    st.put("byStaff", byStaff);
-    return st;
+  /** Returns the revision-keyed aggregate snapshot for the current repository state. */
+  private WebAggregates.Snapshot aggregateSnapshot() {
+    return aggregates.get(plugin.repository().revision(), plugin.repository().snapshot());
   }
 
   private List<Map<String, Object>> players() {
-    Map<String, Map<String, Object>> players = new LinkedHashMap<>();
+    return playersWithOnline(aggregateSnapshot());
+  }
+
+  /**
+   * Merges the live online-player set into cached directory rows. Only the Bukkit player list is
+   * read on the server thread; the report aggregation stays on the HTTP worker.
+   */
+  private List<Map<String, Object>> playersWithOnline(WebAggregates.Snapshot agg) {
+    List<Map<String, Object>> result = new ArrayList<>(agg.players().size());
+    for (Map<String, Object> cached : agg.players()) {
+      result.add(new LinkedHashMap<>(cached));
+    }
+    Set<String> online = callOnMain(this::onlineNamesLower);
+    for (Map<String, Object> row : result) {
+      String name = String.valueOf(row.get("name"));
+      row.put("online", online.contains(name.toLowerCase(Locale.ROOT)));
+    }
+    return result;
+  }
+
+  private Set<String> onlineNamesLower() {
     Set<String> online = new java.util.HashSet<>();
     for (Player player : Bukkit.getOnlinePlayers()) {
       online.add(player.getName().toLowerCase(Locale.ROOT));
     }
-
-    for (Report report : plugin.repository().snapshot()) {
-      Map<String, Object> target = players.computeIfAbsent(report.targetName(), this::playerRow);
-      target.put("asTarget", (Integer) target.get("asTarget") + 1);
-      target.put("last", Math.max((Long) target.get("last"), report.createdAt()));
-      if (report.isOpen()) {
-        target.put("open", (Integer) target.get("open") + 1);
-      }
-      if (report.status() == ReportStatus.RESOLVED) {
-        target.put("resolved", (Integer) target.get("resolved") + 1);
-      }
-      Map<String, Object> reporter = players.computeIfAbsent(report.reporterName(), this::playerRow);
-      reporter.put("asReporter", (Integer) reporter.get("asReporter") + 1);
-      reporter.put("last", Math.max((Long) reporter.get("last"), report.createdAt()));
-    }
-
-    List<Map<String, Object>> result = new ArrayList<>(players.values());
-    for (Map<String, Object> row : result) {
-      String name = String.valueOf(row.get("name"));
-      row.put("online", online.contains(name.toLowerCase(Locale.ROOT)));
-      int asTarget = (Integer) row.get("asTarget");
-      int open = (Integer) row.get("open");
-      int asReporter = (Integer) row.get("asReporter");
-      row.put("trust", Math.max(0, Math.min(100, 100 - asTarget * 8 - open * 6 + asReporter * 2)));
-    }
-    result.sort(Comparator.comparingInt(row -> -((Integer) row.get("asTarget"))));
-    return result;
-  }
-
-  private Map<String, Object> playerRow(String name) {
-    Map<String, Object> row = new LinkedHashMap<>();
-    row.put("name", name);
-    row.put("asTarget", 0);
-    row.put("asReporter", 0);
-    row.put("open", 0);
-    row.put("resolved", 0);
-    row.put("last", 0L);
-    row.put("online", false);
-    row.put("trust", 100);
-    return row;
+    return online;
   }
 
   // -------------------------------------------------------------------
@@ -1103,26 +1042,16 @@ public final class WebApiServer {
 
     if ("/api/watchlist".equals(path) && "GET".equals(method)) {
       List<Map<String, Object>> rows = new ArrayList<>();
+      WebAggregates.Snapshot agg = aggregateSnapshot();
       for (var entry : plugin.watchlist().watchedBy(staffId)) {
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("target", entry.targetName());
         row.put("at", entry.createdAt());
-        List<Report> reports = new ArrayList<>();
-        for (Report report : plugin.repository().snapshot()) {
-          if (report.targetName().equalsIgnoreCase(entry.targetName())) {
-            reports.add(report);
-          }
-        }
-        reports.sort(Comparator.comparingLong(Report::createdAt).reversed());
-        row.put("count", reports.size());
-        int open = 0;
-        for (Report report : reports) {
-          if (report.isOpen()) {
-            open++;
-          }
-        }
-        row.put("open", open);
-        row.put("last", reports.isEmpty() ? 0L : reports.get(0).createdAt());
+        WebAggregates.TargetSummary summary =
+            agg.targets().get(entry.targetName().toLowerCase(Locale.ROOT));
+        row.put("count", summary == null ? 0 : summary.total());
+        row.put("open", summary == null ? 0 : summary.open());
+        row.put("last", summary == null ? 0L : summary.lastCreatedAt());
         rows.add(row);
       }
       sendJson(exchange, 200, Map.of("items", rows));

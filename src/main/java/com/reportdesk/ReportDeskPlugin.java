@@ -1202,6 +1202,16 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
                       return;
                     }
 
+                    // Bound native-form cooldown state left behind by abnormal disconnects.
+                    // Single switch check at the maintenance cadence; zero work when disabled.
+                    if (config.nativeForms().enabled() && nativeForm != null) {
+                      nativeForm
+                          .guards()
+                          .pruneCooldowns(
+                              System.currentTimeMillis(),
+                              config.nativeForms().callbackLifetimeMinutes() * 60_000L);
+                    }
+
                     maintenance
                         .runOnce()
                         .whenComplete(

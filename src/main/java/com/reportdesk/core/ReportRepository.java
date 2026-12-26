@@ -58,6 +58,13 @@ public final class ReportRepository {
 
   private final AtomicLong nextId = new AtomicLong(1L);
 
+  /**
+   * Monotonic revision bumped on every repository mutation. Read-heavy consumers (statistics,
+   * directory and watchlist aggregations) use it as a cache key so a cached aggregation is valid
+   * exactly as long as no report was added, replaced or removed, with no time-based staleness.
+   */
+  private final AtomicLong revision = new AtomicLong(0L);
+
   /** Optional per-node ID generator installed by network mode; null keeps sequential IDs. */
   private volatile java.util.function.LongSupplier idSupplier;
 
@@ -121,6 +128,7 @@ public final class ReportRepository {
         if (reports.putIfAbsent(report.id(), report) == null) {
 
           indexAdded(report);
+          revision.incrementAndGet();
         }
 
         maxId = Math.max(maxId, report.id());
@@ -137,6 +145,12 @@ public final class ReportRepository {
   public boolean isReady() {
 
     return ready;
+  }
+
+  /** Current mutation revision; stable while no report is added, replaced or removed. */
+  public long revision() {
+
+    return revision.get();
   }
 
   public long nextId() {
@@ -160,6 +174,8 @@ public final class ReportRepository {
     }
 
     Report old = reports.put(report.id(), report);
+
+    revision.incrementAndGet();
 
     if (old == null) {
 
@@ -193,6 +209,8 @@ public final class ReportRepository {
     Report old = reports.remove(id);
 
     if (old != null) {
+
+      revision.incrementAndGet();
 
       indexRemoved(old);
 
@@ -420,11 +438,18 @@ public final class ReportRepository {
 
     synchronized (openByTarget) {
 
-      ConcurrentHashMap<Long, Boolean> set = openByTarget.get(normalizeTarget(targetName));
+      String key = normalizeTarget(targetName);
+
+      ConcurrentHashMap<Long, Boolean> set = openByTarget.get(key);
 
       if (set != null && set.remove(reportId) != null) {
 
         openCounter.decrementAndGet();
+
+        if (set.isEmpty()) {
+
+          openByTarget.remove(key, set);
+        }
       }
     }
   }
@@ -438,11 +463,18 @@ public final class ReportRepository {
 
   private void indexTotalRemove(String targetName) {
 
-    AtomicInteger count = totalByTarget.get(normalizeTarget(targetName));
+    String key = normalizeTarget(targetName);
+
+    AtomicInteger count = totalByTarget.get(key);
 
     if (count != null) {
 
-      count.decrementAndGet();
+      int remaining = count.updateAndGet(current -> current - 1);
+
+      if (remaining <= 0) {
+
+        totalByTarget.remove(key, count);
+      }
     }
   }
 
