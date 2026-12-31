@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 /**
  * Registry of every scalar setting that can be viewed and edited in game.
@@ -38,6 +39,29 @@ public final class ConfigKeys {
 
   /** Synthetic section for keys stored at the root of config.yml. */
   public static final String GENERAL_SECTION = "general";
+
+  /**
+   * Non-sensitive settings needed by the browser console to render dashboards and dialogs for
+   * accounts without the {@code config} permission. Everything else is omitted from bootstrap for
+   * those sessions.
+   */
+  public static final Set<String> PUBLIC_UI_KEYS =
+      Set.of(
+          "server-name",
+          "notifications.watchlist.max-targets",
+          "smart-priority.enabled",
+          "smart-priority.thresholds.garbage-score",
+          "smart-priority.thresholds.urgent-score",
+          "smart-priority.thresholds.high-score",
+          "smart-priority.garbage-action",
+          "reports.priority.enabled",
+          "reports.priority.sla-hours.urgent",
+          "reports.priority.sla-hours.high",
+          "reports.priority.sla-hours.normal",
+          "reports.priority.sla-hours.low",
+          "reports.retention-days",
+          "reports.bulk-max",
+          "storage.max-backups");
 
   private static final List<String> PRIORITY_LEVELS = List.of("low", "normal", "high", "urgent");
 
@@ -187,7 +211,7 @@ public final class ConfigKeys {
           bool(
               "notifications.webhook.enabled",
               config -> config.notifications().webhook().enabled()),
-          string("notifications.webhook.url", config -> config.notifications().webhook().url()),
+          secret("notifications.webhook.url", config -> config.notifications().webhook().url()),
           intKey(
               "notifications.webhook.timeout-seconds",
               config -> config.notifications().webhook().timeoutSeconds()),
@@ -215,7 +239,7 @@ public final class ConfigKeys {
           bool(
               "notifications.webhook.failure-alert-enabled",
               config -> config.notifications().webhook().failureAlertEnabled()),
-          string(
+          secret(
               "notifications.webhook.secondary-url",
               config -> config.notifications().webhook().secondaryUrl()),
           bool(
@@ -336,7 +360,7 @@ public final class ConfigKeys {
           bool("security.allow-color-codes", config -> config.security().allowColorCodes()),
           string("security.player-name-pattern", config -> config.security().playerNamePattern()),
           bool("security.ip-hash-enabled", config -> config.security().ipHashEnabled()),
-          string("security.ip-hash-salt", config -> config.security().ipHashSalt()),
+          secret("security.ip-hash-salt", config -> config.security().ipHashSalt()),
           bool("config-editor.enabled", config -> config.configEditor().enabled()),
           bool("config-editor.backup-on-save", config -> config.configEditor().backupOnSave()),
           intKey("config-editor.max-backups", config -> config.configEditor().maxBackups()),
@@ -362,7 +386,7 @@ public final class ConfigKeys {
           bool("network.enabled", config -> config.network().enabled()),
           string("network.node-id", config -> config.network().nodeId()),
           string("network.proxy-server-name", config -> config.network().proxyServerName()),
-          string("network.shared-directory", config -> config.network().sharedDirectory()),
+          secret("network.shared-directory", config -> config.network().sharedDirectory()),
           intKey("network.sync-interval-seconds", config -> config.network().syncIntervalSeconds()),
           intKey(
               "network.heartbeat-interval-seconds",
@@ -577,6 +601,12 @@ public final class ConfigKeys {
   private static ConfigKey restartString(String path, Function<PluginConfig, Object> getter) {
 
     return new ConfigKey(path, ConfigKey.Kind.STRING, List.of(), getter, true);
+  }
+
+  /** A STRING key whose value is masked in every display/API path and never logged in clear text. */
+  private static ConfigKey secret(String path, Function<PluginConfig, Object> getter) {
+
+    return new ConfigKey(path, ConfigKey.Kind.STRING, List.of(), getter, false, true);
   }
 
   private static ConfigKey choice(

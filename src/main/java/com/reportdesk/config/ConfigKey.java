@@ -36,7 +36,11 @@ public record ConfigKey(
     Kind kind,
     List<String> suggestions,
     Function<PluginConfig, Object> getter,
-    boolean restartRequired) {
+    boolean restartRequired,
+    boolean secret) {
+
+  /** Placeholder returned for non-empty secret values so no display path leaks the clear text. */
+  public static final String MASK = "********";
 
   public enum Kind {
     BOOLEAN,
@@ -68,6 +72,22 @@ public record ConfigKey(
     Objects.requireNonNull(getter, "getter");
   }
 
+  public ConfigKey(
+      String path,
+      Kind kind,
+      List<String> suggestions,
+      Function<PluginConfig, Object> getter,
+      boolean restartRequired) {
+
+    this(path, kind, suggestions, getter, restartRequired, false);
+  }
+
+  /** True when the text is the placeholder used by console, GUI and Web secret inputs. */
+  public static boolean isMask(String value) {
+
+    return MASK.equals(value == null ? "" : value.trim());
+  }
+
   public Object current(PluginConfig config) {
 
     return config == null ? null : getter.apply(config);
@@ -83,6 +103,11 @@ public record ConfigKey(
   public Object parse(String raw) {
 
     String value = raw == null ? "" : raw.trim();
+
+    if (secret && isMask(value)) {
+
+      throw new IllegalArgumentException("masked value cannot be saved; enter a new value");
+    }
 
     return switch (kind) {
       case BOOLEAN -> parseBoolean(value);
@@ -122,7 +147,14 @@ public record ConfigKey(
 
   public String display(Object value) {
 
-    return value == null ? "" : String.valueOf(value);
+    if (value == null) {
+
+      return "";
+    }
+
+    String text = String.valueOf(value);
+
+    return secret && !text.isEmpty() ? MASK : text;
   }
 
   private boolean parseBoolean(String value) {

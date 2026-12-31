@@ -845,20 +845,13 @@ public final class WebApiServer {
     result.put("categories", categories);
 
     var messages = plugin.messages();
-    List<Map<String, Object>> keys = new ArrayList<>();
-    for (ConfigKey key : ConfigKeys.all()) {
-      Map<String, Object> item = new LinkedHashMap<>();
-      item.put("path", key.path());
-      item.put("kind", key.kind().name());
-      item.put("suggestions", key.suggestions());
-      item.put("value", String.valueOf(key.current(config)));
-      item.put("defaultValue", String.valueOf(key.current(plugin.configEditor().defaults())));
-      item.put("restartRequired", key.restartRequired());
-      item.put("label", ConfigLabels.label(messages, key.path()));
-      item.put("desc", ConfigLabels.description(messages, key.path()));
-      keys.add(item);
+    // The full config catalog is an admin surface. Restricted accounts only receive the small
+    // non-sensitive subset the console needs to render dashboards and dialogs.
+    if (session.has("config")) {
+      result.put("configKeys", configKeysPayload(config, plugin.configEditor().defaults(), messages));
+    } else {
+      result.put("publicConfig", publicConfigPayload(config));
     }
-    result.put("configKeys", keys);
 
     Map<String, Object> sectionLabels = new LinkedHashMap<>();
     Map<String, Object> sectionDescriptions = new LinkedHashMap<>();
@@ -891,6 +884,46 @@ public final class WebApiServer {
     result.put("staff", callOnMain(this::onlineStaff));
     result.put("onlinePlayers", callOnMain(() -> Bukkit.getOnlinePlayers().size()));
     return result;
+  }
+
+  /** Full config catalog for {@code config}-permission sessions; secret values are masked. */
+  static List<Map<String, Object>> configKeysPayload(
+      PluginConfig config,
+      PluginConfig defaults,
+      com.reportdesk.i18n.Messages messages) {
+
+    List<Map<String, Object>> keys = new ArrayList<>();
+    for (ConfigKey key : ConfigKeys.all()) {
+      Map<String, Object> item = new LinkedHashMap<>();
+      item.put("path", key.path());
+      item.put("kind", key.kind().name());
+      item.put("suggestions", key.suggestions());
+      item.put("value", key.display(key.current(config)));
+      item.put("defaultValue", key.display(key.current(defaults)));
+      item.put("restartRequired", key.restartRequired());
+      item.put("secret", key.secret());
+      item.put("label", ConfigLabels.label(messages, key.path()));
+      item.put("desc", ConfigLabels.description(messages, key.path()));
+      keys.add(item);
+    }
+    return keys;
+  }
+
+  /** Non-sensitive console values exposed to authenticated accounts without {@code config}. */
+  static Map<String, Object> publicConfigPayload(PluginConfig config) {
+
+    Map<String, Object> publicConfig = new LinkedHashMap<>();
+    for (String path : ConfigKeys.PUBLIC_UI_KEYS) {
+      ConfigKeys.find(path)
+          .ifPresent(key -> publicConfig.put(path, key.display(key.current(config))));
+    }
+    return publicConfig;
+  }
+
+  /** Audit detail for config edits; secret keys never record their new value. */
+  static String configAuditDetail(ConfigKey key, String value) {
+
+    return key.secret() ? key.path() + " = <redacted>" : key.path() + " = " + value;
   }
 
   private List<Map<String, Object>> onlineStaff() {
@@ -1156,7 +1189,13 @@ public final class WebApiServer {
       throws IOException {
     if ("/api/config".equals(path) && "GET".equals(method)) {
       require(session, "config");
-      sendJson(exchange, 200, Map.of("keys", bootstrap(session).get("configKeys")));
+      sendJson(
+          exchange,
+          200,
+          Map.of(
+              "keys",
+              configKeysPayload(
+                  plugin.config(), plugin.configEditor().defaults(), plugin.messages())));
       return;
     }
 
@@ -1168,6 +1207,10 @@ public final class WebApiServer {
       Optional<ConfigKey> key = ConfigKeys.find(keyPath);
       if (key.isEmpty()) {
         sendJson(exchange, 400, Map.of("error", "unknown_key"));
+        return;
+      }
+      if (key.get().secret() && ConfigKey.isMask(value)) {
+        sendJson(exchange, 400, Map.of("error", "masked_value"));
         return;
       }
       CompletableFuture<ConfigEditService.Result> pending =
@@ -1184,7 +1227,7 @@ public final class WebApiServer {
       response.put("status", result.status().name());
       response.put("reason", result.reason());
       if (result.ok()) {
-        plugin.logWeb("WEB_CONFIG_SET", session.username(), 0L, keyPath + " = " + value);
+        plugin.logWeb("WEB_CONFIG_SET", session.username(), 0L, configAuditDetail(key.get(), value));
         broadcast("config", "{}");
       }
       sendJson(exchange, 200, response);

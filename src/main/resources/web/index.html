@@ -3184,8 +3184,12 @@ async function loadAll() {
         : (kind === 'INTEGER' || kind === 'LONG') ? 'int'
         : kind === 'FLOAT' || kind === 'DOUBLE' ? 'float'
         : kind === 'LIST' ? 'list' : 'string';
+      const secret = !!k.secret;
       return {
-        path: k.path, type, def: k.defaultValue, value: k.value,
+        path: k.path, type, secret,
+        // Secret baselines are the server's masked value: untouched means no write,
+        // entering a new value (or clearing to empty) means replace the secret.
+        def: secret ? k.value : k.defaultValue, value: k.value,
         label: k.label || k.path,
         desc: k.desc || '',
         restartRequired: !!k.restartRequired,
@@ -3193,6 +3197,7 @@ async function loadAll() {
       };
     });
     CONFIG_DEFS.forEach(k => { CFG[k.path] = k.value; });
+    if (bootstrap.publicConfig) Object.assign(CFG, bootstrap.publicConfig);
     reports = snapshot.items || [];
 
     // These two endpoints are permission-gated on the server (watchlist needs "watch",
@@ -4042,6 +4047,8 @@ function renderConfig(){
       ctrl = `<button class="switch ${val === 'true' ? 'on' : ''}" data-toggle="${d.path}" role="switch" aria-checked="${val === 'true'}" aria-label="${escapeHTML(d.label)}"></button>`;
     } else if (d.type === 'int' || d.type === 'float'){
       ctrl = `<input type="number" step="${d.type === 'float' ? '0.1' : '1'}" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}">`;
+    } else if (d.type === 'string' && d.secret){
+      ctrl = `<input type="password" value="${escapeHTML(val)}" data-cfg="${d.path}" autocomplete="new-password" placeholder="输入新值替换，留空清空" class="${modified ? 'dirty' : ''}">`;
     } else if (d.type === 'string'){
       ctrl = `<input type="text" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}">`;
     } else {
@@ -4057,7 +4064,7 @@ function renderConfig(){
           </span>
         </div>
         ${d.desc ? `<div class="cfg-desc">${escapeHTML(d.desc)}</div>` : ''}
-        <div class="cfg-path">${escapeHTML(d.path)}${d.type === 'list' ? '' : ` · 默认 ${escapeHTML(d.def || '空')}`}</div>
+        <div class="cfg-path">${escapeHTML(d.path)}${d.secret ? ' · 敏感项 · 输入新值替换，留空清空（不修改则保持原值）' : (d.type === 'list' ? '' : ` · 默认 ${escapeHTML(d.def || '空')}`)}</div>
       </div>
       <div class="cfg-ctrl">
         ${modified ? '<span class="mod" title="已修改"></span>' : ''}
@@ -5047,6 +5054,7 @@ function bind(){
     if (!changed.length){ toast('info', '没有待保存的修改'); return; }
     try {
       for (const d of changed) {
+        if (d.secret && CFG[d.path] === '********') continue;
         await api('/api/config/set', { method: 'POST', body: { path: d.path, value: CFG[d.path] } });
       }
       await api('/api/config/reload', { method: 'POST' });

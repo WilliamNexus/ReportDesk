@@ -81,7 +81,7 @@ web-api:
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| GET | `/api/bootstrap` | 控制台初始化数据 |
+| GET | `/api/bootstrap` | 控制台初始化数据；完整 `configKeys` 仅向 `config` 权限会话下发，其余会话仅返回 `publicConfig` 非敏感 UI 值，敏感项一律掩码 |
 | GET | `/api/snapshot` | 仪表盘快照（受 `snapshot-limit` 限制） |
 | GET | `/api/reports` | 举报列表（筛选/分页） |
 | GET | `/api/reports/{id}` | 单条详情；有 `evidence` 权限时附带证据摘要 |
@@ -110,7 +110,7 @@ web-api:
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET / POST / DELETE | `/api/watchlist` | 关注列表管理 |
-| GET / POST | `/api/config*` | 配置的读取与在线编辑 |
+| GET / POST | `/api/config*` | 配置的读取与在线编辑（需 `config`；敏感项以 `********` 掩码展示，提交掩码值被拒绝，审计日志不记录明文） |
 | POST | `/api/maintenance/*` | 清理、备份等维护操作 |
 | GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`） |
 
@@ -127,6 +127,7 @@ web-api:
 ## 8.6 安全机制与线程模型
 
 - **鉴权**：Bearer token；按权限逐端点校验（`require(session, permission)`）；审计、导出等高敏端点要求更高权限。
+- **敏感配置**：`notifications.webhook.url`、`notifications.webhook.secondary-url`、`security.ip-hash-salt`、`network.shared-directory` 在 `ConfigKeys` 中标记为 `secret`；聊天、GUI 与 Web 一律显示 `********`，`/api/config/set` 拒绝该占位值，审计日志仅记录 `<redacted>`。
 - **限流**：单会话请求数、单 IP 登录失败数、请求体大小上限。
 - **输入校验**：id 解析、语言 code 防目录穿越、请求体大小、结论枚举校验。
 - **并发正确性**：写路由在 `callOnMain` 内**重新读取**举报当前状态（`currentReport`），避免用 HTTP worker 上已过期的快照覆盖并发的 claim/close/reply。

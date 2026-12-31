@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.6] | 2026-12-31 | 安全加固 | 修复 `/api/bootstrap` 向受限账号下发敏感配置值及配置编辑审计日志明文记录密钥 |
 | [1.3.5] | 2026-12-31 | 缺陷修复 | 裸 `/report` 在 GUI 禁用时降级为聊天输入流程，不再成为死胡同 |
 | [1.3.4] | 2026-12-31 | 缺陷修复 | 修复审计日志分页超读取上限时丢失最新条目 |
 | [1.3.3] | 2026-12-26 | 性能优化 | 主线程有界分页、玩家目录修订号缓存与导出减负 |
@@ -47,6 +48,27 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.6] - 2026-12-31
+
+修复 Web 控制台初始化接口 `/api/bootstrap` 向任意已登录账号下发全部配置值（含 Webhook URL 与 IP 哈希盐）的安全缺陷，以及 `/api/config/set` 将密钥明文写入操作审计日志的问题。现在完整 `configKeys` 目录仅向具备 `config` 权限的会话下发，受限账号只接收 15 个非敏感 UI 值组成的 `publicConfig`；`ConfigKey` 新增 `secret` 标记，4 个敏感键在聊天、GUI 与 Web 展示路径统一以 `********` 掩码，`/api/config/set` 拒绝掩码占位值并在审计日志中记录 `<redacted>`。新增 9 个回归测试，全部 529 个 JUnit 测试（85 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.6`，`api-version` 保持 `'1.20'`，配置键集合、权限模型与对外行为契约不变。
+
+Fixed a security defect in which the browser console initialization endpoint `/api/bootstrap` returned every configuration value (including Webhook URLs and the IP hash salt) to any authenticated account, and `/api/config/set` wrote secret values in clear text to the activity log. The full `configKeys` catalog is now delivered only to sessions holding the `config` permission; restricted accounts receive a `publicConfig` map of 15 non-sensitive UI values. `ConfigKey` gained a `secret` flag, so the four sensitive keys are masked as `********` across chat, GUI and Web display paths, while `/api/config/set` rejects the masked placeholder and records `<redacted>` in the audit trail. Nine regression tests were added; all 529 JUnit tests (85 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.6`, `api-version` stays `'1.20'`, and the configuration key set, permission model and external behaviour contracts are unchanged.
+
+### Changed
+
+- Web 控制台对敏感配置项使用密码输入框与掩码基线：未修改时不提交，输入新值或清空时才写入；无 `config` 权限的会话通过 `publicConfig` 获取仪表盘所需的非敏感值。
+- `docs/08-web-console.md` 更新 `/api/bootstrap`、`/api/config*` 的权限与掩码说明，以及 8.6 节敏感配置安全机制条目；构建与描述符版本同步为 `1.3.6`。
+
+### Fixed
+
+- 新增 `ConfigSecretTest`（5 个测试）并扩展 `WebApiAuthorizationTest`（4 个测试），覆盖敏感键标记、掩码展示、掩码值拒写、bootstrap 权限裁剪、公开配置白名单与审计日志脱敏。
+
+### Security
+
+- `ConfigKey` 新增 `secret` 属性与 `MASK` 常量；`display()` 对非空密钥统一返回 `********`，`parse()` 拒绝掩码占位值，因此聊天 `/reports config get`、管理 GUI 与 `ConfigEditService` 日志均不再回显明文。
+- `notifications.webhook.url`、`notifications.webhook.secondary-url`、`security.ip-hash-salt`、`network.shared-directory` 注册为 `secret`；`WebApiServer.bootstrap()` 仅在 `session.has("config")` 时下发 `configKeys`，敏感键的 `value` 与 `defaultValue` 均经 `display()` 掩码。
+- `/api/config/set` 对敏感键拒绝掩码占位值（返回 `400 masked_value`），成功编辑的 `WEB_CONFIG_SET` 审计详情改为 `<redacted>`，密钥不再落入审计日志。
 
 ## [1.3.5] - 2026-12-31
 

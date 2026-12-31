@@ -19,12 +19,22 @@
 
 package com.reportdesk.web;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.reportdesk.config.ConfigKey;
+import com.reportdesk.config.ConfigKeys;
+import com.reportdesk.config.ConfigLoader;
+import com.reportdesk.config.MapConfigSource;
+import com.reportdesk.config.PluginConfig;
+import com.reportdesk.i18n.Messages;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -58,6 +68,105 @@ class WebApiAuthorizationTest {
     assertTrue(
         routeBlock(source, "/api/export").contains("require(session, \"maintenance\")"),
         "/api/export exports all reports including IP hashes and must require the maintenance permission");
+  }
+
+  @Test
+  void bootstrapGatesFullConfigCatalogOnConfigPermission() throws IOException {
+    String source = Files.readString(SOURCE, StandardCharsets.UTF_8);
+
+    assertTrue(
+        source.contains("if (session.has(\"config\"))")
+            && source.contains("result.put(\"configKeys\", configKeysPayload"),
+        "/api/bootstrap must only send the config catalog to sessions with the config permission");
+    assertTrue(
+        source.contains("result.put(\"publicConfig\", publicConfigPayload(config))"),
+        "restricted sessions must receive only the non-sensitive public UI subset");
+
+    String setBlock = routeBlock(source, "/api/config/set");
+    assertTrue(
+        setBlock.contains("key.get().secret() && ConfigKey.isMask(value)"),
+        "/api/config/set must reject the masked placeholder for secret keys");
+    assertTrue(
+        setBlock.contains("configAuditDetail(key.get(), value)"),
+        "/api/config/set must redact secret values from the audit log");
+  }
+
+  @Test
+  void configPayloadsNeverLeakSecretValues() {
+
+    String webhook = "https://discord.com/api/webhooks/123456789/SECRET-WEBHOOK-TOKEN";
+    String secondary = "https://discord.com/api/webhooks/987654321/SECONDARY-WEBHOOK-TOKEN";
+    String salt = "IP-HASH-SALT-SECRET-VALUE";
+    String shared = "shared/report-journal";
+    List<String> secrets = List.of(webhook, secondary, salt, shared);
+
+    PluginConfig defaults = new ConfigLoader(ignored -> {}).load(new MapConfigSource(Map.of()));
+    PluginConfig config =
+        new ConfigLoader(ignored -> {})
+            .load(
+                new MapConfigSource(
+                    Map.of(
+                        "notifications",
+                        Map.of("webhook", Map.of("url", webhook, "secondary-url", secondary)),
+                        "security",
+                        Map.of("ip-hash-salt", salt),
+                        "network",
+                        Map.of("shared-directory", shared))));
+
+    List<Map<String, Object>> keys =
+        WebApiServer.configKeysPayload(config, defaults, Messages.empty());
+
+    String payload = keys.toString();
+    for (String secret : secrets) {
+      assertFalse(payload.contains(secret), () -> "clear-text secret leaked in configKeys: " + secret);
+    }
+
+    for (Map<String, Object> item : keys) {
+      if (Boolean.TRUE.equals(item.get("secret"))) {
+        assertEquals(ConfigKey.MASK, item.get("value"), () -> "secret value not masked: " + item.get("path"));
+        assertTrue(
+            ConfigKey.MASK.equals(item.get("defaultValue"))
+                || "".equals(item.get("defaultValue")),
+            () -> "secret default must never be clear text: " + item.get("path"));
+      }
+    }
+
+    Map<String, Object> publicConfig = WebApiServer.publicConfigPayload(config);
+
+    assertEquals(ConfigKeys.PUBLIC_UI_KEYS.size(), publicConfig.size());
+    for (String secret : secrets) {
+      assertFalse(
+          publicConfig.toString().contains(secret),
+          () -> "clear-text secret leaked in publicConfig: " + secret);
+    }
+    for (String path : ConfigKeys.PUBLIC_UI_KEYS) {
+      assertFalse(publicConfig.containsKey(path) && ConfigKeys.find(path).orElseThrow().secret());
+    }
+  }
+
+  @Test
+  void configAuditDetailRedactsSecretValuesOnly() {
+
+    ConfigKey salt = ConfigKeys.find("security.ip-hash-salt").orElseThrow();
+    ConfigKey serverName = ConfigKeys.find("server-name").orElseThrow();
+
+    assertEquals(
+        "security.ip-hash-salt = <redacted>",
+        WebApiServer.configAuditDetail(salt, "SALT-VALUE"));
+    assertEquals(
+        "server-name = My Server",
+        WebApiServer.configAuditDetail(serverName, "My Server"));
+  }
+
+  @Test
+  void webUiMasksSecretInputsAndNeverSubmitsThePlaceholder() throws IOException {
+    String html =
+        Files.readString(Path.of("src", "main", "resources", "web", "index.html"), StandardCharsets.UTF_8);
+
+    assertTrue(html.contains("type=\"password\""), "secret config inputs must use password fields");
+    assertTrue(
+        html.contains("if (d.secret && CFG[d.path] === '********') continue;"),
+        "the web UI must never submit the masked placeholder back to /api/config/set");
   }
 
   /** Returns the source window from an endpoint's route branch up to its closing brace. */
