@@ -118,7 +118,44 @@ public final class ReportCommand implements CommandExecutor, TabCompleter {
         return true;
       }
 
-      plugin.gui().beginReport(player);
+      if (plugin.config().gui().enabled()) {
+
+        plugin.gui().beginReport(player);
+
+      } else {
+
+        // GUI disabled: mirror the named-target branch's direct-submit downgrade. A bare
+        // /report must not dead-end on a "GUI disabled" notice; ask for the target in chat
+        // and submit with the default category, exactly like "/report <player>" does.
+        plugin
+            .chatInput()
+            .request(
+                player,
+                MessageKeys.REPORT_SEARCH_PROMPT,
+                Map.of(),
+                text -> {
+                  if (!player.isOnline()) {
+
+                    return;
+                  }
+
+                  var check = plugin.validator().validatePlayerName(text);
+
+                  if (!check.valid()) {
+
+                    player.sendMessage(
+                        plugin
+                            .messagesFor(player)
+                            .prefixed(
+                                MessageKeys.GENERAL_INVALID_INPUT,
+                                Map.of("reason", reasonName(check.reason()))));
+
+                    return;
+                  }
+
+                  submit(player, text.trim(), plugin.config().defaultCategory(), "");
+                });
+      }
 
       return true;
     }

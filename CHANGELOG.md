@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.5] | 2026-12-31 | 缺陷修复 | 裸 `/report` 在 GUI 禁用时降级为聊天输入流程，不再成为死胡同 |
 | [1.3.4] | 2026-12-31 | 缺陷修复 | 修复审计日志分页超读取上限时丢失最新条目 |
 | [1.3.3] | 2026-12-26 | 性能优化 | 主线程有界分页、玩家目录修订号缓存与导出减负 |
 | [1.3.2] | 2026-12-26 | 性能优化 | 提交判分与玩家历史二级索引、主线程统计精确缓存失效 |
@@ -46,6 +47,18 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.5] - 2026-12-31
+
+修复裸 `/report` 在 `gui.enabled=false` 时的降级缺口。此前无参数路径始终调用 `plugin.gui().beginReport(player)`，虽然 `GuiService.beginReport` 内部守卫会阻止面板打开并提示"GUI 已禁用"，但玩家此后没有任何继续举报的途径；而带目标名的 `/report <player>` 分支在 GUI 禁用时直接以默认分类提交，两条路径行为不对称。现在命令层显式判断 `gui.enabled`：禁用时改走聊天输入流程（提示输入要举报的玩家名，`cancel` 取消），玩家名经现有校验后复用带名分支相同的默认分类直接提交路径。修正同时使命令层不再隐式依赖 GUI 服务的内部守卫。`api-version` 保持 `'1.20'`，配置键、权限模型与对外行为契约不变，全部 520 个 JUnit 测试（84 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.5`。
+
+Fixed the downgrade gap of the bare `/report` command when `gui.enabled=false`. The no-argument path previously always called `plugin.gui().beginReport(player)`; the guard inside `GuiService.beginReport` did prevent the panel from opening and showed a "GUI disabled" notice, but the player was left with no way to continue filing a report, while the named-target branch (`/report <player>`) submits directly with the default category when the GUI is off — the two paths behaved asymmetrically. The command now checks `gui.enabled` explicitly: when disabled it falls back to the chat-input flow (prompting for the target name, `cancel` aborts) and, after the existing name validation, submits through the same default-category direct path the named branch uses. The command layer no longer relies implicitly on the GUI service's internal guard. `api-version` stays `'1.20'`, configuration keys, permissions and external behaviour contracts are unchanged; all 520 JUnit tests (84 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.5`.
+
+### Fixed
+
+- **GUI 禁用时裸 `/report` 不再是死胡同**
+  - `ReportCommand` 无参数分支在 `gui.enabled=false` 时改走聊天输入流程：发送 `report.search-prompt` 提示输入目标玩家名（支持 `cancel` 取消），输入经 `validatePlayerName` 校验后按默认分类直接提交，与带目标名分支的降级行为完全一致。
+  - GUI 启用路径行为不变（仍由 `GuiService.beginReport` 打开玩家选择面板）。
 
 ## [1.3.4] - 2026-12-31
 
