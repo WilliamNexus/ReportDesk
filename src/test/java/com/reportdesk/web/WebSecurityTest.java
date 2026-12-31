@@ -48,6 +48,7 @@ class WebSecurityTest {
         480,
         120,
         10,
+        10,
         65_536,
         20,
         1_000,
@@ -55,6 +56,7 @@ class WebSecurityTest {
         25,
         maxSseClients,
         false,
+        "",
         "",
         "");
   }
@@ -78,17 +80,19 @@ class WebSecurityTest {
             8888,
             List.of(account),
             480,
-            120,
-            10,
-            65_536,
-            20,
-            1_000,
-            true,
-            25,
-            25,
-            true,
-            "  SITE_KEY  ",
-            "  SECRET_KEY  ");
+        120,
+        10,
+        10,
+        65_536,
+        20,
+        1_000,
+        true,
+        25,
+        25,
+        true,
+        "  SITE_KEY  ",
+        "  SECRET_KEY  ",
+        "");
     assertEquals(true, config.turnstileEnabled());
     assertEquals("SITE_KEY", config.turnstileSiteKey());
     assertEquals("SECRET_KEY", config.turnstileSecretKey());

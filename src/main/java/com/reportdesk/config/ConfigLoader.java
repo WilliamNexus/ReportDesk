@@ -752,6 +752,10 @@ public final class ConfigLoader {
       turnstileEnabled = false;
     }
 
+    String trustedProxyIps =
+        com.reportdesk.web.ClientIpResolver.canonicalTrustedProxies(
+            string(section, "trusted-proxy-ips", ""), this::warn);
+
     return new WebApiConfig(
         enabled,
         bind,
@@ -760,6 +764,7 @@ public final class ConfigLoader {
         integer(section, "token-ttl-minutes", 480, 1, 10_080),
         integer(section, "rate-limit-per-minute", 120, 1, 100_000),
         integer(section, "login-limit-per-minute", 10, 1, 10_000),
+        integer(section, "login-user-limit-per-minute", 10, 1, 10_000),
         integer(section, "max-body-bytes", 65_536, 512, 4_194_304),
         integer(section, "page-size", 20, 1, 200),
         integer(section, "snapshot-limit", 1_000, 1, 20_000),
@@ -768,7 +773,8 @@ public final class ConfigLoader {
         integer(section, "max-sse-clients", 25, 1, 200),
         turnstileEnabled,
         turnstileSiteKey,
-        turnstileSecretKey);
+        turnstileSecretKey,
+        trustedProxyIps);
   }
 
   private boolean validBindAddress(String value) {

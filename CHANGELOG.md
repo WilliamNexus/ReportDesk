@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.4.0] | 2026-12-31 | 安全加固 | 登录限流新增受信任反向代理感知与按用户名失败计数，修复共享代理 IP 误伤与分布式撞库 |
 | [1.3.7] | 2026-12-31 | 缺陷修复 | 保护损坏或部分读取的 `reports.json`，避免 WAL 压缩静默覆盖造成不可恢复数据丢失 |
 | [1.3.6] | 2026-12-31 | 安全加固 | 修复 `/api/bootstrap` 向受限账号下发敏感配置值及配置编辑审计日志明文记录密钥 |
 | [1.3.5] | 2026-12-31 | 缺陷修复 | 裸 `/report` 在 GUI 禁用时降级为聊天输入流程，不再成为死胡同 |
@@ -44,11 +45,32 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 84 个 |
+| 测试类 | 87 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.4.0] - 2026-12-31
+
+修复 Web 控制台登录限流仅按 TCP 对端地址计数的安全缺陷：在反向代理后所有管理员共享代理 IP，任一来源连续失败达到 `login-limit-per-minute`（默认 10）就会使同一代理后的全部账号在一分钟内被返回 `429 rate_limited`，且缺少按用户名的失败计数导致多 IP 分布式撞库不受限制。现在新增 `web-api.trusted-proxy-ips`（默认空，仅接受 IP 字面量），只有 TCP 对端命中受信任代理列表时才解析 `X-Forwarded-For` 并取最右侧非受信任 IP；登录失败同时按解析后的客户端 IP 与规范化用户名两个维度计数，阈值分别为 `login-limit-per-minute` 与新增的 `login-user-limit-per-minute`（默认 10），成功登录清除对应窗口，配置重载即时生效。新增 16 个回归测试，全部 549 个 JUnit 测试（87 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.4.0`，`api-version` 保持 `'1.20'`，原有权限模型与对外行为契约不变。
+
+Fixed a login rate-limiting defect in the browser console: failed logins were counted solely by the TCP peer address. Behind a reverse proxy every administrator shared the proxy IP, so 10 consecutive failures from any source returned `429 rate_limited` for everyone behind that proxy for up to one minute, while the absence of per-username failure counts left multi-IP credential stuffing unrestricted. `web-api.trusted-proxy-ips` (empty by default, IP literals only) now gates forwarded-header parsing: `X-Forwarded-For` is consulted only when the TCP peer is trusted, and the rightmost untrusted IP is used. Failed logins are counted along two independent dimensions — the resolved client IP (`login-limit-per-minute`) and the normalized username (`login-user-limit-per-minute`, default 10) — with successful logins clearing both windows and configuration reloads taking effect immediately. Sixteen regression tests were added; all 549 JUnit tests (87 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.4.0`, `api-version` stays `'1.20'`, and the existing permission model and external behaviour contracts are unchanged.
+
+### Security
+
+- 新增 `ClientIpResolver`：仅当 TCP 对端位于 `web-api.trusted-proxy-ips` 时才读取 `X-Forwarded-For`，从右向左跳过受信任代理跳数并取首个非受信任 IP 字面量；所有候选均经严格字面量校验（不触发 DNS 解析），非法条目被忽略且不会成为限流键，未命中受信任代理时伪造头完全无效。
+- `WebAuth.login()` 新增按规范化用户名（去空格、转小写）的独立失败窗口，与按客户端 IP 的窗口并行检查、分别计数；任一维度超限即拒绝并返回 `RATE_LIMITED`，登录成功后清除对应 IP 与用户名窗口。解析后的客户端 IP 同时用于可选的 Turnstile `remoteip` 参数。
+- `WebApiConfig` 对两个登录失败阈值执行 1–10000 范围钳制并规范化受信任代理 IP 列表；`ConfigLoader` 记录非法代理 IP 告警；`WebAuth.syncConfig()` 与 `ReportDeskPlugin` 重载流程配合，使限流阈值在线修改即时生效而不丢弃活动会话。
+
+### Added
+
+- 新增配置项 `web-api.login-user-limit-per-minute`（默认 `10`）与 `web-api.trusted-proxy-ips`（默认空），已登记到 `ConfigKeys`、`config.yml` 及 `zh_CN` / `en_US` 标签与说明字典。
+- 新增 `ClientIpResolverTest`（8 个测试）与 `WebAuthLoginLimitTest`（8 个测试），覆盖伪造代理头、多级受信任代理、IPv4 映射 IPv6 规范化、共享 IP 限流、多 IP 分布式撞库、窗口过期与成功重置、配置钳制与在线重载。
+
+### Changed
+
+- `README.md`、`docs/06-configuration.md`、`docs/08-web-console.md` 更新公网反向代理部署建议与双维度登录限流说明；构建与描述符版本同步为 `1.4.0`。
 
 ## [1.3.7] - 2026-12-31
 

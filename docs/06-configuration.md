@@ -248,7 +248,9 @@
 | `max-sse-clients` | `25` | 同时连接上限 |
 | `token-ttl-minutes` | `480` | 登录 token 有效期 |
 | `rate-limit-per-minute` | `120` | 单会话每分钟请求数 |
-| `login-limit-per-minute` | `10` | 单 IP 每分钟登录失败数 |
+| `login-limit-per-minute` | `10` | 单个来源客户端 IP 每分钟登录失败数 |
+| `login-user-limit-per-minute` | `10` | 单个用户名每分钟登录失败数（防分布式撞库） |
+| `trusted-proxy-ips` | `''` | 受信任反向代理 IP 列表（逗号分隔，仅 IP 字面量；留空不信任 `X-Forwarded-For`） |
 | `max-body-bytes` | `65536` | 请求体最大字节 |
 | `page-size` | `20` | 接口默认分页大小 |
 | `snapshot-limit` | `1000` | 仪表盘一次拉取上限 |

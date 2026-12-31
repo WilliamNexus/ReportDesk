@@ -674,8 +674,9 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     com.reportdesk.web.WebApiConfig webConfig = config.webApi();
     com.reportdesk.web.WebAuth auth =
         webAuth != null ? webAuth : new com.reportdesk.web.WebAuth(webConfig);
-    // A reload may have edited accounts: apply them without dropping live sessions.
+    // A reload may have edited accounts or rate limits: apply them without dropping live sessions.
     auth.syncAccounts(webConfig.users());
+    auth.syncConfig(webConfig);
     WebApiServer server = new WebApiServer(this, webConfig, auth);
     String generated = server.start();
     webApiServer = server;

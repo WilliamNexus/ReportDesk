@@ -37,7 +37,8 @@ import java.util.Set;
  * @param users configured browser accounts (username + SHA-256 password hash + permission keys)
  * @param tokenTtlMinutes session token lifetime in minutes
  * @param rateLimitPerMinute request limit per authenticated session per minute
- * @param loginLimitPerMinute failed-login limit per remote address per minute
+ * @param loginLimitPerMinute failed-login limit per remote client IP per minute
+ * @param loginUserLimitPerMinute failed-login limit per normalized username per minute
  * @param maxBodyBytes maximum request body size
  * @param pageSize default page size for API collections
  * @param snapshotLimit maximum number of reports returned by the dashboard snapshot endpoint
@@ -47,6 +48,8 @@ import java.util.Set;
  * @param turnstileEnabled whether Cloudflare Turnstile login protection is enforced
  * @param turnstileSiteKey public Turnstile site key rendered by the browser widget
  * @param turnstileSecretKey private Turnstile secret used to verify tokens server-side
+ * @param trustedProxyIps comma-separated IP literals of reverse proxies allowed to set forwarded
+ *     headers; empty disables proxy awareness
  */
 public record WebApiConfig(
     boolean enabled,
@@ -56,6 +59,7 @@ public record WebApiConfig(
     int tokenTtlMinutes,
     int rateLimitPerMinute,
     int loginLimitPerMinute,
+    int loginUserLimitPerMinute,
     int maxBodyBytes,
     int pageSize,
     int snapshotLimit,
@@ -64,7 +68,8 @@ public record WebApiConfig(
     int maxSseClients,
     boolean turnstileEnabled,
     String turnstileSiteKey,
-    String turnstileSecretKey) {
+    String turnstileSecretKey,
+    String trustedProxyIps) {
 
   /** Permission keys accepted from config.yml and echoed to the browser. */
   public static final Set<String> VALID_PERMISSIONS =
@@ -81,6 +86,7 @@ public record WebApiConfig(
     tokenTtlMinutes = clamp(tokenTtlMinutes, 1, 10_080, 480);
     rateLimitPerMinute = clamp(rateLimitPerMinute, 1, 100_000, 120);
     loginLimitPerMinute = clamp(loginLimitPerMinute, 1, 10_000, 10);
+    loginUserLimitPerMinute = clamp(loginUserLimitPerMinute, 1, 10_000, 10);
     maxBodyBytes = clamp(maxBodyBytes, 512, 4_194_304, 65_536);
     pageSize = clamp(pageSize, 1, 200, 20);
     snapshotLimit = clamp(snapshotLimit, 1, 20_000, 1_000);
@@ -90,6 +96,7 @@ public record WebApiConfig(
     // used solely for the server-side verify call. Both are trimmed and null-safe.
     turnstileSiteKey = turnstileSiteKey == null ? "" : turnstileSiteKey.trim();
     turnstileSecretKey = turnstileSecretKey == null ? "" : turnstileSecretKey.trim();
+    trustedProxyIps = ClientIpResolver.canonicalTrustedProxies(trustedProxyIps, null);
   }
 
   public static WebApiConfig disabled() {
@@ -101,6 +108,7 @@ public record WebApiConfig(
         480,
         120,
         10,
+        10,
         65_536,
         20,
         1_000,
@@ -108,6 +116,7 @@ public record WebApiConfig(
         25,
         25,
         false,
+        "",
         "",
         "");
   }

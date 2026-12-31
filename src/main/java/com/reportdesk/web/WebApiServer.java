@@ -132,6 +132,9 @@ public final class WebApiServer {
   /** Dedicated HTTP client for the optional server-side Cloudflare Turnstile verify call. */
   private final HttpClient turnstileClient;
 
+  /** Normalized IP literals of reverse proxies whose forwarded headers may be trusted. */
+  private volatile Set<String> trustedProxies;
+
   private final Listener listener = new Listener();
 
   public WebApiServer(ReportDeskPlugin plugin, WebApiConfig config) {
@@ -146,6 +149,7 @@ public final class WebApiServer {
     this.plugin = plugin;
     this.config = config;
     this.auth = auth;
+    this.trustedProxies = ClientIpResolver.parseTrustedProxies(config.trustedProxyIps(), null);
     this.sse = new WebSseHub(plugin::warning);
     this.turnstileClient =
         HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
@@ -724,7 +728,11 @@ public final class WebApiServer {
     String username = string(body, "username");
     String password = string(body, "password");
     String turnstileToken = string(body, "turnstileToken");
-    String remote = exchange.getRemoteAddress().getAddress().getHostAddress();
+    String remote =
+        ClientIpResolver.resolve(
+            exchange.getRemoteAddress().getAddress().getHostAddress(),
+            header(exchange, "X-Forwarded-For"),
+            trustedProxies);
 
     // Optional Cloudflare Turnstile guard. When enabled, a valid human-proof token is required
     // before credentials are even checked; verification is fail-closed, so any error or a missing

@@ -374,6 +374,10 @@ public final class ConfigKeys {
           intKey("web-api.token-ttl-minutes", config -> config.webApi().tokenTtlMinutes()),
           intKey("web-api.rate-limit-per-minute", config -> config.webApi().rateLimitPerMinute()),
           intKey("web-api.login-limit-per-minute", config -> config.webApi().loginLimitPerMinute()),
+          intKey(
+              "web-api.login-user-limit-per-minute",
+              config -> config.webApi().loginUserLimitPerMinute()),
+          string("web-api.trusted-proxy-ips", config -> config.webApi().trustedProxyIps()),
           intKey("web-api.max-body-bytes", config -> config.webApi().maxBodyBytes()),
           intKey("web-api.page-size", config -> config.webApi().pageSize()),
           intKey("web-api.snapshot-limit", config -> config.webApi().snapshotLimit()),

@@ -45,6 +45,7 @@ class WebAuthSessionContinuityTest {
         480,
         120,
         10,
+        10,
         65_536,
         20,
         1_000,
@@ -52,6 +53,7 @@ class WebAuthSessionContinuityTest {
         25,
         25,
         false,
+        "",
         "",
         "");
   }
@@ -114,6 +116,7 @@ class WebAuthSessionContinuityTest {
             480,
             120,
             10,
+            10,
             65_536,
             20,
             1_000,
@@ -121,6 +124,7 @@ class WebAuthSessionContinuityTest {
             25,
             25,
             false,
+            "",
             "",
             "");
     WebAuth auth = new WebAuth(config);

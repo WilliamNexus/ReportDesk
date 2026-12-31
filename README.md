@@ -327,9 +327,9 @@ web-api:
 公网部署建议：
 
 1. 将 `bind` 改为 `0.0.0.0` 前务必先配置固定账号，删除临时凭据文件；
-2. 使用反向代理 + HTTPS，并限制来源 IP；
+2. 使用反向代理 + HTTPS，并限制来源 IP；若在反代后登录，须将反代 IP 加入 `trusted-proxy-ips`，否则所有用户将共享代理 IP 的登录失败计数；
 3. 按需开启 Cloudflare Turnstile（`turnstile-enabled: true`），填好 site-key / secret-key；
-4. 关注 `rate-limit-per-minute`、`login-limit-per-minute`、`max-body-bytes`、`max-sse-clients` 等限流项。
+4. 关注 `rate-limit-per-minute`、`login-limit-per-minute`、`login-user-limit-per-minute`、`max-body-bytes`、`max-sse-clients` 等限流项；登录失败同时按客户端 IP 与用户名计数。
 
 ### HTTP API
 

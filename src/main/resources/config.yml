@@ -544,8 +544,14 @@ web-api:
   token-ttl-minutes: 480
   # 单个会话每分钟允许的请求数。
   rate-limit-per-minute: 120
-  # 单个来源 IP 每分钟允许的登录失败次数。
+  # 单个来源客户端 IP 每分钟允许的登录失败次数（反向代理下为解析后的真实客户端 IP）。
   login-limit-per-minute: 10
+  # 单个用户名（忽略大小写）每分钟允许的登录失败次数；抵御多 IP 分布式撞库。
+  login-user-limit-per-minute: 10
+  # 受信任反向代理 IP 列表（逗号分隔，仅支持 IP 字面量；留空表示不信任任何代理头）。
+  # 仅当 TCP 对端命中此列表时才读取 X-Forwarded-For，并取最右侧非受信任 IP 作为客户端地址。
+  # 例如：'127.0.0.1, ::1, 10.0.0.5'
+  trusted-proxy-ips: ''
   # 单个请求体最大字节数。
   max-body-bytes: 65536
   # 接口默认分页大小。

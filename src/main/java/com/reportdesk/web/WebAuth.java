@@ -70,7 +70,7 @@ public final class WebAuth {
 
   private record Window(long resetAt, int count) {}
 
-  private final WebApiConfig config;
+  private volatile WebApiConfig config;
 
   private final LongSupplier now;
 
@@ -84,6 +84,9 @@ public final class WebAuth {
   private final ConcurrentHashMap<String, Window> requestWindows = new ConcurrentHashMap<>();
 
   private final ConcurrentHashMap<String, Window> loginWindows = new ConcurrentHashMap<>();
+
+  /** Failed-login windows keyed by normalized username, independent of source IP. */
+  private final ConcurrentHashMap<String, Window> accountLoginWindows = new ConcurrentHashMap<>();
 
   /** Short-lived, single-purpose tokens used only by the read-only SSE stream. */
   private final ConcurrentHashMap<String, Session> streamTokens = new ConcurrentHashMap<>();
@@ -184,18 +187,24 @@ public final class WebAuth {
     return accounts.keySet().stream().sorted().toList();
   }
 
+  /** Applies reloaded login thresholds without discarding live sessions or failure windows. */
+  public void syncConfig(WebApiConfig config) {
+    this.config = config;
+  }
+
   public LoginResponse login(String username, String password, String remoteKey) {
     long current = now.getAsLong();
+    String normalized = username == null ? "" : username.trim().toLowerCase(Locale.ROOT);
 
-    if (loginRateLimited(remoteKey, current)) {
+    if (loginRateLimited(remoteKey, loginWindows, config.loginLimitPerMinute(), current)
+        || loginRateLimited(
+            normalized, accountLoginWindows, config.loginUserLimitPerMinute(), current)) {
       return LoginResponse.of(LoginResult.RATE_LIMITED);
     }
 
     if (accounts.isEmpty()) {
       return LoginResponse.of(LoginResult.NO_ACCOUNTS);
     }
-
-    String normalized = username == null ? "" : username.trim().toLowerCase(Locale.ROOT);
 
     WebApiConfig.WebAccount account = accounts.get(normalized);
 
@@ -204,11 +213,13 @@ public final class WebAuth {
     String expected = account == null ? bootstrapPasswordHash : account.passwordHash();
 
     if (account == null || !constantTimeEquals(expected, presented)) {
-      markLoginFailure(remoteKey, current);
+      markLoginFailure(remoteKey, loginWindows, current);
+      markLoginFailure(normalized, accountLoginWindows, current);
       return LoginResponse.of(LoginResult.INVALID_CREDENTIALS);
     }
 
     loginWindows.remove(remoteKey);
+    accountLoginWindows.remove(normalized);
 
     String token = newToken();
 
@@ -270,6 +281,7 @@ public final class WebAuth {
     sessions.clear();
     requestWindows.clear();
     loginWindows.clear();
+    accountLoginWindows.clear();
     streamTokens.clear();
   }
 
@@ -306,20 +318,22 @@ public final class WebAuth {
     return session;
   }
 
-  private boolean loginRateLimited(String key, long current) {
-    Window window = loginWindows.get(key);
-    return window != null && current < window.resetAt() && window.count() >= config.loginLimitPerMinute();
+  private boolean loginRateLimited(
+      String key, ConcurrentHashMap<String, Window> windows, int limit, long current) {
+    Window window = windows.get(key);
+    return window != null && current < window.resetAt() && window.count() >= limit;
   }
 
-  private void markLoginFailure(String key, long current) {
-    synchronized (loginWindows) {
-      Window window = loginWindows.get(key);
+  private void markLoginFailure(
+      String key, ConcurrentHashMap<String, Window> windows, long current) {
+    synchronized (windows) {
+      Window window = windows.get(key);
       if (window == null || current >= window.resetAt()) {
         window = new Window(current + 60_000L, 1);
       } else {
         window = new Window(window.resetAt(), window.count() + 1);
       }
-      loginWindows.put(key, window);
+      windows.put(key, window);
     }
   }
 

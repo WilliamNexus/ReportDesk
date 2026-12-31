@@ -56,9 +56,9 @@ web-api:
 **公网部署建议**
 
 1. 先把 `bind` 改为 `0.0.0.0` 之前配置固定账号并删除临时凭据文件；
-2. 反向代理 + HTTPS，限制来源 IP；
+2. 反向代理 + HTTPS，限制来源 IP；若经反代访问，须在 `trusted-proxy-ips` 中填写反代 IP（逗号分隔，仅 IP 字面量，默认留空不信任代理头）。仅当 TCP 对端命中该列表时才读取 `X-Forwarded-For`，并取最右侧非受信任 IP 作为登录限流键与 Turnstile `remoteip`，避免共享代理 IP 导致全员互相锁死或伪造头绕过；
 3. 开启 `turnstile-enabled: true` 并填 site-key / secret-key（校验 fail-closed：secret 为空或网络异常一律拒绝）；
-4. 关注 `rate-limit-per-minute`、`login-limit-per-minute`、`max-body-bytes`、`max-sse-clients` 限流项。
+4. 关注 `rate-limit-per-minute`、`login-limit-per-minute`、`login-user-limit-per-minute`、`max-body-bytes`、`max-sse-clients` 限流项。登录失败同时按「解析后的客户端 IP」与「规范化用户名」两个维度计数，前者防单机爆破，后者防多 IP 分布式撞库。
 
 ## 8.4 HTTP API 端点清单
 
@@ -128,7 +128,7 @@ web-api:
 
 - **鉴权**：Bearer token；按权限逐端点校验（`require(session, permission)`）；审计、导出等高敏端点要求更高权限。
 - **敏感配置**：`notifications.webhook.url`、`notifications.webhook.secondary-url`、`security.ip-hash-salt`、`network.shared-directory` 在 `ConfigKeys` 中标记为 `secret`；聊天、GUI 与 Web 一律显示 `********`，`/api/config/set` 拒绝该占位值，审计日志仅记录 `<redacted>`。
-- **限流**：单会话请求数、单 IP 登录失败数、请求体大小上限。
+- **限流**：单会话请求数、单客户端 IP 与单用户名双维度登录失败数、请求体大小上限；仅受信任代理的 `X-Forwarded-For` 生效。
 - **输入校验**：id 解析、语言 code 防目录穿越、请求体大小、结论枚举校验。
 - **并发正确性**：写路由在 `callOnMain` 内**重新读取**举报当前状态（`currentReport`），避免用 HTTP worker 上已过期的快照覆盖并发的 claim/close/reply。
 - **线程隔离**：HTTP worker 不直接访问 Bukkit 状态或做文件 IO——状态写通过 `callOnMain`，存储读通过 future。
