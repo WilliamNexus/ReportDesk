@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.4] | 2026-12-31 | 缺陷修复 | 修复审计日志分页超读取上限时丢失最新条目 |
 | [1.3.3] | 2026-12-26 | 性能优化 | 主线程有界分页、玩家目录修订号缓存与导出减负 |
 | [1.3.2] | 2026-12-26 | 性能优化 | 提交判分与玩家历史二级索引、主线程统计精确缓存失效 |
 | [1.3.1] | 2026-12-26 | 性能优化 | Web 聚合主线程减负、精确缓存失效与内存索引清理 |
@@ -45,6 +46,19 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.4] - 2026-12-31
+
+修复统一操作日志分页的一个缺陷：`AuditStorage.readPageInfo` 此前按时间顺序读取各日志文件并在累计达到内部读取上限（10,000 行）时中途截断，导致被截断文件中较新的条目被丢弃、其较旧的条目反而保留，分页结果在时间线中出现缺失，与"最新条目优先"的文档语义相反。现在每个文件从末尾（最新）向开头（最旧）反向收集匹配行，截断时保留的恰为全部日志中最新的条目，且天然形成全局最新优先顺序。新增 1 个回归测试（构造超过读取上限的日志文件并断言第 1 页与末页边界），全部 520 个 JUnit 测试（84 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.4`，`api-version` 保持 `'1.20'`，配置键、权限模型、命令与对外行为契约不变；审计日志检索（`search`）本就从最新端反向扫描，不受此缺陷影响。
+
+Fixed a defect in the unified activity-log paging: `AuditStorage.readPageInfo` previously read each log file chronologically and truncated mid-file once the internal read cap (10,000 lines) was reached, dropping the newer entries of the cut file while keeping its older ones and leaving a hole in the paged timeline — the opposite of the documented "newest entries first" behaviour. Each file is now scanned backwards from its newest line, so the retained window is exactly the newest entries across all logs and the result is globally newest-first. One regression test was added (a log file exceeding the read cap with first-page and last-page boundary assertions); all 520 JUnit tests (84 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.4`, `api-version` stays `'1.20'`, and configuration keys, permissions, commands and external behaviour contracts are unchanged; the audit search path (`search`) already scanned newest-first and was unaffected.
+
+### Fixed
+
+- **审计日志分页在读取上限截断时保留最新条目**
+  - `AuditStorage.readPageInfo`（影响 `/reports audit`、`/reports log`、`/reports activity` 与 Web 控制台 `/api/audit` 的分页读取）改为按文件从最后一行向前收集匹配条目，内部 10,000 行读取上限截断时保留的是最新的条目而非被截断文件中较旧的条目，消除分页时间线中的条目缺失。
+  - `AuditStorage.search` 的反向扫描逻辑未改动，检索结果顺序与此前一致。
+  - 新增回归测试 `readPageKeepsNewestEntriesWhenReadCapCutsAFile`：写入 10,020 行日志后断言第 1 页以最新条目开头、末页最后一行为保留窗口的最旧边界。
 
 ## [1.3.3] - 2026-12-26
 

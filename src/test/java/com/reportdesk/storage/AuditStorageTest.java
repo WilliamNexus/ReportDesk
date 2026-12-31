@@ -350,6 +350,57 @@ class AuditStorageTest {
   }
 
   @Test
+  void readPageKeepsNewestEntriesWhenReadCapCutsAFile() throws IOException {
+
+    AuditStorage storage = new AuditStorage(temp, true, 5, warnings::add);
+
+    try {
+
+      // One day file with more lines than the internal read cap (10_000). The entries past the
+      // cap must still be the ones surfaced on page 1: the newest tail of the file, never its
+      // oldest head.
+      Path auditDir = temp.resolve("audit");
+
+      Files.createDirectories(auditDir);
+
+      Path day = auditDir.resolve("audit-2026-01-01.log");
+
+      StringBuilder builder = new StringBuilder();
+
+      int total = 10_020;
+
+      for (int index = 0; index < total; index++) {
+
+        builder.append("entry-").append(String.format("%05d", index)).append('\n');
+      }
+
+      Files.writeString(day, builder.toString(), java.nio.charset.StandardCharsets.UTF_8);
+
+      List<String> pageOne = storage.readPage(1, 10).join();
+
+      assertEquals(10, pageOne.size());
+
+      // Newest-first: entry-10019 is the last line of the file and must lead page 1.
+      assertTrue(
+          pageOne.get(0).contains("entry-10019"),
+          () -> "expected the newest entry first but got: " + pageOne.get(0));
+
+      assertTrue(pageOne.get(9).contains("entry-10010"));
+
+      // Deep pages still walk backwards through the retained newest window. The read cap keeps
+      // the 10_000 newest entries (entry-00020 .. entry-10019), so the final row is entry-00020.
+      List<String> lastPage =
+          storage.readPage((10_000 + 9) / 10, 10).join();
+
+      assertTrue(lastPage.get(lastPage.size() - 1).contains("entry-00020"));
+
+    } finally {
+
+      storage.shutdown();
+    }
+  }
+
+  @Test
   void readPageAndSearchFilterByActorType() throws IOException {
 
     AuditStorage storage = new AuditStorage(temp, true, 5, warnings::add);

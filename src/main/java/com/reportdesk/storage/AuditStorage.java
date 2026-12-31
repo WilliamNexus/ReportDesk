@@ -182,25 +182,36 @@ public final class AuditStorage {
 
           for (Path file : files) {
 
+            List<String> fileLines;
+
             try {
 
-              for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+              fileLines = Files.readAllLines(file, StandardCharsets.UTF_8);
 
-                if (filter == null || entryMatches(line, filter)) {
+            } catch (IOException exception) {
 
-                  lines.add(line);
-                }
+              warn(
+                  "Failed to read audit log " + file.getFileName() + ": " + exception.getMessage());
+
+              continue;
+            }
+
+            // Newest entries live at the bottom of the per-day file, so scan backwards. When the
+            // read cap cuts a file short this keeps the file's newest entries instead of its
+            // oldest ones, so the paged result always reflects the most recent activity first.
+            for (int index = fileLines.size() - 1; index >= 0; index--) {
+
+              String line = fileLines.get(index);
+
+              if (filter == null || entryMatches(line, filter)) {
+
+                lines.add(line);
 
                 if (lines.size() >= MAX_READ_LINES) {
 
                   break;
                 }
               }
-
-            } catch (IOException exception) {
-
-              warn(
-                  "Failed to read audit log " + file.getFileName() + ": " + exception.getMessage());
             }
 
             if (lines.size() >= MAX_READ_LINES) {
@@ -208,8 +219,6 @@ public final class AuditStorage {
               break;
             }
           }
-
-          java.util.Collections.reverse(lines);
 
           int size = Math.max(1, pageSize);
 
