@@ -184,7 +184,7 @@ public final class WebApiServer {
       return null;
     }
 
-    String generatedPassword = auth.ensureBootstrapAccount();
+    String generatedPassword = null;
 
     try {
       server = HttpServer.create(new InetSocketAddress(config.bind(), config.port()), 0);
@@ -192,6 +192,10 @@ public final class WebApiServer {
       server.createContext("/api/", this::handleApi);
       server.setExecutor(workers);
       server.start();
+
+      // Generate the temporary password only after the socket is bound, so a port conflict
+      // cannot print or persist credentials for a console that never came up.
+      generatedPassword = auth.ensureBootstrapAccount();
 
       Bukkit.getPluginManager().registerEvents(listener, plugin);
 
@@ -224,7 +228,7 @@ public final class WebApiServer {
     } catch (IOException exception) {
       running.set(false);
       plugin.getLogger().warning("[web-api] failed to start: " + exception.getMessage());
-      return generatedPassword;
+      return null;
     }
 
     return generatedPassword;

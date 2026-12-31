@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.4.1] | 2027-01-01 | 缺陷修复 | 修复登录限流内存泄漏、维护任务并发状态覆盖、批量关闭校验绕过与关注列表竞态等 6 项缺陷 |
 | [1.4.0] | 2026-12-31 | 安全加固 | 登录限流新增受信任反向代理感知与按用户名失败计数，修复共享代理 IP 误伤与分布式撞库 |
 | [1.3.7] | 2026-12-31 | 缺陷修复 | 保护损坏或部分读取的 `reports.json`，避免 WAL 压缩静默覆盖造成不可恢复数据丢失 |
 | [1.3.6] | 2026-12-31 | 安全加固 | 修复 `/api/bootstrap` 向受限账号下发敏感配置值及配置编辑审计日志明文记录密钥 |
@@ -45,11 +46,37 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 87 个 |
+| 测试类 | 88 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.4.1] - 2027-01-01
+
+修复代码审查确认的 6 项缺陷：Web 控制台按用户名失败登录窗口未在周期性清理中移除且用户名长度无上限，可能被大量随机用户名失败登录耗尽堆内存；30 分钟自动关闭与 15 分钟 SLA 超时告警在共同触发时刻并发执行，非原子写回可能将已自动关闭的举报回滚为 `OPEN`；批量关闭未复用单条关闭的备注校验与 `ReportPreCloseEvent` 事件；关注列表并发切换可能产生重复条目并突破上限；配置重载期间账号表先清空后填充存在瞬时空窗；Web 控制台端口绑定失败仍生成并展示临时管理员密码。新增 6 个回归测试，全部 555 个 JUnit 测试（88 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.4.1`，`api-version` 保持 `'1.20'`，配置键、权限模型与既有对外行为契约不变。
+
+Fixed six confirmed defects found during code review: expired per-username failed-login windows were never removed by the periodic sweeper and usernames had no length bound, allowing repeated failures with random usernames to grow heap usage without limit; the 30-minute auto-close and 15-minute SLA overdue alert tasks can fire at the same tick and their non-atomic writes could revert an already auto-closed report back to `OPEN`; bulk close bypassed both the close-note validation and the `ReportPreCloseEvent` hook used by single close; concurrent watchlist toggles could insert duplicate entries or exceed the configured cap; configuration reloads briefly exposed an empty account map while clearing and repopulating it; and a failed Web console port bind still generated and displayed a temporary administrator password. Six regression tests were added; all 555 JUnit tests (88 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.4.1`, `api-version` stays `'1.20'`, and configuration keys, permissions and external behaviour contracts are unchanged.
+
+### Security
+
+- `WebAuth.prune()` 现在同时按 `resetAt` 清理 `accountLoginWindows`；规范化用户名超过 64 字符时直接拒绝登录，仍计入按客户端 IP 的失败窗口但不写入按用户名窗口，避免超长字符串成为限流键。
+- `WebAuth.syncAccounts()` 改为构造不可变账号快照后整体替换 `volatile` 引用，消除重载期间并发登录短暂看到空账号表的竞态；`ensureBootstrapAccount()` 与 `installBootstrapAccount()` 同步改为原子替换。
+- `ReportService.close()` 与 `bulkClose()` 共用 `validateCloseNote()`，批量关闭的备注同样执行长度、控制字符、颜色码与屏蔽词校验；批量关闭为每个待关闭报告触发可取消的 `ReportPreCloseEvent`，被取消的条目计入 `skipped`，审计、事件与返回占位符均以实际关闭数量为准。
+
+### Fixed
+
+- `MaintenanceService` 引入 `maintenanceLock`，自动关闭、保留清理、手动清理与 SLA 告警的读-改-写循环串行执行，且每次更新前重新读取仓库中的最新报告，消除并发覆盖造成的状态回退与幽灵报告。
+- `WatchlistService.toggle()`、`remove()` 与启动加载同步执行，消除重复关注与并发突破单管理员关注上限。
+- `WebApiServer.start()` 仅在 `HttpServer.start()` 成功后才调用 `auth.ensureBootstrapAccount()`，绑定失败时返回 `null`，不再打印或写入无法使用的临时管理员凭据。
+
+### Added
+
+- `WebAuthLoginLimitTest` 新增 3 个回归测试，覆盖 `accountLoginWindows` 过期清理、超长用户名拒绝且不污染窗口、账号表原子替换下的并发登录；新增 `ReportServiceCloseNoteTest`（3 个测试）覆盖单条与批量关闭共用的备注校验规则。
+
+### Changed
+
+- 构建与 `paper-plugin.yml` / `plugin.yml` 版本同步为 `1.4.1`。
 
 ## [1.4.0] - 2026-12-31
 
@@ -830,3 +857,5 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 [1.2.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0
+[1.4.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.7...v1.4.0
+[1.4.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.0...v1.4.1

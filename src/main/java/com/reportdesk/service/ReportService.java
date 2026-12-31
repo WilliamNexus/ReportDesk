@@ -24,6 +24,7 @@ import com.reportdesk.config.PluginConfig;
 import com.reportdesk.core.BulkClosePlan;
 import com.reportdesk.core.Evidence;
 import com.reportdesk.core.EvidenceMeta;
+import com.reportdesk.core.InputValidator;
 import com.reportdesk.core.PriorityPolicy;
 import com.reportdesk.core.Report;
 import com.reportdesk.core.ReportCategory;
@@ -501,6 +502,15 @@ public final class ReportService {
         MessageKeys.ADMIN_RELEASED, Map.of("id", String.valueOf(updated.id())), updated);
   }
 
+  /** Shared note validation for single and bulk closes so neither path can bypass it. */
+  static InputValidator.Result validateCloseNote(InputValidator validator, String note) {
+    String safeNote = note == null ? "" : note.trim();
+    if (safeNote.isEmpty()) {
+      return InputValidator.Result.ok();
+    }
+    return validator.validateNote(safeNote);
+  }
+
   public OpResult close(Report report, Verdict verdict, Player staff, String note) {
 
     return close(
@@ -532,16 +542,13 @@ public final class ReportService {
 
     String safeNote = note == null ? "" : note.trim();
 
-    if (!safeNote.isEmpty()) {
+    var validation = validateCloseNote(plugin.validator(), safeNote);
 
-      var validation = plugin.validator().validateNote(safeNote);
+    if (!validation.valid()) {
 
-      if (!validation.valid()) {
-
-        return OpResult.fail(
-            MessageKeys.GENERAL_INVALID_INPUT,
-            Map.of("reason", validation.reason().name().toLowerCase(java.util.Locale.ROOT)));
-      }
+      return OpResult.fail(
+          MessageKeys.GENERAL_INVALID_INPUT,
+          Map.of("reason", validation.reason().name().toLowerCase(java.util.Locale.ROOT)));
     }
 
     String closeActor = staffName == null || staffName.isBlank() ? "console" : staffName;
@@ -618,6 +625,21 @@ public final class ReportService {
       return OpResult.fail(MessageKeys.ADMIN_BULK_EMPTY, Map.of());
     }
 
+    String safeNote = note == null ? "" : note.trim();
+
+    var validation = validateCloseNote(plugin.validator(), safeNote);
+
+    if (!validation.valid()) {
+
+      return OpResult.fail(
+          MessageKeys.GENERAL_INVALID_INPUT,
+          Map.of(
+              "reason", validation.reason().name().toLowerCase(java.util.Locale.ROOT),
+              "word", validation.word()));
+    }
+
+    String closeActor = staffName == null || staffName.isBlank() ? "console" : staffName;
+
     long now = System.currentTimeMillis();
 
     BulkClosePlan.Plan plan =
@@ -627,56 +649,81 @@ public final class ReportService {
             plugin.config().reports().bulkMax(),
             verdict,
             staffId,
-            staffName,
-            note,
+            closeActor,
+            safeNote,
             now);
 
     List<Report> actuallyClosed = new java.util.ArrayList<>();
 
-    for (Report updated : plan.toClose()) {
+    for (Report planned : plan.toClose()) {
 
-      Report original = plugin.repository().get(updated.id()).orElse(updated);
+      Report current = plugin.repository().get(planned.id()).orElse(null);
+
+      if (current == null || current.isTerminal()) {
+
+        continue;
+      }
+
+      // Cancellable ecosystem hook: match the single close path so third-party plugins
+      // cannot be bypassed by submitting a batch.
+      ReportPreCloseEvent preClose =
+          new ReportPreCloseEvent(current, verdict, staffId, closeActor, safeNote);
+      try {
+        Bukkit.getPluginManager().callEvent(preClose);
+      } catch (Throwable ignored) {
+        // A misbehaving listener must not break the bulk-close path.
+      }
+      if (preClose.isCancelled()) {
+
+        continue;
+      }
+
+      Report updated = current.withClosed(verdict, staffId, closeActor, safeNote, now);
 
       update(updated);
 
-      fireStatusChanged(updated, original.status(), updated.status());
+      fireStatusChanged(updated, current.status(), updated.status());
 
-      fireClosed(updated, verdict, staffId, staffName);
+      fireClosed(updated, verdict, staffId, closeActor);
 
-      plugin.notification().onClosed(updated, staffName);
+      plugin.notification().onClosed(updated, closeActor);
 
-      plugin.punishment().apply(updated, verdict, staffName);
+      plugin.punishment().apply(updated, verdict, closeActor);
 
       actuallyClosed.add(updated);
     }
 
+    int closedCount = actuallyClosed.size();
+
+    int skippedCount = plan.skipped() + (plan.toClose().size() - closedCount);
+
     fireBulkClosed(
         actuallyClosed,
         verdict,
-        staffName,
-        plan.closed(),
-        plan.skipped(),
+        closeActor,
+        closedCount,
+        skippedCount,
         plan.missing());
 
     // One consolidated audit entry for the whole batch, not one line per report.
 
     plugin.auditActor(
         "BULK_CLOSE",
-        staffName == null ? "console" : staffName,
+        closeActor,
         0L,
         verdict.name()
             + " | closed="
-            + plan.closed()
+            + closedCount
             + " skipped="
-            + plan.skipped()
+            + skippedCount
             + " missing="
             + plan.missing());
 
     Map<String, String> placeholders = new java.util.LinkedHashMap<>();
 
-    placeholders.put("closed", String.valueOf(plan.closed()));
+    placeholders.put("closed", String.valueOf(closedCount));
 
-    placeholders.put("skipped", String.valueOf(plan.skipped()));
+    placeholders.put("skipped", String.valueOf(skippedCount));
 
     placeholders.put("missing", String.valueOf(plan.missing()));
 

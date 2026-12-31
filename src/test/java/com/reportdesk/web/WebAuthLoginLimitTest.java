@@ -20,12 +20,20 @@
 package com.reportdesk.web;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.reportdesk.web.WebApiConfig.WebAccount;
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.Test;
 
@@ -190,5 +198,80 @@ class WebAuthLoginLimitTest {
             "",
             " 127.0.0.1 , example.com, ::1 ");
     assertEquals("127.0.0.1, 0:0:0:0:0:0:0:1", withProxies.trustedProxyIps());
+  }
+
+  @SuppressWarnings("unchecked")
+  private static ConcurrentHashMap<String, ?> accountLoginWindows(WebAuth auth) throws Exception {
+    Field field = WebAuth.class.getDeclaredField("accountLoginWindows");
+    field.setAccessible(true);
+    return (ConcurrentHashMap<String, ?>) field.get(auth);
+  }
+
+  @Test
+  void pruneEvictsExpiredPerUsernameLoginWindows() throws Exception {
+    AtomicLong now = new AtomicLong(1_000_000L);
+    WebAuth auth = new WebAuth(config(100, 2), now::get);
+    assertEquals(
+        WebAuth.LoginResult.INVALID_CREDENTIALS,
+        auth.login("bot-a", "wrong", "203.0.113.1").result());
+    assertEquals(
+        WebAuth.LoginResult.INVALID_CREDENTIALS,
+        auth.login("bot-b", "wrong", "203.0.113.2").result());
+    assertEquals(2, accountLoginWindows(auth).size());
+
+    now.addAndGet(60_001L);
+    auth.prune();
+    assertTrue(accountLoginWindows(auth).isEmpty());
+
+    // Fresh failures after pruning start from an empty window again.
+    assertEquals(
+        WebAuth.LoginResult.INVALID_CREDENTIALS,
+        auth.login("bot-a", "wrong", "203.0.113.3").result());
+    assertEquals(
+        WebAuth.LoginResult.INVALID_CREDENTIALS,
+        auth.login("bot-a", "wrong", "203.0.113.4").result());
+    assertEquals(
+        WebAuth.LoginResult.RATE_LIMITED,
+        auth.login("bot-a", "pw", "203.0.113.5").result());
+  }
+
+  @Test
+  void overlongUsernamesAreRejectedWithoutGrowingAccountWindows() throws Exception {
+    WebAuth auth = new WebAuth(config(10, 10));
+    String longName = "x".repeat(5_000);
+    for (int attempt = 0; attempt < 10; attempt++) {
+      assertEquals(
+          WebAuth.LoginResult.INVALID_CREDENTIALS,
+          auth.login(longName, "wrong", "203.0.113.1").result());
+    }
+    assertEquals(
+        WebAuth.LoginResult.RATE_LIMITED,
+        auth.login(longName, "pw", "203.0.113.1").result());
+    assertTrue(accountLoginWindows(auth).isEmpty());
+  }
+
+  @Test
+  void syncAccountsNeverExposesAnEmptyAccountSetToConcurrentLogins() throws Exception {
+    WebAuth auth = new WebAuth(config(10, 10));
+    List<WebAccount> accounts = List.of(new WebAccount("admin", WebAuth.digest("pw"), Set.of("admin")));
+    AtomicBoolean sawNoAccounts = new AtomicBoolean(false);
+    ExecutorService pool = Executors.newFixedThreadPool(4);
+    try {
+      for (int round = 0; round < 200; round++) {
+        pool.execute(
+            () -> {
+              if (auth.login("admin", "pw", "203.0.113.7").result()
+                  == WebAuth.LoginResult.NO_ACCOUNTS) {
+                sawNoAccounts.set(true);
+              }
+            });
+        pool.execute(() -> auth.syncAccounts(accounts));
+      }
+    } finally {
+      pool.shutdown();
+      assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));
+    }
+    assertFalse(sawNoAccounts.get());
+    assertEquals(WebAuth.LoginResult.OK, auth.login("admin", "pw", "203.0.113.8").result());
   }
 }

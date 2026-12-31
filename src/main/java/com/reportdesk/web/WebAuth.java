@@ -41,6 +41,9 @@ import java.util.function.LongSupplier;
  */
 public final class WebAuth {
 
+  /** Upper bound for a normalized username used as a per-account rate-limit key. */
+  private static final int MAX_USERNAME_LENGTH = 64;
+
   /** Result of a login attempt. */
   public enum LoginResult {
     OK,
@@ -76,8 +79,8 @@ public final class WebAuth {
 
   private final SecureRandom random = new SecureRandom();
 
-  /** Concurrency-safe: config reloads may swap accounts while HTTP workers are logging in. */
-  private final Map<String, WebApiConfig.WebAccount> accounts = new ConcurrentHashMap<>();
+  /** Replaced atomically on config reload so HTTP workers never observe a half-installed set. */
+  private volatile Map<String, WebApiConfig.WebAccount> accounts = Map.of();
 
   private final ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
 
@@ -101,11 +104,7 @@ public final class WebAuth {
   public WebAuth(WebApiConfig config, LongSupplier now) {
     this.config = config;
     this.now = now;
-    for (WebApiConfig.WebAccount account : config.users()) {
-      if (account.valid()) {
-        accounts.put(account.username(), account);
-      }
-    }
+    this.accounts = snapshotAccounts(config.users());
   }
 
   /**
@@ -144,15 +143,9 @@ public final class WebAuth {
    */
   public void syncAccounts(List<WebApiConfig.WebAccount> configured) {
     boolean wasTemporary = !bootstrapPasswordHash.isEmpty();
-    accounts.clear();
-    if (configured != null) {
-      for (WebApiConfig.WebAccount account : configured) {
-        if (account.valid()) {
-          accounts.put(account.username(), account);
-        }
-      }
-    }
-    if (!accounts.isEmpty()) {
+    Map<String, WebApiConfig.WebAccount> next = snapshotAccounts(configured);
+    if (!next.isEmpty()) {
+      accounts = next;
       if (wasTemporary) {
         // Permanent credentials replace a password that was never meant to outlive the session;
         // its full-permission sessions must not survive the switch.
@@ -163,7 +156,23 @@ public final class WebAuth {
     }
     if (!bootstrapPasswordHash.isEmpty()) {
       installBootstrapAccount();
+    } else {
+      accounts = next;
     }
+  }
+
+  private static Map<String, WebApiConfig.WebAccount> snapshotAccounts(
+      List<WebApiConfig.WebAccount> configured) {
+    if (configured == null || configured.isEmpty()) {
+      return Map.of();
+    }
+    Map<String, WebApiConfig.WebAccount> result = new java.util.LinkedHashMap<>();
+    for (WebApiConfig.WebAccount account : configured) {
+      if (account != null && account.valid()) {
+        result.put(account.username(), account);
+      }
+    }
+    return Map.copyOf(result);
   }
 
   private void revokeSessionsOf(String username) {
@@ -177,10 +186,11 @@ public final class WebAuth {
   }
 
   private void installBootstrapAccount() {
-    accounts.put(
-        "admin",
-        new WebApiConfig.WebAccount(
-            "admin", bootstrapPasswordHash, WebApiConfig.BOOTSTRAP_PERMISSIONS));
+    accounts =
+        Map.of(
+            "admin",
+            new WebApiConfig.WebAccount(
+                "admin", bootstrapPasswordHash, WebApiConfig.BOOTSTRAP_PERMISSIONS));
   }
 
   public List<String> usernames() {
@@ -200,6 +210,12 @@ public final class WebAuth {
         || loginRateLimited(
             normalized, accountLoginWindows, config.loginUserLimitPerMinute(), current)) {
       return LoginResponse.of(LoginResult.RATE_LIMITED);
+    }
+
+    // Still consume the per-IP failure window, but never store an unbounded username as a key.
+    if (normalized.length() > MAX_USERNAME_LENGTH) {
+      markLoginFailure(remoteKey, loginWindows, current);
+      return LoginResponse.of(LoginResult.INVALID_CREDENTIALS);
     }
 
     if (accounts.isEmpty()) {
@@ -397,6 +413,11 @@ public final class WebAuth {
     for (Map.Entry<String, Window> entry : new ArrayList<>(loginWindows.entrySet())) {
       if (current >= entry.getValue().resetAt()) {
         loginWindows.remove(entry.getKey());
+      }
+    }
+    for (Map.Entry<String, Window> entry : new ArrayList<>(accountLoginWindows.entrySet())) {
+      if (current >= entry.getValue().resetAt()) {
+        accountLoginWindows.remove(entry.getKey());
       }
     }
     for (Map.Entry<String, Session> entry : new ArrayList<>(streamTokens.entrySet())) {

@@ -95,23 +95,26 @@ public final class WatchlistService {
 
               int max = plugin.config().notifications().watchlistMaxTargets();
 
-              for (WatchEntry entry : loaded) {
+              synchronized (this) {
 
-                CopyOnWriteArrayList<WatchEntry> list =
-                    watches.computeIfAbsent(
-                        entry.staffId(), ignored -> new CopyOnWriteArrayList<>());
+                for (WatchEntry entry : loaded) {
 
-                if (contains(list, entry.targetKey()) || list.size() >= max) {
+                  CopyOnWriteArrayList<WatchEntry> list =
+                      watches.computeIfAbsent(
+                          entry.staffId(), ignored -> new CopyOnWriteArrayList<>());
 
-                  continue;
+                  if (contains(list, entry.targetKey()) || list.size() >= max) {
+
+                    continue;
+                  }
+
+                  list.add(entry);
                 }
 
-                list.add(entry);
-              }
+                for (CopyOnWriteArrayList<WatchEntry> list : watches.values()) {
 
-              for (CopyOnWriteArrayList<WatchEntry> list : watches.values()) {
-
-                list.sort(Comparator.comparingLong(WatchEntry::createdAt));
+                  list.sort(Comparator.comparingLong(WatchEntry::createdAt));
+                }
               }
 
               ready.set(true);
@@ -129,7 +132,7 @@ public final class WatchlistService {
    * Toggles a watch for a non-player identity (console / browser account). Bukkit state is never
    * touched, so this is safe to call from the web API's worker threads.
    */
-  public ToggleResult toggle(UUID staffId, String targetName) {
+  public synchronized ToggleResult toggle(UUID staffId, String targetName) {
 
     if (!enabled()) {
 
@@ -184,7 +187,7 @@ public final class WatchlistService {
   }
 
   /** Non-player counterpart of {@link #remove(Player, String)}. */
-  public ToggleResult remove(UUID staffId, String targetName) {
+  public synchronized ToggleResult remove(UUID staffId, String targetName) {
 
     if (!enabled()) {
 

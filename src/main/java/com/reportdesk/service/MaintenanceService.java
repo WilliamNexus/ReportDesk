@@ -52,6 +52,13 @@ public final class MaintenanceService {
 
   private final ReportDeskPlugin plugin;
 
+  /**
+   * Serializes the read-modify-write loops of auto-close and SLA alerting. Both are scheduled
+   * asynchronously on independent intervals (30 and 15 minutes), so they can fire at the same
+   * tick and must never overwrite each other's report state from a stale snapshot.
+   */
+  private final Object maintenanceLock = new Object();
+
   public MaintenanceService(ReportDeskPlugin plugin) {
 
     this.plugin = plugin;
@@ -78,46 +85,51 @@ public final class MaintenanceService {
           // the display order is irrelevant here.
           List<Report> snapshot = plugin.repository().snapshot();
 
-          if (config.reports().autoCloseEnabled() && config.reports().autoCloseDays() > 0) {
+          synchronized (maintenanceLock) {
 
-            long cutoff = now - config.reports().autoCloseDays() * 86_400_000L;
+            if (config.reports().autoCloseEnabled() && config.reports().autoCloseDays() > 0) {
 
-            for (Report report : snapshot) {
+              long cutoff = now - config.reports().autoCloseDays() * 86_400_000L;
 
-              if (report.isOpen() && report.createdAt() <= cutoff) {
+              for (Report report : snapshot) {
 
-                Report closed =
-                    report.withClosed(
-                        Verdict.AUTO_CLOSED,
-                        SYSTEM_ID,
-                        ReportService.SYSTEM_NAME,
-                        "auto-closed",
-                        now);
+                Report current = plugin.repository().get(report.id()).orElse(report);
 
-                plugin.repository().put(closed);
+                if (current.isOpen() && current.createdAt() <= cutoff) {
 
-                plugin.persistReport(closed);
+                  Report closed =
+                      current.withClosed(
+                          Verdict.AUTO_CLOSED,
+                          SYSTEM_ID,
+                          ReportService.SYSTEM_NAME,
+                          "auto-closed",
+                          now);
 
-                autoClosed++;
+                  plugin.repository().put(closed);
+
+                  plugin.persistReport(closed);
+
+                  autoClosed++;
+                }
               }
             }
-          }
 
-          if (config.reports().retentionDays() > 0) {
+            if (config.reports().retentionDays() > 0) {
 
-            long cutoff = now - config.reports().retentionDays() * 86_400_000L;
+              long cutoff = now - config.reports().retentionDays() * 86_400_000L;
 
-            for (Report report : new ArrayList<>(plugin.repository().snapshot())) {
+              for (Report report : new ArrayList<>(plugin.repository().snapshot())) {
 
-              if (report.isTerminal() && report.closedAt() > 0 && report.closedAt() <= cutoff) {
+                if (report.isTerminal() && report.closedAt() > 0 && report.closedAt() <= cutoff) {
 
-                plugin.repository().remove(report.id());
+                  plugin.repository().remove(report.id());
 
-                plugin.persistDelete(report.id());
+                  plugin.persistDelete(report.id());
 
-                plugin.storage().deleteEvidence(report.id());
+                  plugin.storage().deleteEvidence(report.id());
 
-                purgedReports++;
+                  purgedReports++;
+                }
               }
             }
           }
@@ -209,17 +221,22 @@ public final class MaintenanceService {
 
           List<Report> overdue = new ArrayList<>();
 
-          for (Report report : plugin.repository().snapshot()) {
+          synchronized (maintenanceLock) {
 
-            if (report.isOverdue(now) && report.slaAlertedAt() <= 0L) {
+            for (Report report : plugin.repository().snapshot()) {
 
-              Report updated = report.withSlaAlerted(now);
+              Report current = plugin.repository().get(report.id()).orElse(report);
 
-              plugin.repository().put(updated);
+              if (current.isOverdue(now) && current.slaAlertedAt() <= 0L) {
 
-              plugin.persistReport(updated);
+                Report updated = current.withSlaAlerted(now);
 
-              overdue.add(updated);
+                plugin.repository().put(updated);
+
+                plugin.persistReport(updated);
+
+                overdue.add(updated);
+              }
             }
           }
 
@@ -294,17 +311,20 @@ public final class MaintenanceService {
 
           int purgedReports = 0;
 
-          for (Report report : plugin.repository().snapshot()) {
+          synchronized (maintenanceLock) {
 
-            if (report.isTerminal() && report.closedAt() > 0 && report.closedAt() <= cutoff) {
+            for (Report report : plugin.repository().snapshot()) {
 
-              plugin.repository().remove(report.id());
+              if (report.isTerminal() && report.closedAt() > 0 && report.closedAt() <= cutoff) {
 
-              plugin.persistDelete(report.id());
+                plugin.repository().remove(report.id());
 
-              plugin.storage().deleteEvidence(report.id());
+                plugin.persistDelete(report.id());
 
-              purgedReports++;
+                plugin.storage().deleteEvidence(report.id());
+
+                purgedReports++;
+              }
             }
           }
 
