@@ -21,6 +21,7 @@ package com.reportdesk.storage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.reportdesk.config.PluginConfig;
@@ -44,6 +45,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CompletionException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -477,6 +479,118 @@ class FileStorageTest {
     assertEquals(6L, loaded.get(0).id());
 
     assertFalse(warnings.isEmpty());
+  }
+
+  @Test
+  void corruptSnapshotCompactionPreservesOriginalFileAndWal() throws IOException {
+
+    Path snapshot = temp.resolve("data").resolve("reports.json");
+    Path wal = temp.resolve("data").resolve("reports.log");
+    Files.createDirectories(snapshot.getParent());
+    String corrupt = "{not json";
+    Files.writeString(snapshot, corrupt, StandardCharsets.UTF_8);
+
+    Report fresh = TestFixtures.open(7L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+    storage.saveReport(fresh).join();
+
+    assertThrows(CompletionException.class, () -> storage.compactReports().join());
+
+    assertEquals(corrupt, Files.readString(snapshot, StandardCharsets.UTF_8));
+    assertTrue(Files.isRegularFile(wal));
+    assertTrue(Files.readString(wal, StandardCharsets.UTF_8).contains("\"id\":7"));
+    assertEquals(corrupt, Files.readString(onlyCorruptQuarantine(), StandardCharsets.UTF_8));
+    assertTrue(warnings.stream().anyMatch(w -> w.contains("snapshot writes are suspended")));
+  }
+
+  @Test
+  void partiallyCorruptSnapshotCompactionPreservesOriginalFileAndWal() throws IOException {
+
+    Path snapshot = temp.resolve("data").resolve("reports.json");
+    Path wal = temp.resolve("data").resolve("reports.log");
+    Files.createDirectories(snapshot.getParent());
+    String partial =
+        """
+{"schema":2,"reports":[
+{"id":0,"targetName":"nobody"},
+{"id":3,"targetName":"Bob","category":"chat","status":"OPEN","reporterId":"11111111-1111-1111-1111-111111111111"}
+]}
+""";
+    Files.writeString(snapshot, partial, StandardCharsets.UTF_8);
+
+    assertEquals(1, storage.loadReports().join().size());
+
+    Report fresh = TestFixtures.open(8L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 2_000L);
+    storage.saveReport(fresh).join();
+
+    assertThrows(CompletionException.class, () -> storage.compactReports().join());
+
+    assertEquals(partial, Files.readString(snapshot, StandardCharsets.UTF_8));
+    assertTrue(Files.isRegularFile(wal));
+    assertEquals(partial, Files.readString(onlyCorruptQuarantine(), StandardCharsets.UTF_8));
+  }
+
+  @Test
+  void saveReportsRefusesToOverwriteCorruptSnapshot() throws IOException {
+
+    Path snapshot = temp.resolve("data").resolve("reports.json");
+    Files.createDirectories(snapshot.getParent());
+    String corrupt = "{not json";
+    Files.writeString(snapshot, corrupt, StandardCharsets.UTF_8);
+
+    Report fresh = TestFixtures.open(9L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 3_000L);
+    assertThrows(CompletionException.class, () -> storage.saveReports(List.of(fresh)).join());
+
+    assertEquals(corrupt, Files.readString(snapshot, StandardCharsets.UTF_8));
+    assertEquals(corrupt, Files.readString(onlyCorruptQuarantine(), StandardCharsets.UTF_8));
+  }
+
+  @Test
+  void corruptQuarantineIgnoresBackupInterval() throws IOException {
+
+    PluginConfig.Storage settings =
+        new PluginConfig.Storage("data", true, 5, 60, 5, 1_000_000, 0L);
+    FileStorage backed = new FileStorage(temp, settings, warnings::add);
+    try {
+
+      Report first = TestFixtures.open(1L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+      backed.saveReports(List.of(first)).join();
+      // Second snapshot write sees an existing reports.json and creates the throttled backup.
+      backed.saveReports(List.of(first)).join();
+
+      try (var stream = Files.list(temp.resolve("data").resolve("backups"))) {
+        assertTrue(
+            stream.anyMatch(path -> path.getFileName().toString().startsWith("reports-")),
+            "expected an interval-throttled backup");
+      }
+
+      String corrupt = "{not json";
+      Files.writeString(
+          temp.resolve("data").resolve("reports.json"), corrupt, StandardCharsets.UTF_8);
+
+      Report second = TestFixtures.open(2L, TestFixtures.BOB, "Bob", "Charlie", "chat", 2_000L);
+      backed.saveReport(second).join();
+
+      assertThrows(CompletionException.class, () -> backed.compactReports().join());
+
+      assertEquals(corrupt, Files.readString(onlyCorruptQuarantine(), StandardCharsets.UTF_8));
+      assertTrue(Files.isRegularFile(temp.resolve("data").resolve("reports.log")));
+
+    } finally {
+
+      backed.shutdown();
+    }
+  }
+
+  private Path onlyCorruptQuarantine() throws IOException {
+    try (var stream = Files.list(temp.resolve("data"))) {
+      List<Path> files =
+          stream
+              .filter(path -> path.getFileName().toString().startsWith("reports-corrupt-"))
+              .filter(path -> path.getFileName().toString().endsWith(".json"))
+              .toList();
+      assertEquals(1, files.size(), () -> "expected one corrupt quarantine: " + files);
+      return files.get(0);
+    }
   }
 
   @Test

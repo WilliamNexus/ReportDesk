@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.3.7] | 2026-12-31 | 缺陷修复 | 保护损坏或部分读取的 `reports.json`，避免 WAL 压缩静默覆盖造成不可恢复数据丢失 |
 | [1.3.6] | 2026-12-31 | 安全加固 | 修复 `/api/bootstrap` 向受限账号下发敏感配置值及配置编辑审计日志明文记录密钥 |
 | [1.3.5] | 2026-12-31 | 缺陷修复 | 裸 `/report` 在 GUI 禁用时降级为聊天输入流程，不再成为死胡同 |
 | [1.3.4] | 2026-12-31 | 缺陷修复 | 修复审计日志分页超读取上限时丢失最新条目 |
@@ -48,6 +49,22 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.3.7] - 2026-12-31
+
+修复 `FileStorage` 在 `reports.json` 解析失败或包含损坏条目时可能被后续 WAL 压缩静默覆盖并造成不可恢复数据丢失的缺陷。此前 `readReportSnapshot()` 遇到 `IOException | RuntimeException` 仅告警并返回空或部分 Map，随后 `compactInPlace()` 或 `saveReports()` 会把「该快照 + 尚未压缩的 WAL 增量」写回 `reports.json` 并删除 `reports.log`；写前备份受 `backup-interval-minutes`（默认 60 分钟）节流，若最近已备份则直接跳过，原始快照字节随之被覆盖。现在一旦检测到快照读取失败或条目损坏，存储线程立即将原始文件原样隔离为 `data/reports-corrupt-<时间戳>.json`（不受备份间隔节流），并暂停覆盖 `reports.json` 与删除 `reports.log`；期间 `saveReport()` / `deleteReport()` 仍可继续追加 WAL，管理员恢复或修复快照并重启后自动解除限制。新增 4 个回归测试，全部 533 个 JUnit 测试（85 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.3.7`，`api-version` 保持 `'1.20'`，配置键、权限模型与对外行为契约不变。
+
+Fixed a data-loss defect in `FileStorage` where a failed or partial read of `reports.json` could be silently overwritten by a later WAL compaction. Previously `readReportSnapshot()` caught `IOException | RuntimeException` with a single warning and returned an empty or partial map; `compactInPlace()` or `saveReports()` then wrote that snapshot plus the pending WAL tail back to `reports.json` and deleted `reports.log`. The pre-write backup was throttled by `backup-interval-minutes` (60 by default), so a recent backup caused it to be skipped and the original snapshot bytes were lost. The storage thread now quarantines the untouched original file as `data/reports-corrupt-<timestamp>.json` (independent of the backup interval) as soon as a read failure or corrupt entry is detected, and suspends overwriting `reports.json` and deleting `reports.log`; `saveReport()` / `deleteReport()` may still append to the WAL, and the restriction clears automatically after the snapshot is repaired or restored and the server restarts. Four regression tests were added; all 533 JUnit tests (85 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.3.7`, `api-version` stays `'1.20'`, and configuration keys, permissions and external behaviour contracts are unchanged.
+
+### Fixed
+
+- `readReportSnapshot()` 区分「文件不存在」与「文件存在但整体解析失败或含无效/损坏条目」；后者将原始快照隔离为 `data/reports-corrupt-<时间戳>.json` 并输出含隔离路径的告警，隔离不受 `backup-on-save` 与 `backup-interval-minutes` 节流限制。
+- `compactInPlace()`、`saveReports()` 与 `writeReportSnapshot()` 在损坏保护生效时拒绝覆盖 `reports.json` 与清空 `reports.log`，同时保留 WAL 追加能力，避免已确认写入或历史记录被静默丢弃。
+- 新增 4 个回归测试：整体损坏快照压缩保护、部分条目损坏压缩保护、`saveReports()` 覆盖拒绝、备份节流期间仍执行损坏隔离。
+
+### Changed
+
+- `docs/07-storage-and-data.md` 补充损坏快照隔离与暂停写入的可靠性说明；构建与描述符版本同步为 `1.3.7`。
 
 ## [1.3.6] - 2026-12-31
 

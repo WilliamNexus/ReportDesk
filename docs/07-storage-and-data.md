@@ -45,6 +45,7 @@ plugins/ReportDesk/
 
 - 写快照用「临时文件 + `ATOMIC_MOVE`（不支持时回退普通 move）」，避免半写文件。
 - 读取时跳过损坏/非法的行或条目并告警，不中断整体加载。
+- 损坏快照保护：若 `reports.json` 存在但整体解析失败或含无效/损坏条目，立即把原始文件原样隔离为 `data/reports-corrupt-<时间戳>.json`（不受 `backup-interval-minutes` 节流），并暂停覆盖 `reports.json` 与删除 `reports.log`；期间单条写入仍可追加 WAL，管理员恢复快照并重启后自动解除。
 - 读取 WAL 时丢弃末尾空白/截断行，崩溃导致的半行不会污染回放。
 - `reports.json` 兼容 schema v1 与 v2；未知版本按 v1 处理并告警。
 - 若关闭超时未合并，WAL 保留在磁盘，下次启动重放——已确认的写入不丢。

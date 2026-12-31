@@ -103,6 +103,12 @@ public final class FileStorage {
   /** Accessed only on the storage executor thread; never from the main thread. */
   private int walEntriesSinceCompact;
 
+  /**
+   * Set when reports.json exists but cannot be read completely; suspends full-snapshot overwrites
+   * and WAL deletion until the file is repaired externally. Accessed only on the storage executor.
+   */
+  private boolean snapshotCorrupt;
+
   public FileStorage(
       Path pluginDataFolder, PluginConfig.Storage settings, Consumer<String> warning) {
     PluginConfig.Storage effective =
@@ -180,6 +186,7 @@ public final class FileStorage {
     }
     return run(
         () -> {
+          validateSnapshotHealth();
           Map<Long, Report> merged = replayInto(base, readWalEntries());
           writeReportSnapshot(merged);
           clearWal();
@@ -272,7 +279,9 @@ public final class FileStorage {
     if (pending.isEmpty()) {
       return;
     }
-    Map<Long, Report> merged = replayInto(readReportSnapshot(), pending);
+    Map<Long, Report> base = readReportSnapshot();
+    ensureSnapshotWritable();
+    Map<Long, Report> merged = replayInto(base, pending);
     writeReportSnapshot(merged);
     clearWal();
   }
@@ -326,6 +335,7 @@ public final class FileStorage {
 
   /** Writes the snapshot file atomically after optionally backing up the current one. */
   private void writeReportSnapshot(Map<Long, Report> snapshot) throws IOException {
+    ensureSnapshotWritable();
     Files.createDirectories(dataDir);
     Path target = dataDir.resolve(REPORTS_FILE);
     if (backupOnSave) {
@@ -380,13 +390,20 @@ public final class FileStorage {
     return merged;
   }
 
-  /** Reads the reports.json snapshot (v1 or v2 format) into a plain map. */
+  /**
+   * Reads the reports.json snapshot (v1 or v2 format) into a plain map. When the file exists but
+   * cannot be read completely (IO failure, malformed JSON, or invalid entries), the original bytes
+   * are quarantined once and full-snapshot overwrites are suspended so a later compaction cannot
+   * replace them with a partial snapshot plus the pending WAL tail.
+   */
   private Map<Long, Report> readReportSnapshot() {
     Path file = dataDir.resolve(REPORTS_FILE);
     if (!Files.isRegularFile(file)) {
       return Map.of();
     }
     Map<Long, Report> snapshot = new LinkedHashMap<>();
+    boolean partial = false;
+    String failure = null;
     try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
       JsonObject rootObject = JsonParser.parseReader(reader).getAsJsonObject();
       int version =
@@ -401,9 +418,11 @@ public final class FileStorage {
           if (report != null && report.id() > 0 && !report.targetName().isBlank()) {
             snapshot.put(report.id(), report);
           } else {
+            partial = true;
             warn("Skipped an invalid report entry in reports.json");
           }
         } catch (RuntimeException exception) {
+          partial = true;
           warn("Skipped a corrupt report entry: " + exception.getMessage());
         }
       }
@@ -411,9 +430,64 @@ public final class FileStorage {
         warn("reports.json has unknown schema " + version + "; treating it as a v1 snapshot");
       }
     } catch (IOException | RuntimeException exception) {
-      warn("Failed to read reports.json: " + exception.getMessage());
+      failure = "Failed to read reports.json: " + exception.getMessage();
+      warn(failure);
+    }
+    if (partial || failure != null) {
+      suspendSnapshotWrites(
+          file,
+          failure != null ? failure : "reports.json contains invalid or corrupt report entries");
     }
     return snapshot;
+  }
+
+  /**
+   * Preserves the original snapshot bytes outside the interval-throttled backup rotation and
+   * suspends writes that would replace reports.json or delete reports.log.
+   */
+  private void suspendSnapshotWrites(Path file, String reason) {
+    String quarantine = quarantineCorruptSnapshot(file);
+    snapshotCorrupt = true;
+    warn(
+        reason
+            + "; original file preserved at "
+            + quarantine
+            + "; snapshot writes are suspended until it is repaired");
+  }
+
+  private String quarantineCorruptSnapshot(Path file) {
+    if (snapshotCorrupt) {
+      return "(already quarantined)";
+    }
+    String timestamp =
+        DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS")
+            .withZone(ZoneId.systemDefault())
+            .format(Instant.now());
+    Path target = dataDir.resolve("reports-corrupt-" + timestamp + ".json");
+    try {
+      Files.copy(file, target, StandardCopyOption.REPLACE_EXISTING);
+      return target.toAbsolutePath().toString();
+    } catch (IOException exception) {
+      warn("Failed to quarantine corrupt reports.json: " + exception.getMessage());
+      return "(quarantine failed)";
+    }
+  }
+
+  /** Validates the on-disk snapshot before a full replacement that bypasses readReportSnapshot(). */
+  private void validateSnapshotHealth() throws IOException {
+    if (!snapshotCorrupt) {
+      readReportSnapshot();
+    }
+    ensureSnapshotWritable();
+  }
+
+  /** Fails fast when reports.json is known to be incomplete, preserving the file and WAL. */
+  private void ensureSnapshotWritable() throws IOException {
+    if (snapshotCorrupt) {
+      throw new IOException(
+          "Refusing to overwrite reports.json or clear reports.log: the snapshot is corrupt or "
+              + "incomplete; restore reports.json from the preserved copy and restart");
+    }
   }
 
   /**
