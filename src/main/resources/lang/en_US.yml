@@ -998,6 +998,7 @@ Detect Java Client Language
         max-body-bytes: 'Max Body Bytes'
         page-size: 'Default Page Size'
         snapshot-limit: 'Snapshot Report Limit'
+        task-history-limit: 'Task History Limit'
       metrics:
         enabled: 'Enable bStats Telemetry'
         service-id: 'bStats Plugin ID'
@@ -1259,6 +1260,7 @@ Probe Java clients for their system region language (best-effort).
         max-body-bytes: 'Maximum request body size in bytes.'
         page-size: 'Default page size for API collections.'
         snapshot-limit: 'Maximum reports returned by the dashboard snapshot in one call.'
+        task-history-limit: 'Maximum export and maintenance task statuses kept in memory.'
       metrics:
         enabled: 'Whether to send anonymous aggregate data to bStats. When off, no client is created and no request is made.'
         service-id: 'bStats plugin id, issued after registering the plugin on bstats.org. 0 means not registered yet, so nothing is reported.'

@@ -787,7 +787,8 @@ public final class ConfigLoader {
         turnstileEnabled,
         turnstileSiteKey,
         turnstileSecretKey,
-        trustedProxyIps);
+        trustedProxyIps,
+        integer(section, "task-history-limit", 50, 1, 500));
   }
 
   private boolean validBindAddress(String value) {

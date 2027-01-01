@@ -60,7 +60,18 @@ public final class WebAuth {
     }
   }
 
-  public record Session(String username, Set<String> permissions, long expiresAt) {
+  /** Outcome of an administrator's session revocation request. */
+  public enum RevokeResult {
+    REVOKED,
+    NOT_FOUND,
+    SELF_DENIED
+  }
+
+  /** Non-secret view of an active session for the console's session management panel. */
+  public record SessionView(
+      String id, String username, Set<String> permissions, long expiresAt, boolean current) {}
+
+  public record Session(String id, String username, Set<String> permissions, long expiresAt) {
 
     public boolean alive(long now) {
       return now < expiresAt;
@@ -241,7 +252,7 @@ public final class WebAuth {
 
     long ttl = config.tokenTtlMinutes() * 60_000L;
 
-    sessions.put(token, new Session(normalized, account.permissions(), current + ttl));
+    sessions.put(token, new Session(idFor(token), normalized, account.permissions(), current + ttl));
 
     return new LoginResponse(LoginResult.OK, token);
   }
@@ -314,8 +325,69 @@ public final class WebAuth {
     String stream = newToken();
     long ttl = Math.min(120_000L, config.tokenTtlMinutes() * 60_000L);
     streamTokens.put(
-        stream, new Session(session.username(), session.permissions(), now.getAsLong() + ttl));
+        stream,
+        new Session(
+            idFor(stream), session.username(), session.permissions(), now.getAsLong() + ttl));
     return stream;
+  }
+
+  /**
+   * Non-secret active-session view for the admin console. Tokens, digests and rate-limit windows
+   * are never included; {@code id} is a short prefix of the token's SHA-256 digest.
+   */
+  public List<SessionView> sessionViews(String currentToken) {
+    long current = now.getAsLong();
+    String currentId = currentToken == null ? "" : idFor(currentToken.trim());
+    List<SessionView> views = new ArrayList<>();
+    for (Session session : sessions.values()) {
+      if (session.alive(current)) {
+        views.add(
+            new SessionView(
+                session.id(),
+                session.username(),
+                session.permissions(),
+                session.expiresAt(),
+                session.id().equals(currentId)));
+      }
+    }
+    views.sort(
+        java.util.Comparator.comparing(SessionView::username)
+            .thenComparingLong(SessionView::expiresAt)
+            .thenComparing(SessionView::id));
+    return views;
+  }
+
+  /**
+   * Revokes an active session by its non-secret id. Refuses to revoke the caller's own session so
+   * an administrator cannot accidentally lock themselves out of the console; use {@code logout}
+   * for that. Revoking a session also drops its SSE stream tokens.
+   */
+  public RevokeResult revokeSession(String id, String currentToken) {
+    if (id == null || id.isBlank()) {
+      return RevokeResult.NOT_FOUND;
+    }
+    String target = id.trim();
+    String currentId = currentToken == null ? "" : idFor(currentToken.trim());
+    if (target.equals(currentId)) {
+      return RevokeResult.SELF_DENIED;
+    }
+    List<String> revokedUsers = new ArrayList<>();
+    boolean found = false;
+    for (Map.Entry<String, Session> entry : new ArrayList<>(sessions.entrySet())) {
+      if (entry.getValue().id().equals(target)) {
+        sessions.remove(entry.getKey());
+        requestWindows.remove(entry.getKey());
+        revokedUsers.add(entry.getValue().username());
+        found = true;
+      }
+    }
+    if (!found) {
+      return RevokeResult.NOT_FOUND;
+    }
+    for (String username : revokedUsers) {
+      streamTokens.values().removeIf(stream -> stream.username().equals(username));
+    }
+    return RevokeResult.REVOKED;
   }
 
   /** Authenticates a stream token. Returns null when it is unknown or expired. */
@@ -361,6 +433,11 @@ public final class WebAuth {
       builder.append(String.format(Locale.ROOT, "%02x", value & 0xFF));
     }
     return builder.toString();
+  }
+
+  /** Short, one-way public identifier derived from a token; never used for authentication. */
+  static String idFor(String token) {
+    return digest(token == null ? "" : token).substring(0, 12);
   }
 
   private static String base36(byte[] bytes) {

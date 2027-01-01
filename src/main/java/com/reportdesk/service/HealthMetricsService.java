@@ -27,7 +27,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.command.CommandSender;
 
 /**
@@ -62,7 +61,9 @@ public final class HealthMetricsService {
 
   private final ReportDeskPlugin plugin;
 
-  private final AtomicBoolean computing = new AtomicBoolean();
+  private final Object computationLock = new Object();
+
+  private volatile CompletableFuture<Snapshot> inFlight;
 
   private volatile Snapshot cache;
 
@@ -160,7 +161,68 @@ public final class HealthMetricsService {
   /** True while an async aggregation is in flight; used to fold duplicate requests. */
   public boolean isComputing() {
 
-    return computing.get();
+    CompletableFuture<Snapshot> pending = inFlight;
+
+    return pending != null && !pending.isDone();
+  }
+
+  /**
+   * Returns the cached snapshot when fresh, otherwise starts (or joins) one async aggregation.
+   * Used by the Web console's health view so it reuses the exact {@code /reports metrics} numbers
+   * and TTL cache without ever touching files on the HTTP worker or the server main thread.
+   */
+  public CompletableFuture<Snapshot> snapshot() {
+
+    Snapshot cached = cache;
+
+    if (cached != null && cacheFresh(System.currentTimeMillis())) {
+
+      return CompletableFuture.completedFuture(cached);
+    }
+
+    CompletableFuture<Snapshot> pending = inFlight;
+
+    if (pending != null && !pending.isDone()) {
+
+      return pending;
+    }
+
+    synchronized (computationLock) {
+
+      pending = inFlight;
+
+      if (pending != null && !pending.isDone()) {
+
+        return pending;
+      }
+
+      CompletableFuture<Snapshot> next = CompletableFuture.supplyAsync(this::compute);
+
+      inFlight = next;
+
+      next.whenComplete(
+          (result, throwable) -> {
+            if (throwable == null) {
+
+              cache = result;
+
+            } else {
+
+              plugin.getLogger()
+                  .warning("Metrics aggregation failed: " + throwable.getMessage());
+            }
+
+            synchronized (computationLock) {
+
+              if (inFlight == next) {
+
+                inFlight = null;
+              }
+            }
+          });
+
+      return next;
+    }
   }
 
   /**
@@ -172,16 +234,22 @@ public final class HealthMetricsService {
    */
   public void send(CommandSender sender) {
 
-    Snapshot snapshot = cache;
+    Snapshot cached = cache;
 
-    if (snapshot != null && cacheFresh(System.currentTimeMillis())) {
+    boolean fresh = cached != null && cacheFresh(System.currentTimeMillis());
 
-      render(sender, snapshot, true);
+    if (fresh) {
+
+      render(sender, cached, true);
 
       return;
     }
 
-    if (!computing.compareAndSet(false, true)) {
+    boolean joined = isComputing();
+
+    CompletableFuture<Snapshot> pending = snapshot();
+
+    if (joined) {
 
       sender.sendMessage(
           plugin.messagesFor(sender).prefixed(MessageKeys.ADMIN_METRICS_COMPUTING, Map.of()));
@@ -189,28 +257,20 @@ public final class HealthMetricsService {
       return;
     }
 
-    CompletableFuture.supplyAsync(this::compute)
-        .whenComplete(
-            (result, throwable) -> {
-              computing.set(false);
+    pending.whenComplete(
+        (result, throwable) -> {
+          if (throwable != null) {
 
-              if (throwable != null) {
+            sender.sendMessage(
+                plugin
+                    .messagesFor(sender)
+                    .prefixed(MessageKeys.ADMIN_METRICS_FAILED, Map.of()));
 
-                plugin.getLogger()
-                    .warning("Metrics aggregation failed: " + throwable.getMessage());
+            return;
+          }
 
-                sender.sendMessage(
-                    plugin
-                        .messagesFor(sender)
-                        .prefixed(MessageKeys.ADMIN_METRICS_FAILED, Map.of()));
-
-                return;
-              }
-
-              cache = result;
-
-              plugin.runOnMain(() -> render(sender, result, false));
-            });
+          plugin.runOnMain(() -> render(sender, result, false));
+        });
   }
 
   /** Assembles one full snapshot; must never run on the main thread (file IO). */

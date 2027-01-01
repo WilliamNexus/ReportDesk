@@ -50,6 +50,7 @@ import java.util.Set;
  * @param turnstileSecretKey private Turnstile secret used to verify tokens server-side
  * @param trustedProxyIps comma-separated IP literals of reverse proxies allowed to set forwarded
  *     headers; empty disables proxy awareness
+ * @param taskHistoryLimit maximum number of in-memory export/maintenance task statuses retained
  */
 public record WebApiConfig(
     boolean enabled,
@@ -69,7 +70,50 @@ public record WebApiConfig(
     boolean turnstileEnabled,
     String turnstileSiteKey,
     String turnstileSecretKey,
-    String trustedProxyIps) {
+    String trustedProxyIps,
+    int taskHistoryLimit) {
+
+  /** Backwards-compatible constructor for callers that do not override the task history limit. */
+  public WebApiConfig(
+      boolean enabled,
+      String bind,
+      int port,
+      List<WebAccount> users,
+      int tokenTtlMinutes,
+      int rateLimitPerMinute,
+      int loginLimitPerMinute,
+      int loginUserLimitPerMinute,
+      int maxBodyBytes,
+      int pageSize,
+      int snapshotLimit,
+      boolean sseEnabled,
+      int sseHeartbeatSeconds,
+      int maxSseClients,
+      boolean turnstileEnabled,
+      String turnstileSiteKey,
+      String turnstileSecretKey,
+      String trustedProxyIps) {
+    this(
+        enabled,
+        bind,
+        port,
+        users,
+        tokenTtlMinutes,
+        rateLimitPerMinute,
+        loginLimitPerMinute,
+        loginUserLimitPerMinute,
+        maxBodyBytes,
+        pageSize,
+        snapshotLimit,
+        sseEnabled,
+        sseHeartbeatSeconds,
+        maxSseClients,
+        turnstileEnabled,
+        turnstileSiteKey,
+        turnstileSecretKey,
+        trustedProxyIps,
+        50);
+  }
 
   /** Permission keys accepted from config.yml and echoed to the browser. */
   public static final Set<String> VALID_PERMISSIONS =
@@ -92,6 +136,7 @@ public record WebApiConfig(
     snapshotLimit = clamp(snapshotLimit, 1, 20_000, 1_000);
     sseHeartbeatSeconds = clamp(sseHeartbeatSeconds, 5, 300, 25);
     maxSseClients = clamp(maxSseClients, 1, 200, 25);
+    taskHistoryLimit = clamp(taskHistoryLimit, 1, 500, 50);
     // The public site key is only ever shown to the browser; the private secret is
     // used solely for the server-side verify call. Both are trimmed and null-safe.
     turnstileSiteKey = turnstileSiteKey == null ? "" : turnstileSiteKey.trim();
@@ -118,7 +163,8 @@ public record WebApiConfig(
         false,
         "",
         "",
-        "");
+        "",
+        50);
   }
 
   private static int clamp(int value, int min, int max, int fallback) {

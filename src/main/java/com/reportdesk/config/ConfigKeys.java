@@ -401,6 +401,7 @@ public final class ConfigKeys {
           intKey("web-api.max-body-bytes", config -> config.webApi().maxBodyBytes()),
           intKey("web-api.page-size", config -> config.webApi().pageSize()),
           intKey("web-api.snapshot-limit", config -> config.webApi().snapshotLimit()),
+          intKey("web-api.task-history-limit", config -> config.webApi().taskHistoryLimit()),
           bool("metrics.enabled", config -> config.metrics().enabled()),
           intKey("metrics.service-id", config -> config.metrics().serviceId()),
           intKey(

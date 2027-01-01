@@ -385,6 +385,15 @@ h1,h2,h3,h4{text-wrap:balance;}
 .btn-danger:hover{background:color-mix(in srgb,var(--rose) 18%,transparent);border-color:color-mix(in srgb,var(--rose) 42%,transparent);color:var(--rose-text);}
 .btn-ghost{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
 .btn-ghost:hover{background:var(--glass-fill);border-color:transparent;}
+.btn-sm{height:28px;padding:0 10px;font-size:11.5px;border-radius:8px;}
+.task-badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  padding:2px 8px;border-radius:6px;border:1px solid var(--line);
+  background:var(--hover);color:var(--text-2);
+}
+.task-badge.ok{color:var(--accent-text);border-color:color-mix(in srgb,var(--accent) 28%,transparent);background:var(--accent-soft);}
+.task-badge.fail{color:var(--rose-text);border-color:color-mix(in srgb,var(--rose) 28%,transparent);background:var(--rose-soft);}
+.task-badge.run{color:var(--amber-text);border-color:color-mix(in srgb,var(--amber) 28%,transparent);background:var(--amber-soft);}
 
 /* Selects & fields */
 .select{
@@ -402,6 +411,18 @@ h1,h2,h3,h4{text-wrap:balance;}
 .select:hover{border-color:var(--glass-line-2);color:var(--text);background-color:var(--glass-fill-hover);}
 .select:focus{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--ring);}
 .select option{background:var(--surface-3);color:var(--text);}
+.tool-input{
+  height:36px;padding:0 12px;border-radius:10px;
+  background:var(--glass-fill);border:1px solid var(--glass-line);
+  color:var(--text);font-size:12.5px;font-family:inherit;outline:none;
+  box-shadow:var(--glass-inner);
+  transition:border-color .16s,box-shadow .16s;
+}
+.tool-input::placeholder{color:var(--text-3);}
+.tool-input:focus{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--ring);}
+:where(button,input,select,textarea,a):focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
 
 .field{margin-bottom:14px;}
 .field label{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin-bottom:6px;letter-spacing:.01em;}
@@ -2495,6 +2516,10 @@ h1,h2,h3,h4{text-wrap:balance;}
             导出报表
           </button>
         </div>
+        <div class="panel" id="healthPanel" style="display:none;margin-bottom:16px">
+          <div class="panel-head"><h3>运行健康度</h3><small>与 <span class="mono">/reports metrics</span> 同源（24 小时窗口与 TTL 缓存）</small></div>
+          <div class="panel-body"><div class="mini-grid" id="healthCards"></div></div>
+        </div>
         <div id="analyticsBody"></div>
       </section>
 
@@ -2508,12 +2533,19 @@ h1,h2,h3,h4{text-wrap:balance;}
         </div>
         <div class="panel">
           <div class="toolbar">
-            <div class="search-wrap" style="width:240px">
+            <div class="search-wrap" style="width:220px">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input type="text" id="auditSearch" placeholder="搜索操作人 / 详情…" autocomplete="off" />
+              <input type="text" id="auditSearch" placeholder="搜索操作人 / 详情…" autocomplete="off" aria-label="搜索操作日志详情" />
             </div>
+            <input type="text" class="tool-input" id="auditActor" placeholder="按操作人筛选…" autocomplete="off" aria-label="按操作人筛选" style="width:165px" />
+            <select class="select" id="auditRange" aria-label="按时间范围筛选">
+              <option value="all">全部时间</option>
+              <option value="24h">近 24 小时</option>
+              <option value="7d">近 7 天</option>
+              <option value="30d">近 30 天</option>
+            </select>
             <div style="flex:1"></div>
-            <select class="select" id="auditType">
+            <select class="select" id="auditType" aria-label="按角色筛选">
               <option value="all">全部角色</option>
               <option value="STAFF">管理员</option>
               <option value="PLAYER">玩家</option>
@@ -2521,13 +2553,8 @@ h1,h2,h3,h4{text-wrap:balance;}
               <option value="SYSTEM">系统</option>
               <option value="CONSOLE">控制台</option>
             </select>
-            <select class="select" id="auditAction">
+            <select class="select" id="auditAction" aria-label="按动作筛选">
               <option value="all">全部动作</option>
-              <option value="submit">提交</option>
-              <option value="claim">受理</option>
-              <option value="close">结案</option>
-              <option value="config">配置</option>
-              <option value="delete">删除</option>
             </select>
           </div>
           <div class="table-wrap">
@@ -2617,6 +2644,16 @@ h1,h2,h3,h4{text-wrap:balance;}
         </div>
 
         <div class="panel" style="margin-bottom:16px">
+          <div class="panel-head"><h3>任务状态</h3><small>导出与维护任务的最近执行结果</small></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th style="width:165px">提交时间</th><th style="width:165px">任务类型</th><th style="width:100px">状态</th><th style="width:120px">操作人</th><th>结果</th></tr></thead>
+              <tbody id="taskBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:16px">
           <div class="panel-head"><h3>数据概览</h3><small>运行时</small></div>
           <div class="panel-body">
             <div class="mini-grid" id="mStats"></div>
@@ -2658,6 +2695,16 @@ h1,h2,h3,h4{text-wrap:balance;}
           <div class="panel">
             <div class="panel-head"><h3>权限节点</h3><small>对应 plugin.yml 的 permission，与游戏内判定一致</small></div>
             <div class="panel-body"><div class="perm-grid" id="permGrid"></div></div>
+          </div>
+
+          <div class="panel" id="sessionPanel" style="grid-column:1/-1;display:none">
+            <div class="panel-head"><h3>活动会话</h3><small>仅 admin 可查看与吊销其他会话；吊销不影响当前登录</small></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:150px">账户</th><th>权限节点</th><th style="width:170px">到期时间</th><th style="width:120px">操作</th></tr></thead>
+                <tbody id="sessionBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -3113,10 +3160,15 @@ const S = {
   playerPage: 1,
   playerPageSize: 10,
   auditQ: '',
+  auditActor: '',
+  auditRange: 'all',
   auditType: 'all',
   auditAction: 'all',
   auditPage: 1,
   auditPageSize: 10,
+  auditTotalPages: 1,
+  auditTotalItems: 0,
+  auditActionCatalog: [],
   cfgSection: 'reports',
   cfgQ: '',
   cfgOnlyChanged: false,
@@ -3128,6 +3180,9 @@ const S = {
 let reports = [];
 let audit = [];
 let watch = [];
+let health = null;
+let sessions = [];
+let tasks = [];
 let token = '';
 let boot = null;
 let sse = null;
@@ -3215,7 +3270,21 @@ async function loadAll() {
     try {
       const auditData = await api('/api/audit?page=1');
       audit = auditData.items || [];
+      S.auditTotalPages = auditData.totalPages || 1;
+      S.auditTotalItems = auditData.totalItems != null ? auditData.totalItems : audit.length;
+      S.auditActionCatalog = auditData.actions || [];
+      syncAuditActions();
     } catch (_) { audit = []; }
+
+    // R6 operational panels: each is permission-gated on the server (admin for metrics/sessions,
+    // owner-scoped tasks for everyone). Degrade each independently so restricted accounts still
+    // load the core console without any 403 aborting login.
+    try { health = await api('/api/metrics'); }
+    catch (_) { health = null; }
+    try { sessions = ((await api('/api/sessions')).items) || []; }
+    catch (_) { sessions = []; }
+    try { tasks = ((await api('/api/tasks')).items) || []; }
+    catch (_) { tasks = []; }
 
     applyBootstrapPresentation();
     rerender();
@@ -3233,7 +3302,7 @@ async function startSse() {
     if (!exchanged.token) return;
     sse = new EventSource('/api/events?token=' + encodeURIComponent(exchanged.token));
     const reload = debounce(() => { loadAll(); }, 350);
-    ['reports', 'refresh', 'config', 'watchlist'].forEach(ev => sse.addEventListener(ev, reload));
+    ['reports', 'refresh', 'config', 'watchlist', 'tasks'].forEach(ev => sse.addEventListener(ev, reload));
     sse.addEventListener('error', () => {
       if (!sse) return;
       sse.close();
@@ -3891,29 +3960,51 @@ function renderAnalytics(){
 }
 
 /* ---------------- 渲染：操作日志 ---------------- */
+// Browser-only quick range presets; the server applies the resulting epoch bound to the audit query.
+const AUDIT_RANGE_MS = { '24h': 86400000, '7d': 604800000, '30d': 2592000000 };
+
+function syncAuditActions(){
+  const merged = new Set(S.auditActionCatalog);
+  if (S.auditAction !== 'all') merged.add(S.auditAction);
+  const list = [...merged].sort();
+  const sel = $('#auditAction');
+  if (!sel) return;
+  const keep = S.auditAction;
+  sel.innerHTML = '<option value="all">全部动作</option>'
+    + list.map(a => `<option value="${escapeHTML(a)}">${escapeHTML(a)}</option>`).join('');
+  sel.value = keep;
+}
+
 async function loadAudit(){
   try {
-    const type = S.auditType && S.auditType !== 'all' ? '&type=' + encodeURIComponent(S.auditType) : '';
-    const q = S.auditQ.trim() ? '&q=' + encodeURIComponent(S.auditQ.trim()) : '';
-    const data = await api('/api/audit?page=1' + type + q);
+    const params = new URLSearchParams();
+    params.set('page', String(S.auditPage));
+    if (S.auditType && S.auditType !== 'all') params.set('type', S.auditType);
+    if (S.auditAction && S.auditAction !== 'all') params.set('action', S.auditAction);
+    if (S.auditQ.trim()) params.set('q', S.auditQ.trim());
+    if (S.auditActor.trim()) params.set('actor', S.auditActor.trim());
+    const rangeMs = AUDIT_RANGE_MS[S.auditRange];
+    if (rangeMs) params.set('from', String(Date.now() - rangeMs));
+    const data = await api('/api/audit?' + params.toString());
     audit = data.items || [];
-  } catch (_) { audit = []; }
+    S.auditPage = data.page || 1;
+    S.auditTotalPages = data.totalPages || 1;
+    S.auditTotalItems = data.totalItems != null ? data.totalItems : audit.length;
+    S.auditActionCatalog = [...new Set([...S.auditActionCatalog, ...(data.actions || [])])];
+    syncAuditActions();
+  } catch (_) {
+    audit = [];
+    S.auditTotalItems = 0;
+    S.auditTotalPages = 1;
+  }
   renderAudit();
 }
 
 function renderAudit(){
-  let list = audit.slice();
-  if (S.auditAction !== 'all') list = list.filter(a => a.action === S.auditAction);
-  const q = S.auditQ.trim().toLowerCase();
-  if (q) list = list.filter(a => a.actor.toLowerCase().includes(q) || String(a.actorType || '').toLowerCase().includes(q) || a.detail.toLowerCase().includes(q) || String(a.reportId).includes(q));
-
-  const totalPages = Math.max(1, Math.ceil(list.length / S.auditPageSize));
+  const totalPages = Math.max(1, S.auditTotalPages || 1);
   if (S.auditPage > totalPages) S.auditPage = totalPages;
-  const start = (S.auditPage - 1) * S.auditPageSize;
-  const items = list.slice(start, start + S.auditPageSize);
-
-  const actCls = a => ['submit','claim','close','delete','config'].includes(a) ? a : '';
-  $('#auditBody').innerHTML = items.length ? items.map(a => `
+  const actCls = a => ['submit','claim','close','delete','config'].includes(a.toLowerCase()) ? a.toLowerCase() : '';
+  $('#auditBody').innerHTML = audit.length ? audit.map(a => `
     <tr>
       <td class="mono" style="color:var(--text-3)">${fmtTime(a.at)}</td>
       <td>${escapeHTML((a.actorType ? '[' + a.actorType + '] ' : '') + a.actor)}</td>
@@ -3922,7 +4013,7 @@ function renderAudit(){
       <td style="white-space:normal;font-size:12px">${escapeHTML(a.detail)}</td>
     </tr>`).join('') : `<tr><td colspan="5"><div class="empty"><p>没有匹配的操作记录</p></div></td></tr>`;
 
-  $('#auditPageInfo').textContent = `共 ${list.length} 条记录`;
+  $('#auditPageInfo').textContent = `共 ${S.auditTotalItems} 条记录`;
   const btns = [`<button class="page-btn" data-apage="prev" ${S.auditPage===1?'disabled':''} aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>`];
   const ap = [];
   for (let i = 1; i <= totalPages; i++){
@@ -3931,9 +4022,112 @@ function renderAudit(){
   }
   ap.forEach(i => btns.push(i === '...'
     ? '<span class="page-btn" style="cursor:default;opacity:.5">…</span>'
-    : `<button class="page-btn ${i===S.auditPage?'active':''}" data-apage="${i}">${i}</button>`));
+    : `<button class="page-btn ${i===S.auditPage?'active':''}" data-apage="${i}" aria-label="第 ${i} 页">${i}</button>`));
   btns.push(`<button class="page-btn" data-apage="next" ${S.auditPage===totalPages?'disabled':''} aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`);
   $('#auditPageBtns').innerHTML = btns.join('');
+}
+
+/* ---------------- 渲染：运行健康度 / 任务状态 / 活动会话 ---------------- */
+function fmtBytes(n){
+  const v = Number(n) || 0;
+  if (v < 1024) return v + ' B';
+  if (v < 1048576) return (v / 1024).toFixed(1) + ' KiB';
+  if (v < 1073741824) return (v / 1048576).toFixed(1) + ' MiB';
+  return (v / 1073741824).toFixed(1) + ' GiB';
+}
+
+function renderHealth(){
+  const panel = $('#healthPanel');
+  if (!panel) return;
+  if (!health || health.error){ panel.style.display = 'none'; return; }
+  panel.style.display = '';
+  const items = [
+    ['24h 提交', health.createdLast24h],
+    ['24h 结案', health.closedLast24h],
+    ['未结案', health.open],
+    ['逾期', health.overdue],
+    ['关注目标', health.watchedTargets],
+    ['举报数据', fmtBytes(health.storageBytes)],
+    ['备份占用', fmtBytes(health.backupBytes)],
+    ['审计行数', health.auditLines],
+  ];
+  $('#healthCards').innerHTML = items.map(([lab, val]) =>
+    `<div class="mini"><b>${escapeHTML(String(val))}</b><small>${escapeHTML(lab)}</small></div>`).join('');
+}
+
+function renderTasks(){
+  const body = $('#taskBody');
+  if (!body) return;
+  if (!tasks.length){
+    body.innerHTML = '<tr><td colspan="5"><div class="empty"><p>暂无导出或维护任务记录</p></div></td></tr>';
+    return;
+  }
+  const label = { SUCCESS: '成功', FAILED: '失败', RUNNING: '执行中' };
+  const cls = { SUCCESS: 'ok', FAILED: 'fail', RUNNING: 'run' };
+  body.innerHTML = tasks.slice(0, 30).map(t => `
+    <tr>
+      <td class="mono" style="color:var(--text-3)">${fmtTime(t.createdAt)}</td>
+      <td class="mono">${escapeHTML(t.type)}</td>
+      <td><span class="task-badge ${cls[t.status] || ''}">${escapeHTML(label[t.status] || t.status)}</span></td>
+      <td>${escapeHTML(t.owner)}</td>
+      <td style="white-space:normal;font-size:12px">${escapeHTML(t.message || '—')}</td>
+    </tr>`).join('');
+}
+
+function renderSessions(){
+  const panel = $('#sessionPanel');
+  if (!panel) return;
+  if (!can('admin') || !sessions.length){ panel.style.display = 'none'; return; }
+  panel.style.display = '';
+  $('#sessionBody').innerHTML = sessions.map(s => `
+    <tr>
+      <td>${escapeHTML(s.username)}${s.current ? ' <span class="info" style="font-size:11px">（当前）</span>' : ''}</td>
+      <td style="white-space:normal;font-size:11.5px">${escapeHTML((s.permissions || []).join(', '))}</td>
+      <td class="mono" style="color:var(--text-3)">${fmtTime(s.expiresAt)}</td>
+      <td><button class="btn btn-sm" data-revoke="${escapeHTML(s.id)}" ${s.current ? 'disabled' : ''} aria-label="吊销 ${escapeHTML(s.username)} 的会话">${s.current ? '当前会话' : '吊销'}</button></td>
+    </tr>`).join('');
+}
+
+async function revokeSession(id){
+  confirmAsk('吊销会话', '该会话的 Bearer token 与 SSE 连接将立即失效。确定继续？', '吊销', async () => {
+    try {
+      const res = await api('/api/sessions/revoke', { method: 'POST', body: { id } });
+      if (!res.ok) throw new Error(res.status || 'revoke_failed');
+      toast('success', '会话已吊销');
+      await loadAll();
+    } catch (e) { toast('error', '吊销失败：' + e.message); }
+  });
+}
+
+async function refreshTasks(){
+  try { tasks = ((await api('/api/tasks')).items) || []; }
+  catch (_) { tasks = []; }
+  renderTasks();
+}
+
+async function serverExport(){
+  try {
+    const res = await fetch('/api/export', { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+    if (!res.ok){
+      let err = {};
+      try { err = await res.json(); } catch (_) {}
+      throw new Error(err.error || ('HTTP ' + res.status));
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ReportDesk_export_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    await refreshTasks();
+    toast('success', '全量举报 CSV 已导出');
+  } catch (e) {
+    await refreshTasks();
+    toast('error', '导出失败：' + e.message);
+  }
 }
 
 /* ---------------- 渲染：配置 ---------------- */
@@ -4553,6 +4747,9 @@ function rerender(){
   renderPlayers();
   renderWatchlist();
   renderAnalytics();
+  renderHealth();
+  renderTasks();
+  renderSessions();
   renderAudit();
   renderConfig();
   renderMaintenance();
@@ -5014,18 +5211,23 @@ function bind(){
     const b = e.target.closest('[data-unwatch]'); if (b) removeWatch(b.dataset.unwatch);
   });
 
-  /* 审计 */
+  /* 审计（多维筛选均在服务端执行并分页） */
   $('#auditSearch').addEventListener('input', debounce(e => { S.auditQ = e.target.value; S.auditPage = 1; loadAudit(); }, 180));
+  $('#auditActor').addEventListener('input', debounce(e => { S.auditActor = e.target.value; S.auditPage = 1; loadAudit(); }, 180));
+  $('#auditRange').addEventListener('change', e => { S.auditRange = e.target.value; S.auditPage = 1; loadAudit(); });
   $('#auditType').addEventListener('change', e => { S.auditType = e.target.value; S.auditPage = 1; loadAudit(); });
-  $('#auditAction').addEventListener('change', e => { S.auditAction = e.target.value; S.auditPage = 1; renderAudit(); });
+  $('#auditAction').addEventListener('change', e => { S.auditAction = e.target.value; S.auditPage = 1; loadAudit(); });
   $('#auditPageBtns').addEventListener('click', e => {
     const b = e.target.closest('[data-apage]'); if (!b || b.disabled) return;
     const v = b.dataset.apage;
-    const total = Math.max(1, Math.ceil(audit.length / S.auditPageSize));
+    const total = Math.max(1, S.auditTotalPages || 1);
     if (v === 'prev') S.auditPage = Math.max(1, S.auditPage - 1);
     else if (v === 'next') S.auditPage = Math.min(total, S.auditPage + 1);
     else S.auditPage = +v;
-    renderAudit();
+    loadAudit();
+  });
+  $('#sessionBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-revoke]'); if (b && !b.disabled) revokeSession(b.dataset.revoke);
   });
 
   /* 配置 */
@@ -5100,11 +5302,16 @@ function bind(){
     try { await api('/api/config/reload', { method: 'POST' }); toast('success', '配置已重载'); await loadAll(); }
     catch (e) { toast('error', e.message); }
   });
-  $('#mExport').addEventListener('click', () => exportReports(filteredReports(), '全部'));
+  $('#mExport').addEventListener('click', () => {
+    // Privileged accounts get the server-side audited export with task status feedback;
+    // restricted accounts gracefully fall back to the local CSV of visible reports.
+    if (can('maintenance')) serverExport();
+    else exportReports(filteredReports(), '当前可见');
+  });
   $('#mBackup').addEventListener('click', async () => {
     if (!can('maintenance')){ toast('error', '你没有维护权限'); return; }
-    try { await api('/api/maintenance/backup', { method: 'POST' }); toast('success', '已触发异步存储备份'); }
-    catch (e) { toast('error', e.message); }
+    try { await api('/api/maintenance/backup', { method: 'POST' }); await refreshTasks(); toast('success', '已触发异步存储备份'); }
+    catch (e) { await refreshTasks(); toast('error', e.message); }
   });
   $('#mPurge').addEventListener('click', () => {
     if (!can('maintenance')){ toast('error', '你没有维护权限'); return; }

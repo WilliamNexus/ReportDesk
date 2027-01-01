@@ -36,6 +36,9 @@ import com.reportdesk.core.ReportPriority;
 import com.reportdesk.core.ReportStatus;
 import com.reportdesk.core.Verdict;
 import com.reportdesk.service.ConfigEditService;
+import com.reportdesk.service.HealthMetricsService;
+import com.reportdesk.storage.AuditQuery;
+import com.reportdesk.storage.AuditStorage;
 import com.reportdesk.storage.CsvExporter;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -111,6 +114,9 @@ public final class WebApiServer {
   /** Revision-keyed aggregation cache shared by all read endpoints. */
   private final WebAggregates aggregates = new WebAggregates();
 
+  /** Bounded in-memory status history for export and maintenance tasks (roadmap R6). */
+  private final WebTaskRegistry tasks;
+
   private final Gson gson = new Gson();
 
   private final ExecutorService workers;
@@ -149,6 +155,7 @@ public final class WebApiServer {
     this.plugin = plugin;
     this.config = config;
     this.auth = auth;
+    this.tasks = new WebTaskRegistry(config.taskHistoryLimit());
     this.trustedProxies = ClientIpResolver.parseTrustedProxies(config.trustedProxyIps(), null);
     this.sse = new WebSseHub(plugin::warning);
     this.turnstileClient =
@@ -453,6 +460,33 @@ public final class WebApiServer {
       return;
     }
 
+    if ("/api/metrics".equals(path) && "GET".equals(method)) {
+      // Same aggregate semantics and TTL cache as /reports metrics; no extra statistics definition.
+      require(session, "admin");
+      sendJson(exchange, 200, metrics());
+      return;
+    }
+
+    if ("/api/sessions".equals(path) && "GET".equals(method)) {
+      require(session, "admin");
+      sendJson(exchange, 200, Map.of("items", auth.sessionViews(token)));
+      return;
+    }
+
+    if ("/api/sessions/revoke".equals(path) && "POST".equals(method)) {
+      require(session, "admin");
+      sendJson(exchange, 200, revokeSession(exchange, token, session));
+      return;
+    }
+
+    if ("/api/tasks".equals(path) && "GET".equals(method)) {
+      sendJson(
+          exchange,
+          200,
+          Map.of("items", tasks.snapshot(session.username(), session.has("admin"))));
+      return;
+    }
+
     if ("/api/bootstrap".equals(path) && "GET".equals(method)) {
       sendJson(exchange, 200, bootstrap(session));
       return;
@@ -518,12 +552,17 @@ public final class WebApiServer {
       // Exporting the whole repository exposes report contents and IP hashes, so it is gated by
       // the maintenance permission (the same node the console labels "export / cleanup / backup").
       require(session, "maintenance");
-      sendBytes(
-          exchange,
-          200,
-          "text/csv; charset=utf-8",
-          ("\ufeff" + CsvExporter.toCsv(plugin.repository().snapshot()))
-              .getBytes(StandardCharsets.UTF_8));
+      String taskId = tasks.begin("export.csv", session.username());
+      try {
+        byte[] payload =
+            ("\ufeff" + CsvExporter.toCsv(plugin.repository().snapshot()))
+                .getBytes(StandardCharsets.UTF_8);
+        sendBytes(exchange, 200, "text/csv; charset=utf-8", payload);
+        taskSucceeded(taskId, "bytes=" + payload.length);
+      } catch (RuntimeException exception) {
+        taskFailed(taskId, exception.getMessage());
+        throw exception;
+      }
       return;
     }
 
@@ -1142,38 +1181,72 @@ public final class WebApiServer {
   // Audit
   // -------------------------------------------------------------------
 
+  /**
+   * Operational health view for the console. Reuses {@link HealthMetricsService#snapshot()} and
+   * therefore the same 24-hour window, overdue SLA definition, TTL cache and directory sizes as
+   * {@code /reports metrics}. Aggregation never runs on the HTTP worker or the server main thread.
+   */
+  private Map<String, Object> metrics() {
+    HealthMetricsService.Snapshot snapshot;
+    try {
+      snapshot = plugin.healthMetrics().snapshot().get(10, TimeUnit.SECONDS);
+    } catch (Exception exception) {
+      return Map.of("error", "metrics_unavailable");
+    }
+    if (snapshot == null) {
+      return Map.of("error", "metrics_unavailable");
+    }
+    Map<String, Object> result = new LinkedHashMap<>();
+    result.put("createdLast24h", snapshot.createdLast24h());
+    result.put("closedLast24h", snapshot.closedLast24h());
+    result.put("open", snapshot.open());
+    result.put("overdue", snapshot.overdue());
+    result.put("watchedTargets", snapshot.watchedTargets());
+    result.put("storageBytes", snapshot.storageBytes());
+    result.put("backupBytes", snapshot.backupBytes());
+    result.put("auditBytes", snapshot.auditBytes());
+    result.put("auditLines", snapshot.auditLines());
+    result.put("computedAt", snapshot.computedAt());
+    result.put(
+        "cached",
+        plugin.healthMetrics().cacheFresh(System.currentTimeMillis()));
+    return result;
+  }
+
+  private Map<String, Object> revokeSession(
+      HttpExchange exchange, String token, WebAuth.Session session) throws IOException {
+    JsonObject body = body(exchange);
+    WebAuth.RevokeResult result = auth.revokeSession(string(body, "id"), token);
+    Map<String, Object> response = new LinkedHashMap<>();
+    response.put("ok", result == WebAuth.RevokeResult.REVOKED);
+    response.put("status", result.name());
+    if (result == WebAuth.RevokeResult.REVOKED) {
+      plugin.logWeb("WEB_SESSION_REVOKE", session.username(), 0L, string(body, "id"));
+    }
+    return response;
+  }
+
   private Map<String, Object> audit(HttpExchange exchange) {
     Map<String, String> query = query(exchange);
     int page = parseInt(query.get("page"), 1);
-    String q = query.getOrDefault("q", "");
-    String rawType = query.get("type");
-    AuditEntry.ActorType filter =
-        rawType == null || rawType.isBlank() || "all".equalsIgnoreCase(rawType)
-            ? null
-            : AuditEntry.parseType(rawType);
-    if (filter == AuditEntry.ActorType.UNKNOWN) {
-      filter = null;
-    }
+    AuditQuery filter = auditQuery(query);
     int size = config.pageSize();
 
-    CompletableFuture<List<String>> linesFuture =
-        q.isBlank()
-            ? plugin.auditStorage().readPage(page, size, filter)
-            : plugin.auditStorage().search(q, size * 20, filter);
-
-    List<String> lines;
+    AuditStorage.AuditResult result;
     try {
-      lines = linesFuture.get(5, TimeUnit.SECONDS);
+      result = plugin.auditStorage().query(filter, page, size).get(5, TimeUnit.SECONDS);
     } catch (Exception exception) {
-      lines = List.of();
+      result = new AuditStorage.AuditResult(List.of(), 1, 1, 0);
     }
 
     List<Map<String, Object>> rows = new ArrayList<>();
-    for (String line : lines) {
+    Set<String> actions = new java.util.LinkedHashSet<>();
+    for (String line : result.lines()) {
       AuditEntry entry = AuditEntry.fromLine(line);
       if (entry == null) {
         continue;
       }
+      actions.add(entry.action());
       Map<String, Object> row = new LinkedHashMap<>();
       row.put("at", entry.timestamp());
       row.put("actor", entry.actorName());
@@ -1185,11 +1258,52 @@ public final class WebApiServer {
       rows.add(row);
     }
 
-    Map<String, Object> result = new LinkedHashMap<>();
-    result.put("items", rows);
-    result.put("page", page);
-    result.put("totalItems", rows.size());
-    return result;
+    Map<String, Object> response = new LinkedHashMap<>();
+    response.put("items", rows);
+    response.put("page", result.page());
+    response.put("totalPages", result.totalPages());
+    response.put("totalItems", result.totalItems());
+    response.put("actions", actions.stream().sorted().toList());
+    return response;
+  }
+
+  /** Parses multi-dimensional audit filters; invalid time bounds are ignored rather than throwing. */
+  static AuditQuery auditQuery(Map<String, String> query) {
+    String rawType = query.get("type");
+    AuditEntry.ActorType type =
+        rawType == null || rawType.isBlank() || "all".equalsIgnoreCase(rawType)
+            ? null
+            : AuditEntry.parseType(rawType);
+    if (type == AuditEntry.ActorType.UNKNOWN) {
+      type = null;
+    }
+    String action = query.get("action");
+    if (action != null && "all".equalsIgnoreCase(action.trim())) {
+      action = "";
+    }
+    return new AuditQuery(
+        type,
+        query.getOrDefault("actor", ""),
+        action == null ? "" : action,
+        query.getOrDefault("q", ""),
+        parseTimeBound(query.get("from")),
+        parseTimeBound(query.get("to")));
+  }
+
+  /** Accepts epoch milliseconds or an ISO-8601 instant; invalid or non-positive values mean unset. */
+  static long parseTimeBound(String value) {
+    if (value == null || value.isBlank()) {
+      return 0L;
+    }
+    try {
+      return Math.max(0L, Long.parseLong(value.trim()));
+    } catch (NumberFormatException ignored) {
+      try {
+        return Math.max(0L, java.time.Instant.parse(value.trim()).toEpochMilli());
+      } catch (RuntimeException invalid) {
+        return 0L;
+      }
+    }
   }
 
   // -------------------------------------------------------------------
@@ -1248,12 +1362,15 @@ public final class WebApiServer {
 
     if ("/api/config/reload".equals(path) && "POST".equals(method)) {
       require(session, "config");
+      String taskId = tasks.begin("config.reload", session.username());
       try {
         runOnMain(plugin::reloadAll);
         plugin.logWeb("WEB_RELOAD", session.username(), 0L, "");
         broadcast("config", "{}");
+        taskSucceeded(taskId, "reloaded");
         sendJson(exchange, 200, Map.of("ok", true));
       } catch (RuntimeException exception) {
+        taskFailed(taskId, exception.getMessage());
         sendJson(exchange, 500, Map.of("error", "reload_failed"));
       }
       return;
@@ -1280,10 +1397,16 @@ public final class WebApiServer {
           body.has("confirm")
               && body.get("confirm").isJsonPrimitive()
               && body.get("confirm").getAsBoolean();
+      // The dry-run (confirm=false) is a preflight check, not a task; only confirmed restores
+      // create a status entry so the task list never fills with confirmation probes.
+      String taskId = confirm ? tasks.begin("config.restore", session.username()) : null;
       ConfigEditService.Result result;
       try {
         result = plugin.configEditor().restore(name, confirm).get(20, TimeUnit.SECONDS);
       } catch (Exception exception) {
+        if (taskId != null) {
+          taskFailed(taskId, exception.getMessage());
+        }
         sendJson(exchange, 500, Map.of("error", "restore_failed"));
         return;
       }
@@ -1295,6 +1418,11 @@ public final class WebApiServer {
       if (result.ok()) {
         plugin.logWeb("WEB_CONFIG_RESTORE", session.username(), 0L, result.newValue());
         broadcast("config", "{}");
+        if (taskId != null) {
+          taskSucceeded(taskId, result.newValue());
+        }
+      } else if (taskId != null) {
+        taskFailed(taskId, result.status().name());
       }
       sendJson(exchange, 200, response);
       return;
@@ -1321,6 +1449,7 @@ public final class WebApiServer {
       int days = body.has("days") && body.get("days").isJsonPrimitive()
           ? body.get("days").getAsInt()
           : plugin.config().reports().retentionDays();
+      String taskId = tasks.begin("maintenance.purge", session.username());
       // The purge runs fully asynchronous: the repository mutations are thread-safe and the
       // file work happens on the storage executors. Waiting on the future from this HTTP
       // worker (never from the main thread) keeps the server thread free of blocking IO.
@@ -1331,21 +1460,30 @@ public final class WebApiServer {
         purged = outcome.purgedReports();
       } catch (Exception exception) {
         plugin.warning("[web-api] purge failed: " + exception.getMessage());
+        taskFailed(taskId, exception.getMessage());
         sendJson(exchange, 500, Map.of("error", "purge_failed"));
         return;
       }
       plugin.logWeb("WEB_PURGE", session.username(), 0L, "days=" + days + " removed=" + purged);
+      taskSucceeded(taskId, "days=" + days + " removed=" + purged);
       broadcast("reports", "{}");
       sendJson(exchange, 200, Map.of("purged", purged));
       return;
     }
 
     if ("/api/maintenance/backup".equals(path)) {
-      runOnMain(
-          () -> {
-            plugin.reportService().flush();
-            plugin.logWeb("WEB_BACKUP", session.username(), 0L, "");
-          });
+      String taskId = tasks.begin("maintenance.backup", session.username());
+      try {
+        runOnMain(
+            () -> {
+              plugin.reportService().flush();
+              plugin.logWeb("WEB_BACKUP", session.username(), 0L, "");
+            });
+        taskSucceeded(taskId, "flush queued");
+      } catch (RuntimeException exception) {
+        taskFailed(taskId, exception.getMessage());
+        throw exception;
+      }
       sendJson(exchange, 200, Map.of("ok", true));
       return;
     }
@@ -1357,7 +1495,15 @@ public final class WebApiServer {
         sendJson(exchange, 400, Map.of("error", "confirm_required"));
         return;
       }
-      int removed = callOnMain(() -> clearReports(true, session.username()));
+      String taskId = tasks.begin("maintenance.clear-closed", session.username());
+      int removed;
+      try {
+        removed = callOnMain(() -> clearReports(true, session.username()));
+      } catch (RuntimeException exception) {
+        taskFailed(taskId, exception.getMessage());
+        throw exception;
+      }
+      taskSucceeded(taskId, "removed=" + removed);
       broadcast("reports", "{}");
       sendJson(exchange, 200, Map.of("removed", removed));
       return;
@@ -1370,7 +1516,15 @@ public final class WebApiServer {
         sendJson(exchange, 400, Map.of("error", "confirm_required"));
         return;
       }
-      int removed = callOnMain(() -> clearReports(false, session.username()));
+      String taskId = tasks.begin("maintenance.clear-all", session.username());
+      int removed;
+      try {
+        removed = callOnMain(() -> clearReports(false, session.username()));
+      } catch (RuntimeException exception) {
+        taskFailed(taskId, exception.getMessage());
+        throw exception;
+      }
+      taskSucceeded(taskId, "removed=" + removed);
       broadcast("reports", "{}");
       sendJson(exchange, 200, Map.of("removed", removed));
       return;
@@ -1502,6 +1656,16 @@ public final class WebApiServer {
           task.run();
           return null;
         });
+  }
+
+  private void taskSucceeded(String id, String message) {
+    tasks.succeed(id, message);
+    broadcast("tasks", "{}");
+  }
+
+  private void taskFailed(String id, String message) {
+    tasks.fail(id, message);
+    broadcast("tasks", "{}");
   }
 
   // Broadcasting from the main thread is safe: the hub only writes to socket streams and never

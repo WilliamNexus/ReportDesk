@@ -998,6 +998,7 @@ gui:
         max-body-bytes: '请求体最大字节数'
         page-size: '接口默认分页大小'
         snapshot-limit: '快照最大举报数'
+        task-history-limit: '任务状态保留数'
       metrics:
         enabled: '启用 bStats 遥测'
         service-id: 'bStats 插件 ID'
@@ -1259,6 +1260,7 @@ gui:
         max-body-bytes: '单个请求体允许的最大字节数。'
         page-size: '接口默认分页大小。'
         snapshot-limit: '仪表盘一次性拉取的最大举报数。'
+        task-history-limit: '内存中保留的导出与维护任务状态条数。'
       metrics:
         enabled: '是否向 bStats 发送匿名汇总数据。关闭后不创建客户端、不产生网络请求。'
         service-id: 'bStats 插件 ID；在 bstats.org 注册插件后获得。0 表示尚未注册，此时不上报。'

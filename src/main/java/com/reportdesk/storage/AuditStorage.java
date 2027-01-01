@@ -173,6 +173,14 @@ public final class AuditStorage {
 
   public record AuditPage(List<String> lines, int page, int totalPages) {}
 
+  /**
+   * Paginated result of a multi-dimensional audit query. {@code totalItems} counts the matched
+   * entries collected within the bounded {@link #MAX_READ_LINES} scan cap, so the browser can show
+   * an accurate count without scanning unbounded history on a busy server.
+   */
+  public record AuditResult(
+      List<String> lines, int page, int totalPages, int totalItems) {}
+
   /** Reads newest entries first and returns the requested page. */
   public CompletableFuture<List<String>> readPage(int page, int pageSize) {
 
@@ -200,11 +208,29 @@ public final class AuditStorage {
   public CompletableFuture<AuditPage> readPageInfo(
       int page, int pageSize, AuditEntry.ActorType filter) {
 
+    return query(
+            filter == null
+                ? AuditQuery.NONE
+                : new AuditQuery(filter, "", "", "", 0L, 0L),
+            page,
+            pageSize)
+        .thenApply(result -> new AuditPage(result.lines(), result.page(), result.totalPages()));
+  }
+
+  /**
+   * Multi-dimensional audit query (actor type, actor, action, keyword and time range), newest
+   * entries first. Runs exclusively on the audit executor so neither HTTP workers nor the server
+   * main thread ever touch the log files.
+   */
+  public CompletableFuture<AuditResult> query(AuditQuery filter, int page, int pageSize) {
+
+    AuditQuery query = filter == null ? AuditQuery.NONE : filter;
+
     return CompletableFuture.supplyAsync(
         () -> {
           if (!Files.isDirectory(directory)) {
 
-            return new AuditPage(List.of(), 1, 1);
+            return new AuditResult(List.of(), 1, 1, 0);
           }
 
           List<Path> files;
@@ -223,7 +249,7 @@ public final class AuditStorage {
 
             warn("Failed to list audit logs: " + exception.getMessage());
 
-            return new AuditPage(List.of(), 1, 1);
+            return new AuditResult(List.of(), 1, 1, 0);
           }
 
           List<String> lines = new ArrayList<>();
@@ -251,7 +277,9 @@ public final class AuditStorage {
 
               String line = fileLines.get(index);
 
-              if (filter == null || entryMatches(line, filter)) {
+              // Unfiltered reads preserve legacy/corrupt line compatibility: no entry parsing is
+              // needed, so the fastest path is identical to the pre-R6 readPageInfo behaviour.
+              if (query.isUnfiltered() || query.matches(AuditEntry.fromLine(line))) {
 
                 lines.add(line);
 
@@ -270,15 +298,17 @@ public final class AuditStorage {
 
           int size = Math.max(1, pageSize);
 
-          int totalPages = Math.max(1, (lines.size() + size - 1) / size);
+          int totalItems = lines.size();
+
+          int totalPages = Math.max(1, (totalItems + size - 1) / size);
 
           int safePage = Math.max(1, Math.min(page, totalPages));
 
-          int from = Math.min(lines.size(), (safePage - 1) * size);
+          int from = Math.min(totalItems, (safePage - 1) * size);
 
-          int to = Math.min(lines.size(), from + size);
+          int to = Math.min(totalItems, from + size);
 
-          return new AuditPage(List.copyOf(lines.subList(from, to)), safePage, totalPages);
+          return new AuditResult(List.copyOf(lines.subList(from, to)), safePage, totalPages, totalItems);
         },
         executor);
   }

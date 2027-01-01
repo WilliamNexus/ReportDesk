@@ -22,12 +22,13 @@
 | 玩家目录 | 按玩家聚合的举报与被举报记录 | 基础可见 |
 | 关注列表 | 管理关注中的玩家 | `watch` |
 | 数据分析 | 统计、趋势与 SLA 概览 | 基础可见 |
-| 审计 | 管理操作记录 | `admin` |
-| 配置 | 可视化在线编辑与热重载、搜索、备份 | `config` |
-| 维护 | 清理、备份、导出 | `maintenance` |
-| 账号 | 查看当前会话与权限 | 基础 |
+| 审计 | 管理操作记录；按时间范围、操作人、角色、动作与关键字多维筛选 | `admin` |
+| 统计报表 | 运行健康度卡片（与 `/reports metrics` 同源） | `admin`（403 时自动隐藏） |
+| 配置 | 可视化在线编辑与热重载、搜索、备份、恢复 | `config` |
+| 维护 | 清理、备份、导出与任务状态回显 | `maintenance` |
+| 账号 | 查看当前会话与权限；活动会话列表与吊销 | 基础 / 会话管理需 `admin` |
 
-界面支持浅色/深色主题与多语言；语言字典由服务端 `WebI18n` 下发（见 [10 国际化](10-internationalization.md)）。受限账号登录时，无权接口返回 403，界面自动降级而不阻断控制台。
+界面支持浅色/深色主题与多语言；语言字典由服务端 `WebI18n` 下发（见 [10 国际化](10-internationalization.md)）。受限账号登录时，无权接口返回 403，界面自动降级而不阻断控制台：健康度与会话管理面板自动隐藏，导出降级为本地可见数据 CSV，任务列表仅显示本人发起的任务。
 
 ## 8.3 账号与权限
 
@@ -71,6 +72,10 @@ web-api:
 | POST | `/api/login` | 登录，返回 token / 用户名 / 权限 |
 | POST | `/api/logout` | 登出 |
 | GET | `/api/me` | 当前会话信息 |
+| GET | `/api/metrics` | 运行健康度（需 `admin`；与 `/reports metrics` 共用 24 小时窗口、SLA 逾期口径与 TTL 缓存） |
+| GET | `/api/sessions` | 活动会话视图（需 `admin`；只返回非密 id、账户名、权限、到期时间，不含 token） |
+| POST | `/api/sessions/revoke` | 吊销指定会话（需 `admin`；body `{id}`，拒绝吊销自身，写 `WEB_SESSION_REVOKE` 审计） |
+| GET | `/api/tasks` | 导出与维护任务状态（所有会话可读；普通会话仅见本人任务，`admin` 可见全部） |
 | POST | `/api/stream-token` | 换取 SSE 短期 token |
 | GET | `/api/turnstile` | 是否启用人机校验与 site key（登录前可用） |
 | GET | `/api/health` | 健康检查（含版本），无需鉴权 |
@@ -87,8 +92,8 @@ web-api:
 | GET | `/api/reports/{id}` | 单条详情；有 `evidence` 权限时附带证据摘要 |
 | GET | `/api/reports/{id}/full-evidence` | 完整证据（需 `evidence`） |
 | GET | `/api/players` | 玩家目录 |
-| GET | `/api/audit` | 操作日志（需 `admin`；支持 `?q=`、`?page=`、`?type=STAFF\|PLAYER\|WEB\|SYSTEM\|CONSOLE`） |
-| GET | `/api/export` | 全量举报 CSV（需 `maintenance`） |
+| GET | `/api/audit` | 操作日志（需 `admin`；支持 `?q=`、`?page=`、`?type=STAFF\|PLAYER\|WEB\|SYSTEM\|CONSOLE`、`?actor=`、`?action=`、`?from=`、`?to=`；时间与动作筛选在服务端异步执行，返回 `page` / `totalPages` / `totalItems` / `actions`） |
+| GET | `/api/export` | 全量举报 CSV（需 `maintenance`；结果记入 `/api/tasks`） |
 
 **举报操作**（均为 POST，按操作需不同权限）
 
@@ -113,8 +118,8 @@ web-api:
 | GET / POST | `/api/config*` | 配置的读取与在线编辑（需 `config`；敏感项以 `********` 掩码展示，提交掩码值被拒绝，审计日志不记录明文） |
 | GET | `/api/config/backups` | 列出 config.yml 备份文件名，最新优先（需 `config`；返回 `{backups: [...]}`） |
 | POST | `/api/config/restore` | 恢复备份（需 `config`；`{name: "latest"\|编号\|文件名, confirm: bool}`；`confirm=false` 返回 `CONFIRM_REQUIRED`，`confirm=true` 自动备份当前配置、原子恢复并重载，写 `WEB_CONFIG_RESTORE` 审计） |
-| POST | `/api/maintenance/*` | 清理、备份等维护操作 |
-| GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`） |
+| POST | `/api/maintenance/*` | 清理、备份等维护操作；执行结果记入 `/api/tasks` 并广播 `tasks` SSE 事件 |
+| GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`；包含 `tasks` 任务状态变更事件） |
 
 > HTTP 接口面向控制台自身，可能随 UI 演进调整。跨插件集成请使用稳定的 Java API（见 [09 开发者 API](09-api-events-extensions.md)）。
 

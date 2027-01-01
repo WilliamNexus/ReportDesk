@@ -258,6 +258,7 @@
 | `max-body-bytes` | `65536` | 请求体最大字节 |
 | `page-size` | `20` | 接口默认分页大小 |
 | `snapshot-limit` | `1000` | 仪表盘一次拉取上限 |
+| `task-history-limit` | `50` | 内存保留的导出/维护任务状态条数（1–500） |
 | `turnstile-enabled` | `false` | Cloudflare Turnstile 人机校验 |
 | `turnstile-site-key` / `turnstile-secret-key` | 空 / 空 | 公有/私有 key；开启后 secret 为空则登录 fail-closed |
 | `accounts` | `{}` | 浏览器账号；空则生成临时管理员 |

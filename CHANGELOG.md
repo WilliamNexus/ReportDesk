@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.10.0] | 2027-01-01 | 功能更新 | 交付路线图 R6：Web 控制台审计多维筛选、会话管理、任务状态与健康度 |
 | [1.9.0] | 2027-01-01 | 功能更新 | 交付路线图 R4：轨迹扩展字段（默认关）与异步 JSON 导出 |
 | [1.8.0] | 2027-01-01 | 功能更新 | 交付路线图 R3：默认关闭的标记物品右键举报入口（仅 InventoryClickEvent） |
 | [1.7.0] | 2027-01-01 | 功能更新 | 交付路线图 R2：配置备份恢复（命令 + Web 双入口，二次确认、自动备份与重载） |
@@ -53,11 +54,37 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 88 个 |
+| 测试类 | 99 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.10.0] - 2027-01-01
+
+交付路线图 R6（Web 控制台精细化）：`GET /api/audit` 新增服务端时间范围（`from` / `to`，支持 epoch 毫秒与 ISO-8601）、操作人（`actor`）、动作（`action`）多维筛选，配合既有 `q` / `type` / `page` 由 `AuditQuery` 与 `AuditStorage#query` 在审计执行器上异步完成，返回准确的 `page`、`totalPages`、`totalItems` 与可选项 `actions`；无筛选路径保留对历史非结构化日志行的原样读取兼容。新增 `GET /api/sessions` 与 `POST /api/sessions/revoke`（均需 `admin`），只下发由 token 单向摘要派生的 12 位非密会话 id、账户名、权限与到期时间，拒绝吊销自身会话并同步清理其 SSE stream token，写 `WEB_SESSION_REVOKE` 异步审计。新增 `WebTaskRegistry` 与 `GET /api/tasks`、`tasks` SSE 事件，为全量 CSV 导出、清理、备份、配置重载与恢复提供运行状态与结果回显，容量由 `web-api.task-history-limit`（默认 50，范围 1–500）控制，普通账号仅见本人任务。新增 `GET /api/metrics`（需 `admin`），复用 `HealthMetricsService#snapshot()` 与 `/reports metrics` 的 24 小时窗口、SLA 逾期口径、TTL 缓存及目录统计。受限账号访问无权限接口时健康度与会话面板自动隐藏、导出降级为本地可见数据 CSV，不阻断控制台加载；默认绑定仍为 `127.0.0.1`，限流参数继续从 `config.yml` 读取。新增 5 个测试类共 15 个回归测试，全部 603 个 JUnit 测试与 `./gradlew test build` 通过；版本同步为 `1.10.0`，`api-version` 保持 `'1.20'`；`docs/06`、`docs/08`、`ROADMAP.md`（R6 标记 ✅）与中英文配置编辑文案同步更新。
+
+Roadmap R6 (Web console refinement) is delivered. `GET /api/audit` now supports server-side multi-dimensional filtering by time range (`from` / `to`, epoch milliseconds or ISO-8601), actor (`actor`) and action (`action`) alongside `q` / `type` / `page`, executed asynchronously on the audit executor through `AuditQuery` and `AuditStorage#query`, returning exact `page`, `totalPages`, `totalItems` and available `actions`; the unfiltered path preserves byte-for-byte compatibility with legacy/unparseable log lines. `GET /api/sessions` and `POST /api/sessions/revoke` (both `admin`-gated) expose a non-secret view built from a one-way 12-character token digest, refuse self-revocation, invalidate the revoked user's SSE stream tokens and write an async `WEB_SESSION_REVOKE` audit entry. `WebTaskRegistry`, `GET /api/tasks` and `tasks` SSE events provide status feedback for full CSV export, purge, backup, config reload and restore; capacity is controlled by `web-api.task-history-limit` (default 50, range 1–500) and restricted accounts only see their own tasks. `GET /api/metrics` (`admin`) reuses `HealthMetricsService#snapshot()` and the exact 24-hour window, SLA overdue definition, TTL cache and directory sizes of `/reports metrics`. Accounts without permission see graceful degradation — health and session panels hide automatically and export falls back to a local CSV of visible reports — without blocking console load; the default bind stays `127.0.0.1` and rate-limit thresholds remain config-driven. Five new test classes add 15 regression tests; all 603 JUnit tests and `./gradlew test build` pass. Versions are aligned to `1.10.0`, `api-version` stays `'1.20'`; `docs/06`, `docs/08`, `ROADMAP.md` (R6 marked ✅) and the English/Chinese config-editor labels are updated.
+
+### Added
+
+- `AuditQuery`、`AuditStorage#query` 与 `GET /api/audit` 时间范围/操作人/动作服务端多维筛选分页；保留无筛选时对历史非结构化行的原始读取兼容。
+- `AuditQuery`, `AuditStorage#query` and server-side `GET /api/audit` filtering by time range, actor and action with accurate paging; unfiltered reads keep compatibility with legacy unparseable lines.
+- `GET /api/sessions` 与 `POST /api/sessions/revoke`（需 `admin`）：非密会话视图、按 id 吊销、禁止自吊销、清理对应 SSE stream token 并写 `WEB_SESSION_REVOKE` 异步审计。
+- `GET /api/sessions` and `POST /api/sessions/revoke` (`admin`): non-secret session view, revocation by id, self-revocation guard, stream-token cleanup and async `WEB_SESSION_REVOKE` audit.
+- `WebTaskRegistry`、`GET /api/tasks`、`tasks` SSE 事件与 `web-api.task-history-limit`（默认 50，1–500）：导出与维护任务状态回显，普通账号仅见本人任务。
+- `WebTaskRegistry`, `GET /api/tasks`, `tasks` SSE events and `web-api.task-history-limit` (default 50, 1–500): export/maintenance status feedback, owner-scoped for restricted accounts.
+- `GET /api/metrics`（需 `admin`）：与 `/reports metrics` 同源的运行健康度与 TTL 缓存；前端健康度卡片、会话管理与任务状态面板。
+- `GET /api/metrics` (`admin`): operational health view sharing the `/reports metrics` aggregation and TTL cache; console health cards, session panel and task status panel.
+- 5 个新测试类共 15 个回归测试（`AuditQueryTest`、`AuditStorageQueryTest`、`WebTaskRegistryTest`、`WebAuthSessionManagementTest`、`WebR6ContractTest`）。
+- Five new test classes with 15 regression tests (`AuditQueryTest`, `AuditStorageQueryTest`, `WebTaskRegistryTest`, `WebAuthSessionManagementTest`, `WebR6ContractTest`).
+
+### Changed
+
+- 前端审计筛选改为服务端执行与分页，动作下拉由服务端 `actions` 动态填充；受限账号对无权限面板独立降级，导出按权限自动降级为本地 CSV。
+- Console audit filters now run server-side with paging and dynamic `actions` options; restricted accounts degrade each gated panel independently and fall back to local CSV export without the maintenance permission.
+- `HealthMetricsService#snapshot()` 提取共享异步 TTL 缓存入口，`/reports metrics` 的行为与口径保持不变；`docs/06`、`docs/08`、`ROADMAP.md` 与中英文配置文案同步更新，版本同步为 `1.10.0`。
+- `HealthMetricsService#snapshot()` extracts a shared async TTL-cached entry point without changing `/reports metrics` behaviour or semantics; `docs/06`, `docs/08`, `ROADMAP.md` and English/Chinese config labels are synchronised; version aligned to `1.10.0`.
 
 ## [1.9.0] - 2027-01-01
 
