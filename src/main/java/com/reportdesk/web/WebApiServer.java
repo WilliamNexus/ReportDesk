@@ -1259,6 +1259,47 @@ public final class WebApiServer {
       return;
     }
 
+    if ("/api/config/backups".equals(path) && "GET".equals(method)) {
+      require(session, "config");
+      List<String> backups;
+      try {
+        backups = plugin.storage().listConfigBackups().get(10, TimeUnit.SECONDS);
+      } catch (Exception exception) {
+        sendJson(exchange, 500, Map.of("error", "backup_list_failed"));
+        return;
+      }
+      sendJson(exchange, 200, Map.of("backups", backups));
+      return;
+    }
+
+    if ("/api/config/restore".equals(path) && "POST".equals(method)) {
+      require(session, "config");
+      JsonObject body = body(exchange);
+      String name = string(body, "name");
+      boolean confirm =
+          body.has("confirm")
+              && body.get("confirm").isJsonPrimitive()
+              && body.get("confirm").getAsBoolean();
+      ConfigEditService.Result result;
+      try {
+        result = plugin.configEditor().restore(name, confirm).get(20, TimeUnit.SECONDS);
+      } catch (Exception exception) {
+        sendJson(exchange, 500, Map.of("error", "restore_failed"));
+        return;
+      }
+      Map<String, Object> response = new LinkedHashMap<>();
+      response.put("ok", result.ok());
+      response.put("status", result.status().name());
+      response.put("reason", result.reason());
+      response.put("restored", result.ok() ? result.newValue() : "");
+      if (result.ok()) {
+        plugin.logWeb("WEB_CONFIG_RESTORE", session.username(), 0L, result.newValue());
+        broadcast("config", "{}");
+      }
+      sendJson(exchange, 200, response);
+      return;
+    }
+
     sendJson(exchange, 404, Map.of("error", "not_found"));
   }
 

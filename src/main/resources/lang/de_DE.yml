@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Plugin neu laden'
   help-update: '<gray>/reports update <dark_gray>- <gray>Auf Plugin-Updates prüfen'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Netzwerkstatus, Online-Suche und manuelle Synchronisierung'
-  help-config: '<gray>/reports config <list|get|set|reset> [schluessel] [wert...] <dark_gray>- <gray>Konfiguration in-game'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [schluessel] [wert...] <dark_gray>- <gray>Konfiguration in-game'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Verwaltungs-GUI öffnen'
   watch-added: '<green>Du beobachtest jetzt <white>%target%</white>. Du wirst bei Meldungen gegen ihn benachrichtigt.'
   watch-removed: '<yellow>Du beobachtest <white>%target%</white> nicht mehr.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>Der vorige Konfig-Schreibvorgang läuft noch; versuche es gleich erneut.'
   unknown: '<red>Unbekannte Konfiguration <white>%key%</white>; nutze /reports config list zur Navigation.'
   write-failed: '<red>Schreiben von config.yml fehlgeschlagen, Änderung wurde rückgängig gemacht: %reason%'
+  backups-header: '<gold>===== Konfig-Backups (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Noch keine Konfig-Backups. Sie entstehen beim Speichern und Wiederherstellen.'
+  restored: '<green><white>%file%</white> wiederhergestellt; das Plugin wurde neu geladen.'
+  restore-confirm: '<yellow>config.yml soll mit <white>%file%</white> überschrieben werden. Bestätige mit <white>/reports config restore %file% confirm</white>.'
+  backup-not-found: '<red>Kein Konfig-Backup passt zu <white>%file%</white>; Liste mit /reports config restore ansehen.'
 
 evidence:
   header: '<gold>===== Beweise zu Meldung #%id% ====='

@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Recharger le plugin'
   help-update: '<gray>/reports update <dark_gray>- <gray>Vérifier les mises à jour du plugin'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>État du réseau, recherche en ligne et synchronisation manuelle'
-  help-config: '<gray>/reports config [list|get|set|reset] [clé] [valeur...] <dark_gray>- <gray>Consulter et éditer la config en jeu'
+  help-config: '<gray>/reports config [list|get|set|reset|restore] [clé] [valeur...] <dark_gray>- <gray>Consulter et éditer la config en jeu'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Ouvrir le GUI de gestion'
   watch-added: '<green>Vous suivez maintenant <white>%target%</white>. Vous serez alerté quand il est signalé.'
   watch-removed: '<yellow>Vous ne suivez plus <white>%target%</white>.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>L''écriture précédente de configuration est encore en cours ; réessayez dans un instant.'
   unknown: '<red>Configuration inconnue <white>%key%</white> ; utilisez /reports config list pour naviguer.'
   write-failed: '<red>L''écriture de config.yml a échoué et la modification a été annulée : %reason%'
+  backups-header: '<gold>===== Sauvegardes de configuration (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Aucune sauvegarde de configuration pour le moment. Créées à chaque sauvegarde ou restauration.'
+  restored: '<green><white>%file%</white> restauré ; le plugin a été rechargé.'
+  restore-confirm: '<yellow>config.yml va être écrasé par <white>%file%</white>. Confirmez avec <white>/reports config restore %file% confirm</white>.'
+  backup-not-found: '<red>Aucune sauvegarde ne correspond à <white>%file%</white> ; utilisez /reports config restore pour la liste.'
 
 evidence:
   header: '<gold>===== Preuves du signalement #%id% ====='

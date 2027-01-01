@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Eklentiyi yeniden yükle'
   help-update: '<gray>/reports update <dark_gray>- <gray>Eklenti güncellemelerini denetle'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Ağ durumu, çevrimiçi arama ve manuel eşitleme'
-  help-config: '<gray>/reports config [list|get|set|reset] [anahtar] [değer...] <dark_gray>- <gray>Yapılandırmayı oyun içinde görüntüle ve düzenle'
+  help-config: '<gray>/reports config [list|get|set|reset|restore] [anahtar] [değer...] <dark_gray>- <gray>Yapılandırmayı oyun içinde görüntüle ve düzenle'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Yönetim GUIini aç'
   watch-added: '<green>Şimdi <white>%target%</white> izliyorsun. Şikayet edildiğinde uyarı alacaksın.'
   watch-removed: '<yellow>Artık <white>%target%</white> izlemiyorsun.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<gray>Önceki yapılandırma yazımı hâlâ çalışıyor; lütfen birazdan tekrar dene.</gray>'
   unknown: '<red>Bilinmeyen yapılandırma <white>%key%</white>; gezinmek için /reports config list kullan.'
   write-failed: '<red>config.yml yazımı başarısız oldu ve değişiklik geri alındı: %reason%'
+  backups-header: '<gold>===== Yapılandırma yedekleri (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Henüz yapılandırma yedeği yok. Kaydetme ve geri yükleme sırasında oluşur.'
+  restored: '<green><white>%file%</white> geri yüklendi; eklenti yeniden yüklendi.'
+  restore-confirm: '<yellow>config.yml, <white>%file%</white> ile üzerine yazılacak. <white>/reports config restore %file% confirm</white> ile onaylayın.'
+  backup-not-found: '<red><white>%file%</white> ile eşleşen yedek yok; liste için /reports config restore kullanın.'
 
 evidence:
   header: '<gold>===== Şikayet #%id% kanıtları ====='

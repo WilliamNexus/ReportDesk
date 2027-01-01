@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>przeładuj plugin'
   help-update: '<gray>/reports update <dark_gray>- <gray>Sprawdź aktualizacje pluginu'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Status sieci, wyszukiwanie online i ręczna synchronizacja'
-  help-config: '<gray>/reports config <list|get|set|reset> [klucz] [wartość...] <dark_gray>- <gray>przeglądaj i edytuj konfigurację w grze'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [klucz] [wartość...] <dark_gray>- <gray>przeglądaj i edytuj konfigurację w grze'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>otwórz GUI zarządzania'
   watch-added: '<green>Obserwujesz teraz <white>%target%</white>. Będziesz otrzymywać powiadomienia, gdy zostanie zgłoszony.'
   watch-removed: '<yellow>Przestałeś(aś) obserwować <white>%target%</white>.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<gray>Poprzedni zapis konfiguracji wciąż trwa; spróbuj za chwilę.</gray>'
   unknown: '<red>Nieznana konfiguracja <white>%key%</white>; użyj /reports config list, aby nawigować.</red>'
   write-failed: '<gray>Zapis config.yml nie powiódł się, zmiana została cofnięta: %reason%</gray>'
+  backups-header: '<gold>===== Kopie konfiguracji (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Brak kopii konfiguracji. Tworzą się przy zapisie i przywracaniu.'
+  restored: '<green>Przywrócono <white>%file%</white>; plugin został przeładowany.'
+  restore-confirm: '<yellow>config.yml zostanie nadpisany plikiem <white>%file%</white>. Potwierdź przez <white>/reports config restore %file% confirm</white>.'
+  backup-not-found: '<red>Żadna kopia nie pasuje do <white>%file%</white>; lista przez /reports config restore.'
 
 evidence:
   header: '<gold>===== Dowody zgłoszenia #%id% ====='

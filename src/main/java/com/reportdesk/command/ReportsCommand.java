@@ -2511,7 +2511,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
     if (args.length < 2) {
 
-      usage(sender, "/reports config <list|get|set|reset> [key] [value...]");
+      usage(sender, "/reports config <list|get|set|reset|restore> [key|backup] [value...]");
 
       return;
     }
@@ -2525,7 +2525,145 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
       case "reset" -> configSet(sender, args, true);
 
-      default -> usage(sender, "/reports config <list|get|set|reset> [key] [value...]");
+      case "restore" -> configRestore(sender, args);
+
+      default ->
+          usage(sender, "/reports config <list|get|set|reset|restore> [key|backup] [value...]");
+    }
+  }
+
+  /**
+   * {@code /reports config restore [latest|编号] [confirm]} — restores config.yml from a backup
+   * (roadmap R2). Without a token the newest-first backup list is shown; without {@code confirm}
+   * the destructive step stops with a confirmation prompt. A successful restore backs up the
+   * current config, writes the backup atomically on the storage executor and then reloads the
+   * plugin; the action is audited asynchronously.
+   */
+  private void configRestore(CommandSender sender, String[] args) {
+
+    if (args.length < 3) {
+
+      configRestoreList(sender);
+
+      return;
+    }
+
+    if (!allowAction(sender)) {
+
+      return;
+    }
+
+    String token = args[2];
+
+    boolean confirmed = args.length >= 4 && args[3].equalsIgnoreCase("confirm");
+
+    plugin
+        .configEditor()
+        .restore(token, confirmed)
+        .whenComplete(
+            (result, error) ->
+                runOnMain(
+                    () -> {
+                      if (error != null || result == null) {
+
+                        sender.sendMessage(
+                            plugin
+                                .messagesFor(sender)
+                                .prefixed(MessageKeys.GENERAL_UNKNOWN_ERROR, Map.of()));
+
+                        return;
+                      }
+
+                      sendRestoreResult(sender, result, token);
+
+                      if (result.ok()) {
+
+                        plugin.audit(
+                            "CONFIG_RESTORE", actor(sender), 0L, result.newValue());
+                      }
+                    }));
+  }
+
+  /** Lists available config backups, newest first, with their restore index. */
+  private void configRestoreList(CommandSender sender) {
+
+    plugin
+        .storage()
+        .listConfigBackups()
+        .whenComplete(
+            (backups, error) ->
+                runOnMain(
+                    () -> {
+                      Messages messages = plugin.messagesFor(sender);
+
+                      if (error != null || backups == null) {
+
+                        sender.sendMessage(
+                            messages.prefixed(MessageKeys.GENERAL_UNKNOWN_ERROR, Map.of()));
+
+                        return;
+                      }
+
+                      if (backups.isEmpty()) {
+
+                        sender.sendMessage(
+                            messages.prefixed(MessageKeys.CONFIG_BACKUPS_EMPTY, Map.of()));
+
+                        return;
+                      }
+
+                      sender.sendMessage(
+                          messages
+                              .prefixed(
+                                  MessageKeys.CONFIG_BACKUPS_HEADER,
+                                  Map.of("count", String.valueOf(backups.size()))));
+
+                      for (int index = 0; index < backups.size(); index++) {
+
+                        sender.sendMessage(
+                            messages
+                                .prefixed(
+                                    MessageKeys.CONFIG_BACKUPS_LINE,
+                                    Map.of(
+                                        "index", String.valueOf(index + 1),
+                                        "file", backups.get(index))));
+                      }
+                    }));
+  }
+
+  private void sendRestoreResult(
+      CommandSender sender, ConfigEditService.Result result, String token) {
+
+    Messages messages = plugin.messagesFor(sender);
+
+    switch (result.status()) {
+      case OK ->
+          sender.sendMessage(
+              messages.prefixed(
+                  MessageKeys.CONFIG_RESTORED, Map.of("file", result.newValue())));
+
+      case CONFIRM_REQUIRED ->
+          sender.sendMessage(
+              messages.prefixed(
+                  MessageKeys.CONFIG_RESTORE_CONFIRM, Map.of("file", result.reason())));
+
+      case BACKUP_NOT_FOUND ->
+          sender.sendMessage(
+              messages.prefixed(
+                  MessageKeys.CONFIG_BACKUP_NOT_FOUND, Map.of("file", token)));
+
+      case LOADING ->
+          sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.CONFIG_LOADING, Map.of()));
+
+      case WRITE_FAILED ->
+          sender.sendMessage(
+              plugin
+                  .messagesFor(sender)
+                  .prefixed(MessageKeys.CONFIG_WRITE_FAILED, Map.of("reason", result.reason())));
+
+      default ->
+          sender.sendMessage(
+              plugin.messagesFor(sender).prefixed(MessageKeys.GENERAL_UNKNOWN_ERROR, Map.of()));
     }
   }
 

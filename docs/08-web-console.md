@@ -111,6 +111,8 @@ web-api:
 | --- | --- | --- |
 | GET / POST / DELETE | `/api/watchlist` | 关注列表管理 |
 | GET / POST | `/api/config*` | 配置的读取与在线编辑（需 `config`；敏感项以 `********` 掩码展示，提交掩码值被拒绝，审计日志不记录明文） |
+| GET | `/api/config/backups` | 列出 config.yml 备份文件名，最新优先（需 `config`；返回 `{backups: [...]}`） |
+| POST | `/api/config/restore` | 恢复备份（需 `config`；`{name: "latest"\|编号\|文件名, confirm: bool}`；`confirm=false` 返回 `CONFIRM_REQUIRED`，`confirm=true` 自动备份当前配置、原子恢复并重载，写 `WEB_CONFIG_RESTORE` 审计） |
 | POST | `/api/maintenance/*` | 清理、备份等维护操作 |
 | GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`） |
 

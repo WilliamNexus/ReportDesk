@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>플러그인 다시 로드'
   help-update: '<gray>/reports update <dark_gray>- <gray>플러그인 업데이트 확인'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>네트워크 상태, 온라인 조회 및 수동 동기화'
-  help-config: '<gray>/reports config <list|get|set|reset> [키] [값...] <dark_gray>- <gray>게임 내 설정 확인 및 편집'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [키] [값...] <dark_gray>- <gray>게임 내 설정 확인 및 편집'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>관리 GUI 열기'
   watch-added: '<green>이제 <white>%target%</white>을(를) 감시합니다. 신고되면 알림을 받습니다.'
   watch-removed: '<yellow><white>%target%</white> 감시를 해제했습니다.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>이전 설정 저장 작업이 진행 중입니다. 잠시 후 다시 시도하세요.'
   unknown: '<red>알 수 없는 설정 <white>%key%</white>. /reports config list로 탐색하세요.'
   write-failed: '<red>config.yml 저장에 실패하여 변경이 되돌려졌습니다: %reason%'
+  backups-header: '<gold>===== 설정 백업(%count%개) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>아직 설정 백업이 없습니다. 저장 및 복원 시 자동 생성됩니다.'
+  restored: '<green><white>%file%</white>을(를) 복원하고 플러그인을 다시 불러왔습니다.'
+  restore-confirm: '<yellow>config.yml을 <white>%file%</white>(으)로 덮어쓰려 합니다. <white>/reports config restore %file% confirm</white>으로 확정하세요.'
+  backup-not-found: '<red><white>%file%</white>과(와) 일치하는 설정 백업이 없습니다. /reports config restore로 목록을 확인하세요.'
 
 evidence:
   header: '<gold>===== 신고 #%id% 증거 ====='

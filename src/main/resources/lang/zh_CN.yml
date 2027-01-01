@@ -1490,7 +1490,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>重载配置'
   help-update: '<gray>/reports update <dark_gray>- <gray>检查插件更新'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>群组服状态、在线节点查询与手动同步'
-  help-config: '<gray>/reports config <list|get|set|reset> [键] [值...] <dark_gray>- <gray>在线查看与修改配置'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [键] [值...] <dark_gray>- <gray>在线查看与修改配置'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>打开管理员图形界面'
   watch-added: '<green>已关注 <white>%target%</white>，该玩家被举报时会提醒你。'
   watch-removed: '<yellow>已取消关注 <white>%target%</white>。'
@@ -1603,6 +1603,12 @@ config:
   busy: '<yellow>上一次配置写入尚未完成，请稍后再试。'
   unknown: '<red>未知配置项 <white>%key%</white>，使用 /reports config list 查看可修改项。'
   write-failed: '<red>写入 config.yml 失败，已回滚：%reason%'
+  backups-header: '<gold>===== 配置备份（共 %count% 份）====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>暂无配置备份。备份会在配置保存与恢复时自动创建。'
+  restored: '<green>已恢复 <white>%file%</white>，插件已完成重载。'
+  restore-confirm: '<yellow>即将用 <white>%file%</white> 覆盖 config.yml。请执行 <white>/reports config restore %file% confirm</white> 确认。'
+  backup-not-found: '<red>没有匹配 <white>%file%</white> 的配置备份；执行 /reports config restore 查看列表。'
 
 evidence:
   header: '<gold>===== 举报 #%id% 证据 ====='

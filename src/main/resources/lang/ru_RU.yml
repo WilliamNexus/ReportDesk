@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Перезагрузить плагин'
   help-update: '<gray>/reports update <dark_gray>- <gray>Проверить обновления плагина'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Статус сети, поиск онлайн-игроков и ручная синхронизация'
-  help-config: '<gray>/reports config <list|get|set|reset> [ключ] [значение...] <dark_gray>- <gray>Просмотр и правка конфига'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [ключ] [значение...] <dark_gray>- <gray>Просмотр и правка конфига'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Открыть пульт'
   watch-added: '<green>Теперь вы наблюдаете за <white>%target%</white>. Жалобы на него будут приходить к вам.'
   watch-removed: '<yellow>Вы убрали <white>%target%</white> из наблюдения.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>Предыдущая запись ещё выполняется; повторите через несколько секунд.'
   unknown: '<red>Неизвестная настройка <white>%key%</white>; навигируйте через /reports config list.'
   write-failed: '<red>Запись config.yml не удалась, изменение откатилось: %reason%'
+  backups-header: '<gold>===== Копии конфигурации (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Копий конфигурации пока нет. Они создаются при сохранении и восстановлении.'
+  restored: '<green><white>%file%</white> восстановлен; плагин перезагружен.'
+  restore-confirm: '<yellow>config.yml будет перезаписан файлом <white>%file%</white>. Подтвердите через <white>/reports config restore %file% confirm</white>.'
+  backup-not-found: '<red>Нет копии, соответствующей <white>%file%</white>; список — /reports config restore.'
 
 evidence:
   header: '<gold>===== Доказательства жалобы #%id% ====='

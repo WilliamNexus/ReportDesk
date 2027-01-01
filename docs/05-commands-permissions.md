@@ -66,7 +66,7 @@
 | `audit export` | 操作日志导出 CSV（含 `actor_type` 列） | `reportdesk.admin` |
 | `reload` | 重载插件 | `reportdesk.reload` |
 | `update` | 手动检查更新 | `reportdesk.admin` |
-| `config <list\|get\|set\|reset> [key] [value...]` | 在线查看/编辑配置 | `reportdesk.config` |
+| `config <list\|get\|set\|reset\|restore> [key\|backup] [value...]` | 在线查看/编辑配置与备份恢复 | `reportdesk.config` |
 | `watch <玩家>` / `unwatch <玩家>` / `watching [页]` | 关注玩家 / 取消 / 列表 | `reportdesk.watch` |
 | `network [status\|nodes\|find <玩家>\|sync]`（别名 `net`） | 群组服状态、活跃节点列表、跨服在线玩家查询与手动触发异步同步；需 `network.enabled: true`（`find` 在关闭时也可查本服在线玩家） | `reportdesk.admin` |
 | `native [queue [页]\|list\|view <id>\|help]`（别名 `dialog`） | Java 原生表单管理工作台：未结队列分页、全部举报队列、按编号打开原生详情与操作表单（认领/释放/结案多选+备注表单/重开/回复）；需 `native-forms.enabled: true`、Paper 1.21.7+ Dialog API 与 Java 1.21.6+ 客户端；结案/重开另需 `reportdesk.admin.close` | `reportdesk.admin` |
@@ -78,6 +78,7 @@
 - `config list [查询] [页]`：分页列出可编辑的标量键。
 - `config get <key>`：显示当前值、默认值、类型，结构性键会提示需重启。
 - `config set <key> <value>` / `config reset <key>`：异步写入并热应用；结构项与不在 `ConfigKeys` 注册表中的键无法在线编辑。
+- `config restore [latest\|编号\|备份名] [confirm]`：从 `backups/config-*.yml` 恢复配置；无参列出备份，`confirm` 二次确认；恢复前自动备份当前配置，恢复后自动 reload 并写 `CONFIG_RESTORE` 异步审计。
 
 ## 5.3 权限节点
 

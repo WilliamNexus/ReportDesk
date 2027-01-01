@@ -704,6 +704,86 @@ public final class FileStorage {
         });
   }
 
+  /**
+   * Lists the config.yml backups, newest first, as plain file names (roadmap R2). Because only
+   * plain names are returned, absolute paths and {@code ..} traversal can never resolve.
+   */
+  public CompletableFuture<List<String>> listConfigBackups() {
+    return supply(
+        () -> {
+          if (!Files.isDirectory(backupDir)) {
+            return List.<String>of();
+          }
+          try (var stream = Files.list(backupDir)) {
+            return stream
+                .map(path -> path.getFileName().toString())
+                .filter(name -> name.startsWith("config-") && name.endsWith(".yml"))
+                .sorted(Comparator.reverseOrder())
+                .toList();
+          } catch (IOException exception) {
+            warn("Failed to list config backups: " + exception.getMessage());
+            return List.<String>of();
+          }
+        });
+  }
+
+  /**
+   * Reads one config backup by exact file name (roadmap R2). The name must match the generated
+   * {@code config-<timestamp>.yml} shape, so path components like {@code /}, {@code \} or
+   * {@code ..} are rejected before any filesystem access.
+   */
+  public CompletableFuture<String> readConfigBackup(String fileName) {
+    return supply(
+        () -> {
+          Path resolved = resolveConfigBackup(fileName);
+          if (resolved == null) {
+            throw new IllegalArgumentException("invalid backup name: " + fileName);
+          }
+          try {
+            return Files.readString(resolved, StandardCharsets.UTF_8);
+          } catch (IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+          }
+        });
+  }
+
+  /**
+   * Restores one config backup by exact file name (roadmap R2): backs up the current config first,
+   * then overwrites config.yml atomically with the backup content. If anything fails before or
+   * during the atomic write, the previous file stays untouched. Never called from the main thread.
+   */
+  public CompletableFuture<Void> restoreConfigBackup(String fileName, int keepBackups) {
+    return run(
+        () -> {
+          Path resolved = resolveConfigBackup(fileName);
+          if (resolved == null) {
+            throw new IllegalArgumentException("invalid backup name: " + fileName);
+          }
+          String content;
+          try {
+            content = Files.readString(resolved, StandardCharsets.UTF_8);
+          } catch (IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+          }
+          if (keepBackups > 0 && Files.isRegularFile(configFile)) {
+            backupConfig(keepBackups);
+          }
+          writeAtomically(configFile, writer -> writer.write(content));
+        });
+  }
+
+  /** Validates a backup file name against the generated pattern and resolves it inside backupDir. */
+  private Path resolveConfigBackup(String fileName) {
+    if (fileName == null
+        || !java.util.regex.Pattern.matches("config-\\d{8}-\\d{6}-\\d{3}\\.yml", fileName)
+        || fileName.contains("/")
+        || fileName.contains("\\")) {
+      return null;
+    }
+    Path resolved = backupDir.resolve(fileName).normalize();
+    return resolved.getParent().equals(backupDir) ? resolved : null;
+  }
+
   public CompletableFuture<Void> saveEvidence(Evidence evidence) {
     return run(
         () -> {

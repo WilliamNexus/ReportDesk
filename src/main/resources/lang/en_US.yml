@@ -1490,7 +1490,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Reload the plugin'
   help-update: '<gray>/reports update <dark_gray>- <gray>Check for plugin updates'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Network status, online lookup and manual sync'
-  help-config: '<gray>/reports config <list|get|set|reset> [key] [value...] <dark_gray>- <gray>View and edit settings in game'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [key] [value...] <dark_gray>- <gray>View and edit settings in game'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Open the admin management GUI'
   watch-added: '<green>Now following <white>%target%</white>. You will be alerted when they are reported.'
   watch-removed: '<yellow>Stopped following <white>%target%</white>.'
@@ -1603,6 +1603,12 @@ config:
   busy: '<yellow>The previous config write is still running; try again shortly.'
   unknown: '<red>Unknown setting <white>%key%</white>; use /reports config list to browse.'
   write-failed: '<red>Writing config.yml failed and the change was rolled back: %reason%'
+  backups-header: '<gold>===== Config backups (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>No config backups yet. They are created on config saves and restores.'
+  restored: '<green>Restored <white>%file%</white>; the plugin has been reloaded.'
+  restore-confirm: '<yellow>About to overwrite config.yml with <white>%file%</white>. Run <white>/reports config restore %file% confirm</white> to proceed.'
+  backup-not-found: '<red>No config backup matches <white>%file%</white>; use /reports config restore for the list.'
 
 evidence:
   header: '<gold>===== Evidence for report #%id% ====='

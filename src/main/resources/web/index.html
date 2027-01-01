@@ -2548,9 +2548,10 @@ h1,h2,h3,h4{text-wrap:balance;}
         <div class="page-head">
           <div>
             <h2>配置中心</h2>
-            <p>等价于 <span class="mono">/reports config list | get | set | reset</span>，共 <span id="cfgTotal">0</span> 项可热更新配置</p>
+            <p>等价于 <span class="mono">/reports config list | get | set | reset | restore</span>，共 <span id="cfgTotal">0</span> 项可热更新配置</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="cfgRestore">恢复备份</button>
             <button class="btn" id="cfgResetAll">全部重置</button>
             <button class="btn btn-primary" id="cfgSave">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
@@ -5062,6 +5063,29 @@ function bind(){
       await loadAll();
     } catch (e) { toast('error', '保存配置失败：' + e.message); }
   });
+  $('#cfgRestore').addEventListener('click', async () => {
+    if (!can('config')){ toast('error', '你没有配置编辑权限（reportdesk.config）'); return; }
+    let backups;
+    try { backups = await api('/api/config/backups'); }
+    catch (e) { toast('error', '读取备份列表失败：' + e.message); return; }
+    if (!backups.backups || !backups.backups.length){ toast('info', '暂无可恢复的配置备份'); return; }
+    const options = backups.backups.map((b, i) => `${i + 1}. ${b}`).join('\n');
+    const pick = prompt('选择要恢复的备份编号（1=最新），或输入完整备份名：\n' + options, '1');
+    if (pick === null) return;
+    const target = pick.trim();
+    if (!target){ toast('error', '未选择备份'); return; }
+    const first = await api('/api/config/restore', { method: 'POST', body: { name: target, confirm: false } });
+    if (first.status === 'BACKUP_NOT_FOUND'){ toast('error', '找不到该备份'); return; }
+    confirmAsk('恢复配置备份', '将用所选备份覆盖 config.yml，并自动备份当前配置后重载插件。确定继续？', '确认恢复', async () => {
+      try {
+        const result = await api('/api/config/restore', { method: 'POST', body: { name: target, confirm: true } });
+        if (!result.ok) throw new Error(result.reason || result.status);
+        toast('success', '配置已恢复并重载');
+        await loadAll();
+      } catch (e) { toast('error', '恢复失败：' + e.message); }
+    });
+  });
+
   $('#cfgResetAll').addEventListener('click', () => {
     confirmAsk('全部重置', '将所有编辑框恢复为服务器当前值？不会写入 config.yml。', '全部重置', () => {
       CONFIG_DEFS.forEach(d => { CFG[d.path] = d.def; });

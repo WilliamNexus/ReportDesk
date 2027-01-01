@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Recargar el plugin'
   help-update: '<gray>/reports update <dark_gray>- <gray>Buscar actualizaciones del plugin'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>Estado de red, búsqueda en línea y sincronización manual'
-  help-config: '<gray>/reports config <list|get|set|reset> [clave] [valor...] <dark_gray>- <gray>Ver y editar la configuración en el juego'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [clave] [valor...] <dark_gray>- <gray>Ver y editar la configuración en el juego'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>Abrir la GUI de gestión'
   watch-added: '<green>Ahora sigues a <white>%target%</white>. Serás alertado cuando sea denunciado.'
   watch-removed: '<yellow>Dejaste de seguir a <white>%target%</white>.'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>La escritura anterior de la configuración sigue en curso; inténtalo en unos instantes.'
   unknown: '<red>Configuración desconocida <white>%key%</white>; usa /reports config list para navegar.'
   write-failed: '<red>La escritura de config.yml falló y el cambio se revirtió: %reason%'
+  backups-header: '<gold>===== Copias de configuración (%count%) ====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>Aún no hay copias de configuración. Se crean al guardar y restaurar.'
+  restored: '<green>Se restauró <white>%file%</white>; el plugin fue recargado.'
+  restore-confirm: '<yellow>Se sobrescribirá config.yml con <white>%file%</white>. Confirma con <white>/reports config restore %file% confirm</white>.'
+  backup-not-found: '<red>Ninguna copia coincide con <white>%file%</white>; usa /reports config restore para ver la lista.'
 
 evidence:
   header: '<gold>===== Pruebas de la denuncia #%id% ====='

@@ -61,7 +61,13 @@ public final class ConfigEditService {
 
     REJECTED,
 
-    WRITE_FAILED
+    WRITE_FAILED,
+
+    /** Restore requested without the explicit confirmation word (roadmap R2). */
+    CONFIRM_REQUIRED,
+
+    /** Requested backup does not exist (roadmap R2). */
+    BACKUP_NOT_FOUND
   }
 
   public record Result(
@@ -330,6 +336,101 @@ public final class ConfigEditService {
   private boolean allowed(ConfigKey key) {
 
     return plugin.config().configEditor().enabled() || key.path().startsWith("config-editor.");
+  }
+
+  /**
+   * Restores config.yml from a backup (roadmap R2). The token accepts {@code latest}, a 1-based
+   * index into the newest-first backup list, or a literal backup name/timestamp. Restore is
+   * destructive, so it only proceeds when {@code confirmed} is {@code true}; before restoring, the
+   * current config is backed up once more, and a successful restore ends with a full reload that
+   * also refreshes the in-memory editor document. All IO happens on the storage executor.
+   *
+   * @param token {@code latest}, an index ({@code 1} = newest), or a backup name/timestamp
+   * @param confirmed {@code true} only after the caller sent the explicit confirmation word
+   * @return the outcome; {@link Status#CONFIRM_REQUIRED} and {@link Status#BACKUP_NOT_FOUND} carry
+   *     the resolved backup name (or empty reason) in {@link Result#reason()}
+   */
+  public CompletableFuture<Result> restore(String token, boolean confirmed) {
+
+    if (!ready.get()) {
+
+      return CompletableFuture.completedFuture(Result.failed(Status.LOADING, "config-restore", ""));
+    }
+
+    return plugin
+        .storage()
+        .listConfigBackups()
+        .thenApply(backups -> resolveBackupToken(backups, token))
+        .thenCompose(
+            resolved -> {
+              if (resolved == null) {
+
+                return CompletableFuture.completedFuture(
+                    Result.failed(Status.BACKUP_NOT_FOUND, "config-restore", ""));
+              }
+
+              if (!confirmed) {
+
+                return CompletableFuture.completedFuture(
+                    Result.failed(Status.CONFIRM_REQUIRED, "config-restore", resolved));
+              }
+
+              int keepBackups = plugin.config().configEditor().maxBackups();
+
+              return plugin
+                  .storage()
+                  .restoreConfigBackup(resolved, keepBackups)
+                  .handle(
+                      (ignored, error) -> {
+                        if (error != null) {
+
+                          return Result.failed(
+                              Status.WRITE_FAILED,
+                              "config-restore",
+                              rootMessage(error));
+                        }
+
+                        // Re-read the restored file into the editor and reload the plugin so
+                        // the running server reflects the restored values immediately.
+                        load();
+
+                        plugin.runOnMain(plugin::reloadAll);
+
+                        return Result.changed("config-restore", "", resolved, false, false);
+                      });
+            });
+  }
+
+  /**
+   * Resolves a restore token against the newest-first backup list. Only plain file names are ever
+   * returned, so absolute paths and {@code ..} traversal cannot resolve; unknown tokens yield
+   * {@code null}.
+   */
+  static String resolveBackupToken(List<String> backups, String token) {
+
+    if (token == null || token.isBlank()) {
+
+      return null;
+    }
+
+    String normalized = token.trim().toLowerCase(java.util.Locale.ROOT);
+
+    if (normalized.equals("latest")) {
+
+      return backups.isEmpty() ? null : backups.get(0);
+    }
+
+    if (normalized.matches("\\d+")) {
+
+      int index = Integer.parseInt(normalized);
+
+      return index >= 1 && index <= backups.size() ? backups.get(index - 1) : null;
+    }
+
+    String candidate =
+        normalized.endsWith(".yml") ? normalized : "config-" + normalized + ".yml";
+
+    return backups.contains(candidate) ? candidate : null;
   }
 
   private void revert(PluginConfig previous, boolean webConfigChanged) {

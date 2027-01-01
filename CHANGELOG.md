@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.7.0] | 2027-01-01 | 功能更新 | 交付路线图 R2：配置备份恢复（命令 + Web 双入口，二次确认、自动备份与重载） |
 | [1.6.0] | 2027-01-01 | 功能更新 | 交付路线图 R8：随仓库提供可编译的最小示例插件工程与契约守护测试 |
 | [1.5.0] | 2027-01-01 | 功能更新 | 交付路线图 R1：`/reports metrics` 只读运行指标命令（异步聚合 + 可配置 TTL 缓存） |
 | [1.4.3] | 2027-01-01 | 缺陷修复 | 修复全量快照保存时旧 WAL 条目回滚较新状态的语义缺陷，改为按 `updatedAt` 版本感知合并 |
@@ -55,6 +56,28 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.7.0] - 2027-01-01
+
+交付路线图 R2（配置备份恢复）：补齐 `config-editor` 保存前的自动备份缺失的「恢复」半步。新增 `/reports config restore [latest|编号|备份名] [confirm]`（无参列出最新优先的备份列表；`confirm` 为破坏性二次确认），Web 配置中心新增「恢复备份」按钮与 `GET /api/config/backups`、`POST /api/config/restore` 端点。恢复按最新优先索引或精确备份名解析，仅接受生成的 `config-yyyyMMdd-HHmmss-SSS.yml` 纯文件名，绝对路径与 `..` 遍历在进入文件系统前被拒绝；恢复前自动备份当前 config.yml，恢复内容原子写入，失败时原文件不变，成功后立即 reload 插件并刷新在线编辑器文档。权限沿用 `reportdesk.config`，动作写 `CONFIG_RESTORE` / `WEB_CONFIG_RESTORE` 异步审计，6 个新文案键同步进入全部 12 个语言包。新增 9 个回归测试（弄脏配置→恢复→逐 key 校验、恢复失败原文件不变、令牌解析与路径穿越拒绝），全部 579 个 JUnit 测试与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.7.0`，`api-version` 保持 `'1.20'`；`docs/05`、`docs/08` 与 `ROADMAP.md`（R2 标记 ✅）同步更新。
+
+Roadmap R2 (config backup restore) is delivered: the missing "restore" half of `config-editor`'s automatic pre-save backups is now in place. The new `/reports config restore [latest|index|name] [confirm]` command lists backups newest-first when called without a token, and requires the explicit `confirm` word before overwriting config.yml; the Web config page gains a restore button backed by `GET /api/config/backups` and `POST /api/config/restore`. Restore tokens resolve against newest-first indexing or an exact backup name; only generated `config-yyyyMMdd-HHmmss-SSS.yml` plain filenames are accepted, rejecting absolute paths and `..` traversal before any filesystem access. The current config is backed up automatically before restoring, the backup content is written atomically (leaving the original untouched on failure), and a successful restore reloads the plugin and refreshes the in-memory editor document. Permission remains `reportdesk.config`, actions are written to the async audit log as `CONFIG_RESTORE` / `WEB_CONFIG_RESTORE`, and six new message keys are synced across all 12 language files. Nine regression tests were added (dirty config → restore → key-by-key verification, failed restore leaves original untouched, token resolution and traversal rejection); all 579 JUnit tests and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.7.0`, `api-version` stays `'1.20'`; `docs/05`, `docs/08` and `ROADMAP.md` (R2 marked ✅) are updated accordingly.
+
+### Added
+
+- `/reports config restore [latest|编号|备份名] [confirm]`：备份列表、二次确认、恢复前自动备份、原子写入与自动 reload；权限 `reportdesk.config`，写异步审计 `CONFIG_RESTORE`。
+- `/reports config restore [latest|index|name] [confirm]`: backup listing, destructive confirmation, automatic pre-restore backup, atomic write and reload; guarded by `reportdesk.config` and audited asynchronously as `CONFIG_RESTORE`.
+- Web 端点 `GET /api/config/backups` 与 `POST /api/config/restore`，配置中心新增「恢复备份」按钮（二次确认 + 自动备份 + 重载 + `WEB_CONFIG_RESTORE` 审计）。
+- Web endpoints `GET /api/config/backups` and `POST /api/config/restore`, plus a "Restore Backup" button in the web config page (double confirmation, automatic pre-restore backup, reload and `WEB_CONFIG_RESTORE` audit).
+- `FileStorage#listConfigBackups/readConfigBackup/restoreConfigBackup` 与 `ConfigEditService#restore/resolveBackupToken`；仅接受纯备份文件名，拒绝绝对路径与 `..`。
+- `FileStorage#listConfigBackups/readConfigBackup/restoreConfigBackup` and `ConfigEditService#restore/resolveBackupToken`; plain backup filenames only, rejecting absolute paths and `..`.
+- 6 个 `config.*` 文案键进入 12 个语言包；9 个回归测试（`ConfigBackupRestoreTest` 4、`ConfigRestoreTokenTest` 5）。
+- Six `config.*` message keys synced into all 12 language files; nine regression tests (`ConfigBackupRestoreTest` 4, `ConfigRestoreTokenTest` 5).
+
+### Changed
+
+- `docs/05-commands-permissions.md` 与 `docs/08-web-console.md` 补充恢复命令及端点说明；`ROADMAP.md` 将 R2 标记为 ✅；构建与描述符版本同步为 `1.7.0`。
+- `docs/05-commands-permissions.md` and `docs/08-web-console.md` document the restore command and endpoints; `ROADMAP.md` marks R2 ✅; build and descriptor versions are aligned to `1.7.0`.
 
 ## [1.6.0] - 2027-01-01
 

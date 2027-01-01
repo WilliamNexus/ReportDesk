@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>プラグインを再読み込み'
   help-update: '<gray>/reports update <dark_gray>- <gray>プラグインの更新を確認'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>ネットワーク状態の確認・オンライン検索・手動同期'
-  help-config: '<gray>/reports config <list|get|set|reset> [key] [value...] <dark_gray>- <gray>ゲーム内で設定を確認・編集'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [key] [value...] <dark_gray>- <gray>ゲーム内で設定を確認・編集'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>管理 GUI を開く'
   watch-added: '<green>今後は <white>%target%</white> をウォッチします。通報されると通知を受けます。'
   watch-removed: '<yellow><white>%target%</white> のウォッチを解除しました。'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>前回の設定書き込みが進行中です。しばらくしてから再試行してください。'
   unknown: '<red>不明な設定 <white>%key%</white>。/reports config list で移動してください。'
   write-failed: '<red>config.yml の書き込みに失敗し、変更は取り消されました: %reason%'
+  backups-header: '<gold>===== 設定バックアップ（%count%件）====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>設定バックアップはまだありません。保存・復元時に自動作成されます。'
+  restored: '<green><white>%file%</white> を復元し、プラグインを再読み込みしました。'
+  restore-confirm: '<yellow>config.yml を <white>%file%</white> で上書きしようとしています。<white>/reports config restore %file% confirm</white> で確定してください。'
+  backup-not-found: '<red><white>%file%</white> に一致する設定バックアップがありません。/reports config restore で一覧を確認できます。'
 
 evidence:
   header: '<gold>===== 通報 #%id% の証拠 ====='

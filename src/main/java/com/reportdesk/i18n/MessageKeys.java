@@ -1384,6 +1384,18 @@ public final class MessageKeys {
 
   public static final String ADMIN_METRICS_FAILED = "admin.metrics-failed";
 
+  public static final String CONFIG_BACKUPS_HEADER = "config.backups-header";
+
+  public static final String CONFIG_BACKUPS_LINE = "config.backups-line";
+
+  public static final String CONFIG_BACKUPS_EMPTY = "config.backups-empty";
+
+  public static final String CONFIG_RESTORED = "config.restored";
+
+  public static final String CONFIG_RESTORE_CONFIRM = "config.restore-confirm";
+
+  public static final String CONFIG_BACKUP_NOT_FOUND = "config.backup-not-found";
+
   public static final String ADMIN_LIST_HEADER = "admin.list-header";
 
   public static final String ADMIN_LIST_LINE = "admin.list-line";

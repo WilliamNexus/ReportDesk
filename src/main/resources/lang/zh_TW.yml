@@ -1334,7 +1334,7 @@ admin:
   help-reload: '<gray>/reports reload <dark_gray>- <gray>重新載入外掛'
   help-update: '<gray>/reports update <dark_gray>- <gray>檢查插件更新'
   help-network: '<gray>/reports network [status|nodes|find|sync] <dark_gray>- <gray>檢視群組網路狀態、查詢線上玩家與手動同步'
-  help-config: '<gray>/reports config <list|get|set|reset> [鍵] [值...] <dark_gray>- <gray>在遊戲中查看與編輯設定'
+  help-config: '<gray>/reports config <list|get|set|reset|restore> [鍵] [值...] <dark_gray>- <gray>在遊戲中查看與編輯設定'
   help-menu: '<gray>/reports menu <dark_gray>- <gray>開啟管理 GUI'
   watch-added: '<green>現在正在監控 <white>%target%</white>，被檢舉時將收到提醒。'
   watch-removed: '<yellow>已停止監控 <white>%target%</white>。'
@@ -1447,6 +1447,12 @@ config:
   busy: '<yellow>上一次設定寫入尚未完成，請稍後再試。'
   unknown: '<red>未知設定 <white>%key%</white>；請用 /reports config list 瀏覽。'
   write-failed: '<red>config.yml 寫入失敗，變更已回滾：%reason%'
+  backups-header: '<gold>===== 設定備份（共 %count% 份）====='
+  backups-line: '<gray>#%index% <white>%file%</white>'
+  backups-empty: '<gray>目前沒有設定備份。備份會在設定儲存與還原時自動建立。'
+  restored: '<green>已還原 <white>%file%</white>，外掛已完成重新載入。'
+  restore-confirm: '<yellow>即將以 <white>%file%</white> 覆蓋 config.yml。請執行 <white>/reports config restore %file% confirm</white> 確認。'
+  backup-not-found: '<red>沒有符合 <white>%file%</white> 的設定備份；執行 /reports config restore 檢視清單。'
 
 evidence:
   header: '<gold>===== 檢舉 #%id% 的證據 ====='
