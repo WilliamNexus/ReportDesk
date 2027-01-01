@@ -21,6 +21,7 @@ package com.reportdesk.config;
 
 import com.reportdesk.core.ReportCategory;
 import com.reportdesk.core.ReportPriority;
+import com.reportdesk.web.WebAccessTier;
 import com.reportdesk.web.WebAgentConfig;
 import com.reportdesk.web.WebApiConfig;
 import com.reportdesk.web.WebApiConfig.WebAccount;
@@ -728,6 +729,16 @@ public final class ConfigLoader {
       ConfigSource account = accountsRoot.section(username);
       String hash = string(account, "password-sha256", "").trim().toLowerCase(Locale.ROOT);
       Set<String> permissions = new LinkedHashSet<>(list(account, "permissions", List.of()));
+      String rawTier = string(account, "tier", "").trim();
+      WebAccessTier tier = rawTier.isEmpty() ? null : WebAccessTier.from(rawTier);
+      if (!rawTier.isEmpty() && tier == null) {
+        warn(
+            "web-api.accounts."
+                + username
+                + ".tier '"
+                + rawTier
+                + "' is invalid (expected readonly, operator or full); deriving from permissions");
+      }
 
       if (!hash.matches("[0-9a-f]{64}")) {
         warn(
@@ -737,22 +748,15 @@ public final class ConfigLoader {
         continue;
       }
 
-      if (permissions.isEmpty()) {
-        warn("web-api.accounts." + username + ".permissions is empty; account skipped");
-        continue;
-      }
-
       permissions.removeIf(permission -> !WebApiConfig.VALID_PERMISSIONS.contains(permission));
 
-      if (permissions.isEmpty()) {
+      if (permissions.isEmpty() && tier == null) {
         warn(
-            "web-api.accounts."
-                + username
-                + ".permissions contains no known keys; account skipped");
+            "web-api.accounts." + username + " needs tier or a non-empty permissions list; account skipped");
         continue;
       }
 
-      accounts.add(new WebAccount(username, hash, permissions));
+      accounts.add(new WebAccount(username, hash, permissions, tier));
     }
 
     boolean turnstileEnabled = bool(section, "turnstile-enabled", false);

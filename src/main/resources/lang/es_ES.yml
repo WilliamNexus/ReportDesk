@@ -1990,6 +1990,8 @@ web:
   "未授权": "No concedido"
   "请先完成下方人机验证": "Complete la verificación humana a continuación"
   "操作员": "Operador"
+  "只读权限": "Solo lectura"
+  "完全访问": "Acceso completo"
   "登录成功，欢迎回来": "Inicio de sesión correcto, bienvenido de nuevo"
   "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Usuario o contraseña incorrectos, verificación fallida o demasiados intentos"
   "已安全退出登录": "Sesión cerrada de forma segura"

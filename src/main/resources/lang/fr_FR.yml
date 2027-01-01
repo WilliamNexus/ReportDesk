@@ -1990,6 +1990,8 @@ web:
   "未授权": "Non accordé"
   "请先完成下方人机验证": "Veuillez effectuer la vérification ci-dessous"
   "操作员": "Opérateur"
+  "只读权限": "Lecture seule"
+  "完全访问": "Accès complet"
   "登录成功，欢迎回来": "Connexion réussie, bon retour"
   "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Identifiant ou mot de passe erroné, vérification échouée ou trop de tentatives"
   "已安全退出登录": "Déconnecté en toute sécurité"

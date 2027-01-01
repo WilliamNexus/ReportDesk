@@ -641,14 +641,28 @@ web-api:
   # 私有 secret key（仅服务端校验 token 用，切勿外泄；开启后若留空，登录会 fail-closed 拒绝）。
   turnstile-secret-key: ''
 
-  # 浏览器账号。留空时自动生成临时管理员并打印到控制台。
-  # 权限可选：admin, close, assign, delete, config, watch, evidence, maintenance
+  # 浏览器账号。留空时自动生成临时管理员（tier: full）并打印到控制台。
+  # tier 三档权限，作用于整个 Web 控制台、AI 助手与命令模式：
+  #   readonly  —— 只读：可查看全部页面（含审计、指标、会话、配置），禁止任何修改操作；
+  #   operator  —— 操作员：只读 + 常规举报处置（受理/结案/备注/回复/指派/关注/批量结案）
+  #                与非破坏性 AI 工具；禁止配置修改、重载、维护清理/备份、删除举报、吊销会话；
+  #   full      —— 完全访问：在已授权的精细权限节点内不受档位限制。
+  # 精细权限节点可选：admin, close, assign, delete, config, watch, evidence, maintenance
+  # 省略 permissions 时自动授予全部只读节点，并由 tier 约束写操作；
+  # 省略 tier 时按 permissions 兼容推导：含 config/maintenance/delete → full，
+  # 含 admin/close/assign → operator，其余 → readonly。
   accounts: {}
-  # 示例（密码为 "admin123" 的 SHA-256 摘要，仅限测试，请勿在生产使用）：
+  # 三档示例（密码为 "admin123" 的 SHA-256 摘要，仅限测试，请勿在生产使用）：
   # accounts:
   #   admin:
+  #     tier: full
   #     password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
-  #     permissions: [admin, close, assign, delete, config, watch, evidence, maintenance]
+  #   operator:
+  #     tier: operator
+  #     password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
+  #   viewer:
+  #     tier: readonly
+  #     password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
 
 # ------------------------------------------------------------
 # 群组服 / 跨服支持（增强层，默认关闭）

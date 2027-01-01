@@ -2921,9 +2921,9 @@ h1,h2,h3,h4{text-wrap:balance;}
             <p>等价于 <span class="mono">/reports config list | get | set | reset | restore</span>，共 <span id="cfgTotal">0</span> 项可热更新配置</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn" id="cfgRestore">恢复备份</button>
-            <button class="btn" id="cfgResetAll">全部重置</button>
-            <button class="btn btn-primary" id="cfgSave">
+            <button class="btn" id="cfgRestore" data-tier-write="config">恢复备份</button>
+            <button class="btn" id="cfgResetAll" data-tier-write="config">全部重置</button>
+            <button class="btn btn-primary" id="cfgSave" data-tier-write="config">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
               保存并重载
               <span class="save-badge" id="cfgSaveBadge">0</span>
@@ -2967,22 +2967,22 @@ h1,h2,h3,h4{text-wrap:balance;}
           <div class="tool-card">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>重载配置</h4>
             <p>重新读取 config.yml 与语言文件，不重启服务器。会清空未保存的临时修改。</p>
-            <button class="btn" id="mReload">执行重载</button>
+            <button class="btn" id="mReload" data-tier-write="config">执行重载</button>
           </div>
           <div class="tool-card">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>导出全部举报</h4>
             <p>按当前筛选导出 CSV（UTF-8 BOM，Excel 可直接打开）。</p>
-            <button class="btn" id="mExport">导出 CSV</button>
+            <button class="btn" id="mExport" data-tier-write="maintenance">导出 CSV</button>
           </div>
           <div class="tool-card">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>清理旧数据</h4>
             <p>删除早于指定天数、且已结案的举报。默认使用 retention-days（<span id="mRetention">90</span> 天）。</p>
-            <button class="btn" id="mPurge">选择天数并清理</button>
+            <button class="btn" id="mPurge" data-tier-write="maintenance">选择天数并清理</button>
           </div>
           <div class="tool-card">
             <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h16v8H4z"/></svg>存储备份</h4>
             <p>把当前 reports.json 备份到 backups 目录，最多保留 <span id="mBackups">5</span> 份。</p>
-            <button class="btn" id="mBackup">立即备份</button>
+            <button class="btn" id="mBackup" data-tier-write="maintenance">立即备份</button>
           </div>
         </div>
 
@@ -3006,8 +3006,8 @@ h1,h2,h3,h4{text-wrap:balance;}
         <div class="panel" style="border-color:rgba(251,113,133,.24)">
           <div class="panel-head"><h3 style="color:var(--rose-text)">危险操作</h3><small>需二次确认</small></div>
           <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <button class="btn btn-danger" id="mClearClosed">清空全部已结案举报</button>
-            <button class="btn btn-danger" id="mClearAll">清空全部举报数据</button>
+            <button class="btn btn-danger" id="mClearClosed" data-tier-write="maintenance">清空全部已结案举报</button>
+            <button class="btn btn-danger" id="mClearAll" data-tier-write="maintenance">清空全部举报数据</button>
             <span class="info" style="font-size:11.5px;color:var(--text-3)">不可撤销，操作会写入操作日志</span>
           </div>
         </div>
@@ -3158,7 +3158,7 @@ h1,h2,h3,h4{text-wrap:balance;}
 <div class="bulkbar" id="bulkbar">
   <span>已选 <span class="bcount" id="bulkCount">0</span> 条</span>
   <span class="bsep"></span>
-  <button class="btn btn-primary" id="bulkClose" style="height:30px;padding:0 11px;font-size:12px;">
+  <button class="btn btn-primary" id="bulkClose" data-tier-write="close" style="height:30px;padding:0 11px;font-size:12px;">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;stroke-width:2"><path d="M20 6 9 17l-5-5"/></svg>
     批量结案
   </button>
@@ -3480,8 +3480,30 @@ function turnstileToken() {
   } catch (_) { return ''; }
 }
 
-function can(perm){
+/* 三档权限：readonly 只读 / operator 常规处置 / full 完全访问。
+ * can(perm) 表示「允许执行该权限节点的写操作」，canRead(perm) 表示「允许查看该权限节点的内容」。
+ * 精细权限节点与档位双重生效，服务端仍独立复核， hiding 只是体验层收敛。 */
+const TIER_LABELS = { readonly: '只读权限', operator: '操作员', full: '完全访问' };
+const TIER_WRITE_NODES = { admin: true, close: true, assign: true, watch: true };
+function tierOf(){ return (currentUser && currentUser.tier) || 'full'; }
+function canRead(perm){
   return !!(currentUser && currentUser.perms && currentUser.perms[perm]);
+}
+function can(perm){
+  if (!canRead(perm)) return false;
+  const tier = tierOf();
+  if (tier === 'readonly') return false;
+  if (tier === 'operator') return !!TIER_WRITE_NODES[perm];
+  return true;
+}
+function applyTierUi(){
+  ['config', 'maintenance', 'close', 'admin', 'watch'].forEach(k => {
+    document.querySelectorAll(`[data-tier-write="${k}"]`).forEach(el => {
+      const allowed = can(k);
+      el.disabled = !allowed;
+      el.style.display = allowed ? '' : 'none';
+    });
+  });
 }
 
 /* ---------------- 状态 ---------------- */
@@ -4141,7 +4163,7 @@ function renderPlayers(){
       <td style="color:var(--text-3);font-size:12px">${p.last ? timeAgo(p.last) : '—'}</td>
       <td>
         <button class="pt-view" data-player="${escapeHTML(p.name)}">档案</button>
-        <button class="pt-view" data-watch="${escapeHTML(p.name)}" style="color:${watching?'var(--rose-text)':'var(--text-3)'}">${watching?'取消关注':'关注'}</button>
+        ${can('watch') ? `<button class="pt-view" data-watch="${escapeHTML(p.name)}" style="color:${watching?'var(--rose-text)':'var(--text-3)'}">${watching?'取消关注':'关注'}</button>` : ''}
       </td>
     </tr>`;
   }).join('') : `<tr><td colspan="8"><div class="empty"><p>没有符合条件的玩家</p></div></td></tr>`;
@@ -4170,7 +4192,7 @@ function renderWatchlist(){
       <td>${rs.length}</td>
       <td>${open ? `<b style="color:var(--amber-text)">${open}</b>` : '0'}</td>
       <td>${last ? timeAgo(last) : '—'}</td>
-      <td><button class="pt-view" data-unwatch="${escapeHTML(w.target)}" style="color:var(--rose-text)">取消关注</button></td>
+      <td>${can('watch') ? `<button class="pt-view" data-unwatch="${escapeHTML(w.target)}" style="color:var(--rose-text)">取消关注</button>` : '<span class="info">—</span>'}</td>
     </tr>`;
   }).join('') : `<tr><td colspan="6"><div class="empty"><p>还没有关注任何玩家</p></div></td></tr>`;
   $('#navWatch').textContent = mine.length || '';
@@ -4420,14 +4442,14 @@ function renderTasks(){
 function renderSessions(){
   const panel = $('#sessionPanel');
   if (!panel) return;
-  if (!can('admin') || !sessions.length){ panel.style.display = 'none'; return; }
+  if (!canRead('admin') || !sessions.length){ panel.style.display = 'none'; return; }
   panel.style.display = '';
   $('#sessionBody').innerHTML = sessions.map(s => `
     <tr>
       <td>${escapeHTML(s.username)}${s.current ? ' <span class="info" style="font-size:11px">（当前）</span>' : ''}</td>
-      <td style="white-space:normal;font-size:11.5px">${escapeHTML((s.permissions || []).join(', '))}</td>
+      <td style="white-space:normal;font-size:11.5px"><span class="info" style="font-size:11px">${escapeHTML(s.tier || 'full')}</span> · ${escapeHTML((s.permissions || []).join(', '))}</td>
       <td class="mono" style="color:var(--text-3)">${fmtTime(s.expiresAt)}</td>
-      <td><button class="btn btn-sm" data-revoke="${escapeHTML(s.id)}" ${s.current ? 'disabled' : ''} aria-label="吊销 ${escapeHTML(s.username)} 的会话">${s.current ? '当前会话' : '吊销'}</button></td>
+      <td>${can('admin') ? `<button class="btn btn-sm" data-revoke="${escapeHTML(s.id)}" ${s.current ? 'disabled' : ''} aria-label="吊销 ${escapeHTML(s.username)} 的会话">${s.current ? '当前会话' : '吊销'}</button>` : '<span class="info" style="font-size:11px">只读</span>'}</td>
     </tr>`).join('');
 }
 
@@ -4576,19 +4598,21 @@ function renderConfig(){
   }
   if (S.cfgOnlyChanged) defs = defs.filter(d => CFG[d.path] !== d.def);
 
+  const editable = can('config');
   $('#cfgList').innerHTML = defs.length ? defs.map(d => {
     const val = CFG[d.path];
     const modified = val !== d.def;
     const tm = CFG_TYPE_META[d.type] || CFG_TYPE_META.string;
+    const dis = editable ? '' : 'disabled';
     let ctrl = '';
     if (d.type === 'bool'){
-      ctrl = `<button class="switch ${val === 'true' ? 'on' : ''}" data-toggle="${d.path}" role="switch" aria-checked="${val === 'true'}" aria-label="${escapeHTML(d.label)}"></button>`;
+      ctrl = `<button class="switch ${val === 'true' ? 'on' : ''}" data-toggle="${d.path}" role="switch" aria-checked="${val === 'true'}" aria-label="${escapeHTML(d.label)}" ${dis}></button>`;
     } else if (d.type === 'int' || d.type === 'float'){
-      ctrl = `<input type="number" step="${d.type === 'float' ? '0.1' : '1'}" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}">`;
+      ctrl = `<input type="number" step="${d.type === 'float' ? '0.1' : '1'}" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}" ${dis}>`;
     } else if (d.type === 'string' && d.secret){
-      ctrl = `<input type="password" value="${escapeHTML(val)}" data-cfg="${d.path}" autocomplete="new-password" placeholder="输入新值替换，留空清空" class="${modified ? 'dirty' : ''}">`;
+      ctrl = `<input type="password" value="${escapeHTML(val)}" data-cfg="${d.path}" autocomplete="new-password" placeholder="输入新值替换，留空清空" class="${modified ? 'dirty' : ''}" ${dis}>`;
     } else if (d.type === 'string'){
-      ctrl = `<input type="text" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}">`;
+      ctrl = `<input type="text" value="${escapeHTML(val)}" data-cfg="${d.path}" class="${modified ? 'dirty' : ''}" ${dis}>`;
     } else {
       ctrl = `<span class="cfg-ro">结构项 · 需编辑 config.yml</span>`;
     }
@@ -4607,7 +4631,7 @@ function renderConfig(){
       <div class="cfg-ctrl">
         ${modified ? '<span class="mod" title="已修改"></span>' : ''}
         ${ctrl}
-        ${modified ? `<button class="cfg-reset" data-cfgreset="${d.path}">重置</button>` : ''}
+        ${editable && modified ? `<button class="cfg-reset" data-cfgreset="${d.path}">重置</button>` : ''}
       </div>
     </div>`;
   }).join('') : `<div class="empty"><p>${S.cfgOnlyChanged && !q ? '当前分类没有已修改的配置项' : '没有匹配的配置项'}</p></div>`;
@@ -4671,14 +4695,14 @@ async function openDrawer(id){
 
   /* 顶部操作：主流程优先，删除弱化为次级危险按钮 */
   const acts = [];
-  if (r.status === 'open') acts.push(`<button class="btn" data-act="claim">${ICON.check}受理</button>`);
+  if (r.status === 'open' && can('admin')) acts.push(`<button class="btn" data-act="claim">${ICON.check}受理</button>`);
   if (r.status === 'claimed'){
-    if (r.claimedBy === currentUser.name) acts.push(`<button class="btn" data-act="release">${ICON.x}释放</button>`);
-    acts.push(`<button class="btn" data-act="transfer">${ICON.user}转派</button>`);
+    if (r.claimedBy === currentUser.name && can('admin')) acts.push(`<button class="btn" data-act="release">${ICON.x}释放</button>`);
+    if (can('assign')) acts.push(`<button class="btn" data-act="transfer">${ICON.user}转派</button>`);
   }
   if (isOpen(r)){
-    acts.push(`<button class="btn" data-act="assign">${ICON.user}指派</button>`);
-    acts.push(`<button class="btn" data-act="close">${ICON.gavel}结案</button>`);
+    if (can('assign')) acts.push(`<button class="btn" data-act="assign">${ICON.user}指派</button>`);
+    if (can('close')) acts.push(`<button class="btn" data-act="close">${ICON.gavel}结案</button>`);
   } else {
     if (can('close')) acts.push(`<button class="btn" data-act="reopen">${ICON.refresh}重新打开</button>`);
   }
@@ -4939,7 +4963,7 @@ async function openDrawer(id){
           <button type="button" class="dp-tab ${curTab === 'chat' ? 'active' : ''}" data-dtab="chat" role="tab" aria-selected="${curTab === 'chat'}">${ICON.send}举报对话 <span class="detail-count">${replies.length}</span></button>
           <button type="button" class="dp-tab ${curTab === 'note' ? 'active' : ''}" data-dtab="note" role="tab" aria-selected="${curTab === 'note'}">${ICON.note}管理员备注 <span class="detail-count">${notes.length}</span></button>
         </div>
-        <div id="dpTabQuick">${curTab === 'note' ? '<button type="button" class="detail-link" data-act="note">+ 添加</button>' : '<button type="button" class="detail-link" data-act="reply">+ 回复</button>'}</div>
+        <div id="dpTabQuick">${can('admin') ? (curTab === 'note' ? '<button type="button" class="detail-link" data-act="note">+ 添加</button>' : '<button type="button" class="detail-link" data-act="reply">+ 回复</button>') : ''}</div>
       </div>
       <div class="detail-card-body">
         <div class="dp-pane" id="chatPane" role="tabpanel"${curTab === 'note' ? ' hidden' : ''}>
@@ -5022,9 +5046,9 @@ async function openDrawer(id){
 
   /* 移动端底部操作条 */
   $('#drawerFoot').innerHTML = `
-    <button class="btn" data-act="note">${ICON.note}备注</button>
-    <button class="btn" data-act="reply">${ICON.send}回复举报人</button>
-    ${isOpen(r) ? `<button class="btn btn-primary" data-act="close">${ICON.gavel}结案</button>` : ''}`;
+    ${can('admin') ? `<button class="btn" data-act="note">${ICON.note}备注</button>` : ''}
+    ${can('admin') ? `<button class="btn" data-act="reply">${ICON.send}回复举报人</button>` : ''}
+    ${isOpen(r) && can('close') ? `<button class="btn btn-primary" data-act="close">${ICON.gavel}结案</button>` : ''}`;
 
   rememberFocus();
   requestAnimationFrame(() => {
@@ -5082,9 +5106,11 @@ function switchDetailTab(tab){
   if (chatPane) chatPane.hidden = S.detailTab !== 'chat';
   if (notePane) notePane.hidden = S.detailTab !== 'note';
   const quick = $('#dpTabQuick');
-  if (quick) quick.innerHTML = S.detailTab === 'note'
-    ? '<button type="button" class="detail-link" data-act="note">+ 添加</button>'
-    : '<button type="button" class="detail-link" data-act="reply">+ 回复</button>';
+  if (quick) quick.innerHTML = can('admin')
+    ? (S.detailTab === 'note'
+        ? '<button type="button" class="detail-link" data-act="note">+ 添加</button>'
+        : '<button type="button" class="detail-link" data-act="reply">+ 回复</button>')
+    : '';
 }
 
 async function loadFullEvidence(){
@@ -5137,6 +5163,7 @@ function rerender(){
   renderSubmitRules();
   renderNotif();
   renderAgent();
+  applyTierUi();
   if (S.view === 'dashboard') renderDashboard();
 }
 
@@ -5477,7 +5504,7 @@ function renderAgentConn(){
     ['运行状态', st.enabled ? (st.configured ? '已就绪' : '命令模式（无需模型）') : '未开启'],
     ['接口地址', st.baseUrl || '—'],
     ['模型', st.model || '—'],
-    ['权限要求', 'admin'],
+    ['权限档位', TIER_LABELS[st.tier || tierOf()] || (st.tier || tierOf())],
     ['请求限流', `${st.rateLimitPerMinute || 10} 次/分钟`],
     ['破坏性确认', st.requireConfirmDestructive ? '已启用' : '已关闭'],
     ['工具数量', (AGENT.tools || []).filter(t => t.allowed).length + ' / ' + (AGENT.tools || []).length],
@@ -5711,9 +5738,9 @@ function renderAccount(){
   const av = $('#acctAvatar');
   if (av){ av.style.setProperty('--h', currentUser.h); av.textContent = ini; }
   $('#acctName').textContent = currentUser.name;
-  $('#acctRole').textContent = currentUser.role;
+  $('#acctRole').textContent = TIER_LABELS[tierOf()] || currentUser.role;
   $('#acctUser').textContent = '@' + currentUser.u;
-  $('#acctPerm').textContent = currentUser.perms.config ? 'reportdesk.admin + config' : 'reportdesk.admin';
+  $('#acctPerm').textContent = `tier: ${tierOf()} · 精细节点 ${Object.keys(currentUser.perms || {}).length} 项`;
 }
 
 /* ---------------- 登录 ---------------- */
@@ -5726,9 +5753,10 @@ function applyUser(user){
   });
   $('#userName').textContent = user.name;
   $('#udName').textContent = user.name;
-  $('#udRole').textContent = user.role;
+  $('#udRole').textContent = TIER_LABELS[tierOf()] || user.role;
   renderAccount();
   renderPerms();
+  applyTierUi();
 }
 
 /* 权限节点 ↔ 游戏内 permission 对照 */
@@ -5748,11 +5776,12 @@ function renderPerms(){
   const el = $('#permGrid');
   if (!el || !currentUser) return;
   el.innerHTML = PERM_NODES.map(p => {
-    const on = can(p.k) || (p.k === 'reload' && can('config')) || (p.k === 'notify' && can('admin'));
-    return `<div class="perm-item ${on ? 'on' : 'off'}">
+    const read = canRead(p.k) || (p.k === 'reload' && canRead('config')) || (p.k === 'notify' && canRead('admin'));
+    const write = can(p.k) || (p.k === 'reload' && can('config')) || (p.k === 'notify' && can('admin'));
+    return `<div class="perm-item ${read ? 'on' : 'off'}">
       <i class="dot"></i>
       <code>${p.node}</code>
-      <span class="st">${on ? '已授权' : '未授权'}</span>
+      <span class="st">${write ? '已授权' : read ? `${TIER_LABELS[tierOf()]}（只读）` : '未授权'}</span>
     </div>`;
   }).join('');
 }
@@ -5774,7 +5803,7 @@ async function doLogin(e) {
     localStorage.setItem('reportdesk.token', token);
     authed = true;
     const perms = Object.fromEntries((res.permissions || []).map(k => [k, true]));
-    applyUser({ name: res.username, u: res.username, role: perms.admin ? '管理员' : '操作员', h: hueFor(res.username), perms });
+    applyUser({ name: res.username, u: res.username, tier: res.tier || 'full', role: TIER_LABELS[res.tier] || '管理员', h: hueFor(res.username), perms });
     $('#loginScreen').classList.remove('show');
     $('#loginPass').value = '';
     toast('success', `登录成功，欢迎回来 ${res.username}`);
@@ -6308,7 +6337,7 @@ async function init(){
       const me = await api('/api/me');
       authed = true;
       const perms = Object.fromEntries((me.permissions || []).map(k => [k, true]));
-      applyUser({ name: me.username, u: me.username, role: perms.admin ? '管理员' : '操作员', h: hueFor(me.username), perms });
+      applyUser({ name: me.username, u: me.username, tier: me.tier || 'full', role: TIER_LABELS[me.tier] || '管理员', h: hueFor(me.username), perms });
       $('#loginScreen').classList.remove('show');
       await loadAll();
       startSse();

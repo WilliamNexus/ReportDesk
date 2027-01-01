@@ -39,6 +39,7 @@ import com.reportdesk.service.ReportService;
 import com.reportdesk.service.WatchlistService;
 import com.reportdesk.storage.AuditQuery;
 import com.reportdesk.storage.AuditStorage;
+import com.reportdesk.web.WebAccessTier;
 import com.reportdesk.web.WebDto;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -354,15 +355,21 @@ public final class WebAgentTools {
     return SPECS;
   }
 
-  /** Catalogue filtered to the permissions held by the current browser session. */
+  /** Catalogue filtered to the permissions and access tier held by the current browser session. */
   public static List<ToolSpec> permitted(WebAgentBridge bridge) {
     List<ToolSpec> result = new ArrayList<>();
     for (ToolSpec spec : SPECS) {
-      if (bridge.has(spec.permission())) {
+      if (allowed(spec, bridge)) {
         result.add(spec);
       }
     }
     return result;
+  }
+
+  /** True when both the fine-grained permission node and the console tier allow this tool. */
+  public static boolean allowed(ToolSpec spec, WebAgentBridge bridge) {
+    return bridge.has(spec.permission())
+        && bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive());
   }
 
   public static ToolSpec find(String name) {
@@ -379,6 +386,9 @@ public final class WebAgentTools {
     }
     try {
       bridge.require(spec.permission());
+      if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+        throw new WebAgentBridge.ForbiddenException(spec.permission());
+      }
       Before before = beforeState(spec.name(), args, bridge);
       ToolOutcome outcome = dispatch(spec, args, bridge);
       Undo undo =
@@ -1197,7 +1207,7 @@ public final class WebAgentTools {
       map.put("permission", spec.permission());
       map.put("destructive", spec.destructive());
       map.put("group", spec.group());
-      map.put("allowed", bridge.has(spec.permission()));
+      map.put("allowed", allowed(spec, bridge));
       items.add(map);
     }
     return items;

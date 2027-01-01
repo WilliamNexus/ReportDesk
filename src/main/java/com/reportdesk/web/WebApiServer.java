@@ -428,6 +428,11 @@ public final class WebApiServer {
         return;
       }
 
+      // Three-tier console gate: caps every mutation before route-level fine-grained checks.
+      if (!session.tier().allowsRequest(method, path)) {
+        throw new Forbidden();
+      }
+
       route(exchange, path, method, token, session);
 
     } catch (Forbidden exception) {
@@ -482,7 +487,10 @@ public final class WebApiServer {
       sendJson(
           exchange,
           200,
-          Map.of("username", session.username(), "permissions", session.permissions()));
+          Map.of(
+              "username", session.username(),
+              "permissions", session.permissions(),
+              "tier", session.tier().id()));
       return;
     }
 
@@ -841,6 +849,7 @@ public final class WebApiServer {
     response.put("token", token);
     response.put("username", session == null ? username : session.username());
     response.put("permissions", session == null ? Set.of() : session.permissions());
+    response.put("tier", session == null ? WebAccessTier.READONLY.id() : session.tier().id());
     sendJson(exchange, 200, response);
   }
 
@@ -904,6 +913,7 @@ public final class WebApiServer {
     result.put("serverName", config.serverName());
     result.put("version", plugin.getDescription().getVersion());
     result.put("permissions", session.permissions());
+    result.put("tier", session.tier().id());
     result.put("sseEnabled", this.config.sseEnabled());
     result.put("pageSize", this.config.pageSize());
 
@@ -1672,6 +1682,8 @@ public final class WebApiServer {
       sendJson(exchange, 404, Map.of("error", "not_found"));
     } catch (WebAgentRuntime.RateLimitedException limited) {
       sendJson(exchange, 429, Map.of("error", "agent_rate_limited"));
+    } catch (WebAgentBridge.ForbiddenException forbidden) {
+      sendJson(exchange, 403, Map.of("error", "forbidden"));
     } catch (IllegalArgumentException invalid) {
       sendJson(exchange, 400, Map.of("error", invalid.getMessage()));
     } catch (IllegalStateException disabled) {
@@ -1685,6 +1697,11 @@ public final class WebApiServer {
 
     private AgentBridge(WebAuth.Session session) {
       this.session = session;
+    }
+
+    @Override
+    public WebAccessTier tier() {
+      return session.tier();
     }
 
     @Override

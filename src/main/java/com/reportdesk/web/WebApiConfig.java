@@ -34,7 +34,7 @@ import java.util.Set;
  * @param enabled master switch, default false
  * @param bind bind address; {@code 0.0.0.0} exposes the console to the LAN/public network
  * @param port listen port, 1-65535
- * @param users configured browser accounts (username + SHA-256 password hash + permission keys)
+ * @param users configured browser accounts (username + SHA-256 password hash + permission keys + access tier)
  * @param tokenTtlMinutes session token lifetime in minutes
  * @param rateLimitPerMinute request limit per authenticated session per minute
  * @param loginLimitPerMinute failed-login limit per remote client IP per minute
@@ -223,16 +223,24 @@ public record WebApiConfig(
     return Math.max(min, Math.min(max, value));
   }
 
-  /** A browser account: username, SHA-256 hex digest of the password and permission keys. */
-  public record WebAccount(String username, String passwordHash, Set<String> permissions) {
+  /**
+   * A browser account: username, SHA-256 hex digest of the password, fine-grained permission keys
+   * and a three-level access tier that caps operations across the entire console.
+   */
+  public record WebAccount(
+      String username, String passwordHash, Set<String> permissions, WebAccessTier tier) {
+
+    /** Backwards-compatible constructor deriving the tier from legacy permission keys. */
+    public WebAccount(String username, String passwordHash, Set<String> permissions) {
+      this(username, passwordHash, permissions, null);
+    }
 
     public WebAccount {
       username = username == null ? "" : username.trim().toLowerCase(Locale.ROOT);
       passwordHash = passwordHash == null ? "" : passwordHash.trim().toLowerCase(Locale.ROOT);
-      if (permissions == null || permissions.isEmpty()) {
-        permissions = Set.of();
-      } else {
-        java.util.Set<String> normalized = new java.util.LinkedHashSet<>();
+      boolean explicitTier = tier != null;
+      java.util.Set<String> normalized = new java.util.LinkedHashSet<>();
+      if (permissions != null) {
         for (String permission : permissions) {
           if (permission == null) {
             continue;
@@ -242,8 +250,15 @@ public record WebApiConfig(
             normalized.add(key);
           }
         }
-        permissions = Set.copyOf(normalized);
       }
+      // An account configured with only "tier: readonly|operator|full" gets all read surfaces;
+      // the tier itself is what restricts writes. Legacy accounts without tier keep their exact
+      // permission set and derive their tier from it.
+      if (normalized.isEmpty() && explicitTier) {
+        normalized.addAll(VALID_PERMISSIONS);
+      }
+      permissions = Set.copyOf(normalized);
+      tier = explicitTier ? tier : WebAccessTier.fromPermissions(permissions);
     }
 
     public boolean valid() {

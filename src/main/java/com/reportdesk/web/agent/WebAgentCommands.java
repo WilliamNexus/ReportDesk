@@ -106,7 +106,7 @@ public final class WebAgentCommands {
       map.put("tool", definition.tool());
       map.put("permission", spec == null ? "admin" : spec.permission());
       map.put("destructive", spec != null && spec.destructive());
-      map.put("allowed", spec == null || bridge.has(spec.permission()));
+      map.put("allowed", spec == null || WebAgentTools.allowed(spec, bridge));
       items.add(map);
     }
     return items;
@@ -142,6 +142,9 @@ public final class WebAgentCommands {
     if (!bridge.has(spec.permission())) {
       return new Parsed(null, null, false, "当前账号缺少权限：" + spec.permission());
     }
+    if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+      return new Parsed(null, null, false, "当前账号权限档位不允许执行：" + spec.permission());
+    }
     try {
       JsonObject args = arguments(name, tokens.subList(1, tokens.size()), bridge);
       return new Parsed(definition.tool(), args, false, null);
@@ -160,7 +163,7 @@ public final class WebAgentCommands {
         continue;
       }
       WebAgentTools.ToolSpec spec = WebAgentTools.find(definition.tool());
-      if (spec == null || !bridge.has(spec.permission())) {
+      if (spec == null || !WebAgentTools.allowed(spec, bridge)) {
         continue;
       }
       text.append(definition.usage())

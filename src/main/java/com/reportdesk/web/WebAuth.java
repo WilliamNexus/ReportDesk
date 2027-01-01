@@ -69,9 +69,21 @@ public final class WebAuth {
 
   /** Non-secret view of an active session for the console's session management panel. */
   public record SessionView(
-      String id, String username, Set<String> permissions, long expiresAt, boolean current) {}
+      String id,
+      String username,
+      Set<String> permissions,
+      WebAccessTier tier,
+      long expiresAt,
+      boolean current) {}
 
-  public record Session(String id, String username, Set<String> permissions, long expiresAt) {
+  public record Session(
+      String id, String username, Set<String> permissions, WebAccessTier tier, long expiresAt) {
+
+    public Session {
+      if (tier == null) {
+        tier = WebAccessTier.fromPermissions(permissions);
+      }
+    }
 
     public boolean alive(long now) {
       return now < expiresAt;
@@ -252,7 +264,14 @@ public final class WebAuth {
 
     long ttl = config.tokenTtlMinutes() * 60_000L;
 
-    sessions.put(token, new Session(idFor(token), normalized, account.permissions(), current + ttl));
+    sessions.put(
+        token,
+        new Session(
+            idFor(token),
+            normalized,
+            account.permissions(),
+            account.tier(),
+            current + ttl));
 
     return new LoginResponse(LoginResult.OK, token);
   }
@@ -327,7 +346,11 @@ public final class WebAuth {
     streamTokens.put(
         stream,
         new Session(
-            idFor(stream), session.username(), session.permissions(), now.getAsLong() + ttl));
+            idFor(stream),
+            session.username(),
+            session.permissions(),
+            session.tier(),
+            now.getAsLong() + ttl));
     return stream;
   }
 
@@ -346,6 +369,7 @@ public final class WebAuth {
                 session.id(),
                 session.username(),
                 session.permissions(),
+                session.tier(),
                 session.expiresAt(),
                 session.id().equals(currentId)));
       }

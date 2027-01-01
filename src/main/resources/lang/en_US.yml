@@ -2150,6 +2150,8 @@ web:
   "未授权": "Not granted"
   "请先完成下方人机验证": "Please complete the human verification below"
   "操作员": "Operator"
+  "只读权限": "Read-only"
+  "完全访问": "Full access"
   "登录成功，欢迎回来": "Login successful, welcome back"
   "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Wrong username or password, failed verification, or too many login attempts"
   "已安全退出登录": "Signed out securely"

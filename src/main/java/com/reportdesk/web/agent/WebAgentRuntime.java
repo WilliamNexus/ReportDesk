@@ -191,6 +191,9 @@ public final class WebAgentRuntime {
               // Permission must be checked before issuing a confirmation token so a restricted
               // session can never obtain an approvable destructive action.
               bridge.require(spec.permission());
+              if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+                throw new WebAgentBridge.ForbiddenException(spec.permission());
+              }
               if (spec.destructive() && config.requireConfirmDestructive()) {
                 Pending pending = queueConfirmation(bridge.actor(), spec, call.arguments(), conversation);
                 outcome = new WebAgentTools.ToolOutcome(
@@ -271,6 +274,9 @@ public final class WebAgentRuntime {
       WebAgentTools.ToolSpec spec = WebAgentTools.find(parsed.tool());
       try {
         bridge.require(spec.permission());
+        if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+          throw new WebAgentBridge.ForbiddenException(spec.permission());
+        }
         if (spec.destructive() && config.requireConfirmDestructive()) {
           Pending pending = queueConfirmation(bridge.actor(), spec, parsed.arguments(), conversation);
           String message = "需要管理员在页面二次确认后才会执行：" + pending.summary();
@@ -321,6 +327,9 @@ public final class WebAgentRuntime {
         throw new IllegalArgumentException("unknown_tool");
       }
       bridge.require(spec.permission());
+      if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+        throw new WebAgentBridge.ForbiddenException(spec.permission());
+      }
       WebAgentTools.ToolOutcome outcome =
           WebAgentTools.execute(pending.tool(), pending.arguments(), bridge);
       steps.add(outcome);
@@ -354,6 +363,9 @@ public final class WebAgentRuntime {
       WebAgentTools.ToolSpec spec = WebAgentTools.find(action.tool());
       if (spec != null) {
         bridge.require(spec.permission());
+        if (!bridge.tier().allowsTool(spec.group(), spec.permission(), spec.destructive())) {
+          throw new WebAgentBridge.ForbiddenException(spec.permission());
+        }
       }
     }
     conversation.undos.remove(entry.id());
@@ -395,6 +407,7 @@ public final class WebAgentRuntime {
       pruneConversation(conversation);
     }
     Map<String, Object> map = new LinkedHashMap<>();
+    map.put("tier", bridge.tier().id());
     map.put("enabled", config.enabled());
     map.put("configured", config.configured());
     map.put("commandMode", !config.configured());

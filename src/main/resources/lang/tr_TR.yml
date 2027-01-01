@@ -1990,6 +1990,8 @@ web:
   "未授权": "Verilmedi"
   "请先完成下方人机验证": "Aşağıdaki insan doğrulamasını tamamlayın"
   "操作员": "Operatör"
+  "只读权限": "Salt okunur"
+  "完全访问": "Tam erişim"
   "登录成功，欢迎回来": "Giriş başarılı, tekrar hoş geldiniz"
   "账户名或密码错误，或人机验证未通过，或登录尝试过于频繁": "Kullanıcı adı/şifre hatalı, doğrulama başarısız veya çok fazla deneme"
   "已安全退出登录": "Güvenli çıkış yapıldı"

@@ -21,6 +21,7 @@ out/
 
 # Local assistant workspace data
 .workbuddy-ai/
+*.miora
 
 # Agnes local working directory
 .agnes/

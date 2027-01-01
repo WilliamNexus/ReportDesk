@@ -33,25 +33,42 @@
 
 ## 8.3 账号与权限
 
-在 `web-api.accounts` 配置永久账号，密码为 SHA-256 摘要（64 位小写十六进制）：
+在 `web-api.accounts` 配置永久账号，密码为 SHA-256 摘要（64 位小写十六进制）。每个账号可指定一个**三档访问权限 `tier`**，作用于整个 Web 控制台、AI 助手与 `/` 命令模式，并与既有精细权限节点叠加生效：
 
 ```yaml
 web-api:
   accounts:
     admin:
+      tier: full
       password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
-      permissions: [admin, close, assign, delete, config, watch, evidence, maintenance]
+    operator:
+      tier: operator
+      password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
+    viewer:
+      tier: readonly
+      password-sha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'
 ```
 
-可用权限：`admin`、`close`、`assign`、`delete`、`config`、`watch`、`evidence`、`maintenance`。
+| 档位 | 读取范围 | 允许写操作 | 禁止写操作 |
+| --- | --- | --- | --- |
+| `readonly`（只读权限） | 所有 GET 页面与接口（含审计、指标、活动会话、配置目录与掩码密钥、AI 洞察工具） | 仅登出与 SSE 只读令牌 | 全部写接口、会话吊销、Agent 写工具、确认与撤回 |
+| `operator`（操作员） | 同上 | 常规举报处置（受理/释放/结案/重开/备注/回复/指派/转派/批量结案）、关注列表、非破坏性 AI 工具、`/help` 与对应 `/` 命令 | 配置修改/重载/恢复、维护清理/备份/导出、删除举报、会话吊销、破坏性 Agent 工具及其确认/撤回 |
+| `full`（完全访问） | 同上 | 在已授权精细权限节点内不受档位限制 | 未授予的精细权限节点仍被拒绝 |
 
+可用精细权限节点：`admin`、`close`、`assign`、`delete`、`config`、`watch`、`evidence`、`maintenance`。
+
+- 省略 `permissions` 时自动授予全部只读节点，由 `tier` 决定可执行哪些写操作；同时显式配置 `permissions` 时，节点集合与档位取交集。
+- 向后兼容：省略 `tier` 时按旧 `permissions` 推导——含 `config`/`maintenance`/`delete` 为 `full`，含 `admin`/`close`/`assign` 为 `operator`，其余为 `readonly`；未配置账号时自动生成的临时管理员为 `full`。
+- 无效 `tier` 值会写入配置警告并回退到按权限推导。
+- 服务端在路由分发前统一执行 `session.tier().allowsRequest(method, path)` 门禁，Agent 工具与斜杠命令另按 `WebAccessTier.allowsTool(...)` 逐项复核；页面同步显示当前档位并隐藏/禁用无权写控件，但界面收敛不替代服务端校验。
+- `/api/login`、`/api/me`、`/api/bootstrap` 与 `/api/agent` 状态均返回 `tier` 字段，`/api/sessions` 的活动会话行同时显示档位。
 - 生成 SHA-256 摘要（PowerShell）：
 
   ```powershell
   [System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes('你的密码'))).Replace('-','').ToLower()
   ```
 
-- 无效账号（用户名空、摘要非 64 位 hex、权限为空）被忽略；权限只接受白名单内的键。
+- 无效账号（用户名空、摘要非 64 位 hex、缺少 tier 且权限为空）被忽略；权限只接受白名单内的键。
 - 重载时 `WebAuth.syncAccounts()` 应用新账号但保留活动会话；切换为固定账号时撤销临时全权会话。
 - 会话在监听器重建间复用；统一在插件关闭时 `invalidateAll()`。
 
@@ -153,7 +170,7 @@ web-api:
 
 增强层功能，**默认关闭**（`web-api.agent.enabled: false`）。关闭时入口只做一次开关判断并返回 `404 agent_disabled`，不创建 HTTP 客户端、不启动后台线程、不产生网络请求。开启后需配置 `base-url` 与 `model`（可选 `api-key`，已标记为 `secret`），兼容任何 OpenAI Chat Completions 接口（OpenAI、DeepSeek、Qwen、Ollama、vLLM、OpenRouter 等）。
 
-- **安全边界**：所有 Agent 端点要求 `admin` 权限；远程接口仅允许 HTTPS，纯 HTTP 仅允许本机回环（127.0.0.0/8、localhost、::1），并屏蔽链路本地元数据地址与 URL 凭据。
+- **安全边界**：所有 Agent 端点要求 `admin` 权限与三档访问权限叠加校验；`readonly` 仅可使用 8 个只读洞察工具，仅 `operator` 可使用非破坏性举报处置工具，`full` 可使用全部 23 个工具以及破坏性确认与撤回。远程接口仅允许 HTTPS，纯 HTTP 仅允许本机回环（127.0.0.0/8、localhost、::1），并屏蔽链路本地元数据地址与 URL 凭据。
 - **工具集**：23 个工具覆盖只读分析（总览、举报检索/详情、玩家目录、关注列表、审计、配置、在线管理员）、举报处置（受理、释放、结案、重开、备注、回复、指派/转派、批量结案、关注/取消关注）与系统运维（配置修改、重载、过期清理、落盘备份）。每次调用都按会话权限逐项校验、校验参数长度与枚举，并复用服务层与异步审计日志（`WEB_AGENT_*`）。
 - **多轮执行**：按 `max-tool-rounds` 上限循环执行工具调用，按 `max-context-messages` / `history-limit` 裁剪上下文，按 `max-prompt-chars` / `max-response-bytes` / `timeout-seconds` 限制输入与响应，按 `rate-limit-per-minute` 限流。
 - **破坏性操作二次确认**：`require-confirm-destructive: true`（默认）时，删除举报、批量结案、配置修改、重载、过期清理与落盘备份不会在模型发起调用时直接执行，而是生成限时单次确认令牌，需管理员在聊天卡片中点击「确认执行」；取消或超期自动作废。

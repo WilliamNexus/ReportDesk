@@ -50,8 +50,22 @@ public enum WebAccessTier {
   /** Permission nodes allowed for routine triage in the operator tier. */
   public static final Set<String> OPERATOR_WRITE_NODES = Set.of("admin", "close", "assign", "watch");
 
+  /** Legacy nodes that indicate an account was intended as an operator before tiers existed. */
+  private static final Set<String> OPERATOR_LEGACY_NODES = Set.of("admin", "close", "assign");
+
   /** Permission nodes reserved for the full-access tier. */
   public static final Set<String> FULL_ONLY_NODES = Set.of("config", "maintenance", "delete");
+
+  /** HTTP methods that never mutate console state. */
+  private static final Set<String> READ_METHODS = Set.of("GET", "HEAD", "OPTIONS");
+
+  /** Non-mutating POST endpoints required by the browser's login and SSE lifecycle. */
+  private static final Set<String> SESSION_ENDPOINTS =
+      Set.of("/api/logout", "/api/stream-token");
+
+  /** Agent endpoints an operator may use; confirmations and undos stay full-access only. */
+  private static final Set<String> OPERATOR_AGENT_ENDPOINTS =
+      Set.of("/api/agent", "/api/agent/chat", "/api/agent/command", "/api/agent/reset");
 
   private final String id;
   private final String label;
@@ -93,7 +107,7 @@ public enum WebAccessTier {
         return FULL;
       }
     }
-    for (String node : OPERATOR_WRITE_NODES) {
+    for (String node : OPERATOR_LEGACY_NODES) {
       if (permissions.contains(node)) {
         return OPERATOR;
       }
@@ -111,6 +125,42 @@ public enum WebAccessTier {
       case OPERATOR -> OPERATOR_WRITE_NODES.contains(permission);
       case FULL -> true;
     };
+  }
+
+  /** True when this tier permits the HTTP request before fine-grained permission checks. */
+  public boolean allowsRequest(String method, String path) {
+    String verb = method == null ? "" : method.toUpperCase(Locale.ROOT);
+    if (READ_METHODS.contains(verb) || SESSION_ENDPOINTS.contains(path)) {
+      return true;
+    }
+    return switch (this) {
+      case READONLY -> false;
+      case OPERATOR -> operatorWriteAllowed(path);
+      case FULL -> true;
+    };
+  }
+
+  private static boolean operatorWriteAllowed(String path) {
+    if (OPERATOR_AGENT_ENDPOINTS.contains(path)) {
+      return true;
+    }
+    if ("/api/watchlist".equals(path) || path.startsWith("/api/watchlist/")) {
+      return true;
+    }
+    if ("/api/reports/bulk-close".equals(path)) {
+      return true;
+    }
+    if (path.startsWith("/api/reports/")) {
+      String rest = path.substring("/api/reports/".length());
+      int slash = rest.indexOf('/');
+      if (slash <= 0 || slash == rest.length() - 1) {
+        return false;
+      }
+      String action = rest.substring(slash + 1);
+      return Set.of("claim", "release", "reopen", "close", "assign", "transfer", "note", "reply")
+          .contains(action);
+    }
+    return false;
   }
 
   /** True when this tier may invoke an agent tool with the given capability profile. */

@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.18.0] | 2027-01-01 | 安全加固 | 整个 Web 控制台新增三档访问权限（只读 / 操作员 / 完全访问），覆盖 REST、AI 助手与命令模式，并兼容旧账号权限配置 |
 | [1.17.0] | 2027-01-01 | 功能更新 | AI 助手新增不依赖模型的 `/` 命令模式：23 条确定性命令覆盖全部工具，复用权限、二次确认、审计与撤回 |
 | [1.16.0] | 2027-01-01 | 功能更新 | AI 助手工具轨迹新增「撤回」按钮：可逆 AI 更改的单次限时逆向回滚、权限复核与审计 |
 | [1.15.0] | 2027-01-01 | 功能更新 | 网页管理后台新增默认关闭的 LLM 管理员助手（Agent）：23 个工具、多轮自然语言编排、破坏性操作二次确认与全新 AI 助手工作区 |
@@ -61,11 +62,34 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 115 个 |
+| 测试类 | 116 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.18.0] - 2027-01-01
+
+为整个 Web 管理控制台新增三档访问权限 `tier`（`readonly` 只读权限、`operator` 操作员、`full` 完全访问），在 `web-api.accounts.<name>.tier` 配置并叠加于既有精细权限节点之上。只读账号可查看全部控制台页面（含审计、指标、活动会话与掩码配置）且仅使用 AI 助手的 8 个只读洞察工具，禁止任何写操作；操作员可执行常规举报处置、关注列表与非破坏性 AI 工具，禁止配置修改、重载、维护清理/备份、删除举报、会话吊销与破坏性确认/撤回；完全访问账号在已授权精细节点内不受档位限制。未配置 `tier` 的旧账号按 `permissions` 自动推导，`permissions` 省略时按档位授予全部只读节点，临时管理员为 `full`。全部 674 个 JUnit 测试（116 类）与 `./gradlew test build` 通过；版本同步为 `1.18.0`，`api-version` 保持 `'1.20'`。
+
+The entire web management console gains three access tiers (`readonly`, `operator`, `full`) configured via `web-api.accounts.<name>.tier`, layered on top of the existing fine-grained permission nodes. Read-only accounts can inspect every console surface (including audit logs, metrics, active sessions and masked configuration) and use the assistant's 8 read-only insight tools, with all mutations blocked. Operator accounts can perform routine report triage, watchlist management and non-destructive agent tools, while config edits, reload, maintenance purge/backup, report deletion, session revocation and destructive confirmation/undo remain reserved. Full-access accounts are uncapped within their granted permission nodes. Legacy accounts without `tier` are derived from `permissions`; omitting `permissions` grants all read nodes subject to the tier, and the temporary bootstrap account is `full`. All 674 JUnit tests (116 classes) and `./gradlew test build` pass; version is aligned to `1.18.0` and `api-version` remains `'1.20'`.
+
+### Added
+
+- `WebAccessTier` 枚举：三档权限定义、旧权限集合兼容推导、`allowsRequest(method, path)` 全站 HTTP 门禁与 `allowsTool(group, permission, destructive)` Agent/命令工具门禁。
+- `WebApiConfig.WebAccount`、`WebAuth.Session`、`WebAuth.SessionView` 携带 `tier`；`/api/login`、`/api/me`、`/api/bootstrap`、`/api/agent` 状态与 `/api/sessions` 会话行返回档位信息。
+- `ConfigLoader` 读取 `web-api.accounts.<name>.tier`，无效值告警并回退；支持仅配置 `tier` 的账号；`config.yml` 增加三档说明与三账号示例；12 个语言包补充档位文案。
+- `WebAccessTierTest`（6 用例），覆盖档位解析与兼容推导、配置加载、会话与 SSE token、HTTP 门禁矩阵、Agent 工具与命令过滤、服务端与前端契约。
+
+### Changed
+
+- `WebApiServer` 在路由分发前统一执行 `session.tier().allowsRequest(method, path)`，Agent 工具、斜杠命令、确认与撤回逐项复核档位；`WebAgentBridge.tier()` 向工具与命令层传递会话档位。
+- Web 控制台显示当前档位与权限节点读写状态，按档位隐藏或禁用举报处置、配置保存、维护操作与关注按钮；AI 助手连接信息显示权限档位。
+- `docs/08-web-console.md`、`README.md`、`CHANGELOG.md`、`.gitignore`（忽略宿主生成的 `*.miora`）与三处版本号（`build.gradle.kts`、`plugin.yml`、`paper-plugin.yml`）同步为 `1.18.0`，`api-version` 保持 `'1.20'`。
+
+### Security
+
+- 三档权限与精细权限节点双重生效且不绕过服务层、审计与 SSE；破坏性确认与撤回令牌仅允许 `full` 档位执行，只读账号无法发起任何写请求。
 
 ## [1.17.0] - 2027-01-01
 

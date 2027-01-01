@@ -28,6 +28,7 @@ import com.reportdesk.service.MaintenanceService;
 import com.reportdesk.service.ReportService;
 import com.reportdesk.service.WatchlistService;
 import com.reportdesk.storage.AuditStorage;
+import com.reportdesk.web.WebAccessTier;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -49,6 +50,11 @@ public interface WebAgentBridge {
     public ForbiddenException(String permission) {
       super("missing permission: " + permission);
     }
+  }
+
+  /** Three-level console access tier of the authenticated session. */
+  default WebAccessTier tier() {
+    return WebAccessTier.FULL;
   }
 
   boolean has(String permission);
