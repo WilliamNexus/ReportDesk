@@ -54,7 +54,7 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
 
 | ID | 条目 | 用户价值 | 目标版本 | 优先级 | 依赖 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 运维可观测性 `/reports metrics` | 不开文件即可回答「服务器现在健康吗」 | 1.1.0 | P1 | 无 | ⬜ |
+| R1 | 运维可观测性 `/reports metrics` | 不开文件即可回答「服务器现在健康吗」 | 1.1.0 | P1 | 无 | ✅ |
 | R2 | 配置备份恢复 | 补上 `config-editor` 的「恢复」半步 | 1.1.x | P2 | 无 | ⬜ |
 | R3 | 头颅右键举报入口 | 让举报从「记命令」变成「点物品」 | 1.1.x | P2 | R8 的事件契约 | ⬜ |
 | R4 | 轨迹字段增强与 JSON 导出 | 把证据交给外部工具做可视化 | 1.1.x | P2 | 无 | ⬜ |
@@ -73,6 +73,8 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
 ## 5. 详细条目
 
 ### R1 · 运维可观测性 `/reports metrics`（1.1.0，P1）
+
+> **状态**：✅ 已于 1.5.0 交付。证据：`HealthMetricsService`（异步聚合 + TTL 缓存，TTL 键 `metrics.health-cache-ttl-seconds`）、`ReportsCommand#metrics`、`AuditStorage#countLines`、`HealthMetricsServiceTest`（4 测试）、`AuditStorageTest#countLinesCountsEveryAppendedEntry`；逾期口径与 `SlaStats.compute` 交叉断言一致。
 
 - **动机**：`MetricsService` 已存在但仅承担匿名用量统计；服主无法用一条只读命令查看举报系统的实时健康度。
 - **范围**：近 24 小时提交/关闭数、当前逾期数、存储占用（`reports.json` / WAL / 备份 / 审计目录）、审计行数、关注人数；只读、带 TTL 缓存；权限复用 `reportdesk.admin`。
@@ -198,4 +200,5 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
 
 | 日期 | 修订 | 说明 |
 | --- | --- | --- |
+| 2027-01-01 | R1 标记 ✅ | `/reports metrics` 于 1.5.0 交付：异步聚合、TTL 缓存进配置、口径复用既有统计，测试全绿。 |
 | 2026-12-12 | 全文重写 | 对齐 v1.0.0 实际交付状态；删除已交付条目与过时表述（如「不做网页管理面板」「BStats 默认关」）；改为按版本/优先级组织，并为每项补充验收与边界。 |

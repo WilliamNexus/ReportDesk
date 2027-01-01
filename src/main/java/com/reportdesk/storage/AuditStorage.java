@@ -90,6 +90,54 @@ public final class AuditStorage {
     return enabled;
   }
 
+  /** Directory holding the per-day {@code audit-*.log} files; read-only accessor. */
+  public Path directory() {
+
+    return directory;
+  }
+
+  /**
+   * Counts the non-blank lines across all audit log files, newest and oldest alike. Read-only and
+   * executed on the audit executor; used by {@code /reports metrics} for the storage health view.
+   *
+   * @return the total line count, {@code 0} when the directory does not exist yet
+   */
+  public CompletableFuture<Long> countLines() {
+
+    return CompletableFuture.supplyAsync(
+        () -> {
+          if (!Files.isDirectory(directory)) {
+
+            return 0L;
+          }
+
+          long count = 0L;
+
+          try (var stream = Files.list(directory)) {
+
+            for (Path file :
+                stream.filter(path -> path.getFileName().toString().endsWith(".log")).toList()) {
+
+              try (var lines = Files.lines(file, StandardCharsets.UTF_8)) {
+
+                count += lines.filter(line -> !line.isBlank()).count();
+
+              } catch (IOException exception) {
+
+                warn("Failed to count audit log " + file.getFileName() + ": " + exception.getMessage());
+              }
+            }
+
+          } catch (IOException exception) {
+
+            warn("Failed to scan audit directory: " + exception.getMessage());
+          }
+
+          return count;
+        },
+        executor);
+  }
+
   public CompletableFuture<Void> append(AuditEntry entry) {
 
     if (!enabled || entry == null) {

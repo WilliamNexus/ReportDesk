@@ -437,9 +437,17 @@ public final class ConfigLoader {
 
     // bStats telemetry: on by default (bStats convention), but idle until a real plugin id is
     // configured. A negative id is clamped to 0 so a typo can never turn into an invalid request.
+    // health-cache-ttl-seconds bounds the /reports metrics aggregation cache; 0 disables caching.
     PluginConfig.Metrics metricsSettings =
         new PluginConfig.Metrics(
-            bool(metrics, "enabled", true), integer(metrics, "service-id", 0, 0, 1_000_000));
+            bool(metrics, "enabled", true),
+            integer(metrics, "service-id", 0, 0, 1_000_000),
+            integer(
+                metrics,
+                "health-cache-ttl-seconds",
+                PluginConfig.Metrics.DEFAULT_HEALTH_CACHE_TTL_SECONDS,
+                0,
+                86_400));
 
     PluginConfig.UpdateCheck updateCheckSettings = readUpdateCheck(updateCheck);
 

@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.5.0] | 2027-01-01 | 功能更新 | 交付路线图 R1：`/reports metrics` 只读运行指标命令（异步聚合 + 可配置 TTL 缓存） |
 | [1.4.3] | 2027-01-01 | 缺陷修复 | 修复全量快照保存时旧 WAL 条目回滚较新状态的语义缺陷，改为按 `updatedAt` 版本感知合并 |
 | [1.4.2] | 2027-01-01 | 缺陷修复 | 为 WAL 追加与快照写入补齐 fsync 崩溃安全，统一日志行尾为 `\n` 并新增可配置落盘策略 |
 | [1.4.1] | 2027-01-01 | 缺陷修复 | 修复登录限流内存泄漏、维护任务并发状态覆盖、批量关闭校验绕过与关注列表竞态等 6 项缺陷 |
@@ -53,6 +54,28 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.5.0] - 2027-01-01
+
+交付路线图 R1（运维可观测性）：新增只读命令 `/reports metrics`，一条命令即可回答「举报系统现在健康吗」。输出包含近 24 小时提交/关闭数、当前进行中/逾期（SLA）数、数据目录与备份目录占用、审计日志行数与体积、关注目标数。聚合与文件统计全部在异步线程执行，主线程零 IO、零全表扫描；结果按 `metrics.health-cache-ttl-seconds`（新增配置键，默认 60 秒、0-86400 带非法值回退）缓存，缓存期内重复调用不触发二次聚合，逾期口径与 `/reports sla` 复用同一语义并经测试交叉断言。权限沿用 `reportdesk.admin`；新增 9 个管理文案键与 1 个帮助键同步进入全部 12 个语言包，`MessagesTest` 全语言结构校验通过。新增 5 个回归测试，全部 569 个 JUnit 测试（89 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.5.0`，`api-version` 保持 `'1.20'`；`docs/05`、`docs/06` 与 `ROADMAP.md`（R1 标记 ✅）同步更新。
+
+Roadmap R1 (operational observability) is delivered: a new read-only command `/reports metrics` answers "is the reporting system healthy right now" in one line of output — 24-hour submit/close counts, open and SLA-overdue counts, data-directory and backup footprint, audit log line count and size, and watched-target count. Aggregation and file sizing run entirely on an async worker with zero main-thread IO and zero full-table scans; results are cached for `metrics.health-cache-ttl-seconds` (new key, default 60 s, range 0-86400 with invalid-value fallback), so repeat calls within the TTL never trigger a second aggregation. The overdue semantics reuse `SlaStats.compute` and are cross-asserted in tests, keeping the output consistent with `/reports sla`. The permission gate remains `reportdesk.admin`; nine admin message keys and one help key were added to all 12 bundled languages with `MessagesTest` structure validation green. Five regression tests were added; all 569 JUnit tests (89 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.5.0`, `api-version` stays `'1.20'`; `docs/05`, `docs/06` and `ROADMAP.md` (R1 marked ✅) are updated accordingly.
+
+### Added
+
+- `/reports metrics`：只读运维指标命令（近 24h 提交/关闭、进行中/逾期、存储与备份占用、审计行数、关注目标数），聚合在异步线程执行并按 TTL 缓存，重复调用命中缓存不再聚合。
+- `/reports metrics`: read-only operational metrics command (24 h created/closed, open/overdue, storage and backup footprint, audit lines, watched targets); aggregation runs asynchronously and is TTL-cached so repeat calls do not re-aggregate.
+- 新增配置键 `metrics.health-cache-ttl-seconds`（默认 `60`，范围 0-86400，非法值回退默认），`0` 表示禁用缓存；同步进入 `config.yml`、`ConfigLoader` 校验、`ConfigKeys` 与 Web 配置编辑目录（en_US / zh_CN 文案）。
+- Added configuration key `metrics.health-cache-ttl-seconds` (default `60`, range 0-86400 with fallback; `0` disables caching) wired into `config.yml`, `ConfigLoader` validation, `ConfigKeys` and the web config editor catalog (en_US / zh_CN entries).
+- `HealthMetricsService`：纯函数 `aggregateReports()`（口径与 `SlaStats.compute` 一致）+ 异步存储统计 + TTL 缓存；`AuditStorage#countLines()`、`FileStorage#dataDirectory()`/`backupDirectory()`、`WatchlistService#watchedTargetCount()` 支撑访问器。
+- `HealthMetricsService`: pure `aggregateReports()` (semantics identical to `SlaStats.compute`) plus async storage sizing and TTL caching; supporting accessors `AuditStorage#countLines()`, `FileStorage#dataDirectory()`/`backupDirectory()` and `WatchlistService#watchedTargetCount()`.
+- 9 个管理文案键（`admin.metrics-*`）与 `admin.help-metrics` 帮助键，12 个语言包全部同步；新增 `HealthMetricsServiceTest`（4 测试）与 `AuditStorageTest#countLinesCountsEveryAppendedEntry`。
+- Nine admin message keys (`admin.metrics-*`) plus the `admin.help-metrics` help line synced across all 12 language files; new `HealthMetricsServiceTest` (4 tests) and `AuditStorageTest#countLinesCountsEveryAppendedEntry`.
+
+### Changed
+
+- `docs/05-commands-permissions.md` 补充 `/reports metrics` 行；`docs/06-configuration.md` 补充新配置键；`ROADMAP.md` 将 R1 标记为 ✅ 并附交付证据；`ReportDeskPlugin` 新增 `runOnMain()` 公共调度助手。
+- `docs/05-commands-permissions.md` documents `/reports metrics`; `docs/06-configuration.md` documents the new key; `ROADMAP.md` marks R1 ✅ with delivery evidence; `ReportDeskPlugin` gains a public `runOnMain()` scheduler helper.
 
 ## [1.4.3] - 2027-01-01
 

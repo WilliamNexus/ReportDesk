@@ -998,6 +998,7 @@ gui:
       metrics:
         enabled: '启用 bStats 遥测'
         service-id: 'bStats 插件 ID'
+        health-cache-ttl-seconds: '指标缓存时长（秒）'
       update-check:
         enabled: '启用开服检查更新'
         endpoint: '版本信息来源地址'
@@ -1256,6 +1257,7 @@ gui:
       metrics:
         enabled: '是否向 bStats 发送匿名汇总数据。关闭后不创建客户端、不产生网络请求。'
         service-id: 'bStats 插件 ID；在 bstats.org 注册插件后获得。0 表示尚未注册，此时不上报。'
+        health-cache-ttl-seconds: '/reports metrics 输出的缓存秒数；0 表示每次都重新统计。'
       update-check:
         enabled: '每次开服在后台线程访问一次版本来源地址并比较版本；关闭后不产生任何网络请求。'
         endpoint: '版本信息来源，需为 http/https 绝对地址。支持 GitHub Release 接口，或返回 JSON（含 version 字段）/ 纯文本版本号的地址。'
@@ -1482,6 +1484,7 @@ admin:
   help-delete: '<gray>/reports delete <编号> <dark_gray>- <gray>删除举报'
   help-purge: '<gray>/reports purge [天数] <dark_gray>- <gray>清理旧数据'
   help-stats: '<gray>/reports stats <dark_gray>- <gray>查看统计'
+  help-metrics: '<gray>/reports metrics <dark_gray>- <gray>服务器健康指标（存储、审计、SLA）'
   help-export: '<gray>/reports export <dark_gray>- <gray>导出 CSV'
   help-audit: '<gray>/reports audit [角色] [页码] <dark_gray>- <gray>查看操作日志'
   help-reload: '<gray>/reports reload <dark_gray>- <gray>重载配置'
@@ -1533,6 +1536,15 @@ admin:
   stats-avg: '<gray>平均处理时长：<white>%duration%</white>'
   stats-category: '<gray>分类 <white>%category%</white>：<white>%count%</white>'
   stats-top-target: '<gray>被举报最多：<white>%target%</white>（%count% 次）'
+  metrics-header: '<gold>===== ReportDesk 运行指标 ====='
+  metrics-activity: '<gray>近 24 小时：新增 <white>%created%</white>，关闭 <white>%closed%</white>'
+  metrics-open: '<gray>进行中：<white>%open%</white>，逾期：<white>%overdue%</white>'
+  metrics-storage: '<gray>数据占用：<white>%storage%</white> <dark_gray>| <gray>备份占用：<white>%backup%</white>'
+  metrics-audit: '<gray>审计日志：<white>%lines%</white> 行（<white>%size%</white>）'
+  metrics-watch: '<gray>关注目标数：<white>%count%</white>'
+  metrics-cached: '<dark_gray>缓存于 %age% 秒前的结果，可用 metrics.health-cache-ttl-seconds 调整。'
+  metrics-computing: '<yellow>正在统计运行指标，请稍候再试…'
+  metrics-failed: '<red>运行指标统计失败，请查看控制台。'
   stats-staff: '<gray>处理最多：<white>%staff%</white>（%count% 次）'
   list-header: '<gold>===== 举报列表（%filter%，共 %count% 条）====='
   list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'

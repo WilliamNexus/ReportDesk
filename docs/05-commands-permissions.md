@@ -55,6 +55,7 @@
 | `purge [天数]` | 清理过期数据（默认用 `reports.retention-days`） | `reportdesk.admin.delete` |
 | `overdue [页]` | 超时举报列表（按优先级排序） | `reportdesk.admin` |
 | `sla [天数]` | SLA 超时报告（按优先级/分类/管理员） | `reportdesk.admin` |
+| `metrics` | 只读运行指标：近 24h 提交/关闭数、进行中/逾期数、存储与备份占用、审计行数、关注目标数（结果按 `metrics.health-cache-ttl-seconds` 缓存，主线程零 IO） | `reportdesk.admin` |
 | `smart review [天数]` | 智能优先级复盘（需开启增强层） | `reportdesk.admin` |
 | `bulk close <结论> <id...>` | 批量结案，受 `reports.bulk-max` 限制 | `reportdesk.admin.delete` |
 | `bulk export [状态\|overdue]` | 批量导出 CSV | `reportdesk.admin` |

@@ -280,6 +280,27 @@ public final class WatchlistService {
   }
 
   /**
+   * Number of distinct watched targets across all staff. Pure in-memory read over the
+   * copy-on-write index; used by {@code /reports metrics} and safe from any thread.
+   *
+   * @return the distinct target count, {@code 0} when nothing is followed
+   */
+  public int watchedTargetCount() {
+
+    Set<String> keys = new HashSet<>();
+
+    for (var entry : watches.entrySet()) {
+
+      for (WatchEntry item : entry.getValue()) {
+
+        keys.add(item.targetKey());
+      }
+    }
+
+    return keys.size();
+  }
+
+  /**
    * Sends a focused alert to online staff who follow this target. The normal
    *
    * <p>staff notification still runs; this is an additional, opt-in signal.

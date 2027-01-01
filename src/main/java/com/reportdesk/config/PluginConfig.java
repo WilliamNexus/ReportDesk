@@ -582,17 +582,19 @@ public record PluginConfig(
    * @param enabled master switch; {@code false} never constructs the bStats client at all
    * @param serviceId bStats plugin id, {@code 0} while the plugin is not registered yet
    */
-  public record Metrics(boolean enabled, int serviceId) {
+  public record Metrics(boolean enabled, int serviceId, int healthCacheTtlSeconds) {
 
     public Metrics {
 
       serviceId = Math.max(0, serviceId);
+
+      healthCacheTtlSeconds = Math.max(0, healthCacheTtlSeconds);
     }
 
     /** Safe state used when the {@code metrics} section is missing. */
     public static Metrics disabled() {
 
-      return new Metrics(false, 0);
+      return new Metrics(false, 0, DEFAULT_HEALTH_CACHE_TTL_SECONDS);
     }
 
     /** True only when telemetry is switched on and a real bStats plugin id is configured. */
@@ -600,6 +602,9 @@ public record PluginConfig(
 
       return enabled && serviceId > 0;
     }
+
+    /** Default {@code /reports metrics} cache lifetime in seconds (roadmap R1). */
+    public static final int DEFAULT_HEALTH_CACHE_TTL_SECONDS = 60;
   }
 
   /**

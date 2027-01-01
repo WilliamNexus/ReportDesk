@@ -159,6 +159,16 @@ public final class FileStorage {
     return root;
   }
 
+  /** Directory holding {@code reports.json}, the WAL and the per-report notices/watchlist files. */
+  public Path dataDirectory() {
+    return dataDir;
+  }
+
+  /** Directory holding the rolling {@code reports.json} backups. */
+  public Path backupDirectory() {
+    return backupDir;
+  }
+
   public Path evidenceDirectory() {
     return evidenceDir;
   }

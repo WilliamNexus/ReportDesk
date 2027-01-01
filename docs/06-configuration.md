@@ -12,6 +12,7 @@
 | `language` | `zh_CN` | 默认语言；玩家语言无法识别时回退到此值 |
 | `metrics.enabled` | `true` | bStats 总开关；关闭时不创建客户端、无网络请求 |
 | `metrics.service-id` | `0` | bStats 插件 ID；`0` 表示未注册，即使 enabled 也不上报 |
+| `metrics.health-cache-ttl-seconds` | `60` | `/reports metrics` 聚合结果缓存秒数（0-86400）；`0` 表示每次重新聚合 |
 | `update-check.enabled` | `true` | 开服后台检查更新 |
 | `update-check.endpoint` | GitHub Releases latest API | 版本信息地址；也接受返回 JSON（含 `version`）或纯文本版本号的端点 |
 | `update-check.timeout-seconds` | `5` | 后台请求超时，不影响启动 |

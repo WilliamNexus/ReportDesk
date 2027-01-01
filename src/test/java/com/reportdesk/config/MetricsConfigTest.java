@@ -48,19 +48,19 @@ class MetricsConfigTest {
   @Test
   void activeRequiresBothTheSwitchAndAPositiveId() {
 
-    assertTrue(new PluginConfig.Metrics(true, 12_345).active());
+    assertTrue(new PluginConfig.Metrics(true, 12_345, 60).active());
 
-    assertFalse(new PluginConfig.Metrics(false, 12_345).active());
+    assertFalse(new PluginConfig.Metrics(false, 12_345, 60).active());
 
-    assertFalse(new PluginConfig.Metrics(true, 0).active());
+    assertFalse(new PluginConfig.Metrics(true, 0, 60).active());
   }
 
   @Test
   void negativeIdsAreClampedToZero() {
 
-    assertEquals(0, new PluginConfig.Metrics(true, -7).serviceId());
+    assertEquals(0, new PluginConfig.Metrics(true, -7, 60).serviceId());
 
-    assertFalse(new PluginConfig.Metrics(true, -7).active());
+    assertFalse(new PluginConfig.Metrics(true, -7, 60).active());
   }
 
   @Test

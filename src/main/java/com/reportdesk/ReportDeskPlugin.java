@@ -59,6 +59,7 @@ import com.reportdesk.service.PostProcessService;
 import com.reportdesk.service.PunishmentService;
 import com.reportdesk.service.ReportService;
 import com.reportdesk.service.ReportViewService;
+import com.reportdesk.service.HealthMetricsService;
 import com.reportdesk.service.WatchlistService;
 import com.reportdesk.service.WebhookService;
 import com.reportdesk.web.WebApiServer;
@@ -125,6 +126,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
   private PendingNoticeService offlineNotices;
 
   private WatchlistService watchlist;
+
+  private HealthMetricsService healthMetrics;
 
   private ConfigEditService configEditor;
 
@@ -240,6 +243,8 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     offlineNotices = new PendingNoticeService(this);
 
     watchlist = new WatchlistService(this);
+
+    healthMetrics = new HealthMetricsService(this);
 
     configEditor = new ConfigEditService(this);
 
@@ -1476,6 +1481,12 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
     return networkService;
   }
 
+  /** Read-only {@code /reports metrics} aggregation (roadmap R1); stateless beyond its TTL cache. */
+  public HealthMetricsService healthMetrics() {
+
+    return healthMetrics;
+  }
+
   /**
    * Persists a local report modification asynchronously and publishes it to the cluster journal
    * when network mode is active. Remote-merged reports must call {@link FileStorage#saveReport}
@@ -1502,6 +1513,27 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
   public AuditStorage auditStorage() {
 
     return auditStorage;
+  }
+
+  /**
+   * Runs the task on the main/global scheduler. Silently drops the task when the plugin is
+   * already disabled (shutdown race), matching how the command layer guards its callbacks.
+   */
+  public void runOnMain(Runnable task) {
+
+    if (!isEnabled()) {
+
+      return;
+    }
+
+    try {
+
+      org.bukkit.Bukkit.getScheduler().runTask(this, task);
+
+    } catch (RuntimeException exception) {
+
+      warning("Could not run scheduled callback: " + exception.getMessage());
+    }
   }
 
   public EvidenceService evidence() {

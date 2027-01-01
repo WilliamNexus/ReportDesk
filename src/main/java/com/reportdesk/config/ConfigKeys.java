@@ -397,6 +397,9 @@ public final class ConfigKeys {
           intKey("web-api.snapshot-limit", config -> config.webApi().snapshotLimit()),
           bool("metrics.enabled", config -> config.metrics().enabled()),
           intKey("metrics.service-id", config -> config.metrics().serviceId()),
+          intKey(
+              "metrics.health-cache-ttl-seconds",
+              config -> config.metrics().healthCacheTtlSeconds()),
           bool("update-check.enabled", config -> config.updateCheck().enabled()),
           string("update-check.endpoint", config -> config.updateCheck().endpoint()),
           intKey("update-check.timeout-seconds", config -> config.updateCheck().timeoutSeconds()),

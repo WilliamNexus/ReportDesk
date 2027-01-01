@@ -527,4 +527,42 @@ class AuditStorageTest {
       storage.shutdown();
     }
   }
+
+  @Test
+  void countLinesCountsEveryAppendedEntry() {
+
+    AuditStorage storage = new AuditStorage(temp, true, 5, warnings::add);
+
+    try {
+
+      assertEquals(0L, storage.countLines().join(), "missing directory counts as zero");
+
+      long now = System.currentTimeMillis();
+
+      for (int index = 0; index < 4; index++) {
+
+        storage
+            .append(
+                new AuditEntry(
+                    now - index,
+                    UUID.randomUUID(),
+                    "Steve",
+                    "CLAIM",
+                    1L,
+                    "",
+                    AuditEntry.ActorType.STAFF))
+            .join();
+      }
+
+      assertEquals(4L, storage.countLines().join());
+
+      assertTrue(storage.directory().resolve("audit-" + java.time.Instant.ofEpochMilli(now)
+              .atZone(java.time.ZoneId.systemDefault()).toLocalDate() + ".log")
+          .toString().contains("audit"));
+
+    } finally {
+
+      storage.shutdown();
+    }
+  }
 }

@@ -1189,6 +1189,8 @@ public final class MessageKeys {
 
   public static final String ADMIN_HELP_SLA = "admin.help-sla";
 
+  public static final String ADMIN_HELP_METRICS = "admin.help-metrics";
+
   public static final String ADMIN_HELP_WATCH = "admin.help-watch";
 
   public static final String ADMIN_HELP_UNWATCH = "admin.help-unwatch";
@@ -1363,6 +1365,24 @@ public final class MessageKeys {
   public static final String ADMIN_STATS_CATEGORY = "admin.stats-category";
 
   public static final String ADMIN_STATS_TOP_TARGET = "admin.stats-top-target";
+
+  public static final String ADMIN_METRICS_HEADER = "admin.metrics-header";
+
+  public static final String ADMIN_METRICS_ACTIVITY = "admin.metrics-activity";
+
+  public static final String ADMIN_METRICS_OPEN = "admin.metrics-open";
+
+  public static final String ADMIN_METRICS_STORAGE = "admin.metrics-storage";
+
+  public static final String ADMIN_METRICS_AUDIT = "admin.metrics-audit";
+
+  public static final String ADMIN_METRICS_WATCH = "admin.metrics-watch";
+
+  public static final String ADMIN_METRICS_CACHED = "admin.metrics-cached";
+
+  public static final String ADMIN_METRICS_COMPUTING = "admin.metrics-computing";
+
+  public static final String ADMIN_METRICS_FAILED = "admin.metrics-failed";
 
   public static final String ADMIN_LIST_HEADER = "admin.list-header";
 

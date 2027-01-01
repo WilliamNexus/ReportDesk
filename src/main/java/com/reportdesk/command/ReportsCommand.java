@@ -85,6 +85,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
           "purge",
           "overdue",
           "sla",
+          "metrics",
           "smart",
           "bulk",
           "stats",
@@ -194,6 +195,8 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
       case "overdue" -> overdue(sender, args);
 
       case "sla" -> sla(sender, args);
+
+      case "metrics" -> metrics(sender);
 
       case "smart" -> smart(sender, args);
 
@@ -1006,6 +1009,25 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
         plugin.repository().page(filter, page, plugin.config().reports().textPageSize());
 
     plugin.view().sendList(sender, result, filter);
+  }
+
+  /**
+   * {@code /reports metrics} — read-only operational health snapshot (roadmap R1): 24-hour
+   * submit/close counts, open/overdue counts, storage and backup footprint, audit log volume and
+   * watched-target count. The aggregation and file sizing run asynchronously and are TTL-cached
+   * via {@code metrics.health-cache-ttl-seconds}; the permission gate is the command-level
+   * {@code reportdesk.admin} check.
+   */
+  private void metrics(CommandSender sender) {
+
+    if (!plugin.repository().isReady()) {
+
+      sender.sendMessage(plugin.messagesFor(sender).prefixed(MessageKeys.GENERAL_LOADING, Map.of()));
+
+      return;
+    }
+
+    plugin.healthMetrics().send(sender);
   }
 
   /**
@@ -2789,6 +2811,7 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
             MessageKeys.ADMIN_HELP_UNWATCH,
             MessageKeys.ADMIN_HELP_WATCHING,
             MessageKeys.ADMIN_HELP_STATS,
+            MessageKeys.ADMIN_HELP_METRICS,
             MessageKeys.ADMIN_HELP_EXPORT,
             MessageKeys.ADMIN_HELP_AUDIT,
             MessageKeys.ADMIN_HELP_RELOAD,

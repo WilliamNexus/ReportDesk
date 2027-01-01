@@ -998,6 +998,7 @@ Detect Java Client Language
       metrics:
         enabled: 'Enable bStats Telemetry'
         service-id: 'bStats Plugin ID'
+        health-cache-ttl-seconds: 'Metrics Cache TTL (s)'
       update-check:
         enabled: 'Enable Startup Update Check'
         endpoint: 'Version Source URL'
@@ -1256,6 +1257,7 @@ Probe Java clients for their system region language (best-effort).
       metrics:
         enabled: 'Whether to send anonymous aggregate data to bStats. When off, no client is created and no request is made.'
         service-id: 'bStats plugin id, issued after registering the plugin on bstats.org. 0 means not registered yet, so nothing is reported.'
+        health-cache-ttl-seconds: 'How long /reports metrics output stays cached, in seconds. 0 re-aggregates on every call.'
       update-check:
         enabled: 'Fetch the version source once per server start on a background thread and compare versions. When off, no request is made.'
         endpoint: 'Version source; must be an absolute http/https URL. Accepts the GitHub release API, or any JSON document with a version field, or plain text holding just the version.'
@@ -1482,6 +1484,7 @@ admin:
   help-delete: '<gray>/reports delete <id> <dark_gray>- <gray>Delete a report'
   help-purge: '<gray>/reports purge [days] <dark_gray>- <gray>Purge old data'
   help-stats: '<gray>/reports stats <dark_gray>- <gray>Show statistics'
+  help-metrics: '<gray>/reports metrics <dark_gray>- <gray>Server health snapshot (storage, audit, SLA)'
   help-export: '<gray>/reports export <dark_gray>- <gray>Export CSV'
   help-audit: '<gray>/reports audit [type] [page] <dark_gray>- <gray>Read the activity log'
   help-reload: '<gray>/reports reload <dark_gray>- <gray>Reload the plugin'
@@ -1533,6 +1536,15 @@ admin:
   stats-avg: '<gray>Average handling time: <white>%duration%</white>'
   stats-category: '<gray>Category <white>%category%</white>: <white>%count%</white>'
   stats-top-target: '<gray>Most reported: <white>%target%</white> (%count% times)'
+  metrics-header: '<gold>===== ReportDesk Metrics ====='
+  metrics-activity: '<gray>Last 24h: <white>%created%</white> submitted, <white>%closed%</white> closed'
+  metrics-open: '<gray>Open: <white>%open%</white>, overdue: <white>%overdue%</white>'
+  metrics-storage: '<gray>Storage: <white>%storage%</white> <dark_gray>| <gray>Backups: <white>%backup%</white>'
+  metrics-audit: '<gray>Audit: <white>%lines%</white> lines (<white>%size%</white>)'
+  metrics-watch: '<gray>Watched targets: <white>%count%</white>'
+  metrics-cached: '<dark_gray>Cached result from %age%s ago. Set metrics.health-cache-ttl-seconds to adjust.'
+  metrics-computing: '<yellow>Aggregating metrics, try again in a moment…'
+  metrics-failed: '<red>Metrics aggregation failed. Check the console.'
   stats-staff: '<gray>Most handled: <white>%staff%</white> (%count% times)'
   list-header: '<gold>===== Reports (%filter%, %count% total) ====='
   list-line: '<gray>#<white>%id%</white> %priority% <gray>%status% <dark_gray>| <gray>%target% <dark_gray>| <gray>%category% <dark_gray>| <gray>%created%'
