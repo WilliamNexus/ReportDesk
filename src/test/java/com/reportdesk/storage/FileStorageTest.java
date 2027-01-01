@@ -21,6 +21,9 @@ package com.reportdesk.storage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -725,6 +728,120 @@ class FileStorageTest {
     storage.saveWatchlist(null).join();
 
     assertTrue(storage.loadWatchlist().join().isEmpty());
+  }
+
+  @Test
+  void walUsesUnixLineSeparatorAndLongLivedChannel() throws Exception {
+
+    Report first = TestFixtures.open(1L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+    Report second = TestFixtures.open(2L, TestFixtures.BOB, "Bob", "Charlie", "chat", 2_000L);
+
+    storage.saveReport(first).join();
+    Object channel = field(storage, "walChannel");
+    assertTrue(channel instanceof java.nio.channels.FileChannel);
+    assertTrue(((java.nio.channels.FileChannel) channel).isOpen());
+
+    storage.saveReport(second).join();
+    assertSame(channel, field(storage, "walChannel"));
+
+    String wal =
+        Files.readString(temp.resolve("data").resolve("reports.log"), StandardCharsets.UTF_8);
+    assertTrue(wal.contains("\n"));
+    assertFalse(wal.contains("\r"));
+    assertEquals(2, storage.loadReports().join().size());
+  }
+
+  @Test
+  void compactionClosesWalChannelAndWritesFsyncedSnapshot() throws Exception {
+
+    PluginConfig.Storage settings = new PluginConfig.Storage("data", false, 0, 60, 5, 1, 0L);
+    FileStorage compacting = new FileStorage(temp, settings, warnings::add);
+    try {
+
+      Report first = TestFixtures.open(1L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+      compacting.saveReport(first).join();
+
+      assertNull(field(compacting, "walChannel"));
+      assertTrue(Files.isRegularFile(temp.resolve("data").resolve("reports.json")));
+      assertFalse(Files.exists(temp.resolve("data").resolve("reports.log")));
+      assertEquals(1, compacting.loadReports().join().size());
+
+    } finally {
+
+      compacting.shutdown();
+    }
+  }
+
+  @Test
+  void walFsyncIntervalPolicyDefersRepeatedForce() throws Exception {
+
+    PluginConfig.Storage settings =
+        new PluginConfig.Storage(
+            "data",
+            false,
+            0,
+            60,
+            5,
+            1_000_000,
+            0L,
+            PluginConfig.WalFsyncMode.INTERVAL,
+            600_000);
+    FileStorage throttled = new FileStorage(temp, settings, warnings::add);
+    try {
+
+      Report first = TestFixtures.open(1L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+      Report second = TestFixtures.open(2L, TestFixtures.BOB, "Bob", "Charlie", "chat", 2_000L);
+
+      throttled.saveReport(first).join();
+      long firstForce = (Long) field(throttled, "lastWalForceAt");
+      assertTrue(firstForce > 0L);
+
+      throttled.saveReport(second).join();
+      assertEquals(firstForce, (Long) field(throttled, "lastWalForceAt"));
+      assertEquals(2, throttled.loadReports().join().size());
+
+    } finally {
+
+      throttled.shutdown();
+    }
+  }
+
+  @Test
+  void walFsyncOffSkipsForceAndShutdownClosesChannel() throws Exception {
+
+    PluginConfig.Storage settings =
+        new PluginConfig.Storage(
+            "data",
+            false,
+            0,
+            60,
+            5,
+            1_000_000,
+            0L,
+            PluginConfig.WalFsyncMode.OFF,
+            1000);
+    FileStorage unforced = new FileStorage(temp, settings, warnings::add);
+    try {
+
+      Report first = TestFixtures.open(1L, TestFixtures.ALICE, "Alice", "Bob", "cheating", 1_000L);
+      unforced.saveReport(first).join();
+      assertEquals(0L, (Long) field(unforced, "lastWalForceAt"));
+      assertNotNull(field(unforced, "walChannel"));
+      assertEquals(1, unforced.loadReports().join().size());
+
+    } finally {
+
+      unforced.shutdown();
+    }
+
+    assertNull(field(unforced, "walChannel"));
+  }
+
+  private static Object field(FileStorage storage, String name) throws Exception {
+
+    java.lang.reflect.Field field = FileStorage.class.getDeclaredField(name);
+    field.setAccessible(true);
+    return field.get(storage);
   }
 
   private static Evidence sampleEvidence(long reportId) {

@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.4.2] | 2027-01-01 | 缺陷修复 | 为 WAL 追加与快照写入补齐 fsync 崩溃安全，统一日志行尾为 `\n` 并新增可配置落盘策略 |
 | [1.4.1] | 2027-01-01 | 缺陷修复 | 修复登录限流内存泄漏、维护任务并发状态覆盖、批量关闭校验绕过与关注列表竞态等 6 项缺陷 |
 | [1.4.0] | 2026-12-31 | 安全加固 | 登录限流新增受信任反向代理感知与按用户名失败计数，修复共享代理 IP 误伤与分布式撞库 |
 | [1.3.7] | 2026-12-31 | 缺陷修复 | 保护损坏或部分读取的 `reports.json`，避免 WAL 压缩静默覆盖造成不可恢复数据丢失 |
@@ -51,6 +52,35 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.4.2] - 2027-01-01
+
+修复 `FileStorage` 写前日志在掉电或内核崩溃场景下可能丢失尾部已确认写入、以及日志行尾依赖操作系统换行符的可靠性缺陷。`reports.log` 现由存储线程持有的长打开 `FileChannel` 追加，行尾统一为 `\n`，并按新增的 `storage.wal-fsync-mode`（默认 `always`）与 `storage.wal-fsync-interval-millis`（默认 `1000`）执行 `FileChannel#force(true)`；快照原子写入在移动前对临时文件执行 `force(true)`，并在支持的系统上对目录执行 fsync；压缩与关闭路径先刷新再关闭 WAL 通道。新增 5 个回归测试，全部 560 个 JUnit 测试（88 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.4.2`，`api-version` 保持 `'1.20'`，权限模型与既有对外行为契约不变；新增配置项已登记到 `config.yml`、`ConfigKeys` 与 12 个语言包。
+
+Fixed a crash-safety defect in `FileStorage` where appended write-ahead log entries could be lost on power loss or kernel panic, and where the log line terminator depended on the host operating system. `reports.log` is now appended through a long-lived `FileChannel` owned by the storage executor with a fixed `\n` terminator, calling `FileChannel#force(true)` according to the new `storage.wal-fsync-mode` (default `always`) and `storage.wal-fsync-interval-millis` (default `1000`) settings; atomic snapshot writes force the temporary file before moving it and best-effort fsync the parent directory, while compaction and shutdown flush and close the WAL channel first. Five regression tests were added; all 560 JUnit tests (88 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.4.2`, `api-version` stays `'1.20'`, permissions and external behaviour contracts are unchanged, and the new settings are registered in `config.yml`, `ConfigKeys` and all 12 language bundles.
+
+### Added
+
+- 新增配置项 `storage.wal-fsync-mode`（`always` / `interval` / `off`，默认 `always`）与 `storage.wal-fsync-interval-millis`（默认 `1000`，范围 `0..600000`），提供默认值、非法值回退与告警；已登记到 `config.yml`、`ConfigKeys`（需重启）、`docs/06-configuration.md`、`docs/07-storage-and-data.md` 及 12 个语言包。
+- Added `storage.wal-fsync-mode` (`always` / `interval` / `off`, default `always`) and `storage.wal-fsync-interval-millis` (default `1000`, range `0..600000`) with defaults, invalid-value fallback and warnings, registered in `config.yml`, `ConfigKeys` (restart-required), `docs/06-configuration.md`, `docs/07-storage-and-data.md` and all 12 language bundles.
+- 新增 5 个回归测试：WAL 统一 `\n` 与长打开通道复用、压缩后关闭通道并写入 fsynced 快照、`interval` 策略延迟重复 fsync、`off` 策略跳过 fsync 且关闭时释放通道、`ConfigLoader` 校验落盘模式与间隔。
+- Added five regression tests covering Unix line endings and long-lived WAL channel reuse, channel closure and fsynced snapshot on compaction, deferred fsync under `interval`, skipped fsync and channel closure under `off`, and `ConfigLoader` validation of mode and interval.
+
+### Changed
+
+- `FileStorage.appendLine()` 改用存储线程独占的长打开 `FileChannel` 追加 UTF-8 字节，替代每次追加 open/close 的 `BufferedWriter`，行尾固定为 `\n`；`clearWal()` 与 `shutdown()` 先刷新并关闭通道，保证 Windows 下可删除 WAL。
+- `FileStorage.appendLine()` now appends UTF-8 bytes through a long-lived `FileChannel` owned by the storage executor instead of opening and closing a `BufferedWriter` per append, with a fixed `\n` terminator; `clearWal()` and `shutdown()` flush and close the channel first so the WAL can be deleted on Windows.
+- `writeAtomically()` 在 `ATOMIC_MOVE` 前对临时文件执行 `force(true)`，并尽力对父目录执行 fsync（`off` 模式跳过；目录 fsync 在不支持的平台上安全忽略）。
+- `writeAtomically()` forces the temporary file before `ATOMIC_MOVE` and best-effort fsyncs the parent directory (skipped under `off`; unsupported platforms are ignored safely).
+- 构建与描述符版本同步为 `1.4.2`。
+- Build and descriptor versions are aligned to `1.4.2`.
+
+### Fixed
+
+- 修复掉电或内核崩溃时 WAL 尾部未落盘导致已确认举报写入丢失的问题：默认每次追加后执行 `FileChannel#force(true)`，压缩与关闭前确保刷新。
+- Fixed potential loss of confirmed report writes on power loss or kernel panic when unforced WAL bytes remained only in the OS page cache: `FileChannel#force(true)` now runs after every append by default and before compaction or shutdown.
+- 修复 WAL 行尾使用 `System.lineSeparator()` 导致 Windows 与 Linux 日志文件格式不一致的问题。
+- Fixed OS-dependent WAL line terminators caused by `System.lineSeparator()` so `reports.log` always uses `\n`.
 
 ## [1.4.1] - 2027-01-01
 
@@ -859,3 +889,4 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 [1.0.0]: https://github.com/WilliamNexus/ReportDesk/releases/tag/v1.0.0
 [1.4.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.7...v1.4.0
 [1.4.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.0...v1.4.1
+[1.4.2]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.1...v1.4.2

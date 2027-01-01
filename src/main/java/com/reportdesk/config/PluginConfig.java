@@ -208,6 +208,13 @@ public record PluginConfig(
         limits.minAccountAgeMinutes());
   }
 
+  /** Durability policy for flushing the report write-ahead log to stable storage. */
+  public enum WalFsyncMode {
+    ALWAYS,
+    INTERVAL,
+    OFF
+  }
+
   public record Storage(
       String directory,
       boolean backupOnSave,
@@ -215,7 +222,31 @@ public record PluginConfig(
       long backupIntervalMinutes,
       int shutdownTimeoutSeconds,
       int compactAfterEntries,
-      long compactIntervalMinutes) {}
+      long compactIntervalMinutes,
+      WalFsyncMode walFsyncMode,
+      int walFsyncIntervalMillis) {
+
+    /** Defaults to per-append fsync with a 1-second interval fallback. */
+    public Storage(
+        String directory,
+        boolean backupOnSave,
+        int maxBackups,
+        long backupIntervalMinutes,
+        int shutdownTimeoutSeconds,
+        int compactAfterEntries,
+        long compactIntervalMinutes) {
+      this(
+          directory,
+          backupOnSave,
+          maxBackups,
+          backupIntervalMinutes,
+          shutdownTimeoutSeconds,
+          compactAfterEntries,
+          compactIntervalMinutes,
+          WalFsyncMode.ALWAYS,
+          1000);
+    }
+  }
 
   public record Limits(
       long commandCooldownMillis,

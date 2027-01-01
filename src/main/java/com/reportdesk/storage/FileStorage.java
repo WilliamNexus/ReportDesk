@@ -32,6 +32,8 @@ import com.reportdesk.core.WatchEntry;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -96,12 +98,20 @@ public final class FileStorage {
   private final AtomicLong lastBackupAt = new AtomicLong(0L);
   private final int compactAfterEntries;
   private final long compactIntervalMillis;
+  private final PluginConfig.WalFsyncMode walFsyncMode;
+  private final int walFsyncIntervalMillis;
 
   /** Accessed only on the storage executor thread; never from the main thread. */
   private long lastCompactAt;
 
   /** Accessed only on the storage executor thread; never from the main thread. */
   private int walEntriesSinceCompact;
+
+  /** Long-lived append channel for reports.log; owned by the storage executor. */
+  private FileChannel walChannel;
+
+  /** Last WAL fsync timestamp on the storage executor thread. */
+  private long lastWalForceAt;
 
   /**
    * Set when reports.json exists but cannot be read completely; suspends full-snapshot overwrites
@@ -115,6 +125,11 @@ public final class FileStorage {
         settings == null ? new PluginConfig.Storage("data", true, 5, 60, 5, 50, 360) : settings;
     this.compactAfterEntries = Math.max(1, effective.compactAfterEntries());
     this.compactIntervalMillis = Math.max(0L, effective.compactIntervalMinutes()) * 60_000L;
+    this.walFsyncMode =
+        effective.walFsyncMode() == null
+            ? PluginConfig.WalFsyncMode.ALWAYS
+            : effective.walFsyncMode();
+    this.walFsyncIntervalMillis = Math.max(0, effective.walFsyncIntervalMillis());
     this.configFile = pluginDataFolder.resolve(CONFIG_FILE);
     this.root = pluginDataFolder.resolve(effective.directory()).normalize();
     this.dataDir = root;
@@ -319,18 +334,26 @@ public final class FileStorage {
           }
           walEntriesSinceCompact++;
           appendLine(logFile, line);
+          forceWalIfNeeded();
           maybeCompactAfterAppend();
         });
   }
 
   /**
    * Deletes the write-ahead log; called right after a successful compaction so the snapshot on disk
-   * is the complete state.
+   * is the complete state. Any unforced bytes are flushed and the append channel is closed first so
+   * Windows permits deletion.
    */
   private void clearWal() throws IOException {
+    try {
+      forceWalIfNeeded();
+    } finally {
+      closeWalChannel();
+    }
     Files.deleteIfExists(dataDir.resolve(REPORTS_LOG_FILE));
     walEntriesSinceCompact = 0;
     lastCompactAt = System.currentTimeMillis();
+    lastWalForceAt = 0L;
   }
 
   /** Writes the snapshot file atomically after optionally backing up the current one. */
@@ -513,19 +536,63 @@ public final class FileStorage {
   }
 
   /**
-   * Appends a single line plus a line separator to the WAL file. One write call on a regular file
-   * is atomic enough for our purposes; a torn final line is dropped by {@link #readWalEntries()}.
+   * Appends a single line terminated by {@code \n} through a long-lived {@link FileChannel}. A torn
+   * final line is dropped by {@link #readWalEntries()}. Runs on the executor.
    */
   private void appendLine(Path target, String line) throws IOException {
-    try (Writer output =
-        Files.newBufferedWriter(
-            target,
-            StandardCharsets.UTF_8,
-            StandardOpenOption.CREATE,
-            StandardOpenOption.APPEND,
-            StandardOpenOption.WRITE)) {
-      output.write(line);
-      output.write(System.lineSeparator());
+    if (walChannel == null || !walChannel.isOpen()) {
+      Files.createDirectories(target.getParent());
+      walChannel =
+          FileChannel.open(
+              target,
+              StandardOpenOption.CREATE,
+              StandardOpenOption.WRITE,
+              StandardOpenOption.APPEND);
+    }
+    ByteBuffer buffer = ByteBuffer.wrap((line + "\n").getBytes(StandardCharsets.UTF_8));
+    while (buffer.hasRemaining()) {
+      walChannel.write(buffer);
+    }
+  }
+
+  /** Forces pending WAL bytes to stable storage according to the configured durability policy. */
+  private void forceWalIfNeeded() throws IOException {
+    if (walChannel == null
+        || !walChannel.isOpen()
+        || walFsyncMode == PluginConfig.WalFsyncMode.OFF) {
+      return;
+    }
+    long now = System.currentTimeMillis();
+    boolean due =
+        walFsyncMode == PluginConfig.WalFsyncMode.ALWAYS
+            || lastWalForceAt == 0L
+            || walFsyncIntervalMillis == 0
+            || now - lastWalForceAt >= walFsyncIntervalMillis;
+    if (due) {
+      walChannel.force(true);
+      lastWalForceAt = now;
+    }
+  }
+
+  private void closeWalChannel() throws IOException {
+    if (walChannel != null) {
+      try {
+        walChannel.close();
+      } finally {
+        walChannel = null;
+      }
+    }
+  }
+
+  /** Best-effort directory fsync so a renamed snapshot survives power loss on POSIX systems. */
+  private void fsyncDirectory(Path directory) {
+    if (walFsyncMode == PluginConfig.WalFsyncMode.OFF) {
+      return;
+    }
+    try (FileChannel channel = FileChannel.open(directory, StandardOpenOption.READ)) {
+      channel.force(true);
+    } catch (IOException ignored) {
+      // Directory fsync is unsupported on some platforms (e.g. Windows).
     }
   }
 
@@ -692,9 +759,17 @@ public final class FileStorage {
    */
   public void shutdown() {
     try {
-      // Queue a final compaction before draining; if the timeout expires
-      // the log survives on disk and the next startup replays it.
-      compactReports();
+      // Queue a final compaction and channel close before draining; if the
+      // timeout expires the log survives on disk and the next startup replays it.
+      run(
+          () -> {
+            try {
+              compactInPlace();
+              forceWalIfNeeded();
+            } finally {
+              closeWalChannel();
+            }
+          });
     } catch (java.util.concurrent.RejectedExecutionException ignored) {
       // The executor already stopped; the WAL remains replayable.
     }
@@ -847,6 +922,11 @@ public final class FileStorage {
             StandardOpenOption.WRITE)) {
       writer.write(output);
     }
+    if (walFsyncMode != PluginConfig.WalFsyncMode.OFF) {
+      try (FileChannel channel = FileChannel.open(temporary, StandardOpenOption.WRITE)) {
+        channel.force(true);
+      }
+    }
     try {
       Files.move(
           temporary, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
@@ -855,6 +935,7 @@ public final class FileStorage {
     } finally {
       Files.deleteIfExists(temporary);
     }
+    fsyncDirectory(target.getParent());
   }
 
   private CompletableFuture<Void> run(IoRunnable task) {

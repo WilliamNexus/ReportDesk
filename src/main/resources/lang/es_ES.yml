@@ -805,6 +805,8 @@ Detectar idioma del cliente Java
         shutdown-timeout-seconds: 'Límite de Espera al Apagar (segundos)'
         compact-after-entries: 'Umbral de Compactación del Log de Escritura (entradas)'
         compact-interval-minutes: 'Intervalo de Compactación del Log de Escritura (minutos)'
+        wal-fsync-mode: 'Modo de Fsync del WAL'
+        wal-fsync-interval-millis: 'Intervalo de Fsync del WAL (ms)'
       limits:
         command-cooldown-millis: 'Cooldown de Comando (ms)'
         cooldown-seconds: 'Cooldown de Denuncia (segundos)'
@@ -992,6 +994,8 @@ Estima el idioma regional del sistema de los clientes Java (mejor esfuerzo).
         shutdown-timeout-seconds: 'Cuánto espera el apagado por las escrituras pendientes.'
         compact-after-entries: 'Cuántas entradas del log de escritura se acumulan antes de incorporarse a reports.json.'
         compact-interval-minutes: 'Máximo de minutos entre dos compactaciones automáticas del log de escritura.'
+        wal-fsync-mode: 'Política de persistencia del WAL: always hace fsync en cada añadido, interval lo hace por intervalo y off depende del SO. Requiere reinicio.'
+        wal-fsync-interval-millis: 'Milisegundos mínimos entre fsyncs del WAL cuando wal-fsync-mode es interval.'
       limits:
         command-cooldown-millis: 'Milisegundos mínimos entre dos comandos /report del mismo jugador.'
         cooldown-seconds: 'Segundos que un jugador debe esperar entre denuncias.'

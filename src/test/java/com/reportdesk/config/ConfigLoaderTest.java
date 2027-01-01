@@ -59,6 +59,10 @@ class ConfigLoaderTest {
 
     assertEquals(360L, config.storage().compactIntervalMinutes());
 
+    assertEquals(PluginConfig.WalFsyncMode.ALWAYS, config.storage().walFsyncMode());
+
+    assertEquals(1000, config.storage().walFsyncIntervalMillis());
+
     assertEquals(60, config.limits().cooldownSeconds());
 
     assertEquals(10, config.limits().dailyLimit());
@@ -178,6 +182,10 @@ class ConfigLoaderTest {
     assertEquals(50, config.storage().compactAfterEntries());
 
     assertEquals(360L, config.storage().compactIntervalMinutes());
+
+    assertEquals(PluginConfig.WalFsyncMode.ALWAYS, config.storage().walFsyncMode());
+
+    assertEquals(1000, config.storage().walFsyncIntervalMillis());
 
     assertEquals(60, config.limits().cooldownSeconds());
 
@@ -468,6 +476,49 @@ class ConfigLoaderTest {
     assertEquals(40, smart.garbageScore()); // clamped below high
 
     assertEquals(PluginConfig.SmartPriority.GarbageAction.AUTO_CLOSE, smart.garbageAction());
+  }
+
+  @Test
+  void walFsyncModeAndIntervalAreValidated() {
+
+    List<String> warnings = new ArrayList<>();
+
+    PluginConfig interval =
+        new ConfigLoader(warnings::add)
+            .load(
+                new MapConfigSource(
+                    Map.of(
+                        "storage",
+                        Map.of(
+                            "wal-fsync-mode", "INTERVAL",
+                            "wal-fsync-interval-millis", 250))));
+
+    assertEquals(PluginConfig.WalFsyncMode.INTERVAL, interval.storage().walFsyncMode());
+    assertEquals(250, interval.storage().walFsyncIntervalMillis());
+
+    PluginConfig off =
+        new ConfigLoader(warnings::add)
+            .load(
+                new MapConfigSource(
+                    Map.of("storage", Map.of("wal-fsync-mode", "off"))));
+
+    assertEquals(PluginConfig.WalFsyncMode.OFF, off.storage().walFsyncMode());
+
+    PluginConfig invalid =
+        new ConfigLoader(warnings::add)
+            .load(
+                new MapConfigSource(
+                    Map.of(
+                        "storage",
+                        Map.of(
+                            "wal-fsync-mode", "sometimes",
+                            "wal-fsync-interval-millis", -5))));
+
+    assertEquals(PluginConfig.WalFsyncMode.ALWAYS, invalid.storage().walFsyncMode());
+    assertEquals(0, invalid.storage().walFsyncIntervalMillis());
+    assertTrue(
+        warnings.stream().anyMatch(w -> w.contains("storage.wal-fsync-mode 'sometimes' is invalid")),
+        () -> "expected invalid mode warning: " + warnings);
   }
 
   private static MapConfigSource bundledConfig() {

@@ -43,7 +43,8 @@ plugins/ReportDesk/
 
 **可靠性细节**
 
-- 写快照用「临时文件 + `ATOMIC_MOVE`（不支持时回退普通 move）」，避免半写文件。
+- 写快照用「临时文件 + `force(true)` + `ATOMIC_MOVE`（不支持时回退普通 move）」，并尽力对目录执行 fsync，避免半写文件与掉电后目录项丢失。
+- `reports.log` 由存储线程持有的长打开 `FileChannel` 追加，行尾统一为 `\n`；按 `storage.wal-fsync-mode`（`always` / `interval` / `off`）与 `storage.wal-fsync-interval-millis` 执行 `force(true)`，默认每次追加都 fsync，压缩或关闭前关闭通道并强制刷盘。
 - 读取时跳过损坏/非法的行或条目并告警，不中断整体加载。
 - 损坏快照保护：若 `reports.json` 存在但整体解析失败或含无效/损坏条目，立即把原始文件原样隔离为 `data/reports-corrupt-<时间戳>.json`（不受 `backup-interval-minutes` 节流），并暂停覆盖 `reports.json` 与删除 `reports.log`；期间单条写入仍可追加 WAL，管理员恢复快照并重启后自动解除。
 - 读取 WAL 时丢弃末尾空白/截断行，崩溃导致的半行不会污染回放。

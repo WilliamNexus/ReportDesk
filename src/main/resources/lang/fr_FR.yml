@@ -805,6 +805,8 @@ Détecter la langue du client Java
         shutdown-timeout-seconds: 'Attente de fermeture (secondes)'
         compact-after-entries: 'Seuil de compactage du journal d''écriture (entrées)'
         compact-interval-minutes: 'Intervalle de compactage du journal d''écriture (minutes)'
+        wal-fsync-mode: 'Mode Fsync du WAL'
+        wal-fsync-interval-millis: 'Intervalle Fsync du WAL (ms)'
       limits:
         command-cooldown-millis: 'Cooldown de la commande (ms)'
         cooldown-seconds: 'Cooldown du signalement (secondes)'
@@ -992,6 +994,8 @@ Détecte la langue du client de chaque joueur et affiche cette langue.
         shutdown-timeout-seconds: 'Temps d''attente de la fermeture pour les écritures pendantes.'
         compact-after-entries: 'Nombre d''entrées du journal d''écriture accumulées avant compactage dans reports.json.'
         compact-interval-minutes: 'Minutes maximales entre deux compactages automatiques du journal d''écriture.'
+        wal-fsync-mode: 'Politique de persistance du WAL : always force fsync à chaque ajout, interval périodiquement, off dépend du système. Nécessite un redémarrage.'
+        wal-fsync-interval-millis: 'Intervalle minimal en millisecondes entre deux fsync du WAL en mode interval.'
       limits:
         command-cooldown-millis: 'Millisecondes minimales entre deux commandes /report du même joueur.'
         cooldown-seconds: 'Secondes que le joueur doit attendre entre deux signalements.'

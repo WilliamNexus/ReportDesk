@@ -168,7 +168,9 @@ public final class ConfigLoader {
             integer(storage, "backup-interval-minutes", 60, 0, 10080),
             integer(storage, "shutdown-timeout-seconds", 5, 1, 60),
             integer(storage, "compact-after-entries", 50, 1, 100_000),
-            integer(storage, "compact-interval-minutes", 360, 0, 100_800));
+            integer(storage, "compact-interval-minutes", 360, 0, 100_800),
+            parseWalFsyncMode(string(storage, "wal-fsync-mode", "always")),
+            integer(storage, "wal-fsync-interval-millis", 1000, 0, 600_000));
 
     PluginConfig.Limits limitSettings =
         new PluginConfig.Limits(
@@ -800,6 +802,24 @@ public final class ConfigLoader {
     }
 
     return true;
+  }
+
+  private PluginConfig.WalFsyncMode parseWalFsyncMode(String raw) {
+
+    String normalized = raw == null ? "" : raw.trim().toLowerCase(java.util.Locale.ROOT);
+
+    return switch (normalized) {
+      case "interval", "periodic", "throttled" -> PluginConfig.WalFsyncMode.INTERVAL;
+      case "off", "none", "false" -> PluginConfig.WalFsyncMode.OFF;
+      case "always", "every", "sync", "true", "" -> PluginConfig.WalFsyncMode.ALWAYS;
+      default -> {
+        warn(
+            "storage.wal-fsync-mode '"
+                + raw
+                + "' is invalid; using 'always' (always/interval/off)");
+        yield PluginConfig.WalFsyncMode.ALWAYS;
+      }
+    };
   }
 
   private PluginConfig.SmartPriority.GarbageAction parseSmartGarbageAction(String raw) {

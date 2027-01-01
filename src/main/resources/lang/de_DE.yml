@@ -805,6 +805,8 @@ Java-Client-Sprache erkennen
         shutdown-timeout-seconds: 'Shutdown-Wartung (Sekunden)'
         compact-after-entries: 'WAL-Kompaktierungsschwelle (Einträge)'
         compact-interval-minutes: 'WAL-Kompaktintervall (Minuten)'
+        wal-fsync-mode: 'WAL-Fsync-Modus'
+        wal-fsync-interval-millis: 'WAL-Fsync-Intervall (ms)'
       limits:
         command-cooldown-millis: 'Befehls-Cooldown (ms)'
         cooldown-seconds: 'Meldungs-Cooldown (Sekunden)'
@@ -992,6 +994,8 @@ Schätzt die Systemregionssprache von Java-Clients ab (Best-Effort).
         shutdown-timeout-seconds: 'Wie lange das Herunterfahren ausstehende Schreibvorgänge wartet.'
         compact-after-entries: 'Wie viele WAL-Einträge vor dem Kompaktieren nach reports.json anfallen dürfen.'
         compact-interval-minutes: 'Maximale Minuten zwischen zwei automatische Kompaktierungen.'
+        wal-fsync-mode: 'Persistenzrichtlinie für WAL-Anhänge: always erzwingt fsync bei jedem Anhang, interval zeitgesteuert, off verlässt sich auf das BS. Erfordert Neustart.'
+        wal-fsync-interval-millis: 'Mindestabstand in Millisekunden zwischen WAL-fsyncs bei wal-fsync-mode=interval.'
       limits:
         command-cooldown-millis: 'Minimale Millisekunden zwischen zwei /report-Befehlen desselben Spielers.'
         cooldown-seconds: 'Sekunden, die ein Spieler zwischen Meldungen warten muss.'

@@ -37,6 +37,8 @@
 | `shutdown-timeout-seconds` | `5` | 关闭时等待异步写入的最长时间 |
 | `compact-after-entries` | `50` | WAL 累计多少条后合并进快照 |
 | `compact-interval-minutes` | `360` | 两次合并的最大间隔；`0` 表示只按条数合并 |
+| `wal-fsync-mode` | `always` | WAL 落盘策略：`always` 每次追加 fsync、`interval` 按间隔 fsync、`off` 仅依赖系统刷盘；修改后需重启 |
+| `wal-fsync-interval-millis` | `1000` | `wal-fsync-mode=interval` 时两次 fsync 的最小间隔；`0` 表示每次追加都 fsync |
 
 ## 6.4 举报限制 `limits`
 

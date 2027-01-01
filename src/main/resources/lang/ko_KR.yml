@@ -805,6 +805,8 @@ Java 클라이언트 언어 감지
         shutdown-timeout-seconds: '종료 대기 한도 (초)'
         compact-after-entries: 'WAL 압축 임계값 (항목 수)'
         compact-interval-minutes: 'WAL 압축 간격 (분)'
+        wal-fsync-mode: 'WAL Fsync 모드'
+        wal-fsync-interval-millis: 'WAL Fsync 간격 (밀리초)'
       limits:
         command-cooldown-millis: '명령 쿨타임 (ms)'
         cooldown-seconds: '신고 쿨타임 (초)'
@@ -992,6 +994,8 @@ Java 클라이언트의 시스템 지역 언어를 추정합니다(최선 처리
         shutdown-timeout-seconds: '종료 시 대기 작업 완료 대기 시간.'
         compact-after-entries: 'reports.json으로 압축 전 축적되는 WAL 항목 수.'
         compact-interval-minutes: '자동 WAL 압축 간 최대 분.'
+        wal-fsync-mode: 'WAL 추가 기록의 영속성 정책: always는 매번 fsync, interval은 주기적 fsync, off는 OS에 의존합니다. 재시작 필요.'
+        wal-fsync-interval-millis: 'wal-fsync-mode가 interval일 때 두 WAL fsync 사이의 최소 밀리초.'
       limits:
         command-cooldown-millis: '같은 플레이어의 /report 두 명령 사이 최소 밀리초.'
         cooldown-seconds: '플레이어가 신고 사이 대기해야 하는 초.'

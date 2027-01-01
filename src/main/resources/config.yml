@@ -75,6 +75,11 @@ storage:
   compact-after-entries: 50
   # 两次自动合并之间的最大间隔（分钟）。0 表示不按时间合并，只按条数。
   compact-interval-minutes: 360
+  # WAL 落盘策略（修改后需重启）：always 每次追加都 fsync（默认，掉电安全）；
+  # interval 按 wal-fsync-interval-millis 间隔 fsync；off 仅依赖操作系统刷盘。
+  wal-fsync-mode: always
+  # wal-fsync-mode=interval 时两次 fsync 之间的最小间隔（毫秒）。0 表示每次追加都 fsync。
+  wal-fsync-interval-millis: 1000
 
 limits:
   # 同一个玩家两次执行 /report 的最小间隔（毫秒）。

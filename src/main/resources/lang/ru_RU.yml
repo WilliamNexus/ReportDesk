@@ -805,6 +805,8 @@ gui:
         shutdown-timeout-seconds: 'Ожидание при выключении (сек)'
         compact-after-entries: 'Порог сжатия журнала (записей)'
         compact-interval-minutes: 'Интервал сжатия журнала (мин)'
+        wal-fsync-mode: 'Режим сброса WAL (fsync)'
+        wal-fsync-interval-millis: 'Интервал сброса WAL (мс)'
       limits:
         command-cooldown-millis: 'Период ожидания команд (мс)'
         cooldown-seconds: 'Период ожидания жалоб (с)'
@@ -992,6 +994,8 @@ gui:
         shutdown-timeout-seconds: 'Сколько секунд выключать ждёт завершения записи.'
         compact-after-entries: 'Сколько записей журнала накопить, прежде чем встроить их в reports.json.'
         compact-interval-minutes: 'Максимум минут между авто-сжатиями журнала.'
+        wal-fsync-mode: 'Политика сброса WAL: always — fsync после каждой записи, interval — по интервалу, off — только силами ОС. Требуется перезапуск.'
+        wal-fsync-interval-millis: 'Минимальное число миллисекунд между fsync при wal-fsync-mode=interval.'
       limits:
         command-cooldown-millis: 'Минимальные миллисекунды между командами /report одного игрока.'
         cooldown-seconds: 'Секунды, которые игрок ждёт между жалобами.'

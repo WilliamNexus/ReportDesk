@@ -805,6 +805,8 @@ Java İstemci Dilini Algıla
         shutdown-timeout-seconds: 'Kapatma Bekleme Süresi (saniye)'
         compact-after-entries: 'Yazım Günlüğü Yoğrulma Eşiği (girdi)'
         compact-interval-minutes: 'Yazım Günlüğü Yoğrulma Aralığı (dakika)'
+        wal-fsync-mode: 'WAL Fsync Modu'
+        wal-fsync-interval-millis: 'WAL Fsync Aralığı (ms)'
       limits:
         command-cooldown-millis: 'Komut Soğuma Süresi (ms)'
         cooldown-seconds: 'Şikayet Soğuma Süresi (saniye)'
@@ -992,6 +994,8 @@ Java istemcilerinin sistem bölge dilini tahmin eder (olası olduğunca).
         shutdown-timeout-seconds: 'Kapatma, bekleyen yazımları bitmesi için ne kadar bekler.'
         compact-after-entries: 'reports.json içine yoğrulmadan önce biriken yazım günlüğü girdisi sayısı.'
         compact-interval-minutes: 'İki otomatik yazım günlüğü yoğurması arasındaki maksimum dakika.'
+        wal-fsync-mode: 'WAL eklemeleri için kalıcılık ilkesi: always her eklemede fsync, interval aralıklı fsync, off işletim sistemine bırakır. Yeniden başlatma gerekir.'
+        wal-fsync-interval-millis: 'wal-fsync-mode=interval iken iki WAL fsync arasındaki en az milisaniye.'
       limits:
         command-cooldown-millis: 'Aynı oyuncunun iki /report komutu arasındaki minimum milisaniye.'
         cooldown-seconds: 'Oyuncunun şikayetler arasında bekleyeceği saniye.'

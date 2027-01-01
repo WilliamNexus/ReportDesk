@@ -65,6 +65,8 @@ public final class ConfigKeys {
 
   private static final List<String> PRIORITY_LEVELS = List.of("low", "normal", "high", "urgent");
 
+  private static final List<String> WAL_FSYNC_MODES = List.of("always", "interval", "off");
+
   private static final List<ConfigKey> KEYS =
       List.of(
           string("server-name", PluginConfig::serverName),
@@ -88,6 +90,18 @@ public final class ConfigKeys {
           restartLong(
               "storage.compact-interval-minutes",
               config -> config.storage().compactIntervalMinutes()),
+          restartChoice(
+              "storage.wal-fsync-mode",
+              WAL_FSYNC_MODES,
+              config ->
+                  config
+                      .storage()
+                      .walFsyncMode()
+                      .name()
+                      .toLowerCase(java.util.Locale.ROOT)),
+          restartInt(
+              "storage.wal-fsync-interval-millis",
+              config -> config.storage().walFsyncIntervalMillis()),
           longKey(
               "limits.command-cooldown-millis", config -> config.limits().commandCooldownMillis()),
           intKey("limits.cooldown-seconds", config -> (int) config.limits().cooldownSeconds()),
@@ -617,5 +631,11 @@ public final class ConfigKeys {
       String path, List<String> suggestions, Function<PluginConfig, Object> getter) {
 
     return new ConfigKey(path, ConfigKey.Kind.CHOICE, suggestions, getter, false);
+  }
+
+  private static ConfigKey restartChoice(
+      String path, List<String> suggestions, Function<PluginConfig, Object> getter) {
+
+    return new ConfigKey(path, ConfigKey.Kind.CHOICE, suggestions, getter, true);
   }
 }

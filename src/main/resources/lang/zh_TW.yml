@@ -805,6 +805,8 @@ gui:
         shutdown-timeout-seconds: '關機等待上限（秒）'
         compact-after-entries: '寫入日誌壓縮門檻（筆數）'
         compact-interval-minutes: '寫入日誌壓縮間隔（分鐘）'
+        wal-fsync-mode: 'WAL 落盤策略'
+        wal-fsync-interval-millis: 'WAL 落盤間隔（毫秒）'
       limits:
         command-cooldown-millis: '指令冷卻（ms）'
         cooldown-seconds: '檢舉冷卻（秒）'
@@ -992,6 +994,8 @@ gui:
         shutdown-timeout-seconds: '關機時等待未完成寫入的上限時間。'
         compact-after-entries: '寫入日誌累積到多少筆後合併進 reports.json。'
         compact-interval-minutes: '兩次自動壓縮之間的最大間隔（分鐘）。'
+        wal-fsync-mode: 'WAL 追加後的強制落盤策略：always 每次 fsync、interval 依間隔 fsync、off 僅仰賴作業系統刷盤；修改後需重啟。'
+        wal-fsync-interval-millis: 'WAL 落盤策略為 interval 時兩次 fsync 之間的最小毫秒數。'
       limits:
         command-cooldown-millis: '同一玩家兩次 /report 之間的最小間隔（毫秒）。'
         cooldown-seconds: '玩家兩次檢舉之間需等待的秒數。'

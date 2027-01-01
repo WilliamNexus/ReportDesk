@@ -805,6 +805,8 @@ Javaクライアント言語の検出
         shutdown-timeout-seconds: 'シャットダウン待機 (秒)'
         compact-after-entries: 'WAL 圧縮閾値 (エントリ)'
         compact-interval-minutes: 'WAL 圧縮間隔 (分)'
+        wal-fsync-mode: 'WAL fsync モード'
+        wal-fsync-interval-millis: 'WAL fsync 間隔 (ミリ秒)'
       limits:
         command-cooldown-millis: 'コマンドクールダウン (ms)'
         cooldown-seconds: '通報クールダウン (秒)'
@@ -992,6 +994,8 @@ Javaクライアントのシステム地域言語を推定します（ベスト�
         shutdown-timeout-seconds: 'シャットダウン時に未完了書き込みを待つかの時間。'
         compact-after-entries: 'reports.json に圧縮するまでの WAL エントリ数。'
         compact-interval-minutes: '自動 WAL 圧縮の最大間隔 (分)。'
+        wal-fsync-mode: 'WAL 追記の永続化方針: always は毎回 fsync、interval は間隔ごと、off は OS 依存。変更後は再起動が必要です。'
+        wal-fsync-interval-millis: 'wal-fsync-mode が interval のときの fsync 間の最小ミリ秒。'
       limits:
         command-cooldown-millis: '同一プレイヤーの /report 2 回間の最小ミリ秒。'
         cooldown-seconds: 'プレイヤーが通報間で待たなければならない秒数。'

@@ -814,6 +814,8 @@ Detect Java Client Language
         shutdown-timeout-seconds: 'Shutdown Timeout (seconds)'
         compact-after-entries: 'Write Log Compaction Threshold (entries)'
         compact-interval-minutes: 'Write Log Compaction Interval (minutes)'
+        wal-fsync-mode: 'WAL Fsync Mode'
+        wal-fsync-interval-millis: 'WAL Fsync Interval (ms)'
       limits:
         command-cooldown-millis: 'Command Cooldown (ms)'
         cooldown-seconds: 'Report Cooldown (seconds)'
@@ -1070,6 +1072,8 @@ Probe Java clients for their system region language (best-effort).
         shutdown-timeout-seconds: 'How long shutdown waits for pending writes to finish.'
         compact-after-entries: 'How many write-ahead log entries accumulate before they are folded into reports.json.'
         compact-interval-minutes: 'Maximum minutes between two automatic write-ahead log compactions.'
+        wal-fsync-mode: 'Durability policy for appended WAL lines: always fsyncs every append, interval fsyncs periodically, and off relies on the OS. Requires restart.'
+        wal-fsync-interval-millis: 'Minimum milliseconds between WAL fsyncs when wal-fsync-mode is interval.'
       limits:
         command-cooldown-millis: 'Minimum milliseconds between two /report commands from one player.'
         cooldown-seconds: 'Seconds a player must wait between submitting reports.'

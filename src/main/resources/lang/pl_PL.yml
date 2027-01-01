@@ -805,6 +805,8 @@ Wykrywanie języka klienta Java
         shutdown-timeout-seconds: 'Limit oczekiwania przy wyłączaniu (sekundy)'
         compact-after-entries: 'Próg kompaktacji dziennika zapisów (wpisy)'
         compact-interval-minutes: 'Interwał kompaktacji dziennika zapisów (minuty)'
+        wal-fsync-mode: 'Tryb Fsync WAL'
+        wal-fsync-interval-millis: 'Interwał Fsync WAL (ms)'
       limits:
         command-cooldown-millis: 'Chłodnia komend (ms)'
         cooldown-seconds: 'Chłodnia zgłoszeń (sekundy)'
@@ -992,6 +994,8 @@ Szacuje systemowy język regionalny klientów Java (dołożenie starań).
         shutdown-timeout-seconds: 'Jak długo wyłączenie czeka na zapisy w toku.'
         compact-after-entries: 'Liczba wpisów dziennika zapisów przed kompaktacją do reports.json.'
         compact-interval-minutes: 'Maksymalna liczba minut między automatycznymi kompaktacjami dziennika.'
+        wal-fsync-mode: 'Polityka trwałości WAL: always wymusza fsync po każdym dopisaniu, interval okresowo, off polega na systemie. Wymaga restartu.'
+        wal-fsync-interval-millis: 'Minimalna liczba milisekund między fsync WAL przy wal-fsync-mode=interval.'
       limits:
         command-cooldown-millis: 'Minimalne milisekundy między dwiema komendami /report tego samego gracza.'
         cooldown-seconds: 'Liczba sekund, którą gracz musi czekać między zgłoszeniami.'
