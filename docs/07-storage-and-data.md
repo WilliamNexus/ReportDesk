@@ -35,7 +35,7 @@ plugins/ReportDesk/
 核心设计：单条修改**不整文件重写**，而是追加一行到 `reports.log`（写前日志），达到阈值后合并进 `reports.json`。
 
 - `saveReport(report)`：把紧凑 JSON 序列化为一行追加到 WAL。
-- `deleteReport(id)`：追加删除标记 `{"op":"delete","id":N}`。
+- `deleteReport(id)`：追加删除标记 `{"op":"delete","id":N,"deletedAt":T}`（旧格式无 `deletedAt` 仍可回放）。
 - `loadReports()`：读快照 + 回放 WAL，按 id 合并（普通对象为 upsert，`op` 标记为删除）。
 - `compactReports()`：读快照、回放 WAL、原子写回快照、清空 WAL。
 - 自动合并：每次追加后检查——`walEntriesSinceCompact >= compact-after-entries`（默认 50）或距上次合并 ≥ `compact-interval-minutes`（默认 360，0 表示只按条数）则合并。
@@ -48,6 +48,7 @@ plugins/ReportDesk/
 - 读取时跳过损坏/非法的行或条目并告警，不中断整体加载。
 - 损坏快照保护：若 `reports.json` 存在但整体解析失败或含无效/损坏条目，立即把原始文件原样隔离为 `data/reports-corrupt-<时间戳>.json`（不受 `backup-interval-minutes` 节流），并暂停覆盖 `reports.json` 与删除 `reports.log`；期间单条写入仍可追加 WAL，管理员恢复快照并重启后自动解除。
 - 读取 WAL 时丢弃末尾空白/截断行，崩溃导致的半行不会污染回放。
+- `saveReports()` 按 `updatedAt` 合并全量快照与待回放 WAL：仅较新或同版本的 WAL 条目覆盖快照，避免旧 WAL 尾部把新快照回滚为旧状态；删除墓碑仅在快照版本严格晚于删除时间时才被覆盖。
 - `reports.json` 兼容 schema v1 与 v2；未知版本按 v1 处理并告警。
 - 若关闭超时未合并，WAL 保留在磁盘，下次启动重放——已确认的写入不丢。
 

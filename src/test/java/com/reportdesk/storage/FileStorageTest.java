@@ -837,6 +837,128 @@ class FileStorageTest {
     assertNull(field(unforced, "walChannel"));
   }
 
+  @Test
+  void saveReportsKeepsNewerSnapshotOverStaleWal() {
+
+    Report stale =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.OPEN,
+            1_000L,
+            1_000L,
+            0L);
+    Report newer =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.RESOLVED,
+            1_000L,
+            2_000L,
+            2_000L);
+
+    storage.saveReport(stale).join();
+    storage.saveReports(List.of(newer)).join();
+
+    assertEquals(List.of(newer), storage.loadReports().join());
+    assertFalse(Files.exists(temp.resolve("data").resolve("reports.log")));
+    assertTrue(warnings.isEmpty(), () -> "unexpected warnings: " + warnings);
+  }
+
+  @Test
+  void saveReportsKeepsNewerWalOverStaleSnapshot() {
+
+    Report newer =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.RESOLVED,
+            1_000L,
+            2_000L,
+            2_000L);
+    Report older =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.OPEN,
+            1_000L,
+            1_000L,
+            0L);
+
+    storage.saveReport(newer).join();
+    storage.saveReports(List.of(older)).join();
+
+    assertEquals(List.of(newer), storage.loadReports().join());
+  }
+
+  @Test
+  void saveReportsDoesNotResurrectReportDeletedInWal() {
+
+    Report original =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.OPEN,
+            1_000L,
+            1_000L,
+            0L);
+
+    storage.saveReport(original).join();
+    storage.deleteReport(1L).join();
+    storage.saveReports(List.of(original)).join();
+
+    assertTrue(storage.loadReports().join().isEmpty());
+  }
+
+  @Test
+  void saveReportsAllowsSnapshotNewerThanWalDelete() {
+
+    Report original =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.OPEN,
+            1_000L,
+            1_000L,
+            0L);
+    long afterDelete = System.currentTimeMillis() + 10_000L;
+    Report recreated =
+        TestFixtures.report(
+            1L,
+            TestFixtures.ALICE,
+            "Alice",
+            "Bob",
+            "cheating",
+            ReportStatus.RESOLVED,
+            1_000L,
+            afterDelete,
+            afterDelete);
+
+    storage.saveReport(original).join();
+    storage.deleteReport(1L).join();
+    storage.saveReports(List.of(recreated)).join();
+
+    assertEquals(List.of(recreated), storage.loadReports().join());
+  }
+
   private static Object field(FileStorage storage, String name) throws Exception {
 
     java.lang.reflect.Field field = FileStorage.class.getDeclaredField(name);

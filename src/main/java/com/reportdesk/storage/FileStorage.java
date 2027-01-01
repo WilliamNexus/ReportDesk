@@ -46,10 +46,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
@@ -186,7 +189,8 @@ public final class FileStorage {
 
   /**
    * Full replacement of the reports snapshot. Merges the supplied reports with any pending
-   * write-ahead log entries so in-flight saves are not lost, then folds everything into
+   * write-ahead log entries by {@link Report#updatedAt()} so newer WAL entries are preserved while
+   * older WAL lines cannot roll back a newer full snapshot, then folds everything into
    * reports.json and clears the log. Prefer {@link #saveReport(Report)} / {@link
    * #deleteReport(long)} for single reports: those only append one line.
    */
@@ -202,7 +206,7 @@ public final class FileStorage {
     return run(
         () -> {
           validateSnapshotHealth();
-          Map<Long, Report> merged = replayInto(base, readWalEntries());
+          Map<Long, Report> merged = mergeSnapshotWithWal(base, readWalEntries());
           writeReportSnapshot(merged);
           clearWal();
         });
@@ -273,6 +277,7 @@ public final class FileStorage {
     JsonObject marker = new JsonObject();
     marker.addProperty("op", "delete");
     marker.addProperty("id", reportId);
+    marker.addProperty("deletedAt", System.currentTimeMillis());
     return appendWal(marker.toString(), reportId);
   }
 
@@ -393,9 +398,9 @@ public final class FileStorage {
           continue;
         }
         JsonObject object = element.getAsJsonObject();
-        // A WAL line is either a delete marker ({"op":"delete","id":N})
-        // or a plain serialized Report object. Delete markers carry no
-        // "report" field; reports always do (and never have "op").
+        // A WAL line is either a delete marker ({"op":"delete","id":N,"deletedAt":T},
+        // with deletedAt optional for legacy logs) or a plain serialized Report object.
+        // Delete markers carry an "op" field; reports never do.
         if (object.has("op")) {
           merged.remove(object.get("id").getAsLong());
         } else {
@@ -408,6 +413,67 @@ public final class FileStorage {
         }
       } catch (RuntimeException exception) {
         warn("Skipped a corrupt write-ahead log line: " + exception.getMessage());
+      }
+    }
+    return merged;
+  }
+
+  /**
+   * Merges a supplied full snapshot with pending WAL entries by report version ({@code updatedAt}).
+   * A WAL upsert wins only when it is at least as new as the supplied report, so stale WAL lines
+   * cannot roll back a newer full snapshot while in-flight newer saves are still preserved. A WAL
+   * delete marker wins unless the supplied report is strictly newer than the deletion; legacy
+   * markers without {@code deletedAt} always win to stay conservative.
+   */
+  private Map<Long, Report> mergeSnapshotWithWal(
+      Map<Long, Report> supplied, List<String> walLines) {
+    Map<Long, Report> fromWal = replayInto(Map.of(), walLines);
+    Map<Long, Long> walDeleteAt = new HashMap<>();
+    for (String line : walLines) {
+      if (line.isBlank()) {
+        continue;
+      }
+      try {
+        JsonElement element = JsonParser.parseString(line);
+        if (!element.isJsonObject()) {
+          continue;
+        }
+        JsonObject object = element.getAsJsonObject();
+        if (object.has("op")) {
+          long id = object.get("id").getAsLong();
+          JsonElement deletedAt = object.get("deletedAt");
+          // Legacy delete markers carry no timestamp: assume they are the newest event.
+          walDeleteAt.put(
+              id,
+              deletedAt != null && deletedAt.isJsonPrimitive()
+                  ? deletedAt.getAsLong()
+                  : Long.MAX_VALUE);
+        } else {
+          Report report = gson.fromJson(object, Report.class);
+          if (report != null && report.id() > 0 && !report.targetName().isBlank()) {
+            walDeleteAt.remove(report.id());
+          }
+        }
+      } catch (RuntimeException ignored) {
+        // replayInto already warned about malformed lines.
+      }
+    }
+
+    Map<Long, Report> merged = new LinkedHashMap<>(fromWal);
+    Set<Long> resolved = new HashSet<>(fromWal.keySet());
+    for (Map.Entry<Long, Report> entry : supplied.entrySet()) {
+      long id = entry.getKey();
+      Report candidate = entry.getValue();
+      Long deleteAt = walDeleteAt.get(id);
+      if (deleteAt != null) {
+        if (deleteAt != Long.MAX_VALUE && candidate.updatedAt() > deleteAt) {
+          merged.put(id, candidate);
+        }
+        continue;
+      }
+      Report walReport = fromWal.get(id);
+      if (!resolved.contains(id) || candidate.updatedAt() > walReport.updatedAt()) {
+        merged.put(id, candidate);
       }
     }
     return merged;

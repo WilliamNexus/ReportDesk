@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.4.3] | 2027-01-01 | 缺陷修复 | 修复全量快照保存时旧 WAL 条目回滚较新状态的语义缺陷，改为按 `updatedAt` 版本感知合并 |
 | [1.4.2] | 2027-01-01 | 缺陷修复 | 为 WAL 追加与快照写入补齐 fsync 崩溃安全，统一日志行尾为 `\n` 并新增可配置落盘策略 |
 | [1.4.1] | 2027-01-01 | 缺陷修复 | 修复登录限流内存泄漏、维护任务并发状态覆盖、批量关闭校验绕过与关注列表竞态等 6 项缺陷 |
 | [1.4.0] | 2026-12-31 | 安全加固 | 登录限流新增受信任反向代理感知与按用户名失败计数，修复共享代理 IP 误伤与分布式撞库 |
@@ -52,6 +53,31 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.4.3] - 2027-01-01
+
+修复 `FileStorage.saveReports()` 无条件让待回放 WAL 覆盖全量快照可能把较新状态回滚为旧状态的语义缺陷。现在合并按 `Report.updatedAt()` 进行版本感知比较：仅当 WAL 条目不早于快照条目时才覆盖快照，既防止旧 WAL 尾部回滚新快照，也保留较新在未合并写入（in-flight save）不被全量保存丢弃；`deleteReport()` 的删除墓碑新增 `deletedAt` 时间戳，仅当快照版本严格晚于删除时间才允许恢复该举报，旧格式无时间戳墓碑继续按保守策略始终尊重删除。`loadReports()` 与 `compactInPlace()` 的顺序回放语义不变。新增 4 个回归测试，全部 564 个 JUnit 测试（88 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.4.3`，`api-version` 保持 `'1.20'`，配置键、权限模型与既有对外行为契约不变。
+
+Fixed a semantic defect in `FileStorage.saveReports()` where replaying the pending write-ahead log unconditionally over the supplied full snapshot could roll newer state back to an older version. Merging is now version-aware using `Report.updatedAt()`: a WAL entry overrides a supplied report only when it is at least as new, so stale WAL lines cannot roll back a newer snapshot while newer in-flight saves are still preserved. Delete markers written by `deleteReport()` now include a `deletedAt` timestamp and are overridden only by a strictly newer supplied report; legacy markers without a timestamp remain conservative and always honour the deletion. Sequential replay in `loadReports()` and `compactInPlace()` is unchanged. Four regression tests were added; all 564 JUnit tests (88 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.4.3`, `api-version` stays `'1.20'`, and configuration keys, permissions and external behaviour contracts are unchanged.
+
+### Added
+
+- `deleteReport()` 写入的 WAL 删除墓碑新增 `deletedAt` 毫秒时间戳；旧格式 `{"op":"delete","id":N}` 仍可正常回放并按保守策略处理。
+- `deleteReport()` now includes a `deletedAt` millisecond timestamp in WAL delete markers; legacy `{"op":"delete","id":N}` lines remain replayable and are handled conservatively.
+- 新增 4 个回归测试：较新快照压过旧 WAL、较新 WAL 压过旧快照、WAL 删除不被旧快照复活、严格晚于删除时间的新快照可恢复举报。
+- Added four regression tests covering newer snapshot over stale WAL, newer WAL over stale snapshot, no resurrection by a stale snapshot after a WAL delete, and recovery by a snapshot strictly newer than the deletion.
+
+### Changed
+
+- `saveReports()` 改用 `mergeSnapshotWithWal()` 按 `updatedAt` 合并全量快照与 WAL，`loadReports()` 与 `compactInPlace()` 继续使用顺序回放 `replayInto()`。
+- `saveReports()` now uses `mergeSnapshotWithWal()` to reconcile the full snapshot with the WAL by `updatedAt`, while `loadReports()` and `compactInPlace()` keep sequential `replayInto()` semantics.
+- `docs/07-storage-and-data.md` 更新删除墓碑格式与版本感知合并说明；构建与描述符版本同步为 `1.4.3`。
+- `docs/07-storage-and-data.md` documents the delete marker format and version-aware merge; build and descriptor versions are aligned to `1.4.3`.
+
+### Fixed
+
+- 修复 `saveReports()` 中旧 WAL 条目覆盖较新全量快照导致历史状态回退的问题，同时保留较新 WAL 条目优先以保护已确认写入。
+- Fixed `saveReports()` allowing older WAL entries to overwrite a newer full snapshot, while preserving precedence for newer WAL entries so confirmed saves are not discarded.
 
 ## [1.4.2] - 2027-01-01
 
@@ -890,3 +916,4 @@ ReportDesk 1.0.0 is a single-jar player reporting desk for Minecraft, combining 
 [1.4.0]: https://github.com/WilliamNexus/ReportDesk/compare/v1.3.7...v1.4.0
 [1.4.1]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.0...v1.4.1
 [1.4.2]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.1...v1.4.2
+[1.4.3]: https://github.com/WilliamNexus/ReportDesk/compare/v1.4.2...v1.4.3
