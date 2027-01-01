@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.12.0] | 2027-01-01 | 重构 | 交付路线图 E1：拆分 `GuiService` 为 5 个职责聚焦的协作类，主文件降至 1423 行 |
 | [1.11.0] | 2027-01-01 | 功能更新 | 交付路线图 R7：本地化贡献与繁简回退规则固化、Web 控制台可访问性增强 |
 | [1.10.0] | 2027-01-01 | 功能更新 | 交付路线图 R6：Web 控制台审计多维筛选、会话管理、任务状态与健康度 |
 | [1.9.0] | 2027-01-01 | 功能更新 | 交付路线图 R4：轨迹扩展字段（默认关）与异步 JSON 导出 |
@@ -55,11 +56,29 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 101 个 |
+| 测试类 | 102 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.12.0] - 2027-01-01
+
+交付路线图 E1（`GuiService` 拆分）：将 5969 行的 `GuiService.java` 按职责拆为 5 个协作类——`PlayerFlowGui`（玩家举报提交流程）、`AdminListGui`（管理队列与筛选）、`AdminDetailGui`（管理详情、证据、备注、回复与聊天复核）、`PlayerHistoryGui`（玩家自有举报历史与回复）、`PostProcessGui`（默认关闭的后处理增强面板）；`GuiService` 保留公开入口、点击分发、共享状态与布局辅助，降至 1423 行。抽取采用逐行迁移，除将共享成员访问显式限定为 `gui.*` 与放宽包内可见性外未改动方法体，并经逐类 token 级比对确认与原始实现等价；公开方法签名与数量保持不变，`AdminGuiService` 与所有监听器调用点无需修改。新增 `GuiSplitStructureTest`（3）守护文件行数预算、公开方法面以及全部 GUI 类不直接调用 `InventoryView#getTopInventory` / `getBottomInventory` 和不引用已移除的 `Enchantment.DURABILITY` 静态字段；`GuiBinaryCompatibilityTest`、`PerPlayerLanguageRenderingTest` 与全量 614 个 JUnit 测试、`./gradlew test build` 均通过。版本同步为 `1.12.0`，`api-version` 保持 `'1.20'`；`ROADMAP.md`（E1 标记 ✅）与 `CHANGELOG.md` 同步更新。
+
+Roadmap E1 (`GuiService` split) is delivered. The 5969-line `GuiService.java` is split into five focused collaborators: `PlayerFlowGui` (player submission flow), `AdminListGui` (admin queue and filters), `AdminDetailGui` (admin detail, evidence, notes, replies and chat review), `PlayerHistoryGui` (player-owned history and replies), and `PostProcessGui` (the default-off post-processing action panel). `GuiService` retains the public entry points, click dispatch, shared state and layout helpers and shrinks to 1423 lines. Method bodies were migrated verbatim, with only explicit `gui.*` qualification of shared members and package-private visibility widening; token-level comparison against the original implementation confirms equivalence, and the public method surface is unchanged so `AdminGuiService` and all listener call sites needed no edits. `GuiSplitStructureTest` (3) guards the file size budget, the public method surface, and the absence of direct `InventoryView#getTopInventory` / `getBottomInventory` calls and removed `Enchantment.DURABILITY` static field references across all GUI classes; `GuiBinaryCompatibilityTest`, `PerPlayerLanguageRenderingTest`, all 614 JUnit tests and `./gradlew test build` pass. Versions are aligned to `1.12.0`, `api-version` stays `'1.20'`; `ROADMAP.md` (E1 marked ✅) and `CHANGELOG.md` are updated.
+
+### Added
+
+- 5 个包内协作类 `PlayerFlowGui`、`AdminListGui`、`AdminDetailGui`、`PlayerHistoryGui`、`PostProcessGui`，以及 `GuiSplitStructureTest`（3 个回归测试）。
+- Five package-private collaborators `PlayerFlowGui`, `AdminListGui`, `AdminDetailGui`, `PlayerHistoryGui`, `PostProcessGui`, plus `GuiSplitStructureTest` (3 regression tests).
+
+### Changed
+
+- `GuiService.java` 从 5969 行降至 1423 行，公开入口与点击分发委托给协作类；共享常量、状态与布局辅助仍由 `GuiService` 持有，行为与公开签名保持不变，未新增或修改高频事件监听与主线程 IO 路径。
+- `GuiService.java` shrinks from 5969 to 1423 lines with public entry points and click dispatch delegating to collaborators; shared constants, state and layout helpers remain on `GuiService`, with unchanged behaviour and public signatures and no new high-frequency listeners or main-thread IO paths.
+- `ROADMAP.md`（E1 标记 ✅）、`CHANGELOG.md` 与构建/描述符版本同步为 `1.12.0`。
+- `ROADMAP.md` (E1 marked ✅), `CHANGELOG.md` and build/descriptor versions aligned to `1.12.0`.
 
 ## [1.11.0] - 2027-01-01
 
