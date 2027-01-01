@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.14.0] | 2027-01-01 | 回归测试 | 交付路线图 E3 本轮基线：主线程零 IO 字节码边界、WAL 损坏恢复、Web 权限矩阵、韧性与 5000 条举报内存性能基准 |
 | [1.13.0] | 2027-01-01 | 重构 | 交付路线图 E2：拆分 `ReportsCommand` 为共享支撑基类与 6 组子命令处理器，主文件降至 376 行 |
 | [1.12.0] | 2027-01-01 | 重构 | 交付路线图 E1：拆分 `GuiService` 为 5 个职责聚焦的协作类，主文件降至 1423 行 |
 | [1.11.0] | 2027-01-01 | 功能更新 | 交付路线图 R7：本地化贡献与繁简回退规则固化、Web 控制台可访问性增强 |
@@ -57,11 +58,27 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 103 个 |
+| 测试类 | 108 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.14.0] - 2027-01-01
+
+交付路线图 E3（回归与性能基准）本轮基线，共新增 5 个测试类、14 个有实值断言的回归/基准用例：`MainThreadIoBoundaryTest` 通过编译后字节码常量池验证全部 GUI、命令与 Web 交互类不直接引用 `java.nio.file.Files`、文件流、`FileChannel` 或 JDBC，并核对 `ReportDeskPlugin` 的凭据文件写入与 `HealthMetricsService` 的目录统计均在异步执行器上完成；`WalCorruptionRecoveryTest` 验证截断尾行被丢弃、损坏/非对象行不中断回放，以及后续保存对快照与 WAL 的完整恢复；`WebPermissionMatrixTest` 将 11 条静态端点与 9 个动态举报动作逐一绑定到 `require(session, ...)` 权限节点，覆盖 `full-evidence`、`watchlist`、`maintenance` 方法级门禁和公开端点白名单；`ResilienceBoundaryTest` 固化 Folia 无效实体短路/反射降级、更新检查守护线程+硬超时+失败降级以及全部 GUI 类的 `InventoryView` 兼容约束；`PerformanceBaselineTest` 在 5000 条举报规模下对仓储筛选分页与二级索引、Web 单次聚合与修订缓存、SLA/批量结案规划设置宽松耗时上界并同时校验精确结果。全部 632 个 JUnit 测试（108 类）与 `./gradlew test build` 通过；版本同步为 `1.14.0`，`api-version` 保持 `'1.20'`；`ROADMAP.md`（E3 标记 ✅）与 `CHANGELOG.md` 同步更新。
+
+Roadmap E3 (regression and performance baselines) delivers this round's baseline with five new test classes and 14 regression/benchmark cases carrying concrete value assertions. `MainThreadIoBoundaryTest` inspects compiled constant pools to verify that no GUI, command or web interaction class references `java.nio.file.Files`, file streams, `FileChannel` or JDBC directly, and confirms that credential writes in `ReportDeskPlugin` and directory statistics in `HealthMetricsService` run on async executors. `WalCorruptionRecoveryTest` covers dropped truncated tail lines, malformed/non-object lines that must not abort replay, and clean recovery after a subsequent save. `WebPermissionMatrixTest` binds 11 static endpoints and 9 dynamic report actions to their exact `require(session, ...)` nodes, plus method-level `full-evidence`, `watchlist` and `maintenance` gates and the public endpoint whitelist. `ResilienceBoundaryTest` codifies Folia invalid-entity short-circuiting and reflection degradation, daemon-thread/hard-timeout/failure degradation of the update check, and `InventoryView` compatibility across all GUI classes. `PerformanceBaselineTest` sets generous time bounds with exact result assertions for repository filter/page/secondary index, single-pass web aggregation and revision caching, and SLA/bulk-close planning over 5,000 in-memory reports. All 632 JUnit tests (108 classes) and `./gradlew test build` pass; versions are aligned to `1.14.0`, `api-version` stays `'1.20'`; `ROADMAP.md` (E3 marked ✅) and `CHANGELOG.md` are updated.
+
+### Added
+
+- `MainThreadIoBoundaryTest`（3）、`WalCorruptionRecoveryTest`（2）、`WebPermissionMatrixTest`（3）、`ResilienceBoundaryTest`（3）与 `PerformanceBaselineTest`（3），共 14 个回归与性能基准用例。
+- `MainThreadIoBoundaryTest` (3), `WalCorruptionRecoveryTest` (2), `WebPermissionMatrixTest` (3), `ResilienceBoundaryTest` (3) and `PerformanceBaselineTest` (3), 14 regression and baseline cases in total.
+
+### Changed
+
+- `ROADMAP.md`（E3 标记 ✅）、`CHANGELOG.md` 与构建/描述符版本同步为 `1.14.0`；未改动生产行为。
+- `ROADMAP.md` (E3 marked ✅), `CHANGELOG.md` and build/descriptor versions aligned to `1.14.0`; no production behaviour changed.
 
 ## [1.13.0] - 2027-01-01
 
