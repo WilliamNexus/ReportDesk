@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.18.1] | 2027-01-01 | 界面优化 | AI 助手工作区体验优化：回复 Markdown 渲染与复制原文、智能滚动与回到底部、待确认操作横幅、发送失败输入恢复与新建会话二次确认 |
 | [1.18.0] | 2027-01-01 | 安全加固 | 整个 Web 控制台新增三档访问权限（只读 / 操作员 / 完全访问），覆盖 REST、AI 助手与命令模式，并兼容旧账号权限配置 |
 | [1.17.0] | 2027-01-01 | 功能更新 | AI 助手新增不依赖模型的 `/` 命令模式：23 条确定性命令覆盖全部工具，复用权限、二次确认、审计与撤回 |
 | [1.16.0] | 2027-01-01 | 功能更新 | AI 助手工具轨迹新增「撤回」按钮：可逆 AI 更改的单次限时逆向回滚、权限复核与审计 |
@@ -67,6 +68,28 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.18.1] - 2027-01-01
+
+对 Web 控制台 AI 助手工作区做一轮界面与交互优化，全部为前端变更，不触及任何 Java 行为、REST 契约与权限模型。助手回复新增轻量 Markdown 渲染（先整体 HTML 转义再拼装，杜绝注入）与「复制原文」按钮；聊天区改为智能滚动——向上翻阅历史时不再被强制拉回底部，新内容到达时以「回到底部」悬浮按钮提示跳转；存在待确认破坏性操作时在聊天区内固定显示琥珀色横幅，移动端（侧栏折叠为网格的布局）同样可见并可一键定位；修复发送失败时用户输入被清空且无法恢复的缺陷，失败后指令原文自动回填输入框可直接重发；「新建会话」在历史非空时新增确认弹窗，防止误触清空上下文。全部 674 个 JUnit 测试（116 类）与 `./gradlew test build` 通过；版本同步为 `1.18.1`，`api-version` 保持 `'1.20'`。
+
+This release polishes the web console AI assistant workspace with frontend-only changes; no Java behavior, REST contract or permission model is touched. Assistant replies gain lightweight Markdown rendering (content is HTML-escaped as a whole before assembly, so injection is impossible) plus a "copy original" button. The chat area now scrolls intelligently: scrolling up through history is never overridden, and a floating "back to bottom" pill appears when new content arrives out of view. A sticky amber banner inside the chat stage surfaces pending destructive confirmations — also visible in the narrow layout where the side rail collapses below — with one-click navigation to the pending card. A defect is fixed where a failed send wiped the user's input; the original prompt is now restored into the composer for immediate retry. "New chat" asks for confirmation whenever history is non-empty to avoid accidental context loss. All 674 JUnit tests (116 classes) and `./gradlew test build` pass; version is aligned to `1.18.1` and `api-version` remains `'1.20'`.
+
+### Added
+
+- 助手回复轻量 Markdown 渲染：加粗、行内代码、围栏代码块、小标题、有序/无序列表，配套 `ag-md-*` 样式；用户消息保持纯文本。
+- 助手消息「复制原文」按钮：剪贴板 API 优先，非安全上下文回退 `execCommand`，复制结果以 toast 反馈。
+- 聊天区「回到底部」悬浮按钮（`agentJump`）与待确认操作横幅（`agentPendingStrip`，含「前往处理」定位并高亮右侧待确认卡片）。
+
+### Changed
+
+- 聊天滚动策略改为智能跟随：仅当视图位于底部附近时自动吸底，向上翻阅时重渲染后保持原阅读位置。
+- 「新建会话」在会话历史非空时弹出确认对话框（复用既有 `confirmAsk` 模态），空会话仍一键重置。
+- 版本号同步：`build.gradle.kts`、`plugin.yml`、`paper-plugin.yml` 更新为 `1.18.1`，`paper-plugin.yml` 的 `api-version` 保持 `'1.20'`。
+
+### Fixed
+
+- 修复 AI 请求失败（含限流）时输入框内容被清空且聊天历史中消息被移除后无法找回的问题：失败后指令原文自动回填输入框并保持可编辑，可直接重发。
 
 ## [1.18.0] - 2027-01-01
 

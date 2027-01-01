@@ -1979,6 +1979,51 @@ h1,h2,h3,h4{text-wrap:balance;}
   font-size:11.5px;color:var(--text-2);line-height:1.65;
 }
 .ag-setup code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent-text);font-size:10.5px;}
+.ag-jump{
+  position:absolute;right:22px;bottom:132px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;
+  border:1px solid var(--glass-line-2);background:var(--glass-solid);color:var(--text-2);
+  font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
+  box-shadow:var(--glass-shadow);transition:transform .15s,color .15s,border-color .15s;
+}
+.ag-jump:hover{transform:translateY(-2px);color:var(--accent-text);border-color:color-mix(in srgb,var(--accent) 40%,transparent);}
+.ag-jump svg{width:12px;height:12px;stroke-width:2.2;}
+.ag-strip{
+  position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin:0 16px 10px;
+  padding:8px 12px;border-radius:11px;font-size:11.5px;font-weight:600;color:var(--amber-text);
+  background:color-mix(in srgb,var(--amber-soft) 85%,transparent);
+  border:1px solid color-mix(in srgb,var(--amber) 34%,transparent);
+  animation:agMsgIn .28s var(--ease) both;
+}
+.ag-strip svg{width:14px;height:14px;stroke-width:2;flex-shrink:0;}
+.ag-strip span{flex:1;min-width:0;}
+.ag-strip .btn{padding:5px 10px;font-size:11px;}
+.ag-copy{
+  align-self:flex-start;margin-top:5px;padding:2px 8px;border-radius:7px;
+  font-family:inherit;font-size:10px;font-weight:600;cursor:pointer;
+  color:var(--text-3);background:transparent;border:1px solid transparent;
+  transition:color .14s,background .14s,border-color .14s;
+}
+.ag-copy:hover{color:var(--accent-text);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,transparent);}
+.ag-md-gap{height:7px;}
+.ag-md-h{font-weight:700;font-size:12.5px;color:var(--text);margin:9px 0 3px;}
+.ag-bubble .ag-md-h:first-child{margin-top:0;}
+.ag-md-li{position:relative;padding-left:15px;}
+.ag-bubble .ag-md-li::before{content:"•";position:absolute;left:3px;color:var(--accent);font-weight:700;}
+.ag-bubble .ag-md-li.num::before{content:attr(data-n);font-weight:700;}
+.ag-md-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;
+  padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--accent) 10%,var(--glass-fill));
+  border:1px solid var(--glass-line);color:var(--accent-text);
+}
+.ag-md-pre{
+  margin:8px 0;padding:10px 12px;border-radius:10px;overflow-x:auto;
+  background:var(--surface-3);border:1px solid var(--glass-line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;color:var(--text-2);
+  white-space:pre;word-break:normal;
+}
+@keyframes agFlash{0%,100%{box-shadow:var(--glass-shadow);}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 45%,transparent);}}
+.ag-flash{animation:agFlash 1.1s var(--ease) 2;}
 @media (max-width:1200px){
   .agent-shell{grid-template-columns:1fr;}
   .agent-stage{height:min(72vh,680px);min-height:480px;}
@@ -2665,6 +2710,17 @@ h1,h2,h3,h4{text-wrap:balance;}
 
             <div class="agent-suggest" id="agentSuggest"></div>
             <div class="ag-cmdref" id="agentCmdRef" style="display:none"></div>
+
+            <div class="ag-strip" id="agentPendingStrip" style="display:none" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <span id="agentPendingStripTxt"></span>
+              <button class="btn" id="agentPendingGo" type="button">前往处理</button>
+            </div>
+
+            <button type="button" class="ag-jump" id="agentJump" style="display:none" aria-label="回到底部">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              回到底部
+            </button>
 
             <div class="agent-composer">
               <div class="ag-input-wrap">
@@ -5386,7 +5442,7 @@ function toggleNotif(force){
 }
 
 /* ---------------- AI 管理员助手 ---------------- */
-const AGENT = { status: null, history: [], pending: [], tools: [], commands: [], cmdRefOpen: false, busy: false, error: '' };
+const AGENT = { status: null, history: [], pending: [], tools: [], commands: [], cmdRefOpen: false, busy: false, error: '', stickBottom: true };
 const AGENT_GROUPS = { insight: '只读分析', triage: '举报处置', system: '系统运维' };
 
 function agentMaxChars(){
@@ -5422,6 +5478,58 @@ function updateAgentCount(){
   el.classList.toggle('over', len > max);
   const send = $('#agentSend');
   if (send) send.disabled = AGENT.busy || !len || len > max;
+}
+
+/* 轻量 Markdown：加粗、行内代码、代码块、小标题与列表；先整体转义再拼装，保证安全 */
+function agentMarkdown(src){
+  const esc = escapeHTML(String(src == null ? '' : src));
+  const inline = s => s
+    .replace(/`([^`]+)`/g, '<code class="ag-md-code">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const lines = esc.split('\n');
+  let html = '', inCode = false, codeBuf = [];
+  for (const raw of lines){
+    if (raw.trim().startsWith('```')){
+      if (inCode){ html += '<pre class="ag-md-pre">' + codeBuf.join('\n') + '</pre>'; codeBuf = []; inCode = false; }
+      else inCode = true;
+      continue;
+    }
+    if (inCode){ codeBuf.push(raw); continue; }
+    const t = raw.trim();
+    if (!t){ html += '<div class="ag-md-gap"></div>'; continue; }
+    const ol = t.match(/^(\d+)[.、]\s+(.*)$/);
+    if (/^#{1,4}\s/.test(t)) html += '<div class="ag-md-h">' + inline(t.replace(/^#{1,4}\s+/, '')) + '</div>';
+    else if (ol) html += `<div class="ag-md-li num" data-n="${ol[1]}." >` + inline(ol[2]) + '</div>';
+    else if (/^[-*]\s+/.test(t)) html += '<div class="ag-md-li">' + inline(t.replace(/^[-*]\s+/, '')) + '</div>';
+    else html += '<div>' + inline(t) + '</div>';
+  }
+  if (codeBuf.length) html += '<pre class="ag-md-pre">' + codeBuf.join('\n') + '</pre>';
+  return html;
+}
+
+function agentNearBottom(box){
+  return !box || box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+}
+function updateAgentJump(){
+  const btn = $('#agentJump');
+  if (!btn) return;
+  const show = !AGENT.stickBottom && (AGENT.history || []).length > 0;
+  btn.style.display = show ? '' : 'none';
+}
+async function copyAgentText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    toast('success', '已复制到剪贴板');
+  } catch (e) { toast('error', '复制失败：' + e.message); }
 }
 
 async function loadAgentStatus(){
@@ -5570,12 +5678,21 @@ function renderAgentPending(){
       <button class="btn danger" data-ag-confirm="${escapeHTML(p.id)}">确认执行</button>
     </div>
   </div>`).join('');
+  const strip = $('#agentPendingStrip'), stripTxt = $('#agentPendingStripTxt');
+  if (strip && stripTxt) {
+    strip.style.display = list.length ? '' : 'none';
+    stripTxt.textContent = list.length === 1
+      ? '有 1 项破坏性操作等待确认，超时后将自动失效'
+      : `有 ${list.length} 项破坏性操作等待确认，超时后将自动失效`;
+  }
 }
 
 function renderAgentChat(){
   const box = $('#agentChat'); if (!box) return;
   const entries = AGENT.history || [];
   if (!entries.length) {
+    AGENT.stickBottom = true;
+    updateAgentJump();
     box.innerHTML = `<div class="ag-empty">
       <div class="ag-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5 19.8 19 22 19.8 19.8 20.6 19 23l-.8-2.4L16 19.8l2.2-.8z"/></svg></div>
       <h3>今天想让我帮你处理什么？</h3>
@@ -5585,7 +5702,8 @@ function renderAgentChat(){
     </div>`;
     return;
   }
-  box.innerHTML = entries.map(m => {
+  const prevTop = box.scrollTop;
+  box.innerHTML = entries.map((m, i) => {
     const user = m.role === 'user';
     const steps = Array.isArray(m.steps) ? m.steps : [];
     const stepsHtml = steps.map(s => {
@@ -5603,17 +5721,21 @@ function renderAgentChat(){
         <div class="ag-trace-body"><pre>${escapeHTML(args)}</pre></div>
       </details>`;
     }).join('');
+    const bodyHtml = user ? escapeHTML(m.content) : agentMarkdown(m.content);
     return `<div class="ag-msg ${user ? 'user' : 'assistant'}">
       <div class="ag-av">${user ? escapeHTML(initials(currentUser ? currentUser.name : 'AD')) : 'AI'}</div>
       <div class="ag-body">
-        <div class="ag-bubble">${escapeHTML(m.content)}</div>
+        <div class="ag-bubble">${bodyHtml}</div>
+        ${!user ? `<button type="button" class="ag-copy" data-ag-copy="${i}" title="复制原文">复制原文</button>` : ''}
         ${stepsHtml ? `<div class="ag-steps">${stepsHtml}</div>` : ''}
         ${agentConfirmCards(steps)}
         <div class="ag-time">${fmtTime(m.at || Date.now())}</div>
       </div>
     </div>`;
   }).join('');
-  if (!AGENT.busy) box.scrollTop = box.scrollHeight;
+  if (AGENT.stickBottom) box.scrollTop = box.scrollHeight;
+  else box.scrollTop = prevTop;
+  updateAgentJump();
 }
 
 async function sendAgentMessage(text){
@@ -5630,7 +5752,7 @@ async function sendAgentMessage(text){
   const box = $('#agentChat');
   AGENT.history.push({ role: 'user', content: msg, at: Date.now() });
   renderAgentChat();
-  if (box) {
+  if (box && AGENT.stickBottom) {
     const typing = document.createElement('div');
     typing.className = 'ag-typing'; typing.id = 'agTyping';
     typing.innerHTML = '<i></i><i></i><i></i>';
@@ -5645,10 +5767,12 @@ async function sendAgentMessage(text){
     AGENT.pending = res.pending || [];
     if (res.error === 'agent_rate_limited') toast('error', '请求过于频繁，请稍后再试');
     renderAgent();
-    if (box) box.scrollTop = box.scrollHeight;
+    if (box && AGENT.stickBottom) box.scrollTop = box.scrollHeight;
   } catch (e) {
     AGENT.history.pop();
+    AGENT.stickBottom = agentNearBottom(box);
     renderAgentChat();
+    if (input) { input.value = msg; input.dispatchEvent(new Event('input')); }
     toast('error', 'AI 请求失败：' + (e.message === 'agent_rate_limited' ? '请求过于频繁，请稍后再试' : e.message));
   } finally {
     const typing = $('#agTyping');
@@ -5694,6 +5818,15 @@ async function agentUndo(id){
 
 async function agentReset(){
   if (AGENT.busy) return;
+  if ((AGENT.history || []).length) {
+    confirmAsk('开启新会话？', '当前会话的上下文与历史记录将被清空，且无法恢复。', '清空并新建', async () => {
+      await doAgentReset();
+    });
+    return;
+  }
+  await doAgentReset();
+}
+async function doAgentReset(){
   try {
     await api('/api/agent/reset', { method: 'POST' });
     AGENT.history = [];
@@ -6199,6 +6332,14 @@ function bind(){
   });
   function bindAgentConfirm(root){
     root.addEventListener('click', e => {
+      const copy = e.target.closest('[data-ag-copy]');
+      if (copy) {
+        e.preventDefault();
+        e.stopPropagation();
+        const m = (AGENT.history || [])[Number(copy.dataset.agCopy)];
+        if (m) copyAgentText(m.content);
+        return;
+      }
       const undo = e.target.closest('[data-ag-undo]');
       if (undo) {
         e.preventDefault();
@@ -6214,6 +6355,24 @@ function bind(){
   }
   bindAgentConfirm($('#agentChat'));
   bindAgentConfirm($('#agentPending'));
+  $('#agentChat').addEventListener('scroll', () => {
+    AGENT.stickBottom = agentNearBottom($('#agentChat'));
+    updateAgentJump();
+  }, { passive: true });
+  $('#agentJump').addEventListener('click', () => {
+    const box = $('#agentChat');
+    AGENT.stickBottom = true;
+    updateAgentJump();
+    if (box) box.scrollTop = box.scrollHeight;
+  });
+  $('#agentPendingGo').addEventListener('click', () => {
+    const card = $('#agentPendingCard');
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.remove('ag-flash');
+    void card.offsetWidth;
+    card.classList.add('ag-flash');
+  });
 
   $('#refreshBtn').addEventListener('click', () => { renderDashboard(); toast('success', '数据已刷新'); });
   $('#nextOpenBtn').addEventListener('click', () => {
