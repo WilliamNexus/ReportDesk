@@ -35,8 +35,13 @@ import com.reportdesk.core.ReportFilter;
 import com.reportdesk.core.ReportPriority;
 import com.reportdesk.core.ReportStatus;
 import com.reportdesk.core.Verdict;
+import com.reportdesk.core.ReportRepository;
+import com.reportdesk.web.agent.WebAgentBridge;
+import com.reportdesk.web.agent.WebAgentClient;
+import com.reportdesk.web.agent.WebAgentRuntime;
 import com.reportdesk.service.ConfigEditService;
 import com.reportdesk.service.HealthMetricsService;
+import com.reportdesk.service.MaintenanceService;
 import com.reportdesk.storage.AuditQuery;
 import com.reportdesk.storage.AuditStorage;
 import com.reportdesk.storage.CsvExporter;
@@ -117,6 +122,11 @@ public final class WebApiServer {
   /** Bounded in-memory status history for export and maintenance tasks (roadmap R6). */
   private final WebTaskRegistry tasks;
 
+  /** Optional LLM agent runtime; no HTTP client or threads are created while the agent is off. */
+  private final WebAgentClient agentClient;
+
+  private final WebAgentRuntime agentRuntime;
+
   private final Gson gson = new Gson();
 
   private final ExecutorService workers;
@@ -156,6 +166,16 @@ public final class WebApiServer {
     this.config = config;
     this.auth = auth;
     this.tasks = new WebTaskRegistry(config.taskHistoryLimit());
+    this.agentClient = config.agent().enabled() ? new WebAgentClient() : null;
+    this.agentRuntime =
+        new WebAgentRuntime(
+            config.agent(),
+            agentClient == null
+                ? (settings, messages, tools) -> {
+                  throw new IllegalStateException("agent_disabled");
+                }
+                : agentClient,
+            System::currentTimeMillis);
     this.trustedProxies = ClientIpResolver.parseTrustedProxies(config.trustedProxyIps(), null);
     this.sse = new WebSseHub(plugin::warning);
     this.turnstileClient =
@@ -210,6 +230,9 @@ public final class WebApiServer {
           () -> {
             try {
               auth.prune();
+              if (config.agent().enabled()) {
+                agentRuntime.prune();
+              }
               if (config.sseEnabled()) {
                 sseWrites.execute(sse::heartbeat);
               }
@@ -249,6 +272,9 @@ public final class WebApiServer {
     // the new server. They are revoked once, on plugin disable, by ReportDeskPlugin#onDisable.
     sseWrites.shutdownNow();
     sse.close();
+    if (agentClient != null) {
+      agentClient.shutdown();
+    }
     try {
       org.bukkit.event.HandlerList.unregisterAll(listener);
     } catch (RuntimeException ignored) {
@@ -545,6 +571,11 @@ public final class WebApiServer {
 
     if (path.startsWith("/api/maintenance")) {
       maintenanceRoutes(exchange, path, method, session);
+      return;
+    }
+
+    if (path.startsWith("/api/agent")) {
+      agentRoutes(exchange, path, method, session);
       return;
     }
 
@@ -1575,6 +1606,206 @@ public final class WebApiServer {
             () -> plugin.reportService().bulkClose(ids, verdict, ZERO_UUID, session.username(), note));
     broadcast("reports", "{}");
     return result(outcome);
+  }
+
+  // -------------------------------------------------------------------
+  // LLM Agent (enhancement layer, disabled by default)
+  // -------------------------------------------------------------------
+
+  private void agentRoutes(
+      HttpExchange exchange, String path, String method, WebAuth.Session session)
+      throws IOException {
+    // Single switch check on the disabled path: no config reads, no state work, no async tasks.
+    if (!config.agent().enabled()) {
+      sendJson(exchange, 404, Map.of("error", "agent_disabled"));
+      return;
+    }
+    require(session, "admin");
+    WebAgentBridge bridge = new AgentBridge(session);
+    try {
+      if ("/api/agent".equals(path) && "GET".equals(method)) {
+        sendJson(exchange, 200, agentRuntime.status(bridge));
+        return;
+      }
+      if ("/api/agent/chat".equals(path) && "POST".equals(method)) {
+        JsonObject body = body(exchange);
+        boolean reset = body.has("reset") && body.get("reset").isJsonPrimitive() && body.get("reset").getAsBoolean();
+        if (reset) {
+          agentRuntime.reset(bridge);
+        }
+        sendJson(exchange, 200, agentRuntime.chat(bridge, string(body, "message")).payload());
+        return;
+      }
+      if ("/api/agent/confirm".equals(path) && "POST".equals(method)) {
+        JsonObject body = body(exchange);
+        boolean approved =
+            body.has("confirm")
+                && body.get("confirm").isJsonPrimitive()
+                && body.get("confirm").getAsBoolean();
+        sendJson(
+            exchange,
+            200,
+            agentRuntime.confirm(bridge, string(body, "confirmId"), approved).payload());
+        return;
+      }
+      if ("/api/agent/reset".equals(path) && "POST".equals(method)) {
+        sendJson(exchange, 200, agentRuntime.reset(bridge).payload());
+        return;
+      }
+      sendJson(exchange, 404, Map.of("error", "not_found"));
+    } catch (WebAgentRuntime.RateLimitedException limited) {
+      sendJson(exchange, 429, Map.of("error", "agent_rate_limited"));
+    } catch (IllegalArgumentException invalid) {
+      sendJson(exchange, 400, Map.of("error", invalid.getMessage()));
+    } catch (IllegalStateException disabled) {
+      sendJson(exchange, 404, Map.of("error", "agent_disabled"));
+    }
+  }
+
+  /** Session-bound agent facade reusing the HTTP server's main-thread dispatch and audit path. */
+  private final class AgentBridge implements WebAgentBridge {
+    private final WebAuth.Session session;
+
+    private AgentBridge(WebAuth.Session session) {
+      this.session = session;
+    }
+
+    @Override
+    public boolean has(String permission) {
+      return session.has(permission);
+    }
+
+    @Override
+    public void require(String permission) {
+      if (!session.has(permission)) {
+        throw new WebAgentBridge.ForbiddenException(permission);
+      }
+    }
+
+    @Override
+    public <T> T onMain(Callable<T> task) {
+      return callOnMain(task);
+    }
+
+    @Override
+    public ReportRepository repository() {
+      return plugin.repository();
+    }
+
+    @Override
+    public PluginConfig config() {
+      return plugin.config();
+    }
+
+    @Override
+    public com.reportdesk.service.ReportService reportService() {
+      return plugin.reportService();
+    }
+
+    @Override
+    public ConfigEditService configEditor() {
+      return plugin.configEditor();
+    }
+
+    @Override
+    public com.reportdesk.service.WatchlistService watchlist() {
+      return plugin.watchlist();
+    }
+
+    @Override
+    public MaintenanceService maintenance() {
+      return plugin.maintenance();
+    }
+
+    @Override
+    public void reloadConfig() {
+      runOnMain(plugin::reloadAll);
+    }
+
+    @Override
+    public CompletableFuture<ConfigEditService.Result> setConfig(ConfigKey key, String value) {
+      return plugin.configEditor().set(key, value);
+    }
+
+    @Override
+    public CompletableFuture<MaintenanceService.MaintenanceResult> purgeOlderThan(int days) {
+      return plugin.maintenance().purgeOlderThan(days);
+    }
+
+    @Override
+    public void flush() {
+      runOnMain(plugin.reportService()::flush);
+    }
+
+    @Override
+    public HealthMetricsService healthMetrics() {
+      return plugin.healthMetrics();
+    }
+
+    @Override
+    public AuditStorage auditStorage() {
+      return plugin.auditStorage();
+    }
+
+    @Override
+    public int pageSize() {
+      return config.pageSize();
+    }
+
+    @Override
+    public int snapshotLimit() {
+      return config.snapshotLimit();
+    }
+
+    @Override
+    public UUID staffId() {
+      return webStaffId(session.username());
+    }
+
+    @Override
+    public String actor() {
+      return session.username();
+    }
+
+    @Override
+    public void audit(String action, String detail) {
+      plugin.logWeb(action, session.username(), 0L, detail);
+    }
+
+    @Override
+    public void broadcast(String event) {
+      WebApiServer.this.broadcast(event, "{}");
+    }
+
+    @Override
+    public Set<String> onlineNames() {
+      return callOnMain(WebApiServer.this::onlineNamesLower);
+    }
+
+    @Override
+    public List<String> onlineStaff() {
+      return callOnMain(
+          () -> {
+            List<String> names = new ArrayList<>();
+            for (Player player : Bukkit.getOnlinePlayers()) {
+              if (player.hasPermission("reportdesk.admin")) {
+                names.add(player.getName());
+              }
+            }
+            names.sort(String.CASE_INSENSITIVE_ORDER);
+            return names;
+          });
+    }
+
+    @Override
+    public boolean validPlayerName(String name) {
+      return plugin.validator().validatePlayerName(name).valid();
+    }
+
+    @Override
+    public String categoryDisplay(String id) {
+      return plugin.categoryDisplay(id);
+    }
   }
 
   // -------------------------------------------------------------------

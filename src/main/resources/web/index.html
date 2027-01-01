@@ -1751,6 +1751,223 @@ h1,h2,h3,h4{text-wrap:balance;}
 .ud-item.danger{color:var(--rose-text);}
 .ud-item.danger:hover{background:var(--rose-soft);color:var(--rose-text);}
 
+/* ---------- 8b. AI Agent workspace ---------- */
+.nav-item.nav-agent .nav-pill{
+  margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.7px;
+  padding:2px 6px;border-radius:6px;color:var(--accent-text);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
+}
+.nav-item.nav-agent.active .nav-pill{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-ink);}
+.agent-head-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.agent-shell{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:start;}
+.agent-stage{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  height:calc(100vh - 208px);min-height:560px;max-height:920px;
+  border-radius:var(--r-xl);
+  background:var(--glass-sheen),var(--glass-bg);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+}
+.agent-stage::before{
+  content:"";position:absolute;inset:0 0 auto;height:190px;pointer-events:none;
+  background:radial-gradient(62% 100% at 22% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 72%),
+             radial-gradient(54% 100% at 92% 0%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 72%);
+  opacity:.85;
+}
+.agent-hero{
+  position:relative;z-index:1;display:flex;align-items:center;gap:13px;
+  padding:16px 20px;border-bottom:1px solid var(--glass-line);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 46%,transparent),transparent);
+}
+.ag-orb{
+  position:relative;width:40px;height:40px;border-radius:13px;flex-shrink:0;
+  display:grid;place-items:center;color:var(--accent-ink);
+  background:linear-gradient(145deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent),0 10px 26px -8px color-mix(in srgb,var(--accent) 52%,transparent);
+}
+.ag-orb svg{width:20px;height:20px;stroke-width:1.9;}
+.ag-orb::after{
+  content:"";position:absolute;inset:-4px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);
+  animation:agPulse 3.2s var(--ease) infinite;
+}
+@keyframes agPulse{0%,100%{opacity:.28;transform:scale(1);}50%{opacity:.85;transform:scale(1.08);}}
+.ag-orb.off{background:var(--surface-3);color:var(--text-3);box-shadow:none;}
+.ag-orb.off::after{display:none;}
+.ag-hero-txt{min-width:0;flex:1;}
+.ag-hero-txt h3{margin:0;font-size:14.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;}
+.ag-hero-txt p{margin:3px 0 0;font-size:11.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ag-status{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent-text);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.ag-status.off{background:var(--amber-soft);color:var(--amber-text);border-color:color-mix(in srgb,var(--amber) 28%,transparent);}
+.ag-status .dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.ag-hero-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ag-model-pill{
+  font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  padding:4px 9px;border-radius:8px;border:1px solid var(--glass-line);
+  background:var(--glass-fill);color:var(--text-2);max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.agent-chat{
+  position:relative;z-index:1;flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
+}
+.ag-empty{margin:auto;text-align:center;max-width:520px;padding:20px 8px;}
+.ag-empty-ico{
+  width:62px;height:62px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--accent-soft),var(--violet-soft));
+  border:1px solid var(--glass-line);color:var(--accent);
+  box-shadow:var(--glass-shadow);
+}
+.ag-empty-ico svg{width:28px;height:28px;stroke-width:1.6;}
+.ag-empty h3{margin:0 0 7px;font-size:19px;font-weight:700;letter-spacing:-.3px;color:var(--text);}
+.ag-empty p{margin:0;font-size:12.5px;color:var(--text-3);line-height:1.7;}
+.ag-msg{display:flex;gap:11px;max-width:100%;animation:agMsgIn .28s var(--ease) both;}
+@keyframes agMsgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.ag-msg.user{flex-direction:row-reverse;}
+.ag-av{
+  width:29px;height:29px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;
+  font-size:10px;font-weight:800;color:var(--accent-ink);
+  background:linear-gradient(145deg,var(--accent),var(--accent-2));
+}
+.ag-msg.user .ag-av{background:var(--surface-4);color:var(--text-2);border:1px solid var(--glass-line);}
+.ag-body{max-width:min(88%,760px);min-width:0;}
+.ag-msg.user .ag-body{display:flex;flex-direction:column;align-items:flex-end;}
+.ag-bubble{
+  padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.68;color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+  background:var(--glass-fill);border:1px solid var(--glass-line);box-shadow:var(--glass-inner);
+}
+.ag-msg.user .ag-bubble{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 18%,var(--surface-2)),var(--glass-fill));
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--glass-line));
+}
+.ag-time{font-size:10px;color:var(--text-3);margin-top:5px;}
+.ag-steps{margin-top:9px;display:flex;flex-direction:column;gap:6px;}
+.ag-trace{
+  border-radius:11px;border:1px solid var(--glass-line);background:var(--glass-fill);
+  overflow:hidden;font-size:11.5px;
+}
+.ag-trace summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 11px;
+  color:var(--text-2);font-weight:600;
+}
+.ag-trace summary::-webkit-details-marker{display:none;}
+.ag-trace summary:hover{background:var(--hover);}
+.ag-trace summary .ag-caret{width:12px;height:12px;stroke-width:2.2;color:var(--text-3);transition:transform .18s;}
+.ag-trace[open] summary .ag-caret{transform:rotate(90deg);}
+.ag-step-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--accent);}
+.ag-step-dot.err{background:var(--rose);}
+.ag-step-dot.wait{background:var(--amber);}
+.ag-step-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--accent-text);}
+.ag-step-sum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-3);font-weight:500;}
+.ag-step-ms{font-size:10px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+.ag-trace-body{padding:9px 11px 11px;border-top:1px solid var(--glass-line);}
+.ag-trace-body pre{
+  margin:0;font-size:10.5px;line-height:1.55;color:var(--text-3);
+  white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.ag-confirm{
+  margin-top:9px;padding:11px 13px;border-radius:12px;
+  background:linear-gradient(145deg,var(--amber-soft),var(--glass-fill));
+  border:1px solid color-mix(in srgb,var(--amber) 34%,var(--glass-line));
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+}
+.ag-confirm-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--amber-text);background:var(--amber-soft);flex-shrink:0;}
+.ag-confirm-ico svg{width:16px;height:16px;}
+.ag-confirm-txt{flex:1;min-width:160px;}
+.ag-confirm-txt b{display:block;font-size:12px;color:var(--text);}
+.ag-confirm-txt small{font-size:10.5px;color:var(--text-3);}
+.ag-confirm-btns{display:flex;gap:7px;}
+.ag-confirm-btns .btn{padding:6px 11px;font-size:11.5px;}
+.ag-confirm-btns .btn.danger{background:linear-gradient(180deg,var(--rose),color-mix(in srgb,var(--rose) 78%,#000));color:#fff;border-color:transparent;}
+.ag-typing{display:flex;align-items:center;gap:5px;padding:11px 15px;border-radius:14px;background:var(--glass-fill);border:1px solid var(--glass-line);width:fit-content;}
+.ag-typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.35;animation:agBlink 1.1s infinite;}
+.ag-typing i:nth-child(2){animation-delay:.16s;}
+.ag-typing i:nth-child(3){animation-delay:.32s;}
+@keyframes agBlink{0%,60%,100%{opacity:.28;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+.agent-suggest{
+  position:relative;z-index:1;display:flex;gap:7px;overflow-x:auto;padding:0 20px 12px;
+  scrollbar-width:none;
+}
+.agent-suggest::-webkit-scrollbar{display:none;}
+.ag-chip{
+  flex-shrink:0;font-family:inherit;font-size:11.5px;font-weight:600;color:var(--text-2);
+  padding:6px 11px;border-radius:99px;cursor:pointer;
+  background:var(--glass-fill);border:1px solid var(--glass-line);
+  transition:background .14s,border-color .14s,color .14s,transform .14s;
+}
+.ag-chip:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent-text);transform:translateY(-1px);}
+.agent-composer{
+  position:relative;z-index:1;padding:12px 16px 14px;border-top:1px solid var(--glass-line);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--surface-2) 44%,transparent),transparent);
+}
+.ag-input-wrap{
+  display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 14px;border-radius:14px;
+  background:var(--glass-solid);border:1px solid var(--glass-line-2);box-shadow:var(--glass-inner);
+  transition:border-color .18s,box-shadow .18s;
+}
+.ag-input-wrap:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:var(--ring);}
+#agentInput{
+  flex:1;min-height:24px;max-height:150px;resize:none;border:0;outline:0;background:transparent;
+  color:var(--text);font-family:inherit;font-size:13px;line-height:1.55;padding:3px 0;
+}
+#agentInput::placeholder{color:var(--text-3);}
+.ag-send{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;border:0;cursor:pointer;
+  display:grid;place-items:center;color:var(--primary-ink);background:var(--primary-grad);
+  box-shadow:0 6px 18px -8px color-mix(in srgb,var(--accent) 75%,transparent);
+  transition:transform .16s,opacity .16s;
+}
+.ag-send:hover{transform:translateY(-1px);}
+.ag-send:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.ag-send svg{width:16px;height:16px;stroke-width:2.1;}
+.ag-composer-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;font-size:10.5px;color:var(--text-3);}
+.ag-count{font-variant-numeric:tabular-nums;}
+.ag-count.over{color:var(--rose-text);font-weight:700;}
+.agent-rail{display:flex;flex-direction:column;gap:12px;}
+.ag-rail-card{padding:14px 15px;}
+.ag-rail-card h3{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px;}
+.ag-rail-card h3 svg{width:14px;height:14px;stroke-width:2;color:var(--accent);}
+.ag-kv{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:5px 0;border-bottom:1px solid var(--line);}
+.ag-kv:last-child{border-bottom:0;}
+.ag-kv span{color:var(--text-3);}
+.ag-kv b{color:var(--text-2);font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px;}
+.ag-group-t{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-3);margin:11px 0 6px;}
+.ag-group-t:first-of-type{margin-top:0;}
+.ag-tool{
+  display:flex;align-items:center;gap:7px;font-size:11px;padding:5px 7px;border-radius:7px;
+  color:var(--text-2);background:var(--glass-fill);margin-bottom:4px;
+}
+.ag-tool.off{opacity:.42;}
+.ag-tool code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent-text);font-size:10.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ag-tool .ag-lock{font-size:9px;padding:1px 5px;border-radius:5px;background:var(--amber-soft);color:var(--amber-text);}
+.ag-pending-item{
+  padding:9px 10px;border-radius:10px;background:var(--amber-soft);
+  border:1px solid color-mix(in srgb,var(--amber) 28%,transparent);margin-bottom:6px;
+}
+.ag-pending-item b{display:block;font-size:11.5px;color:var(--text);}
+.ag-pending-item small{font-size:10px;color:var(--text-3);}
+.ag-setup{
+  margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--glass-fill);
+  border:1px dashed color-mix(in srgb,var(--amber) 42%,var(--glass-line));
+  font-size:11.5px;color:var(--text-2);line-height:1.65;
+}
+.ag-setup code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent-text);font-size:10.5px;}
+@media (max-width:1200px){
+  .agent-shell{grid-template-columns:1fr;}
+  .agent-stage{height:min(72vh,680px);min-height:480px;}
+  .agent-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+}
+@media (max-width:680px){
+  .agent-stage{height:78vh;min-height:440px;}
+  .agent-chat{padding:14px;}
+  .ag-body{max-width:95%;}
+  .ag-hero-meta .ag-model-pill{max-width:120px;}
+}
+
 /* ---------- 9. Login ---------- */
 .login-screen{
   position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:24px;
@@ -2165,6 +2382,11 @@ h1,h2,h3,h4{text-wrap:balance;}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
         <span>仪表盘</span>
       </button>
+      <button class="nav-item nav-agent" data-view="agent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5 19.8 19 22 19.8 19.8 20.6 19 23l-.8-2.4L16 19.8l2.2-.8z"/></svg>
+        <span>AI 助手</span>
+        <span class="nav-pill">AI</span>
+      </button>
 
       <div class="nav-section">举报</div>
       <button class="nav-item" data-view="queue">
@@ -2375,6 +2597,90 @@ h1,h2,h3,h4{text-wrap:balance;}
               <tbody id="recentBody"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <!-- ========== AI 管理员助手 ========== -->
+      <section class="view" id="view-agent">
+        <div class="page-head">
+          <div>
+            <h2>AI 管理员助手</h2>
+            <p>用自然语言向已配置的 LLM 表达想法，自动检索数据、研判风险并执行管理操作</p>
+          </div>
+          <div class="agent-head-actions">
+            <button class="btn" id="agentNewChat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg>
+              新建会话
+            </button>
+            <button class="btn" id="agentGoConfig">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              配置模型
+            </button>
+          </div>
+        </div>
+
+        <div class="agent-shell">
+          <div class="agent-stage">
+            <div class="agent-hero">
+              <div class="ag-orb" id="agentOrb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5 19.8 19 22 19.8 19.8 20.6 19 23l-.8-2.4L16 19.8l2.2-.8z"/></svg>
+              </div>
+              <div class="ag-hero-txt">
+                <h3>ReportDesk Agent <span class="ag-status" id="agentStatus"><i class="dot"></i>检测中</span></h3>
+                <p id="agentSubtitle">连接已配置的 LLM，将自然语言转为可审计的管理操作</p>
+              </div>
+              <div class="ag-hero-meta">
+                <span class="ag-model-pill" id="agentModel">—</span>
+              </div>
+            </div>
+
+            <div class="agent-chat" id="agentChat" role="log" aria-live="polite" aria-label="助手对话记录"></div>
+
+            <div class="agent-suggest" id="agentSuggest">
+              <button class="ag-chip" data-prompt="帮我分析当前举报现状，指出最需要优先处理的风险">分析当前风险</button>
+              <button class="ag-chip" data-prompt="找出被举报次数最多的玩家，并把前 3 名加入我的关注列表">追踪高频目标</button>
+              <button class="ag-chip" data-prompt="列出所有 SLA 逾期举报，并给出处置建议">逾期举报建议</button>
+              <button class="ag-chip" data-prompt="查看当前在线管理员名单以及网页后台的关键配置">查看在线管理员与配置</button>
+            </div>
+
+            <div class="agent-composer">
+              <div class="ag-input-wrap">
+                <textarea id="agentInput" rows="1" placeholder="告诉我你想做什么，例如：受理最早的一条紧急举报并添加备注…" aria-label="向 AI 助手输入指令"></textarea>
+                <button class="ag-send" id="agentSend" aria-label="发送指令" title="发送（Enter）">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+                </button>
+              </div>
+              <div class="ag-composer-foot">
+                <span>Enter 发送 · Shift+Enter 换行 · 所有操作受权限与二次确认保护</span>
+                <span class="ag-count" id="agentCount">0 / 2000</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="agent-rail">
+            <div class="panel ag-rail-card">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>连接信息</h3>
+              <div id="agentConn"></div>
+              <div class="ag-setup" id="agentSetupHint" style="display:none">
+                在配置中心 <code>web-api.agent.enabled</code> 开启助手，并填写 <code>base-url</code> 与 <code>model</code>（可选 <code>api-key</code>），保存后自动生效。支持任何 OpenAI 兼容接口。
+              </div>
+            </div>
+
+            <div class="panel ag-rail-card">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>能力矩阵</h3>
+              <div id="agentTools"></div>
+            </div>
+
+            <div class="panel ag-rail-card">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>实时上下文</h3>
+              <div id="agentContext"></div>
+            </div>
+
+            <div class="panel ag-rail-card" id="agentPendingCard" style="display:none">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>待确认操作</h3>
+              <div id="agentPending"></div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -4807,6 +5113,7 @@ function rerender(){
   renderMaintenance();
   renderSubmitRules();
   renderNotif();
+  renderAgent();
   if (S.view === 'dashboard') renderDashboard();
 }
 
@@ -5028,6 +5335,253 @@ function toggleNotif(force){
   p.classList.toggle('open', t);
 }
 
+/* ---------------- AI 管理员助手 ---------------- */
+const AGENT = { status: null, history: [], pending: [], tools: [], busy: false, error: '' };
+const AGENT_GROUPS = { insight: '只读分析', triage: '举报处置', system: '系统运维' };
+
+function agentMaxChars(){
+  const v = AGENT.status && Number(AGENT.status.maxPromptChars);
+  return v > 0 ? v : 2000;
+}
+function agentEnabled(){
+  return !!(AGENT.status && AGENT.status.enabled && AGENT.status.configured);
+}
+function updateAgentCount(){
+  const el = $('#agentCount');
+  if (!el) return;
+  const len = ($('#agentInput') ? $('#agentInput').value.length : 0);
+  const max = agentMaxChars();
+  el.textContent = `${len} / ${max}`;
+  el.classList.toggle('over', len > max);
+  const send = $('#agentSend');
+  if (send) send.disabled = AGENT.busy || !len || len > max;
+}
+
+async function loadAgentStatus(){
+  try {
+    AGENT.status = await api('/api/agent');
+    AGENT.tools = AGENT.status.tools || [];
+    AGENT.history = AGENT.status.history || [];
+    AGENT.pending = AGENT.status.pending || [];
+    AGENT.error = '';
+  } catch (e) {
+    AGENT.status = { enabled: false, configured: false, tools: [], history: [], pending: [], maxPromptChars: 2000 };
+    AGENT.tools = [];
+    AGENT.history = [];
+    AGENT.pending = [];
+    AGENT.error = e.message || '';
+  }
+  renderAgent();
+}
+
+function renderAgent(){
+  if (!currentUser) return;
+  const st = AGENT.status || {};
+  const on = agentEnabled();
+  const orb = $('#agentOrb');
+  if (orb) orb.classList.toggle('off', !on);
+  const badge = $('#agentStatus');
+  if (badge) {
+    badge.classList.toggle('off', !on);
+    badge.innerHTML = '<i class="dot"></i>' + (on ? '已连接' : st.enabled ? '待配置' : '未开启');
+  }
+  const sub = $('#agentSubtitle');
+  if (sub) sub.textContent = on
+    ? '自然语言 → 工具调用 → 真实数据与服务操作，全程受权限与审计约束'
+    : (st.enabled ? '已开启但尚未填写有效的 LLM 接口地址与模型' : '在配置中心开启 web-api.agent 并填入模型信息后即可使用');
+  const model = $('#agentModel');
+  if (model) model.textContent = st.model || '未配置模型';
+  const hint = $('#agentSetupHint');
+  if (hint) hint.style.display = st.enabled ? 'none' : '';
+  renderAgentConn();
+  renderAgentTools();
+  renderAgentContext();
+  renderAgentPending();
+  renderAgentChat();
+  updateAgentCount();
+}
+
+function renderAgentConn(){
+  const el = $('#agentConn'); if (!el || !AGENT.status) return;
+  const st = AGENT.status;
+  const rows = [
+    ['运行状态', st.enabled ? (st.configured ? '已就绪' : '待配置') : '未开启'],
+    ['接口地址', st.baseUrl || '—'],
+    ['模型', st.model || '—'],
+    ['权限要求', 'admin'],
+    ['请求限流', `${st.rateLimitPerMinute || 10} 次/分钟`],
+    ['破坏性确认', st.requireConfirmDestructive ? '已启用' : '已关闭'],
+    ['工具数量', (AGENT.tools || []).filter(t => t.allowed).length + ' / ' + (AGENT.tools || []).length],
+  ];
+  el.innerHTML = rows.map(([k, v]) => `<div class="ag-kv"><span>${escapeHTML(k)}</span><b title="${escapeHTML(v)}">${escapeHTML(v)}</b></div>`).join('');
+}
+
+function renderAgentTools(){
+  const el = $('#agentTools'); if (!el) return;
+  if (!(AGENT.tools || []).length) {
+    el.innerHTML = '<div style="font-size:11.5px;color:var(--text-3)">开启助手后展示可用工具</div>';
+    return;
+  }
+  el.innerHTML = Object.entries(AGENT_GROUPS).map(([group, title]) => {
+    const items = AGENT.tools.filter(t => t.group === group);
+    if (!items.length) return '';
+    return `<div class="ag-group-t">${title}</div>` + items.map(t =>
+      `<div class="ag-tool ${t.allowed ? '' : 'off'}" title="${escapeHTML(t.description)}">
+        <code>${escapeHTML(t.name)}</code>${t.destructive ? '<span class="ag-lock">需确认</span>' : ''}
+      </div>`).join('');
+  }).join('');
+}
+
+function renderAgentContext(){
+  const el = $('#agentContext'); if (!el) return;
+  const st = computeStats();
+  const top = Object.entries(st.byTarget || {}).sort((a, b) => b[1] - a[1])[0];
+  const rows = [
+    ['举报总数', st.total],
+    ['待受理', st.open],
+    ['已受理', st.claimed],
+    ['SLA 超时', st.overdue],
+    ['在线玩家', boot ? (boot.onlinePlayers || 0) : 0],
+    ['高频目标', top ? `${top[0]} (${top[1]})` : '—'],
+  ];
+  el.innerHTML = rows.map(([k, v]) => `<div class="ag-kv"><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join('');
+}
+
+function agentConfirmCards(list){
+  return (list || []).map(s => {
+    if (!s.confirmationRequired || !s.confirmId) return '';
+    return `<div class="ag-confirm">
+      <div class="ag-confirm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <div class="ag-confirm-txt"><b>需要确认：${escapeHTML(s.summary || s.name)}</b><small>该操作具有破坏性，模型请求不会自动执行，请核对后手动确认</small></div>
+      <div class="ag-confirm-btns">
+        <button class="btn" data-ag-cancel="${escapeHTML(s.confirmId)}">取消</button>
+        <button class="btn danger" data-ag-confirm="${escapeHTML(s.confirmId)}">确认执行</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAgentPending(){
+  const card = $('#agentPendingCard'), el = $('#agentPending');
+  if (!card || !el) return;
+  const list = AGENT.pending || [];
+  card.style.display = list.length ? '' : 'none';
+  el.innerHTML = list.map(p => `<div class="ag-pending-item">
+    <b>${escapeHTML(p.summary || p.tool)}</b>
+    <small>${escapeHTML(p.tool)} · 有效期至 ${fmtTime(p.expiresAt)}</small>
+    <div class="ag-confirm-btns" style="margin-top:8px">
+      <button class="btn" data-ag-cancel="${escapeHTML(p.id)}">取消</button>
+      <button class="btn danger" data-ag-confirm="${escapeHTML(p.id)}">确认执行</button>
+    </div>
+  </div>`).join('');
+}
+
+function renderAgentChat(){
+  const box = $('#agentChat'); if (!box) return;
+  const entries = AGENT.history || [];
+  if (!entries.length) {
+    box.innerHTML = `<div class="ag-empty">
+      <div class="ag-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5 19.8 19 22 19.8 19.8 20.6 19 23l-.8-2.4L16 19.8l2.2-.8z"/></svg></div>
+      <h3>今天想让我帮你处理什么？</h3>
+      <p>可以直接说「分析逾期举报」「受理 #12 并添加备注」「把高频目标加入关注」；<br/>助手会先查证真实数据，再按权限执行，破坏性操作会先向你确认。</p>
+    </div>`;
+    return;
+  }
+  box.innerHTML = entries.map(m => {
+    const user = m.role === 'user';
+    const steps = Array.isArray(m.steps) ? m.steps : [];
+    const stepsHtml = steps.map(s => {
+      const cls = s.confirmationRequired ? 'wait' : s.ok ? '' : 'err';
+      const args = JSON.stringify(s.arguments || {}, null, 2);
+      return `<details class="ag-trace">
+        <summary>
+          <i class="ag-step-dot ${cls}"></i>
+          <code class="ag-step-name">${escapeHTML(s.name)}</code>
+          <span class="ag-step-sum">${escapeHTML(s.summary || '')}</span>
+          <span class="ag-step-ms">${s.durationMillis != null ? s.durationMillis + 'ms' : ''}</span>
+          <svg class="ag-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </summary>
+        <div class="ag-trace-body"><pre>${escapeHTML(args)}</pre></div>
+      </details>`;
+    }).join('');
+    return `<div class="ag-msg ${user ? 'user' : 'assistant'}">
+      <div class="ag-av">${user ? escapeHTML(initials(currentUser ? currentUser.name : 'AD')) : 'AI'}</div>
+      <div class="ag-body">
+        <div class="ag-bubble">${escapeHTML(m.content)}</div>
+        ${stepsHtml ? `<div class="ag-steps">${stepsHtml}</div>` : ''}
+        ${agentConfirmCards(steps)}
+        <div class="ag-time">${fmtTime(m.at || Date.now())}</div>
+      </div>
+    </div>`;
+  }).join('');
+  if (!AGENT.busy) box.scrollTop = box.scrollHeight;
+}
+
+async function sendAgentMessage(text){
+  const msg = String(text == null ? '' : text).trim();
+  if (!msg || AGENT.busy) return;
+  if (!agentEnabled()) { toast('error', 'AI 助手未开启或未配置模型，请先前往「配置模型」'); return; }
+  if (msg.length > agentMaxChars()) { toast('error', `指令超过最大长度 ${agentMaxChars()} 字符`); return; }
+  AGENT.busy = true;
+  const input = $('#agentInput');
+  if (input) input.value = '';
+  updateAgentCount();
+  const box = $('#agentChat');
+  AGENT.history.push({ role: 'user', content: msg, at: Date.now() });
+  renderAgentChat();
+  if (box) {
+    const typing = document.createElement('div');
+    typing.className = 'ag-typing'; typing.id = 'agTyping';
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    box.appendChild(typing);
+    box.scrollTop = box.scrollHeight;
+  }
+  try {
+    const res = await api('/api/agent/chat', { method: 'POST', body: { message: msg } });
+    AGENT.history = res.history || [];
+    AGENT.pending = res.pending || [];
+    if (res.error === 'agent_rate_limited') toast('error', '请求过于频繁，请稍后再试');
+    renderAgent();
+    if (box) box.scrollTop = box.scrollHeight;
+  } catch (e) {
+    AGENT.history.pop();
+    renderAgentChat();
+    toast('error', 'AI 请求失败：' + (e.message === 'agent_rate_limited' ? '请求过于频繁，请稍后再试' : e.message));
+  } finally {
+    const typing = $('#agTyping');
+    if (typing) typing.remove();
+    AGENT.busy = false;
+    updateAgentCount();
+    if (input && S.view === 'agent') input.focus();
+  }
+}
+
+async function agentConfirmAction(id, approved){
+  if (!id || AGENT.busy) return;
+  AGENT.busy = true;
+  try {
+    const res = await api('/api/agent/confirm', { method: 'POST', body: { confirmId: id, confirm: approved } });
+    AGENT.history = res.history || [];
+    AGENT.pending = res.pending || [];
+    renderAgent();
+    toast('success', approved ? '已执行确认操作' : '已取消操作');
+    await loadAll();
+  } catch (e) {
+    toast('error', '确认失败：' + e.message);
+  } finally { AGENT.busy = false; }
+}
+
+async function agentReset(){
+  if (AGENT.busy) return;
+  try {
+    await api('/api/agent/reset', { method: 'POST' });
+    AGENT.history = [];
+    AGENT.pending = [];
+    renderAgent();
+    toast('success', '已开启新会话');
+  } catch (e) { toast('error', e.message); }
+}
+
 /* ---------------- 视图切换 ---------------- */
 function switchView(name){
   if (S.view === name) return;
@@ -5051,6 +5605,7 @@ function switchView(name){
   if (name === 'config') renderConfig();
   if (name === 'maintenance') renderMaintenance();
   if (name === 'account') renderAccount();
+  if (name === 'agent') { renderAgent(); loadAgentStatus(); }
   if (window.innerWidth <= 1024) $('#sidebar').classList.remove('open');
   $('#content').scrollTop = 0;
 }
@@ -5481,6 +6036,43 @@ function bind(){
   $('#modalOverlay').addEventListener('click', closeModals);
 
   /* 仪表盘 */
+  /* AI 助手交互 */
+  $('#agentInput').addEventListener('input', e => {
+    const el = e.target;
+    el.style.height = 'auto';
+    el.style.height = Math.min(150, el.scrollHeight) + 'px';
+    updateAgentCount();
+  });
+  $('#agentInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      sendAgentMessage(e.target.value);
+    }
+  });
+  $('#agentSend').addEventListener('click', () => sendAgentMessage($('#agentInput').value));
+  $('#agentNewChat').addEventListener('click', agentReset);
+  $('#agentGoConfig').addEventListener('click', () => {
+    S.cfgSection = 'web-api';
+    S.cfgQ = 'web-api.agent';
+    $('#cfgSearch').value = S.cfgQ;
+    switchView('config');
+    renderConfig();
+  });
+  $('#agentSuggest').addEventListener('click', e => {
+    const chip = e.target.closest('.ag-chip');
+    if (chip) sendAgentMessage(chip.dataset.prompt);
+  });
+  function bindAgentConfirm(root){
+    root.addEventListener('click', e => {
+      const yes = e.target.closest('[data-ag-confirm]');
+      const no = e.target.closest('[data-ag-cancel]');
+      if (yes) agentConfirmAction(yes.dataset.agConfirm, true);
+      else if (no) agentConfirmAction(no.dataset.agCancel, false);
+    });
+  }
+  bindAgentConfirm($('#agentChat'));
+  bindAgentConfirm($('#agentPending'));
+
   $('#refreshBtn').addEventListener('click', () => { renderDashboard(); toast('success', '数据已刷新'); });
   $('#nextOpenBtn').addEventListener('click', () => {
     const next = reports.filter(r => r.status === 'open').sort((a,b) => slaDue(a) - slaDue(b))[0];

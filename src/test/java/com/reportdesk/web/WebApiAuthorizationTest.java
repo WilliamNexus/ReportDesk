@@ -98,7 +98,8 @@ class WebApiAuthorizationTest {
     String secondary = "https://discord.com/api/webhooks/987654321/SECONDARY-WEBHOOK-TOKEN";
     String salt = "IP-HASH-SALT-SECRET-VALUE";
     String shared = "shared/report-journal";
-    List<String> secrets = List.of(webhook, secondary, salt, shared);
+    String llmKey = "sk-llm-agent-secret-token";
+    List<String> secrets = List.of(webhook, secondary, salt, shared, llmKey);
 
     PluginConfig defaults = new ConfigLoader(ignored -> {}).load(new MapConfigSource(Map.of()));
     PluginConfig config =
@@ -111,7 +112,9 @@ class WebApiAuthorizationTest {
                         "security",
                         Map.of("ip-hash-salt", salt),
                         "network",
-                        Map.of("shared-directory", shared))));
+                        Map.of("shared-directory", shared),
+                        "web-api",
+                        Map.of("agent", Map.of("api-key", llmKey)))));
 
     List<Map<String, Object>> keys =
         WebApiServer.configKeysPayload(config, defaults, Messages.empty());

@@ -37,7 +37,8 @@ class ConfigSecretTest {
           "notifications.webhook.url",
           "notifications.webhook.secondary-url",
           "security.ip-hash-salt",
-          "network.shared-directory");
+          "network.shared-directory",
+          "web-api.agent.api-key");
 
   @Test
   void sensitiveKeysAreMarkedSecretAndOthersAreNot() {

@@ -402,6 +402,31 @@ public final class ConfigKeys {
           intKey("web-api.page-size", config -> config.webApi().pageSize()),
           intKey("web-api.snapshot-limit", config -> config.webApi().snapshotLimit()),
           intKey("web-api.task-history-limit", config -> config.webApi().taskHistoryLimit()),
+          bool("web-api.agent.enabled", config -> config.webApi().agent().enabled()),
+          string("web-api.agent.base-url", config -> config.webApi().agent().baseUrl()),
+          secret("web-api.agent.api-key", config -> config.webApi().agent().apiKey()),
+          string("web-api.agent.model", config -> config.webApi().agent().model()),
+          string("web-api.agent.system-prompt", config -> config.webApi().agent().systemPrompt()),
+          string(
+              "web-api.agent.temperature",
+              config -> String.format(java.util.Locale.ROOT, "%.2f", config.webApi().agent().temperature())),
+          intKey("web-api.agent.timeout-seconds", config -> config.webApi().agent().timeoutSeconds()),
+          intKey("web-api.agent.max-tool-rounds", config -> config.webApi().agent().maxToolRounds()),
+          intKey(
+              "web-api.agent.max-context-messages",
+              config -> config.webApi().agent().maxContextMessages()),
+          intKey("web-api.agent.history-limit", config -> config.webApi().agent().historyLimit()),
+          intKey(
+              "web-api.agent.rate-limit-per-minute",
+              config -> config.webApi().agent().rateLimitPerMinute()),
+          intKey("web-api.agent.max-prompt-chars", config -> config.webApi().agent().maxPromptChars()),
+          intKey("web-api.agent.max-response-bytes", config -> config.webApi().agent().maxResponseBytes()),
+          intKey(
+              "web-api.agent.confirmation-ttl-seconds",
+              config -> config.webApi().agent().confirmationTtlSeconds()),
+          bool(
+              "web-api.agent.require-confirm-destructive",
+              config -> config.webApi().agent().requireConfirmDestructive()),
           bool("metrics.enabled", config -> config.metrics().enabled()),
           intKey("metrics.service-id", config -> config.metrics().serviceId()),
           intKey(

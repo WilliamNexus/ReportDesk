@@ -51,6 +51,7 @@ import java.util.Set;
  * @param trustedProxyIps comma-separated IP literals of reverse proxies allowed to set forwarded
  *     headers; empty disables proxy awareness
  * @param taskHistoryLimit maximum number of in-memory export/maintenance task statuses retained
+ * @param agent validated settings for the optional LLM-backed admin agent (disabled by default)
  */
 public record WebApiConfig(
     boolean enabled,
@@ -71,7 +72,8 @@ public record WebApiConfig(
     String turnstileSiteKey,
     String turnstileSecretKey,
     String trustedProxyIps,
-    int taskHistoryLimit) {
+    int taskHistoryLimit,
+    WebAgentConfig agent) {
 
   /** Backwards-compatible constructor for callers that do not override the task history limit. */
   public WebApiConfig(
@@ -112,7 +114,52 @@ public record WebApiConfig(
         turnstileSiteKey,
         turnstileSecretKey,
         trustedProxyIps,
-        50);
+        50,
+        WebAgentConfig.DISABLED);
+  }
+
+  /** Backwards-compatible constructor for callers that do not configure the LLM agent. */
+  public WebApiConfig(
+      boolean enabled,
+      String bind,
+      int port,
+      List<WebAccount> users,
+      int tokenTtlMinutes,
+      int rateLimitPerMinute,
+      int loginLimitPerMinute,
+      int loginUserLimitPerMinute,
+      int maxBodyBytes,
+      int pageSize,
+      int snapshotLimit,
+      boolean sseEnabled,
+      int sseHeartbeatSeconds,
+      int maxSseClients,
+      boolean turnstileEnabled,
+      String turnstileSiteKey,
+      String turnstileSecretKey,
+      String trustedProxyIps,
+      int taskHistoryLimit) {
+    this(
+        enabled,
+        bind,
+        port,
+        users,
+        tokenTtlMinutes,
+        rateLimitPerMinute,
+        loginLimitPerMinute,
+        loginUserLimitPerMinute,
+        maxBodyBytes,
+        pageSize,
+        snapshotLimit,
+        sseEnabled,
+        sseHeartbeatSeconds,
+        maxSseClients,
+        turnstileEnabled,
+        turnstileSiteKey,
+        turnstileSecretKey,
+        trustedProxyIps,
+        taskHistoryLimit,
+        WebAgentConfig.DISABLED);
   }
 
   /** Permission keys accepted from config.yml and echoed to the browser. */
@@ -142,6 +189,7 @@ public record WebApiConfig(
     turnstileSiteKey = turnstileSiteKey == null ? "" : turnstileSiteKey.trim();
     turnstileSecretKey = turnstileSecretKey == null ? "" : turnstileSecretKey.trim();
     trustedProxyIps = ClientIpResolver.canonicalTrustedProxies(trustedProxyIps, null);
+    agent = agent == null ? WebAgentConfig.DISABLED : agent;
   }
 
   public static WebApiConfig disabled() {
@@ -164,7 +212,8 @@ public record WebApiConfig(
         "",
         "",
         "",
-        50);
+        50,
+        WebAgentConfig.DISABLED);
   }
 
   private static int clamp(int value, int min, int max, int fallback) {

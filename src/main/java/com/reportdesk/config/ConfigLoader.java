@@ -21,6 +21,7 @@ package com.reportdesk.config;
 
 import com.reportdesk.core.ReportCategory;
 import com.reportdesk.core.ReportPriority;
+import com.reportdesk.web.WebAgentConfig;
 import com.reportdesk.web.WebApiConfig;
 import com.reportdesk.web.WebApiConfig.WebAccount;
 import java.util.ArrayList;
@@ -769,6 +770,8 @@ public final class ConfigLoader {
         com.reportdesk.web.ClientIpResolver.canonicalTrustedProxies(
             string(section, "trusted-proxy-ips", ""), this::warn);
 
+    WebAgentConfig agent = readAgent(section.section("agent"));
+
     return new WebApiConfig(
         enabled,
         bind,
@@ -788,7 +791,75 @@ public final class ConfigLoader {
         turnstileSiteKey,
         turnstileSecretKey,
         trustedProxyIps,
-        integer(section, "task-history-limit", 50, 1, 500));
+        integer(section, "task-history-limit", 50, 1, 500),
+        agent);
+  }
+
+  /** Reads the optional LLM agent settings; every threshold is validated and clamped. */
+  private WebAgentConfig readAgent(ConfigSource section) {
+    boolean enabled = bool(section, "enabled", false);
+    String baseUrl = string(section, "base-url", "").trim();
+    String apiKey = string(section, "api-key", "").trim();
+    String model = string(section, "model", "").trim();
+    String systemPrompt = string(section, "system-prompt", "").trim();
+    double temperature = WebAgentConfig.DEFAULT_TEMPERATURE;
+    String rawTemperature = string(section, "temperature", "0.2").trim();
+    try {
+      double parsed = Double.parseDouble(rawTemperature);
+      if (Double.isFinite(parsed) && parsed >= 0.0 && parsed <= 2.0) {
+        temperature = parsed;
+      } else {
+        warn("web-api.agent.temperature out of range [0, 2]; using 0.2");
+      }
+    } catch (NumberFormatException invalid) {
+      warn("web-api.agent.temperature '" + rawTemperature + "' is not a number; using 0.2");
+    }
+
+    WebAgentConfig agent =
+        new WebAgentConfig(
+            enabled,
+            baseUrl,
+            apiKey,
+            model,
+            systemPrompt,
+            integer(section, "timeout-seconds", WebAgentConfig.DEFAULT_TIMEOUT_SECONDS, 1, 120),
+            integer(section, "max-tool-rounds", WebAgentConfig.DEFAULT_MAX_TOOL_ROUNDS, 1, 8),
+            integer(
+                section,
+                "max-context-messages",
+                WebAgentConfig.DEFAULT_MAX_CONTEXT_MESSAGES,
+                2,
+                60),
+            integer(section, "history-limit", WebAgentConfig.DEFAULT_HISTORY_LIMIT, 2, 200),
+            integer(
+                section,
+                "rate-limit-per-minute",
+                WebAgentConfig.DEFAULT_RATE_LIMIT_PER_MINUTE,
+                1,
+                120),
+            integer(
+                section, "max-prompt-chars", WebAgentConfig.DEFAULT_MAX_PROMPT_CHARS, 20, 10_000),
+            integer(
+                section,
+                "max-response-bytes",
+                WebAgentConfig.DEFAULT_MAX_RESPONSE_BYTES,
+                4_096,
+                2_097_152),
+            integer(
+                section,
+                "confirmation-ttl-seconds",
+                WebAgentConfig.DEFAULT_CONFIRMATION_TTL_SECONDS,
+                10,
+                1_800),
+            bool(section, "require-confirm-destructive", true),
+            temperature);
+
+    if (agent.enabled() && !agent.configured()) {
+      warn(
+          "web-api.agent.enabled is true but base-url/model are missing or the base-url is not "
+              + "an allowed http(s) endpoint; agent endpoints will stay disabled");
+    }
+    return agent;
   }
 
   private boolean validBindAddress(String value) {

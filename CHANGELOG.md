@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.15.0] | 2027-01-01 | 功能更新 | 网页管理后台新增默认关闭的 LLM 管理员助手（Agent）：23 个工具、多轮自然语言编排、破坏性操作二次确认与全新 AI 助手工作区 |
 | [1.14.0] | 2027-01-01 | 回归测试 | 交付路线图 E3 本轮基线：主线程零 IO 字节码边界、WAL 损坏恢复、Web 权限矩阵、韧性与 5000 条举报内存性能基准 |
 | [1.13.0] | 2027-01-01 | 重构 | 交付路线图 E2：拆分 `ReportsCommand` 为共享支撑基类与 6 组子命令处理器，主文件降至 376 行 |
 | [1.12.0] | 2027-01-01 | 重构 | 交付路线图 E1：拆分 `GuiService` 为 5 个职责聚焦的协作类，主文件降至 1423 行 |
@@ -58,11 +59,36 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 108 个 |
+| 测试类 | 112 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.15.0] - 2027-01-01
+
+为网页管理控制台新增可选的 LLM 管理员助手（Agent，默认关闭）并升级 AI 助手工作区界面。管理员在配置中心填写 `web-api.agent.base-url`、`model`（可选 `api-key`）并开启 `web-api.agent.enabled` 后，即可用自然语言向自行配置的 OpenAI 兼容 LLM 表达想法；助手通过 23 个工具完成举报总览与检索、玩家档案与关注列表、审计与配置查询，以及受理、释放、指派/转派、结案、重开、备注、回复、批量结案、配置修改、在线重载、过期清理与落盘备份等原本需要人工点击的操作。所有工具调用逐项校验会话权限与参数，复用插件服务层与异步审计日志；删除、批量结案、配置修改、重载与清理等破坏性操作默认生成限时单次确认令牌，须由管理员在页面点击「确认执行」。工作区提供对话流、可展开的工具执行轨迹、确认卡片、能力矩阵、实时上下文与快捷指令，兼容深浅色主题与响应式布局。全部 650 个 JUnit 测试（112 类）与 `./gradlew test build` 通过；版本同步为 `1.15.0`，`api-version` 保持 `'1.20'`。
+
+The web admin console gains an optional LLM-backed admin agent (disabled by default) and a redesigned AI assistant workspace. After configuring `web-api.agent.base-url`, `model` (and optionally `api-key`) and enabling `web-api.agent.enabled`, administrators can describe goals in natural language to their own OpenAI-compatible LLM. The agent uses 23 tools to inspect overviews, reports, player directories, watchlists, audit logs and configuration, and to perform triage and maintenance tasks that previously required manual clicks: claim, release, assign/transfer, close, reopen, note, reply, bulk close, config edit, online reload, purge and backup flush. Every tool call enforces session permissions and input validation and reuses the plugin service layer and asynchronous audit logging; destructive actions create a short-lived single-use confirmation token that must be approved in the page by default. The workspace adds a chat stream, expandable tool traces, confirmation cards, a capability matrix, live context and prompt suggestions, with dark/light theme and responsive support. All 650 JUnit tests (112 classes) and `./gradlew test build` pass; version is aligned to `1.15.0` and `api-version` remains `'1.20'`.
+
+### Added
+
+- `WebAgentConfig`、`WebAgentBridge`、`WebAgentTools`、`WebAgentClient`、`WebAgentRuntime`：`com.reportdesk.web.agent` 包提供 OpenAI 兼容 Chat Completions 客户端、多轮工具调用编排、会话历史与限流、破坏性操作确认令牌，以及覆盖只读分析、举报处置、系统运维的 23 个工具。
+- `/api/agent`、`/api/agent/chat`、`/api/agent/confirm`、`/api/agent/reset` 四个需 `admin` 权限的接口，接入 `WebApiServer` 的异步执行与 SSE 广播路径。
+- `web-api.agent.*` 共 15 个配置项（含默认关闭的总开关与标记 `secret` 的 `api-key`），全部登记到 `ConfigKeys`、`ConfigLoader`、`config.yml` 与 12 个语言包的配置标签/说明；支持在线编辑与热重建。
+- 网页控制台「AI 助手」工作区：对话气泡、工具轨迹折叠卡、破坏性操作二次确认卡片、连接信息、能力矩阵、实时上下文与快捷指令，并补齐 12 语言控制台文案。
+- `WebAgentConfigTest`、`WebAgentClientTest`、`WebAgentRuntimeTest`、`WebAgentContractTest` 共 18 个回归与契约用例，覆盖端点 SSRF 防护、阈值钳制、多轮工具循环、权限前置校验、确认令牌、限流与主线程零 IO 字节码边界。
+
+### Changed
+
+- `WebApiConfig` 新增 `agent` 配置字段并保留既有构造器兼容重载；`WebPermissionMatrixTest` 之外的新契约守护确认 Agent 路由的关闭短路与权限门禁顺序。
+- `docs/08-web-console.md`、`README.md`、`CHANGELOG.md` 与三处版本号（`build.gradle.kts`、`plugin.yml`、`paper-plugin.yml`）同步为 `1.15.0`，`api-version` 保持 `'1.20'`。
+
+### Security
+
+- Agent 增强层默认关闭，关闭时入口一次开关判断直接返回，不创建 HTTP 客户端、不启动线程、不产生网络请求。
+- 端点仅允许 HTTPS 远程地址，纯 HTTP 仅允许本机回环；拒绝 URL 凭据、控制字符与链路本地元数据地址；LLM 响应体按 `max-response-bytes` 限长。
+- 所有 Agent 接口要求 `admin` 权限，工具逐项校验细粒度权限并在生成确认令牌前完成校验；提示词长度、控制字符、举报编号、判定枚举、玩家名与配置值均做输入校验；API 密钥以 `********` 掩码展示且审计记录 `<redacted>`。
 
 ## [1.14.0] - 2027-01-01
 

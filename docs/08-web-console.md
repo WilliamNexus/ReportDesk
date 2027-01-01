@@ -18,6 +18,7 @@
 | 分区 | 功能 | 所需权限 |
 | --- | --- | --- |
 | 总览 | 实时数据、待处理数量；SSE 推送新举报与状态变化 | 依账号可见范围 |
+| AI 助手 | 自然语言向已配置 LLM 下达管理任务，工具调用查询数据并执行处置/运维操作，破坏性操作二次确认 | `admin`（默认关闭，见 8.7） |
 | 举报队列 | 筛选、认领/释放、指派/转派、结案、对话、证据、批量操作 | 视操作而定 |
 | 玩家目录 | 按玩家聚合的举报与被举报记录 | 基础可见 |
 | 关注列表 | 管理关注中的玩家 | `watch` |
@@ -119,6 +120,10 @@ web-api:
 | GET | `/api/config/backups` | 列出 config.yml 备份文件名，最新优先（需 `config`；返回 `{backups: [...]}`） |
 | POST | `/api/config/restore` | 恢复备份（需 `config`；`{name: "latest"\|编号\|文件名, confirm: bool}`；`confirm=false` 返回 `CONFIRM_REQUIRED`，`confirm=true` 自动备份当前配置、原子恢复并重载，写 `WEB_CONFIG_RESTORE` 审计） |
 | POST | `/api/maintenance/*` | 清理、备份等维护操作；执行结果记入 `/api/tasks` 并广播 `tasks` SSE 事件 |
+| GET | `/api/agent` | Agent 状态、模型、工具目录、会话历史与待确认操作（需 `admin` 且 `web-api.agent.enabled=true`） |
+| POST | `/api/agent/chat` | 发送自然语言指令 `{message, reset?}`，执行多轮工具调用并返回 `{reply, steps, history, pending}`（需 `admin`，按 `rate-limit-per-minute` 限流） |
+| POST | `/api/agent/confirm` | 批准或取消待确认破坏性操作 `{confirmId, confirm}`（需 `admin`，令牌单次有效并限时） |
+| POST | `/api/agent/reset` | 清空当前会话历史与待确认令牌 |
 | GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`；包含 `tasks` 任务状态变更事件） |
 
 > HTTP 接口面向控制台自身，可能随 UI 演进调整。跨插件集成请使用稳定的 Java API（见 [09 开发者 API](09-api-events-extensions.md)）。
@@ -134,10 +139,20 @@ web-api:
 ## 8.6 安全机制与线程模型
 
 - **鉴权**：Bearer token；按权限逐端点校验（`require(session, permission)`）；审计、导出等高敏端点要求更高权限。
-- **敏感配置**：`notifications.webhook.url`、`notifications.webhook.secondary-url`、`security.ip-hash-salt`、`network.shared-directory` 在 `ConfigKeys` 中标记为 `secret`；聊天、GUI 与 Web 一律显示 `********`，`/api/config/set` 拒绝该占位值，审计日志仅记录 `<redacted>`。
+- **敏感配置**：`notifications.webhook.url`、`notifications.webhook.secondary-url`、`security.ip-hash-salt`、`network.shared-directory`、`web-api.agent.api-key` 在 `ConfigKeys` 中标记为 `secret`；聊天、GUI 与 Web 一律显示 `********`，`/api/config/set` 拒绝该占位值，审计日志仅记录 `<redacted>`。
 - **限流**：单会话请求数、单客户端 IP 与单用户名双维度登录失败数、请求体大小上限；仅受信任代理的 `X-Forwarded-For` 生效。
 - **输入校验**：id 解析、语言 code 防目录穿越、请求体大小、结论枚举校验。
 - **并发正确性**：写路由在 `callOnMain` 内**重新读取**举报当前状态（`currentReport`），避免用 HTTP worker 上已过期的快照覆盖并发的 claim/close/reply。
 - **线程隔离**：HTTP worker 不直接访问 Bukkit 状态或做文件 IO——状态写通过 `callOnMain`，存储读通过 future。
 - **Turnstile**：fail-closed 人机校验，仅在开启时执行；使用独立 HttpClient（连接超时 5s）。
 - **重载安全**：`WebAuth` 在监听器重建间复用，会话/临时密码不失效；凭据文件只在首次生成临时账号时写入。
+
+## 8.7 AI 管理员助手（Agent）
+
+增强层功能，**默认关闭**（`web-api.agent.enabled: false`）。关闭时入口只做一次开关判断并返回 `404 agent_disabled`，不创建 HTTP 客户端、不启动后台线程、不产生网络请求。开启后需配置 `base-url` 与 `model`（可选 `api-key`，已标记为 `secret`），兼容任何 OpenAI Chat Completions 接口（OpenAI、DeepSeek、Qwen、Ollama、vLLM、OpenRouter 等）。
+
+- **安全边界**：所有 Agent 端点要求 `admin` 权限；远程接口仅允许 HTTPS，纯 HTTP 仅允许本机回环（127.0.0.0/8、localhost、::1），并屏蔽链路本地元数据地址与 URL 凭据。
+- **工具集**：23 个工具覆盖只读分析（总览、举报检索/详情、玩家目录、关注列表、审计、配置、在线管理员）、举报处置（受理、释放、结案、重开、备注、回复、指派/转派、批量结案、关注/取消关注）与系统运维（配置修改、重载、过期清理、落盘备份）。每次调用都按会话权限逐项校验、校验参数长度与枚举，并复用服务层与异步审计日志（`WEB_AGENT_*`）。
+- **多轮执行**：按 `max-tool-rounds` 上限循环执行工具调用，按 `max-context-messages` / `history-limit` 裁剪上下文，按 `max-prompt-chars` / `max-response-bytes` / `timeout-seconds` 限制输入与响应，按 `rate-limit-per-minute` 限流。
+- **破坏性操作二次确认**：`require-confirm-destructive: true`（默认）时，删除举报、批量结案、配置修改、重载、过期清理与落盘备份不会在模型发起调用时直接执行，而是生成限时单次确认令牌，需管理员在聊天卡片中点击「确认执行」；取消或超期自动作废。
+- **主线程零 IO**：LLM 请求与工具查询在 HTTP 工作线程执行；Bukkit 状态写仍通过 `callOnMain` 调度，存储读取通过异步 future 等待，不阻塞服务器主线程。

@@ -582,6 +582,49 @@ web-api:
   task-history-limit: 50
 
   # ------------------------------------------------------------
+  # AI 管理员助手（Agent，增强层，默认关闭）
+  # 开启后，具备 admin 权限的网页管理员可用自然语言向自行配置的 LLM 下达任务；
+  # LLM 通过工具调用查询举报/玩家/审计/配置，并执行受理、结案、备注、指派、
+  # 关注、配置修改、数据维护等原本需要人工点击的操作。所有操作仍受网页账号权限、
+  # 限流、输入校验与异步审计日志约束；破坏性操作默认需管理员在页面二次确认。
+  # 兼容任何 OpenAI Chat Completions 接口（OpenAI / DeepSeek / Qwen / Ollama /
+  # vLLM / OpenRouter 等）；远程地址必须使用 HTTPS，纯 HTTP 仅允许本机回环地址。
+  # ------------------------------------------------------------
+  agent:
+    # 总开关：默认 false；关闭时入口一次判断直接返回，不产生任何网络请求或后台任务。
+    enabled: false
+    # OpenAI 兼容 API 基地址，例如 'https://api.openai.com/v1'、
+    # 'https://api.deepseek.com/v1' 或本机 'http://127.0.0.1:11434/v1'。
+    # 也可直接填写完整的 .../chat/completions 地址。
+    base-url: ''
+    # API 密钥（敏感项，在配置中心与接口中自动掩码；本机无鉴权模型可留空）。
+    api-key: ''
+    # 模型名称，例如 'gpt-4o-mini'、'deepseek-chat'、'qwen-plus'、'llama3.1'。
+    model: ''
+    # 追加到系统提示词的自定义规则（可选，例如服务器处罚尺度、语气要求）。
+    system-prompt: ''
+    # 采样温度（0.0-2.0，越低越稳定；工具调用建议保持 0.2 左右）。
+    temperature: '0.2'
+    # 单次 LLM 请求超时（秒，1-120）。
+    timeout-seconds: 30
+    # 单次对话最多连续执行几轮工具调用（1-8），防止模型陷入循环。
+    max-tool-rounds: 4
+    # 每次请求附带的最大历史消息条数（2-60）。
+    max-context-messages: 20
+    # 单个会话在内存中保留的最大对话消息条数（2-200）。
+    history-limit: 40
+    # 单个会话每分钟允许的 Agent 对话请求数（1-120）。
+    rate-limit-per-minute: 10
+    # 单条自然语言指令允许的最大字符数（20-10000）。
+    max-prompt-chars: 2000
+    # 单次 LLM 响应体允许的最大字节数（4096-2097152）。
+    max-response-bytes: 262144
+    # 破坏性操作二次确认令牌的有效期（秒，10-1800）。
+    confirmation-ttl-seconds: 120
+    # 执行删除举报、批量清理、配置修改、重载、 purge 等破坏性操作前是否必须页面二次确认。
+    require-confirm-destructive: true
+
+  # ------------------------------------------------------------
   # Cloudflare Turnstile 登录人机验证（默认关闭，增强层安全护栏）。
   # 仅在面向公网/局域网、且需要防机器撞库时开启。开启后：
   #   - 前端登录页动态渲染 Turnstile 小部件；
