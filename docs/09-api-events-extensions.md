@@ -132,3 +132,21 @@ api.extensions().punishmentChannels().register(myPunishmentChannel);
 - Folia：实体相关任务路由到区域线程；Paper/Spigot 使用主线程。
 
 详见 [03 系统架构](03-architecture.md)。
+
+## 9.8 可编译示例插件与失败处理注意事项
+
+仓库内附带一个可随 `./gradlew test build` 一起编译的最小示例插件：
+
+- 工程路径：`examples/sample-integration/`（独立 Gradle 子项目，产物在 `examples/sample-integration/build/libs/ReportDeskSampleIntegration-*.jar`）。
+- 入口类：`com.reportdesk.example.SampleIntegrationPlugin`；`plugin.yml` 声明 `depend: [ReportDesk]`。
+- 覆盖五类接触点：获取 API（`ReportDeskAPIProvider.get()` + 未就绪重试）、只读查询（`/samplestats`）、异步写入与失败处理（`/samplenote`）、注册一个 `SubmitInterceptor` SPI（`onEnable` 注册 / `onDisable` 注销）、监听 `ReportSubmittedEvent`。
+- `ApiSurfaceGuardTest` 守护：示例必须存在于仓库且只允许 import `com.reportdesk.api.*` 与 `com.reportdesk.event.*`，防止示例引导第三方直接依赖内部实现类。
+
+第三方集成的线程与失败处理注意事项：
+
+1. **不要缓存 API 实例跨重启**；每次 `onEnable` 重新解析。`depend` 只保证类加载顺序，不保证 ReportDesk 的异步启动加载已完成——示例用「首 tick 重试 + `isReady()` 判断」处理这个窗口。
+2. **写入调用必须处理失败路径**：`ActionResult.status() != SUCCESS` 与 future 的异常完成（`whenComplete` 的 throwable）都要兜底，不要只假设成功。
+3. **SPI 实现要快且无 IO**：`SubmitInterceptor` 在主线程调用，抛出异常会被隔离为「允许」，但不应依赖该行为。
+4. **注册与注销成对出现**：按 `id()` 注册，`onDisable` 注销；重复 `id` 的注册会被忽略。
+5. **事件监听遵循 Bukkit 常规**：生命周期事件在主线程触发；监听器内不要做阻塞 IO。
+

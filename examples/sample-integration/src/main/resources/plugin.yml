@@ -1,0 +1,19 @@
+name: 'ReportDeskSampleIntegration'
+version: '1.6.0'
+main: 'com.reportdesk.example.SampleIntegrationPlugin'
+api-version: '1.20'
+depend: [ReportDesk]
+author: 'ReportDesk maintainers'
+description: 'Minimal third-party integration example for the ReportDesk API (roadmap R8).'
+commands:
+  samplestats:
+    description: 'Read-only query example: counts open reports and reports about one target.'
+    usage: '/samplestats [target]'
+  samplenote:
+    description: 'Async write example: adds an internal note to a report via the API.'
+    usage: '/samplenote <id> <text...>'
+    permission: 'sample.note'
+permissions:
+  sample.note:
+    description: 'Allows adding a sample note through the API.'
+    default: op

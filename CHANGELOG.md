@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.6.0] | 2027-01-01 | 功能更新 | 交付路线图 R8：随仓库提供可编译的最小示例插件工程与契约守护测试 |
 | [1.5.0] | 2027-01-01 | 功能更新 | 交付路线图 R1：`/reports metrics` 只读运行指标命令（异步聚合 + 可配置 TTL 缓存） |
 | [1.4.3] | 2027-01-01 | 缺陷修复 | 修复全量快照保存时旧 WAL 条目回滚较新状态的语义缺陷，改为按 `updatedAt` 版本感知合并 |
 | [1.4.2] | 2027-01-01 | 缺陷修复 | 为 WAL 追加与快照写入补齐 fsync 崩溃安全，统一日志行尾为 `\n` 并新增可配置落盘策略 |
@@ -54,6 +55,24 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.6.0] - 2027-01-01
+
+交付路线图 R8（开发者契约守护与示例）：仓库新增独立 Gradle 子项目 `examples/sample-integration/`，提供一个可编译、可安装的最小第三方集成示例插件。示例覆盖五类文档化接触点——通过 `ReportDeskAPIProvider.get()` 获取 API（含 ReportDesk 异步启动未就绪时的首 tick 重试）、只读查询（`/samplestats`）、异步写入与完整失败路径处理（`/samplenote`，区分 `ActionStatus` 非 SUCCESS 与 future 异常完成）、注册/注销一个 `SubmitInterceptor` SPI、监听 `ReportSubmittedEvent` 生命周期事件。示例随 `./gradlew test build` 一起编译并产出 `ReportDeskSampleIntegration-1.6.0.jar`；`ApiSurfaceGuardTest` 新增守护测试，断言示例存在于仓库、覆盖全部五类接触点、且只允许 import `com.reportdesk.api.*` 与 `com.reportdesk.event.*`。`docs/09-api-events-extensions.md` 新增 §9.8，补充示例索引与第三方集成的线程及失败处理注意事项。`API_VERSION` 保持 `1.0` 不变。全部 570 个 JUnit 测试（89 个测试类）与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.6.0`，`api-version` 保持 `'1.20'`，存储格式、配置键与既有命令语义不变；`ROADMAP.md` 将 R8 标记为 ✅。
+
+Roadmap R8 (developer contract guard and examples) is delivered: the repository gains an independent Gradle subproject `examples/sample-integration/` containing a compilable, installable minimal third-party integration example. It demonstrates the five documented touchpoints — obtaining the API via `ReportDeskAPIProvider.get()` (with a first-tick retry for ReportDesk's async startup window), read-only queries (`/samplestats`), async writes with full failure-path handling (`/samplenote`, distinguishing non-SUCCESS `ActionStatus` from failed futures), registering and unregistering one `SubmitInterceptor` SPI, and listening to the `ReportSubmittedEvent` lifecycle event. The example compiles as part of `./gradlew test build` and produces `ReportDeskSampleIntegration-1.6.0.jar`; a new guard test in `ApiSurfaceGuardTest` asserts the example exists in the repository, covers all five touchpoints, and only imports `com.reportdesk.api.*` and `com.reportdesk.event.*`. `docs/09-api-events-extensions.md` gains §9.8 with an example index plus threading and failure-handling notes for third-party integrations. `API_VERSION` remains `1.0`. All 570 JUnit tests (89 test classes) and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.6.0`, `api-version` stays `'1.20'`, and storage format, configuration keys and command semantics are unchanged; `ROADMAP.md` marks R8 ✅.
+
+### Added
+
+- `examples/sample-integration/`：最小示例插件子项目（获取 API、只读查询、异步写入、SPI 注册、事件监听），随主构建编译，产物 `ReportDeskSampleIntegration-1.6.0.jar` 不随 ReportDesk 发布。
+- `examples/sample-integration/`: minimal example plugin subproject (obtain API, read-only queries, async writes, SPI registration, event listening); compiled with the main build, artifact `ReportDeskSampleIntegration-1.6.0.jar` is not shipped with ReportDesk.
+- `ApiSurfaceGuardTest` 新增 `sampleIntegrationPluginShipsAndTouchesOnlyThePublicSurface`：守护示例存在性、五类接触点覆盖与「只 import 公共 API/事件包」契约。
+- `ApiSurfaceGuardTest` gains `sampleIntegrationPluginShipsAndTouchesOnlyThePublicSurface`: guards example presence, five-touchpoint coverage and the "public API/event imports only" contract.
+
+### Changed
+
+- `docs/09-api-events-extensions.md` 新增 §9.8（示例索引 + 线程与失败处理注意事项）；`settings.gradle.kts` 引入 `examples:sample-integration` 子项目；构建与描述符版本同步为 `1.6.0`。
+- `docs/09-api-events-extensions.md` gains §9.8 (example index plus threading and failure-handling notes); `settings.gradle.kts` includes the `examples:sample-integration` subproject; build and descriptor versions are aligned to `1.6.0`.
 
 ## [1.5.0] - 2027-01-01
 

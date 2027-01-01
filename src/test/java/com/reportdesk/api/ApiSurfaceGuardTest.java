@@ -71,4 +71,36 @@ class ApiSurfaceGuardTest {
     assertTrue(!all.toString().contains("PlayerMoveEvent"));
     assertTrue(!all.toString().contains("BlockBreakEvent"));
   }
+
+  @Test
+  void sampleIntegrationPluginShipsAndTouchesOnlyThePublicSurface() throws IOException {
+    Path sample =
+        Path.of(
+            "examples",
+            "sample-integration",
+            "src",
+            "main",
+            "java",
+            "com",
+            "reportdesk",
+            "example",
+            "SampleIntegrationPlugin.java");
+    assertTrue(Files.exists(sample), "the example plugin must ship with the repository");
+    String source = Files.readString(sample);
+    // The five documented touchpoints must all appear in the example.
+    assertTrue(source.contains("ReportDeskAPIProvider.get()"), "obtaining the API");
+    assertTrue(source.contains("queries()"), "read-only queries");
+    assertTrue(source.contains("actions()"), "async writes");
+    assertTrue(source.contains("SubmitInterceptor"), "SPI registration");
+    assertTrue(source.contains("ReportSubmittedEvent"), "lifecycle event listener");
+    // It must never import implementation classes outside com.reportdesk.api / events.
+    for (String line : source.split("\n", -1)) {
+      String trimmed = line.trim();
+      if (trimmed.startsWith("import com.reportdesk.")
+          && !trimmed.startsWith("import com.reportdesk.api.")
+          && !trimmed.startsWith("import com.reportdesk.event.")) {
+        throw new AssertionError("example imports a ReportDesk internal: " + trimmed);
+      }
+    }
+  }
 }
