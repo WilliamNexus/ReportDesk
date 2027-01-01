@@ -372,6 +372,11 @@ evidence:
     min-interval-ticks: 20
     # 每个玩家最多保留的样本数。
     max-samples: 60
+    # 增强层子开关（默认 false）：额外采集 yaw / pitch / velocity 供 JSON 导出给外部工具可视化。
+    # 关闭时默认 MoveSample 字段与每个样本的内存占用完全不变，不分配额外集合。
+    # 导出内容仅含目标名、时间戳、坐标与可选朝向/速度，不含明文 IP 等敏感字段。
+    extra-fields:
+      enabled: false
   auto-detect:
     # 自动检测默认 false。只生成报告/通知，不会处罚。
     enabled: false

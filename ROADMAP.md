@@ -57,7 +57,7 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
 | R1 | 运维可观测性 `/reports metrics` | 不开文件即可回答「服务器现在健康吗」 | 1.1.0 | P1 | 无 | ✅ |
 | R2 | 配置备份恢复 | 补上 `config-editor` 的「恢复」半步 | 1.1.x | P2 | 无 | ✅ |
 | R3 | 头颅右键举报入口 | 让举报从「记命令」变成「点物品」 | 1.1.x | P2 | R8 的事件契约 | ✅ |
-| R4 | 轨迹字段增强与 JSON 导出 | 把证据交给外部工具做可视化 | 1.1.x | P2 | 无 | ⬜ |
+| R4 | 轨迹字段增强与 JSON 导出 | 把证据交给外部工具做可视化 | 1.1.x | P2 | 无 | ✅ |
 | R5 | 数据迁移框架 | 为首个破坏性 schema 变更做准备 | 条件触发 | P0（触发后） | 无 | ⏸ |
 | R6 | Web 控制台精细化 | 让高负载服的审核与审计更顺手 | 1.2.0 | P2 | R1 的指标口径 | ⬜ |
 | R7 | 本地化与可访问性 | 降低多语言服与键盘用户的门槛 | 1.2.0 | P2 | 社区贡献 | ⬜ |
@@ -107,6 +107,8 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
   - 新增文案键同步进入 `MessageKeys` 与全部 12 个 `lang/*.yml`，`MessagesTest` 全绿。
 
 ### R4 · 轨迹字段增强与 JSON 导出（1.1.x，P2，增强层）
+
+> **状态**：✅ 已于 1.9.0 交付。证据：`evidence.movement.extra-fields.enabled`（默认 `false`，独立有界队列存储 `yaw` / `pitch` / `velocity`，默认 `MoveSample` 字段与内存占用不变）；`/reports evidence export-movement <player>` 异步导出 JSON 至 `data/export/movement-*.json`，复用 `reportdesk.evidence` 权限与 `evidence.retention-days` 保留策略；`MovementExport.parse()` 对缺失/损坏文件返回空文档且导出不含明文 IP；回归测试 `MovementExportTest`（3）与 `MovementExportStorageTest`（3）。
 
 - **动机**：当前 `MoveSample` 仅记录时间、世界与 xyz/isOnGround，不足以支撑外部工具做行为分析。
 - **范围**：可选增加 `yaw` / `pitch` / `velocity`（默认关，独立开关）；轨迹数据异步导出 JSON 到导出目录，复用证据权限与保留策略。
@@ -210,4 +212,5 @@ ReportDesk 的目标不是「再做一个举报表单」，而是：**在不拖�
 | 2027-01-01 | R8 标记 ✅ | 示例插件工程于 1.6.0 交付：`examples/sample-integration` 子项目随主构建编译，`ApiSurfaceGuardTest` 守护契约，`docs/09` 补线程与失败处理。 |
 | 2027-01-01 | R2 标记 ✅ | 配置备份恢复于 1.7.0 交付：命令 + Web 双入口、二次确认、自动备份与重载、路径校验、异步审计与 9 个回归测试。 |
 | 2027-01-01 | R3 标记 ✅ | 标记物品右键入口于 1.8.0 交付：默认关、仅 InventoryClickEvent、复用 GUI/ReportService 校验，3 个回归测试。 |
+| 2027-01-01 | R4 标记 ✅ | 轨迹扩展字段与 JSON 导出于 1.9.0 交付：默认关独立队列、异步导出、复用证据权限与保留策略，6 个回归测试。 |
 | 2026-12-12 | 全文重写 | 对齐 v1.0.0 实际交付状态；删除已交付条目与过时表述（如「不做网页管理面板」「BStats 默认关」）；改为按版本/优先级组织，并为每项补充验收与边界。 |

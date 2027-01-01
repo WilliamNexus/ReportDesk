@@ -1338,6 +1338,14 @@ public final class MessageKeys {
 
   public static final String ADMIN_EVIDENCE_EMPTY = "admin.evidence-empty";
 
+  public static final String ADMIN_MOVEMENT_EXPORT_STARTED = "admin.movement-export-started";
+
+  public static final String ADMIN_MOVEMENT_EXPORT_DONE = "admin.movement-export-done";
+
+  public static final String ADMIN_MOVEMENT_EXPORT_EMPTY = "admin.movement-export-empty";
+
+  public static final String ADMIN_MOVEMENT_EXPORT_FAILED = "admin.movement-export-failed";
+
   public static final String ADMIN_PURGED = "admin.purged";
 
   public static final String ADMIN_PURGE_NONE = "admin.purge-none";

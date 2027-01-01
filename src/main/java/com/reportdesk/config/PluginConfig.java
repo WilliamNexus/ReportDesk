@@ -407,7 +407,8 @@ public record PluginConfig(
 
   public record BlockBreak(boolean enabled, int maxPerPlayer) {}
 
-  public record Movement(boolean enabled, int minIntervalTicks, int maxSamples) {}
+  public record Movement(
+      boolean enabled, int minIntervalTicks, int maxSamples, boolean extraFieldsEnabled) {}
 
   public record AutoDetect(
       boolean enabled,

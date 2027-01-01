@@ -62,6 +62,10 @@ public final class EvidenceService {
 
   private final Map<UUID, Deque<MoveSample>> movement = new ConcurrentHashMap<>();
 
+  /** Parallel bounded deque populated only when evidence.movement.extra-fields.enabled is true. */
+  private final Map<UUID, Deque<com.reportdesk.core.MoveSampleExtra>> movementExtras =
+      new ConcurrentHashMap<>();
+
   private final Map<UUID, Deque<ChatSample>> chat = new ConcurrentHashMap<>();
 
   private final Map<UUID, Long> lastMoveSample = new ConcurrentHashMap<>();
@@ -170,7 +174,145 @@ public final class EvidenceService {
       }
     }
 
+    // Optional extra fields (roadmap R4): a separate bounded deque means the default six-field
+    // MoveSample and its per-sample memory footprint stay completely unchanged when disabled.
+    if (plugin.config().evidence().movement().extraFieldsEnabled()) {
+
+      org.bukkit.util.Vector velocity = player.getVelocity();
+
+      com.reportdesk.core.MoveSampleExtra extra =
+          new com.reportdesk.core.MoveSampleExtra(
+              now,
+              to.getYaw(),
+              to.getPitch(),
+              velocity == null ? 0.0d : velocity.getX(),
+              velocity == null ? 0.0d : velocity.getY(),
+              velocity == null ? 0.0d : velocity.getZ());
+
+      Deque<com.reportdesk.core.MoveSampleExtra> extras =
+          movementExtras.computeIfAbsent(player.getUniqueId(), ignored -> new ArrayDeque<>());
+
+      synchronized (extras) {
+        extras.addFirst(extra);
+
+        while (extras.size() > max) {
+
+          extras.removeLast();
+        }
+      }
+    }
+
     lastKnownNames.put(player.getUniqueId(), player.getName());
+  }
+
+  /**
+   * Exports the live bounded trajectory of an online target to JSON on the storage executor
+   * (roadmap R4). Permission and retention are inherited from the evidence layer; the resulting
+   * file contains only target name, timestamp, geometry and optional orientation/velocity — never
+   * plain-text IPs or other sensitive fields.
+   *
+   * @return the written file path, or {@code null} when the target is unknown or no samples exist
+   */
+  public java.util.concurrent.CompletableFuture<java.nio.file.Path> exportMovementJson(
+      String targetName) {
+
+    if (targetName == null || targetName.isBlank()) {
+
+      return java.util.concurrent.CompletableFuture.completedFuture(null);
+    }
+
+    org.bukkit.entity.Player target = org.bukkit.Bukkit.getPlayerExact(targetName.trim());
+
+    if (target == null) {
+
+      return java.util.concurrent.CompletableFuture.completedFuture(null);
+    }
+
+    UUID targetId = target.getUniqueId();
+
+    List<MoveSample> samples;
+
+    Deque<MoveSample> deque = movement.get(targetId);
+
+    if (deque == null) {
+
+      samples = List.of();
+
+    } else {
+
+      synchronized (deque) {
+
+        samples = List.copyOf(deque);
+      }
+    }
+
+    if (samples.isEmpty()) {
+
+      return java.util.concurrent.CompletableFuture.completedFuture(null);
+    }
+
+    boolean extraEnabled = plugin.config().evidence().movement().extraFieldsEnabled();
+
+    java.util.Map<Long, com.reportdesk.core.MoveSampleExtra> extras = new java.util.HashMap<>();
+
+    if (extraEnabled) {
+
+      Deque<com.reportdesk.core.MoveSampleExtra> extraDeque = movementExtras.get(targetId);
+
+      if (extraDeque != null) {
+
+        synchronized (extraDeque) {
+
+          for (com.reportdesk.core.MoveSampleExtra item : extraDeque) {
+
+            extras.put(item.createdAt(), item);
+          }
+        }
+      }
+    }
+
+    List<com.reportdesk.core.MovementExport.Sample> exported =
+        new java.util.ArrayList<>(samples.size());
+
+    for (MoveSample sample : samples) {
+
+      com.reportdesk.core.MoveSampleExtra extra = extras.get(sample.createdAt());
+
+      exported.add(
+          new com.reportdesk.core.MovementExport.Sample(
+              sample.createdAt(),
+              sample.world(),
+              sample.x(),
+              sample.y(),
+              sample.z(),
+              sample.onGround(),
+              extra == null ? null : extra.yaw(),
+              extra == null ? null : extra.pitch(),
+              extra == null ? null : extra.velocityX(),
+              extra == null ? null : extra.velocityY(),
+              extra == null ? null : extra.velocityZ()));
+    }
+
+    String safeName = target.getName().replaceAll("[^A-Za-z0-9_.-]", "_");
+
+    String stamp =
+        java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS")
+            .withZone(java.time.ZoneId.systemDefault())
+            .format(java.time.Instant.now());
+
+    String fileName = "movement-" + safeName + "-" + stamp + ".json";
+
+    com.reportdesk.core.MovementExport.Document document =
+        new com.reportdesk.core.MovementExport.Document(
+            com.reportdesk.core.MovementExport.SCHEMA,
+            System.currentTimeMillis(),
+            target.getName(),
+            extraEnabled,
+            exported);
+
+    return plugin
+        .storage()
+        .writeMovementExport(fileName, com.reportdesk.core.MovementExport.toJson(document));
   }
 
   public void recordChat(Player player, String message) {
@@ -262,6 +404,8 @@ public final class EvidenceService {
     breaks.remove(playerId);
 
     movement.remove(playerId);
+
+    movementExtras.remove(playerId);
 
     chat.remove(playerId);
 
@@ -472,6 +616,8 @@ public final class EvidenceService {
     breaks.clear();
 
     movement.clear();
+
+    movementExtras.clear();
 
     chat.clear();
 

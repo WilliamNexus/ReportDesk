@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.9.0] | 2027-01-01 | 功能更新 | 交付路线图 R4：轨迹扩展字段（默认关）与异步 JSON 导出 |
 | [1.8.0] | 2027-01-01 | 功能更新 | 交付路线图 R3：默认关闭的标记物品右键举报入口（仅 InventoryClickEvent） |
 | [1.7.0] | 2027-01-01 | 功能更新 | 交付路线图 R2：配置备份恢复（命令 + Web 双入口，二次确认、自动备份与重载） |
 | [1.6.0] | 2027-01-01 | 功能更新 | 交付路线图 R8：随仓库提供可编译的最小示例插件工程与契约守护测试 |
@@ -57,6 +58,26 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.9.0] - 2027-01-01
+
+交付路线图 R4（轨迹字段增强与 JSON 导出，增强层）：新增独立开关 `evidence.movement.extra-fields.enabled`（默认 `false`）。关闭时仅维护原有六字段 `MoveSample`，每个样本的内存占用与默认行为完全不变；开启后在**独立有界队列**（同样受 `max-samples` 限制）额外采集 `yaw` / `pitch` / `velocity`。新增 `/reports evidence export-movement <player>`，在存储执行器异步导出在线玩家的有界轨迹到 `data/export/movement-<player>-<timestamp>.json`，主线程零 IO；复用 `reportdesk.evidence` 权限与 `evidence.retention-days` 证据保留策略（过期导出随证据清理一并删除）。导出文档 `movement-export-v1` 仅含目标名、时间戳、坐标与可选朝向/速度，不含明文 IP、举报人身份或聊天内容；`MovementExport.parse()` 对缺失、截断、损坏或 schema 不匹配的文件一律返回空文档而不抛异常。新增 4 个管理文案键同步至 12 个语言包，新增 6 个回归测试（`MovementExportTest` 3、`MovementExportStorageTest` 3），全部 588 个 JUnit 测试与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.9.0`，`api-version` 保持 `'1.20'`；`docs/05`、`docs/11` 与 `ROADMAP.md`（R4 标记 ✅）同步更新。
+
+Roadmap R4 (extended movement fields and JSON export, enhancement layer) is delivered behind the independent switch `evidence.movement.extra-fields.enabled` (default `false`). When off, only the original six-field `MoveSample` is recorded, leaving per-sample memory footprint and default behaviour unchanged; when on, `yaw`, `pitch` and `velocity` are collected into a separate bounded deque under the same `max-samples` cap. The new `/reports evidence export-movement <player>` exports a player's bounded trajectory asynchronously to `data/export/movement-<player>-<timestamp>.json` on the storage executor with zero main-thread IO, reusing the `reportdesk.evidence` permission and `evidence.retention-days` policy (expired exports are purged alongside evidence). The `movement-export-v1` document contains only target name, timestamps, coordinates and optional orientation/velocity — never plain-text IPs, reporter identities or chat content; `MovementExport.parse()` returns an empty document without throwing on missing, truncated, corrupt or unknown-schema input. Four new admin message keys are synced across all 12 language files; six regression tests (`MovementExportTest` 3, `MovementExportStorageTest` 3) were added; all 588 JUnit tests and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.9.0`, `api-version` stays `'1.20'`; `docs/05`, `docs/11` and `ROADMAP.md` (R4 marked ✅) are updated accordingly.
+
+### Added
+
+- `evidence.movement.extra-fields.enabled`（默认 `false`）与 `MoveSampleExtra`：独立有界队列采集 `yaw` / `pitch` / `velocity`，关闭时默认采样字段与内存占用零变化。
+- `evidence.movement.extra-fields.enabled` (default `false`) and `MoveSampleExtra`: separate bounded deque for `yaw` / `pitch` / `velocity`; default sample fields and memory footprint are unchanged when off.
+- `/reports evidence export-movement <player>`：异步 JSON 导出在线玩家轨迹，复用 `reportdesk.evidence` 权限与 `evidence.retention-days` 保留策略，写 `MOVEMENT_EXPORT` 异步审计；`MovementExport` 精确 schema 解析，缺失/损坏返回空且不抛异常，导出不含明文 IP 等敏感字段。
+- `/reports evidence export-movement <player>`: async JSON trajectory export reusing `reportdesk.evidence` permission and `evidence.retention-days` retention, audited as `MOVEMENT_EXPORT`; `MovementExport` validates schema and returns empty on missing/corrupt input without throwing, with no plain-text IPs or sensitive fields in the output.
+- 4 个管理文案键同步至 12 个语言包；6 个回归测试（`MovementExportTest` 3、`MovementExportStorageTest` 3）。
+- Four admin message keys synced across all 12 language files; six regression tests (`MovementExportTest` 3, `MovementExportStorageTest` 3).
+
+### Changed
+
+- `FileStorage#purgeEvidenceBefore` 同时按证据保留期清理 `movement-*.json` 导出；`docs/05`、`docs/11` 与 `ROADMAP.md` 同步更新；构建与描述符版本同步为 `1.9.0`。
+- `FileStorage#purgeEvidenceBefore` now also cleans expired `movement-*.json` exports using the evidence retention window; `docs/05`, `docs/11` and `ROADMAP.md` are updated; build and descriptor versions are aligned to `1.9.0`.
 
 ## [1.8.0] - 2027-01-01
 

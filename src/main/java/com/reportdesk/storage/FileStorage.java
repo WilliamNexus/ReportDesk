@@ -820,6 +820,65 @@ public final class FileStorage {
         });
   }
 
+  /**
+   * Writes one trajectory JSON export atomically into the export folder (roadmap R4). Only a plain
+   * {@code movement-*.json} file name is accepted, so path traversal cannot escape {@code exportDir}.
+   */
+  public CompletableFuture<java.nio.file.Path> writeMovementExport(String fileName, String json) {
+
+    return supply(
+        () -> {
+          Path target = resolveMovementExport(fileName);
+          if (target == null) {
+            throw new IllegalArgumentException("invalid movement export name: " + fileName);
+          }
+          try {
+
+            Files.createDirectories(exportDir);
+
+            writeAtomically(target, writer -> writer.write(json == null ? "" : json));
+
+          } catch (IOException exception) {
+
+            throw new java.io.UncheckedIOException(exception);
+          }
+
+          return target;
+        });
+  }
+
+  /**
+   * Reads one trajectory JSON export; a missing or unreadable file yields an empty string rather
+   * than failing the caller.
+   */
+  public CompletableFuture<String> readMovementExport(String fileName) {
+
+    return supply(
+        () -> {
+          Path target = resolveMovementExport(fileName);
+          if (target == null || !Files.isRegularFile(target)) {
+            return "";
+          }
+          try {
+            return Files.readString(target, StandardCharsets.UTF_8);
+          } catch (IOException exception) {
+            warn("Failed to read movement export " + fileName + ": " + exception.getMessage());
+            return "";
+          }
+        });
+  }
+
+  private Path resolveMovementExport(String fileName) {
+
+    if (fileName == null
+        || !java.util.regex.Pattern.matches("movement-[A-Za-z0-9_.-]+\\.json", fileName)
+        || fileName.contains("..")) {
+      return null;
+    }
+    Path resolved = exportDir.resolve(fileName).normalize();
+    return resolved.getParent().equals(exportDir) ? resolved : null;
+  }
+
   public CompletableFuture<Boolean> deleteEvidence(long reportId) {
     return supply(
         () -> {
@@ -832,35 +891,64 @@ public final class FileStorage {
         });
   }
 
+  /**
+   * Deletes expired evidence files using {@code evidence.retention-days}. Trajectory JSON exports
+   * ({@code movement-*.json} in exportDir) share the same retention policy (roadmap R4).
+   */
   public CompletableFuture<Integer> purgeEvidenceBefore(long cutoffMillis) {
     return supply(
         () -> {
-          if (!Files.isDirectory(evidenceDir)) {
-            return 0;
-          }
           int deleted = 0;
-          try (var stream = Files.list(evidenceDir)) {
-            List<Path> files = stream.filter(Files::isRegularFile).toList();
-            for (Path file : files) {
-              try {
-                if (Files.getLastModifiedTime(file).toMillis() < cutoffMillis) {
-                  if (Files.deleteIfExists(file)) {
-                    deleted++;
-                  }
-                }
-              } catch (IOException exception) {
-                warn(
-                    "Failed to purge evidence "
-                        + file.getFileName()
-                        + ": "
-                        + exception.getMessage());
-              }
-            }
-          } catch (IOException exception) {
-            warn("Failed to scan evidence directory: " + exception.getMessage());
-          }
+          deleted += purgeOldFiles(evidenceDir, cutoffMillis, null);
+          deleted += purgeOldFiles(exportDir, cutoffMillis, "movement-");
           return deleted;
         });
+  }
+
+  private int purgeOldFiles(Path directory, long cutoffMillis, String prefix) {
+
+    if (!Files.isDirectory(directory)) {
+
+      return 0;
+    }
+
+    int deleted = 0;
+
+    try (var stream = Files.list(directory)) {
+
+      for (Path file :
+          stream
+              .filter(Files::isRegularFile)
+              .filter(
+                  path ->
+                      prefix == null
+                          || path.getFileName().toString().startsWith(prefix))
+              .toList()) {
+
+        try {
+
+          if (Files.getLastModifiedTime(file).toMillis() < cutoffMillis
+              && Files.deleteIfExists(file)) {
+
+            deleted++;
+          }
+
+        } catch (IOException exception) {
+
+          warn(
+              "Failed to purge evidence "
+                  + file.getFileName()
+                  + ": "
+                  + exception.getMessage());
+        }
+      }
+
+    } catch (IOException exception) {
+
+      warn("Failed to scan evidence directory: " + exception.getMessage());
+    }
+
+    return deleted;
   }
 
   public CompletableFuture<Path> exportCsv(Collection<Report> reports) {

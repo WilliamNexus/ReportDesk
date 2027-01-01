@@ -355,7 +355,8 @@ public final class ConfigLoader {
             new PluginConfig.Movement(
                 bool(movement, "enabled", false),
                 integer(movement, "min-interval-ticks", 20, 1, 200),
-                integer(movement, "max-samples", 60, 1, 1_000)),
+                integer(movement, "max-samples", 60, 1, 1_000),
+                bool(movement.section("extra-fields"), "enabled", false)),
             new PluginConfig.AutoDetect(
                 bool(autoDetect, "enabled", false),
                 integer(autoDetect, "check-interval-seconds", 5, 1, 300),

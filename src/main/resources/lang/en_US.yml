@@ -937,6 +937,7 @@ Detect Java Client Language
           enabled: 'Capture Movement'
           min-interval-ticks: 'Movement Sample Interval (ticks)'
           max-samples: 'Movement Sample Limit'
+          extra-fields.enabled: 'Extra Movement Fields (Yaw/Pitch/Velocity)'
         auto-detect:
           enabled: 'Enable Auto Detection'
           check-interval-seconds: 'Auto Check Interval (seconds)'
@@ -1197,6 +1198,7 @@ Probe Java clients for their system region language (best-effort).
           enabled: 'Record player movement as evidence (enhancement, disabled by default).'
           min-interval-ticks: 'Minimum game ticks between two movement samples.'
           max-samples: 'Maximum movement samples kept per player.'
+          extra-fields.enabled: 'Off by default. When on, records yaw, pitch and velocity in a separate bounded deque for /reports evidence export-movement JSON output; default sample fields and memory footprint stay unchanged when off.'
         auto-detect:
           enabled: 'Create suspicious reports from behaviour thresholds (enhancement, disabled by default).'
           check-interval-seconds: 'How often the background auto detection task runs, in seconds.'
@@ -1524,6 +1526,10 @@ admin:
   target-not-online: '<red>The target is not online; teleport failed.'
   evidence-disabled: '<red>The evidence layer is disabled (evidence.enabled=false).'
   evidence-empty: '<gray>Report <white>#%id%</white> has no evidence.'
+  movement-export-started: '<yellow>Exporting movement trajectory to JSON asynchronously…'
+  movement-export-done: '<green>Movement trajectory exported: <white>%file%</white>'
+  movement-export-empty: '<gray>No movement samples available for that player.'
+  movement-export-failed: '<red>Movement export failed. Check the console.'
   purged: '<green>Purge complete: %reports% reports, %evidence% evidence files, %audit% audit files removed.'
   purge-none: '<gray>Nothing to purge.'
   export-started: '<yellow>Exporting CSV asynchronously…'

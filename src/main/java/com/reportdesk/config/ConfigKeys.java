@@ -295,6 +295,9 @@ public final class ConfigKeys {
               config -> config.evidence().movement().minIntervalTicks()),
           intKey(
               "evidence.movement.max-samples", config -> config.evidence().movement().maxSamples()),
+          bool(
+              "evidence.movement.extra-fields.enabled",
+              config -> config.evidence().movement().extraFieldsEnabled()),
           bool("evidence.auto-detect.enabled", config -> config.evidence().autoDetect().enabled()),
           intKey(
               "evidence.auto-detect.check-interval-seconds",

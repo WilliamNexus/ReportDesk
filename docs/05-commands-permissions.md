@@ -48,6 +48,7 @@
 | `reopen <id>` | 重开为 OPEN | `reportdesk.admin.close` |
 | `tp <id>` | 传送到被举报玩家（Folia 区域安全；开启 `network.cross-server-teleport` 且目标在其他子服在线时先跨服切换再传送） | `reportdesk.admin` |
 | `evidence <id>` | 异步读取并展示证据（需证据层开启） | `reportdesk.evidence` |
+| `evidence export-movement <玩家>` | 异步导出在线玩家的有界轨迹采样为 JSON（需 `evidence.movement.enabled`；复用证据权限与保留策略） | `reportdesk.evidence` |
 | `note <id> <内容...>` | 添加内部备注 | `reportdesk.admin` |
 | `reply <id> <内容...>` | 以管理员身份回复 | `reportdesk.admin` |
 | `replies <id> [页]` / `thread` | 查看对话记录 | `reportdesk.admin` |

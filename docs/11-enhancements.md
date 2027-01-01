@@ -21,6 +21,8 @@
 - `enabled`（默认 `false`）：仅开启后才注册 `PlayerMoveEvent`；监听器**第一行判断开关**，`false` 立即返回，不做任何计算。
 - `min-interval-ticks`（默认 20）：采样最小间隔。
 - `max-samples`（默认 60）：每玩家样本上限。
+- `extra-fields.enabled`（默认 `false`）：独立增强子开关。开启后在**独立有界队列**额外采集 `yaw` / `pitch` / `velocity`，用于 `/reports evidence export-movement <player>` 导出 JSON 给外部工具做可视化；关闭时默认 `MoveSample` 的六个字段与每样本内存占用完全不变。
+- **JSON 导出**：`/reports evidence export-movement <player>` 复用 `reportdesk.evidence` 权限、`max-samples` 内存上限与 `evidence.retention-days` 保留策略（导出文件写入 `data/export/movement-<player>-<timestamp>.json`，过期随证据清理一并删除）。异步写入、主线程零 IO；文件缺失或损坏时解析返回空而不抛异常。导出仅含目标名、时间戳、坐标与可选朝向/速度，不含明文 IP、举报人身份或聊天内容；`MovementExport.parse()` 严格校验 schema。
 
 ## 11.4 自动检测 `evidence.auto-detect`
 

@@ -937,6 +937,7 @@ gui:
           enabled: '采集移动轨迹'
           min-interval-ticks: '轨迹采样间隔（刻）'
           max-samples: '轨迹最大采样数'
+          extra-fields.enabled: '轨迹扩展字段（朝向/速度）'
         auto-detect:
           enabled: '启用自动检测'
           check-interval-seconds: '自动检测间隔（秒）'
@@ -1197,6 +1198,7 @@ gui:
           enabled: '记录玩家移动轨迹作为证据（增强功能，默认关闭）。'
           min-interval-ticks: '两次移动采样之间至少间隔的游戏刻数。'
           max-samples: '每名玩家最多保留的移动采样点数量。'
+          extra-fields.enabled: '默认关闭。开启后在独立有界队列额外采集 yaw/pitch/velocity，用于 /reports evidence export-movement 的 JSON 导出；关闭时默认采样字段与内存占用不变。'
         auto-detect:
           enabled: '根据行为阈值自动生成可疑举报（增强功能，默认关闭）。'
           check-interval-seconds: '后台自动检测任务的执行间隔（秒）。'
@@ -1524,6 +1526,10 @@ admin:
   target-not-online: '<red>目标玩家不在线，无法传送。'
   evidence-disabled: '<red>证据层当前未启用（evidence.enabled=false）。'
   evidence-empty: '<gray>举报 <white>#%id%</white> 没有证据记录。'
+  movement-export-started: '<yellow>正在异步导出轨迹 JSON…'
+  movement-export-done: '<green>轨迹已导出：<white>%file%</white>'
+  movement-export-empty: '<gray>该玩家暂无轨迹采样点。'
+  movement-export-failed: '<red>轨迹导出失败，请查看控制台。'
   purged: '<green>清理完成：删除 %reports% 条举报、%evidence% 份证据、%audit% 个操作日志文件。'
   purge-none: '<gray>没有需要清理的数据。'
   export-started: '<yellow>正在异步导出 CSV…'

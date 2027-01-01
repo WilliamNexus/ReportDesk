@@ -798,6 +798,13 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
 
   private void evidence(CommandSender sender, String[] args) {
 
+    if (args.length >= 2 && "export-movement".equalsIgnoreCase(args[1])) {
+
+      movementExport(sender, args);
+
+      return;
+    }
+
     Report report = report(sender, args, 1);
 
     if (report == null || !allowAction(sender) || !require(sender, "reportdesk.evidence")) {
@@ -867,6 +874,99 @@ public final class ReportsCommand implements CommandExecutor, TabCompleter {
                       }
 
                       plugin.view().sendEvidence(sender, report, loaded.get());
+                    }));
+  }
+
+  /**
+   * {@code /reports evidence export-movement <player>} — exports the live bounded trajectory to
+   * JSON on the storage executor (roadmap R4). Reuses the evidence permission, bounded samples and
+   * retention policy; no IO on the main thread.
+   */
+  private void movementExport(CommandSender sender, String[] args) {
+
+    if (!allowAction(sender) || !require(sender, "reportdesk.evidence")) {
+
+      return;
+    }
+
+    if (!plugin.config().evidence().enabled()
+        || !plugin.config().evidence().movement().enabled()) {
+
+      sender.sendMessage(
+          plugin.messagesFor(sender).prefixed(MessageKeys.ADMIN_EVIDENCE_DISABLED, Map.of()));
+
+      return;
+    }
+
+    if (args.length < 3) {
+
+      usage(sender, "/reports evidence export-movement <player>");
+
+      return;
+    }
+
+    String target = args[2];
+
+    sender.sendMessage(
+        plugin.messagesFor(sender).prefixed(MessageKeys.ADMIN_MOVEMENT_EXPORT_STARTED, Map.of()));
+
+    plugin
+        .evidence()
+        .exportMovementJson(target)
+        .whenComplete(
+            (path, throwable) ->
+                runOnMain(
+                    () -> {
+                      if (throwable != null) {
+
+                        plugin
+                            .getLogger()
+                            .warning("Movement export failed: " + throwable.getMessage());
+
+                        sender.sendMessage(
+                            plugin
+                                .messagesFor(sender)
+                                .prefixed(MessageKeys.ADMIN_MOVEMENT_EXPORT_FAILED, Map.of()));
+
+                        return;
+                      }
+
+                      if (path == null) {
+
+                        sender.sendMessage(
+                            plugin
+                                .messagesFor(sender)
+                                .prefixed(MessageKeys.ADMIN_MOVEMENT_EXPORT_EMPTY, Map.of()));
+
+                        return;
+                      }
+
+                      String display;
+
+                      try {
+
+                        display = plugin.getDataFolder().toPath().relativize(path).toString();
+
+                      } catch (IllegalArgumentException exception) {
+
+                        display = path.getFileName().toString();
+                      }
+
+                      sender.sendMessage(
+                          plugin
+                              .messagesFor(sender)
+                              .prefixed(
+                                  MessageKeys.ADMIN_MOVEMENT_EXPORT_DONE, Map.of("file", display)));
+
+                      if (sender instanceof Player staff) {
+
+                        plugin.audit("MOVEMENT_EXPORT", staff, 0L, target + " -> " + display);
+
+                      } else {
+
+                        plugin.auditActor(
+                            "MOVEMENT_EXPORT", sender.getName(), 0L, target + " -> " + display);
+                      }
                     }));
   }
 
