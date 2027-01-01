@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.13.0] | 2027-01-01 | 重构 | 交付路线图 E2：拆分 `ReportsCommand` 为共享支撑基类与 6 组子命令处理器，主文件降至 376 行 |
 | [1.12.0] | 2027-01-01 | 重构 | 交付路线图 E1：拆分 `GuiService` 为 5 个职责聚焦的协作类，主文件降至 1423 行 |
 | [1.11.0] | 2027-01-01 | 功能更新 | 交付路线图 R7：本地化贡献与繁简回退规则固化、Web 控制台可访问性增强 |
 | [1.10.0] | 2027-01-01 | 功能更新 | 交付路线图 R6：Web 控制台审计多维筛选、会话管理、任务状态与健康度 |
@@ -56,11 +57,29 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 102 个 |
+| 测试类 | 103 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.13.0] - 2027-01-01
+
+交付路线图 E2（`ReportsCommand` 拆分）：将 3482 行的 `ReportsCommand.java` 拆为共享支撑基类 `ReportsCommandSupport` 与 6 组职责聚焦的子命令处理器——`ReportQueryHandlers`（list/search/view/overdue/metrics/sla/smart）、`ReportActionHandlers`（claim/release/assign/transfer/close/reopen/tp/evidence/note/reply/replies/delete/purge）、`ReportBulkHandlers`（bulk/sendStats）、`ReportWatchHandlers`（watch/unwatch/watching）、`ReportAuditHandlers`（audit 及其 search/export）、`ReportOpsHandlers`（menu/export/reload/update/network/native/config）；`ReportsCommand` 保留 `CommandExecutor` / `TabCompleter` 公开入口、33 条分发分支与补全逻辑，降至 376 行。权限检查（`require`）、按发送者冷却（`allowAction`）、目标报告解析（`report`）、用法提示与结果输出统一由 `ReportsCommandSupport` 提供，所有处理器共享同一 `lastUse` 冷却表，保持既有选择性限流语义且命令冷却互不阻塞；`bulk-max`、冷却时长等阈值继续从 `config.yml` 读取。各处理器方法体与原始实现逐类 token 级等价，公开签名、权限语义与分发分支均不变。新增 `ReportsCommandSplitTest`（4）守护文件规模、公开命令入口、共享冷却状态以及配置驱动的限流与批量上限；全量 618 个 JUnit 测试与 `./gradlew test build` 通过。版本同步为 `1.13.0`，`api-version` 保持 `'1.20'`；`ROADMAP.md`（E2 标记 ✅）与 `CHANGELOG.md` 同步更新。
+
+Roadmap E2 (`ReportsCommand` split) is delivered. The 3482-line `ReportsCommand.java` is split into a shared support base `ReportsCommandSupport` and six focused handler groups: `ReportQueryHandlers` (list/search/view/overdue/metrics/sla/smart), `ReportActionHandlers` (claim/release/assign/transfer/close/reopen/tp/evidence/note/reply/replies/delete/purge), `ReportBulkHandlers` (bulk/sendStats), `ReportWatchHandlers` (watch/unwatch/watching), `ReportAuditHandlers` (audit and its search/export), and `ReportOpsHandlers` (menu/export/reload/update/network/native/config). `ReportsCommand` retains the `CommandExecutor` / `TabCompleter` public surface, all 33 dispatch branches and tab completion, shrinking to 376 lines. Permission checks (`require`), per-sender cooldown (`allowAction`), report resolution (`report`), usage hints and result output are centralized in `ReportsCommandSupport`; every handler shares the same `lastUse` cooldown map so selective cooldown semantics are unchanged and command cooldowns do not interfere with each other. Thresholds such as `bulk-max` and the cooldown duration remain config-driven from `config.yml`. Handler method bodies are token-equivalent to the original implementation, with unchanged public signatures, permission semantics and dispatch branches. `ReportsCommandSplitTest` (4) guards the file size budget, public command surface, shared cooldown state and config-driven limits; all 618 JUnit tests and `./gradlew test build` pass. Versions are aligned to `1.13.0`, `api-version` stays `'1.20'`; `ROADMAP.md` (E2 marked ✅) and `CHANGELOG.md` are updated.
+
+### Added
+
+- 共享支撑基类 `ReportsCommandSupport` 与 6 个子命令处理器 `ReportQueryHandlers`、`ReportActionHandlers`、`ReportBulkHandlers`、`ReportWatchHandlers`、`ReportAuditHandlers`、`ReportOpsHandlers`，以及 `ReportsCommandSplitTest`（4 个回归测试）。
+- Shared support base `ReportsCommandSupport` and six subcommand handlers `ReportQueryHandlers`, `ReportActionHandlers`, `ReportBulkHandlers`, `ReportWatchHandlers`, `ReportAuditHandlers`, `ReportOpsHandlers`, plus `ReportsCommandSplitTest` (4 regression tests).
+
+### Changed
+
+- `ReportsCommand.java` 从 3482 行降至 376 行，33 条分发分支与补全逻辑保持不变；参数校验、权限与限流统一走 `ReportsCommandSupport` 且共享冷却表，未新增权限语义或主线程 IO。
+- `ReportsCommand.java` shrinks from 3482 to 376 lines with all 33 dispatch branches and completion unchanged; validation, permissions and cooldown are centralized in `ReportsCommandSupport` over one shared cooldown map, with no new permission semantics or main-thread IO.
+- `ROADMAP.md`（E2 标记 ✅）、`CHANGELOG.md` 与构建/描述符版本同步为 `1.13.0`。
+- `ROADMAP.md` (E2 marked ✅), `CHANGELOG.md` and build/descriptor versions aligned to `1.13.0`.
 
 ## [1.12.0] - 2027-01-01
 
