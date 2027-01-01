@@ -621,6 +621,8 @@ web-api:
     max-response-bytes: 262144
     # 破坏性操作二次确认令牌的有效期（秒，10-1800）。
     confirmation-ttl-seconds: 120
+    # AI 更改轨迹中「撤回」令牌的有效期（秒，10-1800）；过期后按钮失效，需重新下达指令。
+    undo-ttl-seconds: 300
     # 执行删除举报、批量清理、配置修改、重载、 purge 等破坏性操作前是否必须页面二次确认。
     require-confirm-destructive: true
 

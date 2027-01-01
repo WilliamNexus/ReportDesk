@@ -1648,6 +1648,11 @@ public final class WebApiServer {
             agentRuntime.confirm(bridge, string(body, "confirmId"), approved).payload());
         return;
       }
+      if ("/api/agent/undo".equals(path) && "POST".equals(method)) {
+        JsonObject body = body(exchange);
+        sendJson(exchange, 200, agentRuntime.undo(bridge, string(body, "undoId")).payload());
+        return;
+      }
       if ("/api/agent/reset".equals(path) && "POST".equals(method)) {
         sendJson(exchange, 200, agentRuntime.reset(bridge).payload());
         return;

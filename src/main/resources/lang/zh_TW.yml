@@ -993,6 +993,7 @@ gui:
           max-prompt-chars: '單條指令最大字元數'
           max-response-bytes: '單次回應最大位元組數'
           confirmation-ttl-seconds: '二次確認有效期（秒）'
+          undo-ttl-seconds: '撤回有效期（秒）'
           require-confirm-destructive: '破壞性操作需二次確認'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ gui:
           max-prompt-chars: '管理員單條自然語言指令允許的最大字元數（20-10000）。'
           max-response-bytes: '單次 LLM 回應體允許的最大位元組數（4096-2097152），防止異常大回應佔滿記憶體。'
           confirmation-ttl-seconds: '破壞性操作待確認權杖的有效期（10-1800 秒），逾時自動失效。'
+          undo-ttl-seconds: 'AI 變更軌跡中「撤回」權杖的有效期（10-1800 秒），逾時後按鈕失效。'
           require-confirm-destructive: '刪除檢舉、批次清理、設定修改與重載等破壞性操作執行前是否必須由管理員在頁面確認。'
     misc-title: '<dark_aqua>其他工具 <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>外掛資訊'

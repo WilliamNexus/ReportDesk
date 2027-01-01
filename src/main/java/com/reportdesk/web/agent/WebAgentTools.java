@@ -75,6 +75,12 @@ public final class WebAgentTools {
       boolean destructive,
       String group) {}
 
+  /** One inverse service operation executed when an administrator clicks "撤回". */
+  public record UndoAction(String tool, JsonObject arguments, String summary) {}
+
+  /** Reversible description kept server-side; only an opaque token is sent to the browser. */
+  public record Undo(String label, List<UndoAction> actions) {}
+
   /** Result of one tool invocation, both for the browser trace and the LLM tool message. */
   public record ToolOutcome(
       String name,
@@ -84,7 +90,20 @@ public final class WebAgentTools {
       JsonObject data,
       boolean confirmationRequired,
       String confirmId,
-      long durationMillis) {
+      long durationMillis,
+      Undo undo) {
+
+    public ToolOutcome(
+        String name,
+        JsonObject arguments,
+        boolean ok,
+        String summary,
+        JsonObject data,
+        boolean confirmationRequired,
+        String confirmId,
+        long durationMillis) {
+      this(name, arguments, ok, summary, data, confirmationRequired, confirmId, durationMillis, null);
+    }
 
     public Map<String, Object> toPayload() {
       Map<String, Object> map = new LinkedHashMap<>();
@@ -360,7 +379,12 @@ public final class WebAgentTools {
     }
     try {
       bridge.require(spec.permission());
+      Before before = beforeState(spec.name(), args, bridge);
       ToolOutcome outcome = dispatch(spec, args, bridge);
+      Undo undo =
+          outcome.ok() && !outcome.confirmationRequired()
+              ? inverse(spec.name(), args, before, bridge)
+              : null;
       return new ToolOutcome(
           outcome.name(),
           outcome.arguments(),
@@ -369,7 +393,8 @@ public final class WebAgentTools {
           outcome.data(),
           outcome.confirmationRequired(),
           outcome.confirmId(),
-          elapsed(started));
+          elapsed(started),
+          undo);
     } catch (WebAgentBridge.ForbiddenException forbidden) {
       return failure(name, args, "当前账号缺少权限：" + spec.permission());
     } catch (IllegalArgumentException invalid) {
@@ -377,6 +402,117 @@ public final class WebAgentTools {
     } catch (RuntimeException exception) {
       return failure(name, args, "执行失败：" + exception.getMessage());
     }
+  }
+
+  /**
+   * Replays the inverse actions of an administrator-approved undo. Each action goes through the
+   * normal {@link #execute} path, so permissions, validators, audit and SSE broadcasts still apply.
+   */
+  public static List<ToolOutcome> executeUndo(Undo undo, WebAgentBridge bridge) {
+    List<ToolOutcome> outcomes = new ArrayList<>();
+    for (UndoAction action : undo.actions()) {
+      outcomes.add(execute(action.tool(), action.arguments(), bridge));
+    }
+    return outcomes;
+  }
+
+  record Before(String staff, Boolean watched, String configValue) {}
+
+  /** Captures the pre-mutation state needed to construct a faithful inverse operation. */
+  static Before beforeState(String name, JsonObject args, WebAgentBridge bridge) {
+    return switch (name) {
+      case "assign_report", "transfer_report" -> new Before(
+          bridge.repository().get(requiredId(args, "id")).map(Report::claimedByName).orElse(""),
+          null,
+          null);
+      case "watch_player", "unwatch_player" -> new Before(
+          null,
+          bridge.watchlist().isWatching(bridge.staffId(), str(args, "target", "").trim()),
+          null);
+      case "set_config" -> {
+        ConfigKey key = ConfigKeys.find(str(args, "path", "").trim()).orElse(null);
+        yield key == null ? null : new Before(null, null, String.valueOf(key.current(bridge.config())));
+      }
+      default -> null;
+    };
+  }
+
+  static Undo inverse(String name, JsonObject args, Before before, WebAgentBridge bridge) {
+    return switch (name) {
+      case "claim_report" -> single(
+          "撤回受理 #" + requiredId(args, "id"), "release_report", idArgs(requiredId(args, "id")));
+      case "release_report" -> single(
+          "撤回释放 #" + requiredId(args, "id"), "claim_report", idArgs(requiredId(args, "id")));
+      case "close_report" -> single(
+          "撤回结案 #" + requiredId(args, "id"), "reopen_report", idArgs(requiredId(args, "id")));
+      case "assign_report", "transfer_report" -> inverseAssign(args, before, bridge);
+      case "watch_player" -> before == null
+          ? null
+          : single(
+              "撤回关注变更 " + str(args, "target", ""),
+              Boolean.TRUE.equals(before.watched()) ? "watch_player" : "unwatch_player",
+              targetArgs(str(args, "target", "")));
+      case "unwatch_player" -> before != null && Boolean.TRUE.equals(before.watched())
+          ? single("撤回移除关注 " + str(args, "target", ""), "watch_player", targetArgs(str(args, "target", "")))
+          : null;
+      case "bulk_close" -> inverseBulkClose(args);
+      case "set_config" -> inverseConfig(args, before);
+      default -> null;
+    };
+  }
+
+  private static Undo inverseAssign(JsonObject args, Before before, WebAgentBridge bridge) {
+    long id = requiredId(args, "id");
+    String previous = before == null || before.staff() == null ? "" : before.staff().trim();
+    if (previous.isEmpty()) {
+      return single("撤回指派 #" + id, "release_report", idArgs(id));
+    }
+    if (!bridge.onlineStaff().contains(previous)) {
+      return null;
+    }
+    JsonObject restore = new JsonObject();
+    restore.addProperty("id", id);
+    restore.addProperty("staff", previous);
+    return single("撤回指派 #" + id + " → " + previous, "assign_report", restore);
+  }
+
+  private static Undo inverseBulkClose(JsonObject args) {
+    JsonArray raw = args.has("ids") && args.get("ids").isJsonArray() ? args.getAsJsonArray("ids") : new JsonArray();
+    List<UndoAction> actions = new ArrayList<>();
+    for (JsonElement element : raw) {
+      long id = parseId(element.getAsString());
+      if (id > 0) {
+        actions.add(new UndoAction("reopen_report", idArgs(id), "重开 #" + id));
+      }
+    }
+    return actions.isEmpty() ? null : new Undo("撤回批量结案 " + actions.size() + " 条", actions);
+  }
+
+  private static Undo inverseConfig(JsonObject args, Before before) {
+    if (before == null || before.configValue() == null) {
+      return null;
+    }
+    String path = str(args, "path", "").trim();
+    JsonObject restore = new JsonObject();
+    restore.addProperty("path", path);
+    restore.addProperty("value", before.configValue());
+    return new Undo("撤回配置修改 " + path, List.of(new UndoAction("set_config", restore, "恢复 " + path)));
+  }
+
+  private static Undo single(String label, String tool, JsonObject arguments) {
+    return new Undo(label, List.of(new UndoAction(tool, arguments, label)));
+  }
+
+  private static JsonObject idArgs(long id) {
+    JsonObject args = new JsonObject();
+    args.addProperty("id", id);
+    return args;
+  }
+
+  private static JsonObject targetArgs(String target) {
+    JsonObject args = new JsonObject();
+    args.addProperty("target", target);
+    return args;
   }
 
   private static long elapsed(long started) {

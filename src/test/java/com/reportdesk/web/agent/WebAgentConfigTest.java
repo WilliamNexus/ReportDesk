@@ -98,6 +98,7 @@ class WebAgentConfigTest {
             1,
             1,
             1,
+            1,
             true,
             9.0);
     assertEquals(WebAgentConfig.DEFAULT_TIMEOUT_SECONDS, clamped.timeoutSeconds());
@@ -150,6 +151,6 @@ class WebAgentConfigTest {
 
   private static WebAgentConfig agent(String baseUrl, String model) {
     return new WebAgentConfig(
-        true, baseUrl, "", model, "", 30, 4, 20, 40, 10, 2000, 262144, 120, true, 0.2);
+        true, baseUrl, "", model, "", 30, 4, 20, 40, 10, 2000, 262144, 120, 300, true, 0.2);
   }
 }

@@ -851,6 +851,12 @@ public final class ConfigLoader {
                 WebAgentConfig.DEFAULT_CONFIRMATION_TTL_SECONDS,
                 10,
                 1_800),
+            integer(
+                section,
+                "undo-ttl-seconds",
+                WebAgentConfig.DEFAULT_UNDO_TTL_SECONDS,
+                10,
+                1_800),
             bool(section, "require-confirm-destructive", true),
             temperature);
 

@@ -48,6 +48,7 @@ public record WebAgentConfig(
     int maxPromptChars,
     int maxResponseBytes,
     int confirmationTtlSeconds,
+    int undoTtlSeconds,
     boolean requireConfirmDestructive,
     double temperature) {
 
@@ -60,6 +61,7 @@ public record WebAgentConfig(
   public static final int DEFAULT_MAX_PROMPT_CHARS = 2_000;
   public static final int DEFAULT_MAX_RESPONSE_BYTES = 262_144;
   public static final int DEFAULT_CONFIRMATION_TTL_SECONDS = 120;
+  public static final int DEFAULT_UNDO_TTL_SECONDS = 300;
   public static final double DEFAULT_TEMPERATURE = 0.2;
 
   private static final int MAX_URL_LENGTH = 512;
@@ -81,6 +83,7 @@ public record WebAgentConfig(
           DEFAULT_MAX_PROMPT_CHARS,
           DEFAULT_MAX_RESPONSE_BYTES,
           DEFAULT_CONFIRMATION_TTL_SECONDS,
+          DEFAULT_UNDO_TTL_SECONDS,
           true,
           DEFAULT_TEMPERATURE);
 
@@ -97,6 +100,7 @@ public record WebAgentConfig(
     maxPromptChars = clamp(maxPromptChars, 20, 10_000, DEFAULT_MAX_PROMPT_CHARS);
     maxResponseBytes = clamp(maxResponseBytes, 4_096, 2_097_152, DEFAULT_MAX_RESPONSE_BYTES);
     confirmationTtlSeconds = clamp(confirmationTtlSeconds, 10, 1_800, DEFAULT_CONFIRMATION_TTL_SECONDS);
+    undoTtlSeconds = clamp(undoTtlSeconds, 10, 1_800, DEFAULT_UNDO_TTL_SECONDS);
     if (!Double.isFinite(temperature) || temperature < 0.0 || temperature > 2.0) {
       temperature = DEFAULT_TEMPERATURE;
     }

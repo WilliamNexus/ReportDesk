@@ -993,6 +993,7 @@ gui:
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: 'Срок отмены (с)'
           require-confirm-destructive: 'Confirm Destructive Actions'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ gui:
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'Время действия токена отмены в журнале изменений ИИ (10–1800 секунд); по истечении кнопка становится неактивной.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
     misc-title: '<dark_aqua>Прочие инструменты <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>О плагине'

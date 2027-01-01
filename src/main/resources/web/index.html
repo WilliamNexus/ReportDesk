@@ -1864,6 +1864,14 @@ h1,h2,h3,h4{text-wrap:balance;}
 .ag-step-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--accent-text);}
 .ag-step-sum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-3);font-weight:500;}
 .ag-step-ms{font-size:10px;color:var(--text-3);font-variant-numeric:tabular-nums;}
+.ag-undo{
+  flex-shrink:0;border:1px solid color-mix(in srgb,var(--amber) 36%,var(--glass-line));
+  background:color-mix(in srgb,var(--amber-soft) 80%,transparent);color:var(--amber);
+  border-radius:7px;padding:2px 8px;font-size:10px;font-weight:700;line-height:1.5;
+  cursor:pointer;transition:background .15s,transform .15s;
+}
+.ag-undo:hover{background:color-mix(in srgb,var(--amber) 18%,var(--glass-fill));transform:translateY(-1px);}
+.ag-undo:disabled{opacity:.45;cursor:not-allowed;transform:none;}
 .ag-trace-body{padding:9px 11px 11px;border-top:1px solid var(--glass-line);}
 .ag-trace-body pre{
   margin:0;font-size:10.5px;line-height:1.55;color:var(--text-3);
@@ -5499,6 +5507,7 @@ function renderAgentChat(){
           <code class="ag-step-name">${escapeHTML(s.name)}</code>
           <span class="ag-step-sum">${escapeHTML(s.summary || '')}</span>
           <span class="ag-step-ms">${s.durationMillis != null ? s.durationMillis + 'ms' : ''}</span>
+          ${s.undo && s.undo.id ? `<button type="button" class="ag-undo" data-ag-undo="${escapeHTML(s.undo.id)}" title="${escapeHTML(s.undo.label || '撤回此次 AI 更改')}" ${AGENT.busy ? 'disabled' : ''}>撤回</button>` : ''}
           <svg class="ag-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </summary>
         <div class="ag-trace-body"><pre>${escapeHTML(args)}</pre></div>
@@ -5569,6 +5578,24 @@ async function agentConfirmAction(id, approved){
   } catch (e) {
     toast('error', '确认失败：' + e.message);
   } finally { AGENT.busy = false; }
+}
+
+async function agentUndo(id){
+  if (!id || AGENT.busy) return;
+  AGENT.busy = true;
+  try {
+    const res = await api('/api/agent/undo', { method: 'POST', body: { undoId: id } });
+    AGENT.history = res.history || [];
+    AGENT.pending = res.pending || [];
+    renderAgent();
+    toast('success', res.reply || '已撤回该操作');
+    await loadAll();
+  } catch (e) {
+    toast('error', '撤回失败：' + (e.message === 'undo_expired' ? '撤回令牌已过期或已使用，请重新下达指令' : e.message));
+  } finally {
+    AGENT.busy = false;
+    renderAgentChat();
+  }
 }
 
 async function agentReset(){
@@ -6064,6 +6091,13 @@ function bind(){
   });
   function bindAgentConfirm(root){
     root.addEventListener('click', e => {
+      const undo = e.target.closest('[data-ag-undo]');
+      if (undo) {
+        e.preventDefault();
+        e.stopPropagation();
+        agentUndo(undo.dataset.agUndo);
+        return;
+      }
       const yes = e.target.closest('[data-ag-confirm]');
       const no = e.target.closest('[data-ag-cancel]');
       if (yes) agentConfirmAction(yes.dataset.agConfirm, true);

@@ -993,6 +993,7 @@ Wykrywanie języka klienta Java
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: 'Ważność cofnięcia (s)'
           require-confirm-destructive: 'Confirm Destructive Actions'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ Szacuje systemowy język regionalny klientów Java (dołożenie starań).
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'Czas ważności tokenu cofnięcia w śladzie zmian AI (10–1800 sekund); po wygaśnięciu przycisk jest nieaktywny.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
     misc-title: '<dark_aqua>Inne narzędzia <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>Informacje o pluginie'

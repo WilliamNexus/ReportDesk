@@ -993,6 +993,7 @@ Detectar idioma del cliente Java
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: 'Duración de deshacer (s)'
           require-confirm-destructive: 'Confirm Destructive Actions'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ Estima el idioma regional del sistema de los clientes Java (mejor esfuerzo).
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'Vigencia en segundos del token de deshacer en el registro de cambios de IA (10-1800); caducado el botón deja de estar activo.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
     misc-title: '<dark_aqua>Otras Herramientas <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>Info del Plugin'

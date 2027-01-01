@@ -993,6 +993,7 @@ Java 클라이언트 언어 감지
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: '되돌리기 유효 기간(초)'
           require-confirm-destructive: 'Confirm Destructive Actions'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ Java 클라이언트의 시스템 지역 언어를 추정합니다(최선 처리
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'AI 변경 기록의 「되돌리기」 토큰 유효 기간(10~1800초). 만료 후에는 버튼이 비활성화됩니다.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
     misc-title: '<dark_aqua>기타 도구 <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>플러그인 정보'

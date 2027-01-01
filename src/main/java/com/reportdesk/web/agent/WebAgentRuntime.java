@@ -65,6 +65,13 @@ public final class WebAgentRuntime {
       long createdAt,
       long expiresAt) {}
 
+  public record UndoEntry(
+      String id,
+      String actor,
+      WebAgentTools.Undo undo,
+      long createdAt,
+      long expiresAt) {}
+
   public record Response(
       String reply,
       List<WebAgentTools.ToolOutcome> steps,
@@ -94,6 +101,7 @@ public final class WebAgentRuntime {
     final List<Map<String, Object>> uiHistory = new ArrayList<>();
     final List<Map<String, Object>> protocol = new ArrayList<>();
     final Map<String, Pending> pending = new LinkedHashMap<>();
+    final Map<String, UndoEntry> undos = new LinkedHashMap<>();
     final List<Long> requests = new ArrayList<>();
   }
 
@@ -235,7 +243,7 @@ public final class WebAgentRuntime {
     }
     finalContent = excerpt(finalContent, MAX_REPLY_CHARS);
     conversation.uiHistory.add(
-        assistantEntry(finalContent, steps.stream().map(WebAgentTools.ToolOutcome::toPayload).toList(), now.getAsLong()));
+        assistantEntry(finalContent, stepPayloads(conversation, steps, bridge.actor()), now.getAsLong()));
     pruneConversation(conversation);
     return new Response(
         finalContent, steps, new ArrayList<>(conversation.uiHistory), pendingPayload(conversation), truncated);
@@ -273,11 +281,54 @@ public final class WebAgentRuntime {
     conversation.uiHistory.add(
         assistantEntry(
             reply,
-            steps.stream().map(WebAgentTools.ToolOutcome::toPayload).toList(),
+            stepPayloads(conversation, steps, bridge.actor()),
             now.getAsLong()));
     conversation.protocol.add(Map.of("role", "user", "content", reply));
     return new Response(
         reply, steps, new ArrayList<>(conversation.uiHistory), pendingPayload(conversation), false);
+  }
+
+  /** Executes one single-use, operator-bound undo token from a tool trace. */
+  public synchronized Response undo(WebAgentBridge bridge, String undoId) {
+    if (!config.enabled()) {
+      throw new IllegalStateException("agent_disabled");
+    }
+    Conversation conversation = conversationFor(bridge.actor());
+    UndoEntry entry = conversation.undos.get(undoId == null ? "" : undoId.trim());
+    if (entry == null || !entry.actor().equals(bridge.actor())) {
+      throw new IllegalArgumentException("undo_expired");
+    }
+    if (entry.expiresAt() < now.getAsLong()) {
+      conversation.undos.remove(entry.id());
+      throw new IllegalArgumentException("undo_expired");
+    }
+    for (WebAgentTools.UndoAction action : entry.undo().actions()) {
+      WebAgentTools.ToolSpec spec = WebAgentTools.find(action.tool());
+      if (spec != null) {
+        bridge.require(spec.permission());
+      }
+    }
+    conversation.undos.remove(entry.id());
+    List<WebAgentTools.ToolOutcome> outcomes = WebAgentTools.executeUndo(entry.undo(), bridge);
+    bridge.audit("WEB_AGENT_UNDO", entry.undo().label());
+    boolean allOk = outcomes.stream().allMatch(WebAgentTools.ToolOutcome::ok);
+    String reply = allOk
+        ? "已撤回：" + entry.undo().label()
+        : "撤回未完全成功："
+            + outcomes.stream()
+                .filter(o -> !o.ok())
+                .map(WebAgentTools.ToolOutcome::summary)
+                .reduce((a, b) -> a + "；" + b)
+                .orElse("未知错误");
+    conversation.uiHistory.add(
+        assistantEntry(
+            reply,
+            outcomes.stream().map(WebAgentTools.ToolOutcome::toPayload).toList(),
+            now.getAsLong()));
+    conversation.protocol.add(Map.of("role", "user", "content", reply));
+    pruneConversation(conversation);
+    return new Response(
+        reply, outcomes, new ArrayList<>(conversation.uiHistory), pendingPayload(conversation), false);
   }
 
   /** Clears the operator's conversation history and pending confirmations. */
@@ -316,9 +367,48 @@ public final class WebAgentRuntime {
     conversations.entrySet().removeIf(entry -> {
       Conversation c = entry.getValue();
       c.pending.values().removeIf(p -> p.expiresAt() < current);
+      c.undos.values().removeIf(u -> u.expiresAt() < current);
       c.requests.removeIf(time -> current - time >= RATE_WINDOW_MILLIS);
-      return c.uiHistory.isEmpty() && c.pending.isEmpty() && c.requests.isEmpty();
+      return c.uiHistory.isEmpty() && c.pending.isEmpty() && c.undos.isEmpty() && c.requests.isEmpty();
     });
+  }
+
+  /** Attaches an opaque undo token to every reversible step and stores its inverse server-side. */
+  private List<Map<String, Object>> stepPayloads(
+      Conversation conversation, List<WebAgentTools.ToolOutcome> steps, String actor) {
+    List<Map<String, Object>> result = new ArrayList<>();
+    for (WebAgentTools.ToolOutcome step : steps) {
+      Map<String, Object> payload = step.toPayload();
+      if (step.ok() && !step.confirmationRequired() && step.undo() != null) {
+        String id = registerUndo(conversation, step.undo(), actor);
+        if (id != null) {
+          Map<String, Object> undo = new LinkedHashMap<>();
+          undo.put("id", id);
+          undo.put("label", step.undo().label());
+          payload.put("undo", undo);
+        }
+      }
+      result.add(payload);
+    }
+    return result;
+  }
+
+  private String registerUndo(Conversation conversation, WebAgentTools.Undo undo, String actor) {
+    if (undo.actions().isEmpty()) {
+      return null;
+    }
+    long current = now.getAsLong();
+    conversation.undos.values().removeIf(u -> u.expiresAt() < current);
+    while (conversation.undos.size() >= config.historyLimit()) {
+      String oldest = conversation.undos.keySet().iterator().next();
+      conversation.undos.remove(oldest);
+    }
+    String id = UUID.randomUUID().toString();
+    conversation.undos.put(
+        id,
+        new UndoEntry(
+            id, actor, undo, current, current + config.undoTtlSeconds() * 1_000L));
+    return id;
   }
 
   private Conversation conversationFor(String actor) {
@@ -444,6 +534,7 @@ public final class WebAgentRuntime {
       }
     }
     conversation.pending.values().removeIf(p -> p.expiresAt() < now.getAsLong());
+    conversation.undos.values().removeIf(u -> u.expiresAt() < now.getAsLong());
     conversation.requests.removeIf(time -> now.getAsLong() - time >= RATE_WINDOW_MILLIS);
   }
 

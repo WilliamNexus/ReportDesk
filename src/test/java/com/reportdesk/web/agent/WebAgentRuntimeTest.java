@@ -72,6 +72,7 @@ class WebAgentRuntimeTest {
         2000,
         262144,
         120,
+        300,
         true,
         0.2);
   }

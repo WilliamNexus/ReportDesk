@@ -1014,6 +1014,7 @@ Detect Java Client Language
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: 'Undo TTL (s)'
           require-confirm-destructive: 'Confirm Destructive Actions'
       metrics:
         enabled: 'Enable bStats Telemetry'
@@ -1292,6 +1293,7 @@ Probe Java clients for their system region language (best-effort).
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'Lifetime in seconds of an undo token on an AI change trace (10-1800); expired undo buttons become inactive.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
       metrics:
         enabled: 'Whether to send anonymous aggregate data to bStats. When off, no client is created and no request is made.'

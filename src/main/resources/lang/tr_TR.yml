@@ -993,6 +993,7 @@ Java İstemci Dilini Algıla
           max-prompt-chars: 'Max Prompt Characters'
           max-response-bytes: 'Max Response Bytes'
           confirmation-ttl-seconds: 'Confirmation TTL (s)'
+          undo-ttl-seconds: 'Geri alma süresi (sn)'
           require-confirm-destructive: 'Confirm Destructive Actions'
     config-desc:
       language-detection:
@@ -1199,6 +1200,7 @@ Java istemcilerinin sistem bölge dilini tahmin eder (olası olduğunca).
           max-prompt-chars: 'Maximum character length of a single natural-language instruction (20-10000).'
           max-response-bytes: 'Maximum size of a single LLM response body (4096-2097152), preventing abnormally large responses from exhausting memory.'
           confirmation-ttl-seconds: 'Lifetime in seconds of a pending destructive-action confirmation token (10-1800); expired tokens are discarded.'
+          undo-ttl-seconds: 'AI değişiklik izindeki "Geri al" belirtecinin geçerlilik süresi (10-1800 saniye); süre dolunca düğme devre dışı kalır.'
           require-confirm-destructive: 'Requires explicit in-page administrator confirmation before deleting reports, bulk purging, editing config or reloading.'
     misc-title: '<dark_aqua>Diğer Araçlar <dark_gray>» <gray>%server%'
     misc-info-name: '<gold>Eklenti Bilgileri'

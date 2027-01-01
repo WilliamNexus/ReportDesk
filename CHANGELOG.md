@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.16.0] | 2027-01-01 | 功能更新 | AI 助手工具轨迹新增「撤回」按钮：可逆 AI 更改的单次限时逆向回滚、权限复核与审计 |
 | [1.15.0] | 2027-01-01 | 功能更新 | 网页管理后台新增默认关闭的 LLM 管理员助手（Agent）：23 个工具、多轮自然语言编排、破坏性操作二次确认与全新 AI 助手工作区 |
 | [1.14.0] | 2027-01-01 | 回归测试 | 交付路线图 E3 本轮基线：主线程零 IO 字节码边界、WAL 损坏恢复、Web 权限矩阵、韧性与 5000 条举报内存性能基准 |
 | [1.13.0] | 2027-01-01 | 重构 | 交付路线图 E2：拆分 `ReportsCommand` 为共享支撑基类与 6 组子命令处理器，主文件降至 376 行 |
@@ -59,11 +60,35 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 112 个 |
+| 测试类 | 113 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.16.0] - 2027-01-01
+
+为网页控制台 AI 助手的工具执行轨迹新增「撤回」按钮，允许管理员直接回滚已成功执行且可逆的 AI 更改。服务端在工具执行前记录变更前状态快照，为每条可逆步骤生成单次有效、与当前 Web 账号绑定、受 `web-api.agent.undo-ttl-seconds`（默认 300 秒）约束的撤回令牌；浏览器只收到不透明的撤回令牌与操作摘要，不会接收逆操作参数或配置旧值。点击「撤回」后，逆操作重新经过权限校验、参数校验、插件服务层、异步审计（`WEB_AGENT_UNDO`）与 SSE 广播。支持撤回受理/释放/结案、指派/转派、关注/取消关注、批量结案与配置修改；备注、回复、重开、重载、过期清理与落盘备份等不可逆操作不提供撤回按钮。全部 658 个 JUnit 测试（113 类）与 `./gradlew test build` 通过；版本同步为 `1.16.0`，`api-version` 保持 `'1.20'`。
+
+The AI assistant tool trace in the web console gains an "Undo" button that lets administrators roll back reversible AI changes that have already been executed. Before each tool runs, the server captures the prior-state snapshot and issues a single-use, operator-bound undo token limited by `web-api.agent.undo-ttl-seconds` (default 300 seconds); the browser receives only an opaque token and a human-readable label, never the inverse arguments or previous secret values. Clicking "Undo" replays the inverse operation through the same permission checks, argument validation, plugin service layer, asynchronous audit logging (`WEB_AGENT_UNDO`) and SSE broadcast. Undo is supported for claim/release/close, assign/transfer, watch/unwatch, bulk close and config edits; irreversible operations such as notes, replies, reopen, reload, purge and backup flush show no undo button. All 658 JUnit tests (113 classes) and `./gradlew test build` pass; version is aligned to `1.16.0` and `api-version` remains `'1.20'`.
+
+### Added
+
+- `WebAgentTools.Undo` / `UndoAction`：为可逆工具生成变更前状态快照与逆操作描述，新增 `executeUndo` 逐项复用正常执行路径。
+- `WebAgentRuntime.undo` 与 `/api/agent/undo`（需 `admin`）：单次有效、账号绑定、限时撤回令牌，执行后写入 `WEB_AGENT_UNDO` 审计并追加会话轨迹消息。
+- `web-api.agent.undo-ttl-seconds` 配置项，登记到 `ConfigKeys`、`ConfigLoader`、`config.yml` 与 12 个语言包的配置标签/说明。
+- AI 助手轨迹行右侧「撤回」按钮与 `agentUndo` 交互，仅在已成功执行且可逆的步骤显示。
+- `WebAgentUndoTest` 共 8 个用例，覆盖逆操作映射、配置恢复、密钥不泄露、单次使用、账号隔离、TTL 过期、权限复核与禁用短路；`WebAgentContractTest` 补充新路由与前端标记契约。
+
+### Changed
+
+- `WebAgentConfig` 新增 `undoTtlSeconds` 字段与钳制；`WebAgentConfigTest`、`WebAgentRuntimeTest` 同步构造参数。
+- `docs/08-web-console.md`、`README.md`、`CHANGELOG.md` 与三处版本号（`build.gradle.kts`、`plugin.yml`、`paper-plugin.yml`）同步为 `1.16.0`，`api-version` 保持 `'1.20'`。
+
+### Security
+
+- 撤回令牌仅存于服务端内存并设有效期与数量上限（`history-limit`），过期、已使用或跨账号请求一律返回 `undo_expired`。
+- 执行撤回前复核逆操作所需的细粒度权限；敏感配置旧值不进入浏览器或审计明文，审计始终记录 `<redacted>`。
 
 ## [1.15.0] - 2027-01-01
 

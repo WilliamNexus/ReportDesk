@@ -424,6 +424,9 @@ public final class ConfigKeys {
           intKey(
               "web-api.agent.confirmation-ttl-seconds",
               config -> config.webApi().agent().confirmationTtlSeconds()),
+          intKey(
+              "web-api.agent.undo-ttl-seconds",
+              config -> config.webApi().agent().undoTtlSeconds()),
           bool(
               "web-api.agent.require-confirm-destructive",
               config -> config.webApi().agent().requireConfirmDestructive()),

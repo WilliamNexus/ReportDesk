@@ -50,7 +50,7 @@ class WebAgentContractTest {
             .map(key -> key.path())
             .filter(path -> path.startsWith("web-api.agent."))
             .toList();
-    assertEquals(15, agentKeys.size());
+    assertEquals(16, agentKeys.size());
     String yaml = Files.readString(CONFIG, StandardCharsets.UTF_8);
     for (String key : agentKeys) {
       String leaf = key.substring("web-api.agent.".length());
@@ -74,7 +74,7 @@ class WebAgentContractTest {
         "disabled short-circuit must precede admin gate and route branches");
     assertTrue(body.contains("sendJson(exchange, 404, Map.of(\"error\", \"agent_disabled\"))"));
     assertTrue(body.contains("WebAgentRuntime.RateLimitedException"));
-    for (String endpoint : List.of("/api/agent", "/api/agent/chat", "/api/agent/confirm", "/api/agent/reset")) {
+    for (String endpoint : List.of("/api/agent", "/api/agent/chat", "/api/agent/confirm", "/api/agent/undo", "/api/agent/reset")) {
       assertTrue(body.contains("\"" + endpoint + "\""), "missing " + endpoint);
     }
   }
@@ -108,9 +108,11 @@ class WebAgentContractTest {
             "id=\"agentChat\"",
             "id=\"agentInput\"",
             "data-ag-confirm",
+            "data-ag-undo",
             "api('/api/agent')",
             "api('/api/agent/chat'",
             "api('/api/agent/confirm'",
+            "api('/api/agent/undo'",
             "api('/api/agent/reset'",
             "web-api.agent.enabled")) {
       assertTrue(html.contains(marker), "console missing " + marker);

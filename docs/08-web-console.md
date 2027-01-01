@@ -123,7 +123,8 @@ web-api:
 | GET | `/api/agent` | Agent 状态、模型、工具目录、会话历史与待确认操作（需 `admin` 且 `web-api.agent.enabled=true`） |
 | POST | `/api/agent/chat` | 发送自然语言指令 `{message, reset?}`，执行多轮工具调用并返回 `{reply, steps, history, pending}`（需 `admin`，按 `rate-limit-per-minute` 限流） |
 | POST | `/api/agent/confirm` | 批准或取消待确认破坏性操作 `{confirmId, confirm}`（需 `admin`，令牌单次有效并限时） |
-| POST | `/api/agent/reset` | 清空当前会话历史与待确认令牌 |
+| POST | `/api/agent/undo` | 执行工具轨迹中某次 AI 更改的撤回 `{undoId}`（需 `admin`，令牌单次有效，有效期由 `undo-ttl-seconds` 控制） |
+| POST | `/api/agent/reset` | 清空当前会话历史、待确认令牌与撤回令牌 |
 | GET | `/api/events` | SSE 实时事件流（需开启 `sse-enabled`；包含 `tasks` 任务状态变更事件） |
 
 > HTTP 接口面向控制台自身，可能随 UI 演进调整。跨插件集成请使用稳定的 Java API（见 [09 开发者 API](09-api-events-extensions.md)）。
@@ -155,4 +156,5 @@ web-api:
 - **工具集**：23 个工具覆盖只读分析（总览、举报检索/详情、玩家目录、关注列表、审计、配置、在线管理员）、举报处置（受理、释放、结案、重开、备注、回复、指派/转派、批量结案、关注/取消关注）与系统运维（配置修改、重载、过期清理、落盘备份）。每次调用都按会话权限逐项校验、校验参数长度与枚举，并复用服务层与异步审计日志（`WEB_AGENT_*`）。
 - **多轮执行**：按 `max-tool-rounds` 上限循环执行工具调用，按 `max-context-messages` / `history-limit` 裁剪上下文，按 `max-prompt-chars` / `max-response-bytes` / `timeout-seconds` 限制输入与响应，按 `rate-limit-per-minute` 限流。
 - **破坏性操作二次确认**：`require-confirm-destructive: true`（默认）时，删除举报、批量结案、配置修改、重载、过期清理与落盘备份不会在模型发起调用时直接执行，而是生成限时单次确认令牌，需管理员在聊天卡片中点击「确认执行」；取消或超期自动作废。
+- **AI 更改一键撤回**：对已成功执行且可逆的工具步骤（受理/释放/结案、指派/转派、关注/取消关注、批量结案、配置修改），轨迹行右侧显示「撤回」按钮。服务端在变更前保存逆操作快照，只向浏览器下发单次有效、与账号绑定的限时令牌（`undo-ttl-seconds`，默认 300 秒）；点击后按逆操作重新经过权限校验、参数校验、服务层、审计（`WEB_AGENT_UNDO`）与 SSE 广播。不可逆操作（备注、回复、重开、重载、过期清理、落盘备份）不显示撤回按钮。
 - **主线程零 IO**：LLM 请求与工具查询在 HTTP 工作线程执行；Bukkit 状态写仍通过 `callOnMain` 调度，存储读取通过异步 future 等待，不阻塞服务器主线程。
