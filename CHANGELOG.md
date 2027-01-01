@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.11.0] | 2027-01-01 | 功能更新 | 交付路线图 R7：本地化贡献与繁简回退规则固化、Web 控制台可访问性增强 |
 | [1.10.0] | 2027-01-01 | 功能更新 | 交付路线图 R6：Web 控制台审计多维筛选、会话管理、任务状态与健康度 |
 | [1.9.0] | 2027-01-01 | 功能更新 | 交付路线图 R4：轨迹扩展字段（默认关）与异步 JSON 导出 |
 | [1.8.0] | 2027-01-01 | 功能更新 | 交付路线图 R3：默认关闭的标记物品右键举报入口（仅 InventoryClickEvent） |
@@ -54,11 +55,31 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 99 个 |
+| 测试类 | 101 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.11.0] - 2027-01-01
+
+交付路线图 R7（本地化与可访问性）：`docs/10-internationalization.md` 固化繁体/简体回退规则（扫描全部 BCP47/Java locale 子标签，`TW`/`HK`/`MO`/`HANT` → `zh_TW`，其余中文 → `zh_CN`；Web 端 `WebI18n.normalize` 复用同一纯函数，非法路径回退 `zh_CN`）、完整回退链、语言包贡献与校验清单及「不新增私有语言键」约束，并明确玩家语言探测全程使用预热内存缓存、不在主线程读文件。Web 控制台将深浅主题的 `--text-2` / `--text-3` 调整至 WCAG AA 正文对比度（深色 `#b6c5d8` / `#8b9db5`，浅色 `#3b4f68` / `#52657d`）；统一 `:focus-visible` 高对比焦点环，新增导航 `aria-current="page"`、对话框焦点移入/恢复与 Tab 循环、`prefers-reduced-motion` 支持，保留既有 `/` 与 `Esc` 快捷键及浅色/深色主题。R6 新增的 35 条界面文案同步至全部 12 个 `lang/*.yml` 的 `web.*` 字典（简体中文为源键，繁体与英文提供译文，其余语言先以英文回退待社区贡献），各语言键集保持完全一致。新增 `LanguageFallbackRulesTest`（4）与 `WebR7AccessibilityTest`（4），`MessagesTest` 全语言结构校验与 `WebPanelI18nTest` 均通过；全部 611 个 JUnit 测试与 `./gradlew test build` 通过。版本同步为 `1.11.0`，`api-version` 保持 `'1.20'`；`ROADMAP.md`（R7 标记 ✅）同步更新。
+
+Roadmap R7 (localisation and accessibility) is delivered. `docs/10-internationalization.md` now codifies the Traditional/Simplified Chinese fallback rules (all BCP47/Java locale subtags are scanned; `TW`/`HK`/`MO`/`HANT` resolve to `zh_TW`, other Chinese tags to `zh_CN`; `WebI18n.normalize` reuses the same pure function and invalid paths fall back to `zh_CN`), the complete fallback chain, the language-pack contribution and validation checklist, and the "no private language keys" rule, explicitly documenting that player language detection uses only the pre-warmed in-memory cache and performs no main-thread file IO. The web console raises `--text-2` / `--text-3` in both themes to WCAG AA body contrast (dark `#b6c5d8` / `#8b9db5`, light `#3b4f68` / `#52657d`), unifies `:focus-visible` high-contrast focus rings, adds `aria-current="page"` to the active nav item, dialog focus intake/return with Tab containment, and `prefers-reduced-motion` support while preserving the existing `/` and `Esc` shortcuts and both themes. The 35 console strings introduced in R6 are added to all 12 `lang/*.yml` `web.*` dictionaries with identical key sets (Simplified Chinese as source keys, Traditional Chinese and English translations, English fallback for the remaining languages pending community contributions). `LanguageFallbackRulesTest` (4) and `WebR7AccessibilityTest` (4) were added; `MessagesTest` full-language key coverage and `WebPanelI18nTest` pass alongside all 611 JUnit tests and `./gradlew test build`. Versions are aligned to `1.11.0`, `api-version` stays `'1.20'`; `ROADMAP.md` (R7 marked ✅) is updated.
+
+### Added
+
+- `docs/10` 繁简回退规则表、语言包贡献/校验清单与玩家语言探测主线程 IO 边界说明；`LanguageFallbackRulesTest`（4）与 `WebR7AccessibilityTest`（4）。
+- `docs/10` Traditional/Simplified fallback table, language-pack contribution/validation checklist and main-thread IO boundary for player language detection; `LanguageFallbackRulesTest` (4) and `WebR7AccessibilityTest` (4).
+- Web 控制台 35 条新增界面文案同步至 12 个语言包的 `web.*` 字典，键集一致、不新增私有语言键。
+- 35 new console strings synced to the `web.*` dictionaries in all 12 language files with identical key sets and no private language keys.
+
+### Changed
+
+- 深浅主题 `--text-2` / `--text-3` 提升至 WCAG AA 对比度；统一 `:focus-visible` 焦点环，增加 `aria-current`、对话框焦点移入/恢复/Tab 循环与 `prefers-reduced-motion`，保留既有主题与快捷键。
+- Dark/light `--text-2` / `--text-3` raised to WCAG AA contrast; unified `:focus-visible` rings, `aria-current`, dialog focus intake/return and Tab containment, and `prefers-reduced-motion` support while keeping existing themes and shortcuts.
+- `ROADMAP.md`（R7 标记 ✅）与构建/描述符版本同步为 `1.11.0`。
+- `ROADMAP.md` (R7 marked ✅) and build/descriptor versions aligned to `1.11.0`.
 
 ## [1.10.0] - 2027-01-01
 

@@ -59,8 +59,8 @@
   --glass-inner:inset 0 1px 0 rgba(255,255,255,.10);
   --drawer-shadow:-28px 0 80px -32px rgba(0,0,0,.85),inset 1px 0 0 rgba(255,255,255,.12);
   --text:#eef3fa;
-  --text-2:#a7b5c9;
-  --text-3:#73849b;
+  --text-2:#b6c5d8;
+  --text-3:#8b9db5;
   --accent:#3ddc84;
   --accent-2:#22d3ee;
   --accent-ink:#03140b;
@@ -420,8 +420,22 @@ h1,h2,h3,h4{text-wrap:balance;}
 }
 .tool-input::placeholder{color:var(--text-3);}
 .tool-input:focus{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:var(--ring);}
-:where(button,input,select,textarea,a):focus-visible{
+:where(button,input,select,textarea,a,[tabindex]):focus-visible{
   outline:2px solid var(--accent);outline-offset:2px;
+}
+/* High-contrast keyboard focus ring for both dark and light themes (WCAG 2.4.7). */
+:where(.nav-item,.page-btn,.icon-btn,.cfg-filter,.dp-tab,.btn,.select,.tool-input,.i18n-select,.search-wrap input):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  box-shadow:var(--ring);
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
 }
 
 .field{margin-bottom:14px;}
@@ -1883,8 +1897,8 @@ h1,h2,h3,h4{text-wrap:balance;}
   --glass-inner:inset 0 1px 0 rgba(255,255,255,.9);
   --drawer-shadow:-28px 0 80px -36px rgba(15,23,42,.35),inset 1px 0 0 #fff;
   --text:#0b1626;
-  --text-2:#465a73;
-  --text-3:#64768e;
+  --text-2:#3b4f68;
+  --text-3:#52657d;
   --accent:#12a86a;
   --accent-2:#0891b2;
   --accent-ink:#ffffff;
@@ -2145,9 +2159,9 @@ h1,h2,h3,h4{text-wrap:balance;}
       </div>
     </div>
 
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" role="navigation" aria-label="控制台主导航">
       <div class="nav-section">总览</div>
-      <button class="nav-item active" data-view="dashboard">
+      <button class="nav-item active" data-view="dashboard" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
         <span>仪表盘</span>
       </button>
@@ -4683,12 +4697,49 @@ async function openDrawer(id){
     <button class="btn" data-act="reply">${ICON.send}回复举报人</button>
     ${isOpen(r) ? `<button class="btn btn-primary" data-act="close">${ICON.gavel}结案</button>` : ''}`;
 
+  rememberFocus();
   requestAnimationFrame(() => {
     const sc = $('#detailScroll');
     if (sc) sc.scrollTop = keepScroll;
     $('#drawerOverlay').classList.add('open');
     $('#drawer').classList.add('open');
+    const back = $('#drawerBack');
+    if (back) back.focus();
   });
+}
+
+/* Keyboard accessibility: remember the invoking control and return focus when a dialog closes. */
+let focusReturnTarget = null;
+function rememberFocus(){
+  if (!focusReturnTarget && document.activeElement instanceof HTMLElement) {
+    focusReturnTarget = document.activeElement;
+  }
+}
+function restoreFocus(){
+  const target = focusReturnTarget;
+  focusReturnTarget = null;
+  if (target && target.isConnected && typeof target.focus === 'function') {
+    target.focus();
+  }
+}
+function focusFirstIn(sel){
+  const root = $(sel);
+  if (!root) return;
+  const first = root.querySelector(
+    'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  if (first) first.focus();
+}
+function trapDialogFocus(event, root){
+  const focusables = $$(
+    'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')
+    .filter(el => root.contains(el) && el.getClientRects().length > 0);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first){
+    event.preventDefault(); last.focus();
+  } else if (!event.shiftKey && document.activeElement === last){
+    event.preventDefault(); first.focus();
+  }
 }
 
 function switchDetailTab(tab){
@@ -4735,6 +4786,7 @@ function closeDrawer(){
   $('#drawerOverlay').classList.remove('open');
   $('#drawer').classList.remove('open');
   S.detail = null;
+  restoreFocus();
 }
 function refreshDrawer(){ if (S.detail) openDrawer(S.detail.id); }
 
@@ -4928,13 +4980,16 @@ function confirmAsk(title, sub, okText, cb){
   openModal('#confirmModal');
 }
 function openModal(sel){
+  rememberFocus();
   $('#modalOverlay').classList.add('open');
   $(sel).classList.add('open');
+  requestAnimationFrame(() => focusFirstIn(sel));
 }
 function closeModals(){
   $('#modalOverlay').classList.remove('open');
   $$('.modal').forEach(m => m.classList.remove('open'));
   verdictTarget = null; verdictBulk = null; assignTarget = null; confirmCb = null;
+  restoreFocus();
 }
 
 /* ---------------- 导出 ---------------- */
@@ -4977,7 +5032,12 @@ function toggleNotif(force){
 function switchView(name){
   if (S.view === name) return;
   S.view = name;
-  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  $$('.nav-item').forEach(b => {
+    const active = b.dataset.view === name;
+    b.classList.toggle('active', active);
+    if (active) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   $$('.view').forEach(v => v.classList.remove('active'));
   const el = document.getElementById('view-' + name);
   if (el){ void el.offsetWidth; el.classList.add('active'); }
@@ -5492,6 +5552,11 @@ function bind(){
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select'){
       if (e.key === 'Escape') e.target.blur();
+      return;
+    }
+    if (e.key === 'Tab'){
+      const dialog = $('#confirmModal.open, #verdictModal.open, #assignModal.open, #drawer.open');
+      if (dialog) trapDialogFocus(e, dialog);
       return;
     }
     if (e.key === 'Escape'){
