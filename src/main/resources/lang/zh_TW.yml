@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>該檢舉類別已停用。'
   target-required: '<red>請指定要檢舉的玩家。'
   gui-disabled: '<red>檢舉介面已停用。請使用 /report <玩家> <類別> <詳情>。'
+  head-entry-gui-disabled: '<red>檢舉介面已停用，標記物品無法開啟檢舉表單。'
   help-header: '<gold>===== ReportDesk 說明 ====='
   help-line-report: '<gray>/report <yellow>開啟檢舉介面'
   help-line-target: '<gray>/report <玩家> <yellow>選擇類別'

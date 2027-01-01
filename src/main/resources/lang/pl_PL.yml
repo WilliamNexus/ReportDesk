@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>Ta kategoria zgłoszeń jest wyłączona.</red>'
   target-required: '<red>Wskaż gracza, którego chcesz zgłosić.</red>'
   gui-disabled: '<red>GUI zgłoszeń jest wyłączone. Użyj /report <gracz> <kategoria> <szczegóły>.'
+  head-entry-gui-disabled: '<red>GUI zgłoszeń jest wyłączone; oznaczony przedmiot nie otworzy formularza.'
   help-header: '<gold>===== Pomoc ReportDesk ====='
   help-line-report: '<gray>/report <yellow>otwiera GUI zgłoszenia'
   help-line-target: '<gray>/report <gracz> <yellow>wybiera kategorię'

@@ -227,6 +227,8 @@ public final class MessageKeys {
 
   public static final String REPORT_GUI_DISABLED = "report.gui-disabled";
 
+  public static final String REPORT_HEAD_ENTRY_GUI_DISABLED = "report.head-entry-gui-disabled";
+
   public static final String REPORT_HELP_HEADER = "report.help-header";
 
   public static final String REPORT_HELP_LINE_REPORT = "report.help-line-report";

@@ -272,6 +272,13 @@ gui:
     enabled: true
     # 清理、维护等破坏性操作是否需要在 GUI 内二次确认。
     confirm-destructive: true
+  # 增强层（默认关闭）：右键带有 ReportDesk 标记的物品打开举报目标选择。
+  # 标记方式：物品 PersistentDataContainer 中 namespaced key reportdesk:report_entry_head，
+  # 类型 BYTE，值为 1；任意原版头颅/物品都可被标记，插件不发放专用物品。
+  # 仅使用 InventoryClickEvent，不注册高频事件；关闭时不注册监听器。
+  # 复制该物品不会绕过 /report 的冷却、限流与输入校验。
+  report-entry-head:
+    enabled: false
 
 notifications:
   staff:

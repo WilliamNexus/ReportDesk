@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>Esa categoría de denuncia está desactivada.'
   target-required: '<red>Por favor, especifica al jugador a denunciar.'
   gui-disabled: '<red>La GUI de denuncias está desactivada. Usa /report <jugador> <categoría> <detalles>.'
+  head-entry-gui-disabled: '<red>La GUI de denuncias está desactivada; el objeto marcado no puede abrir el formulario.'
   help-header: '<gold>===== Ayuda de ReportDesk ====='
   help-line-report: '<gray>/report <yellow>Abre la GUI de denuncia'
   help-line-target: '<gray>/report <jugador> <yellow>Elige una categoría'

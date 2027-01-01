@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>That report category is disabled.'
   target-required: '<red>Please specify the player to report.'
   gui-disabled: '<red>The report GUI is disabled. Use /report <player> <category> <details>.'
+  head-entry-gui-disabled: '<red>The marked item cannot open a report form because the report GUI is disabled.'
   help-header: '<gold>===== ReportDesk Help ====='
   help-line-report: '<gray>/report <yellow>Open the report GUI'
   help-line-target: '<gray>/report <player> <yellow>Choose a category'
@@ -868,6 +869,7 @@ Detect Java Client Language
         frame-border-material: 'Frame Border Material'
         frame-panel-material: 'Panel Background Material'
         frame-corner-material: 'Corner Accent Material'
+        report-entry-head.enabled: 'Marked Item Report Entry (Experimental)'
         sounds:
           enabled: 'Enable GUI Sounds'
           click: 'Click Sound'
@@ -1127,6 +1129,7 @@ Probe Java clients for their system region language (best-effort).
         frame-border-material: 'Glass material name for the outer menu frame, echoing the brand accent to form a card border.'
         frame-panel-material: 'Material name for the interior background outside the content area, giving the frame a two-tone look.'
         frame-corner-material: 'Material name for the crisp corner bevel, the brightest tier of the frame that makes the card edges look refined.'
+        report-entry-head.enabled: 'Off by default. When on, right-clicking an item carrying the reportdesk:report_entry_head PDC flag (BYTE=1) opens target selection via InventoryClickEvent; no high-frequency events and no cooldown bypass.'
         sounds:
           enabled: 'Play sounds when GUI buttons are clicked.'
           click: 'Sound played when a button is clicked.'

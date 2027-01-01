@@ -132,6 +132,7 @@
 | `sounds.click` / `success` / `error` | `ui.button.click` / `entity.player.levelup` / `entity.villager.no` | 音效名 |
 | `admin.enabled` | `true` | 管理台开关 |
 | `admin.confirm-destructive` | `true` | 破坏性操作二次确认 |
+| `report-entry-head.enabled` | `false` | 增强层：右键带 `reportdesk:report_entry_head` PDC 标记的物品打开目标选择；仅用 `InventoryClickEvent`，关闭时不注册监听器 |
 
 无效材质名会在启动时告警并回退到默认玻璃材质。
 

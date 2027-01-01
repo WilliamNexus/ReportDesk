@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>该举报分类当前已关闭。'
   target-required: '<red>请指定要举报的玩家。'
   gui-disabled: '<red>本服已关闭举报 GUI，请使用 /report <玩家> <分类> <详情>。'
+  head-entry-gui-disabled: '<red>举报 GUI 已关闭，标记物品无法打开举报表单。'
   help-header: '<gold>===== ReportDesk 举报帮助 ====='
   help-line-report: '<gray>/report <yellow>打开举报 GUI'
   help-line-target: '<gray>/report <玩家> <yellow>选择分类举报'
@@ -868,6 +869,7 @@ gui:
         frame-border-material: '界面边框材质'
         frame-panel-material: '内部背景材质'
         frame-corner-material: '四角高光材质'
+        report-entry-head.enabled: '标记物品举报入口（增强层）'
         sounds:
           enabled: '启用界面音效'
           click: '点击音效'
@@ -1127,6 +1129,7 @@ gui:
         frame-border-material: '界面外圈边框用的玻璃方块材质名，与品牌色呼应形成卡片边框。'
         frame-panel-material: '内容区之外的内部背景材质名，与边框形成双色层次。'
         frame-corner-material: '四个外角斜切高光用的材质名，作为最亮层让卡片四角更精致。'
+        report-entry-head.enabled: '默认关闭。开启后右键带有 reportdesk:report_entry_head（BYTE=1）PDC 标记的物品可打开举报目标选择；仅使用 InventoryClickEvent，不注册高频事件，不绕过冷却与校验。'
         sounds:
           enabled: '点击 GUI 按钮时播放音效。'
           click: '点击按钮时播放的音效名称。'

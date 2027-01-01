@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>Cette catégorie de signalement est désactivée.'
   target-required: '<red>Veuillez indiquer le joueur à signaler.'
   gui-disabled: '<red>Le GUI de signalement est désactivé. Utilisez /report <joueur> <catégorie> <détails>.'
+  head-entry-gui-disabled: '<red>Le GUI de signalement est désactivé ; l’objet marqué ne peut pas ouvrir le formulaire.'
   help-header: '<gold>===== Aide de ReportDesk ====='
   help-line-report: '<gray>/report <yellow>Ouvre le GUI de signalement'
   help-line-target: '<gray>/report <joueur> <yellow>Choisir une catégorie'

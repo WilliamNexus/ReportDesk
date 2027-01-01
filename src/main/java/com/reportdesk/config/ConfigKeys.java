@@ -186,6 +186,9 @@ public final class ConfigKeys {
           string("gui.frame-border-material", config -> config.gui().frameBorderMaterial()),
           string("gui.frame-panel-material", config -> config.gui().framePanelMaterial()),
           string("gui.frame-corner-material", config -> config.gui().frameCornerMaterial()),
+          bool(
+              "gui.report-entry-head.enabled",
+              config -> config.gui().reportEntryHeadEnabled()),
           bool("notifications.staff.enabled", config -> config.notifications().staffEnabled()),
           string(
               "notifications.staff.permission", config -> config.notifications().staffPermission()),

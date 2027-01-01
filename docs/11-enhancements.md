@@ -98,7 +98,14 @@
 - 回调安全：按钮闭包在服务端绑定动作；权限/举报归属二次复核，下拉值白名单映射，一次性表单令牌 + 可配置提交冷却防双击；动态文本统一做 MiniMessage 转义。持久化与审计全部复用 `ReportService`（异步）。
 - 命令：`/report native [玩家|list]` 与 `/reports native [queue|list|view <id>|help]`。完整说明见 [14 Java 原生自定义表单](14-native-forms.md)。
 
-## 11.13 开启增强层的建议顺序
+## 11.13 标记物品举报入口 `gui.report-entry-head.enabled`
+
+- `enabled`（默认 `false`）：开启后，右键带有明确 meta 标记的头颅/任意物品可打开举报目标选择，后续流程与 `/report` 完全一致（复用 `ReportService.submit` 的冷却、限流与输入校验）。
+- **标记方式**：物品 `PersistentDataContainer` 中设置 namespaced key `reportdesk:report_entry_head`（命名空间为插件 id `reportdesk`），类型 `BYTE`，值 `1`。服务端可用命令方块、数据包或任意 NBT/PDC 工具为头颅或普通物品打标；插件不发放专用物品（见边界「不做管理发放举报按钮物品」）。
+- **事件约束**：仅使用 `InventoryClickEvent`（右键 `RIGHT` / `SHIFT_RIGHT`），不注册 `PlayerInteractEvent`、`BlockBreakEvent`、`PlayerMoveEvent` 等事件；开关为 `false` 时不注册监听器，监听器处理函数第一行即判断开关。
+- **复制安全**：物品可被复制，但复制不带来任何额外权限或次数；点击仅打开标准 GUI，冷却、每日上限、目标与理由校验全部由 `ReportService` 统一执行；点击时取消原物品点击事件以避免误操作。
+
+## 11.14 开启增强层的建议顺序
 
 1. 先确认基础流程稳定、异步存储正常；
 2. 逐项开启，每次只开一个功能并观察 TPS 与日志；

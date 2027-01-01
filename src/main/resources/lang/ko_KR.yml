@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>해당 신고 분류는 비활성화되어 있습니다.'
   target-required: '<red>신고할 플레이어를 지정해 주세요.'
   gui-disabled: '<red>신고 GUI가 비활성화되어 있습니다. /report <플레이어> <분류> <상세>를 사용하세요.'
+  head-entry-gui-disabled: '<red>신고 GUI가 비활성화되어 표시된 아이템으로 신고 양식을 열 수 없습니다.'
   help-header: '<gold>===== ReportDesk 도움말 ====='
   help-line-report: '<gray>/report <yellow>신고 GUI 열기'
   help-line-target: '<gray>/report <플레이어> <yellow>분류 선택'

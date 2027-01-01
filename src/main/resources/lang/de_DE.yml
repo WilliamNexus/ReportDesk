@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>Diese Meldekategorie ist deaktiviert.'
   target-required: '<red>Bitte gib an, welchen Spieler du melden möchtest.'
   gui-disabled: '<red>Die Melde-GUI ist deaktiviert. Nutze /report <spieler> <kategorie> <details>.'
+  head-entry-gui-disabled: '<red>Die Melde-GUI ist deaktiviert; das markierte Item kann kein Formular öffnen.'
   help-header: '<gold>===== ReportDesk Hilfe ====='
   help-line-report: '<gray>/report <yellow>öffnet die Melde-GUI'
   help-line-target: '<gray>/report <spieler> <yellow>Kategorie wählen'

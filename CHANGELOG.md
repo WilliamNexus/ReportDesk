@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.8.0] | 2027-01-01 | 功能更新 | 交付路线图 R3：默认关闭的标记物品右键举报入口（仅 InventoryClickEvent） |
 | [1.7.0] | 2027-01-01 | 功能更新 | 交付路线图 R2：配置备份恢复（命令 + Web 双入口，二次确认、自动备份与重载） |
 | [1.6.0] | 2027-01-01 | 功能更新 | 交付路线图 R8：随仓库提供可编译的最小示例插件工程与契约守护测试 |
 | [1.5.0] | 2027-01-01 | 功能更新 | 交付路线图 R1：`/reports metrics` 只读运行指标命令（异步聚合 + 可配置 TTL 缓存） |
@@ -56,6 +57,24 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.8.0] - 2027-01-01
+
+交付路线图 R3（头颅右键举报入口，增强层）：新增独立开关 `gui.report-entry-head.enabled`（默认 `false`）。开启后，右键带有明确 PDC 标记（`reportdesk:report_entry_head`，`BYTE=1`）的头颅或任意物品即可打开标准举报目标选择；插件不发放专用物品，任何带标记的物品都可用。点击只走 `GuiService#beginReport` → 正常 GUI 流程 → `ReportService.submit`，与 `/report` 共享冷却、每日上限、限流和输入校验，复制物品无法绕过任何限制。实现仅使用 `InventoryClickEvent`（`RIGHT` / `SHIFT_RIGHT`），不注册 `PlayerInteractEvent`、`BlockBreakEvent`、`PlayerMoveEvent` 等事件；开关为 `false` 时不注册监听器，监听器入口第一行即短路返回。新增文案键 `report.head-entry-gui-disabled` 同步进入全部 12 个语言包，`MessagesTest` 全语言结构校验通过；新增 3 个回归测试（默认关闭、显式开启与非法值回退、事件与监听器注册守卫），全部 582 个 JUnit 测试与 `./gradlew test build` 通过。构建与描述符版本同步为 `1.8.0`，`api-version` 保持 `'1.20'`；`docs/06`、`docs/11` 与 `ROADMAP.md`（R3 标记 ✅）同步更新。
+
+Roadmap R3 (marked-item right-click report entry, enhancement layer) is delivered behind the independent switch `gui.report-entry-head.enabled` (default `false`). When enabled, right-clicking a player head or any item carrying the explicit PDC marker `reportdesk:report_entry_head` (`BYTE=1`) opens the standard report target selection; ReportDesk distributes no special item, and any marked item works. The click only enters `GuiService#beginReport` → the normal GUI flow → `ReportService.submit`, sharing cooldown, daily limits, rate limiting and input validation with `/report`, so duplicating the item cannot bypass any restriction. Only `InventoryClickEvent` (`RIGHT` / `SHIFT_RIGHT`) is used — `PlayerInteractEvent`, `BlockBreakEvent` and `PlayerMoveEvent` are not registered; while the switch is off, no listener is registered at all and the handler short-circuits on its first line. The new message key `report.head-entry-gui-disabled` is synced into all 12 bundled languages with `MessagesTest` structure validation green. Three regression tests were added (default off, explicit enable and invalid-value fallback, event/registration guards); all 582 JUnit tests and `./gradlew test build` pass. Build and descriptor versions are aligned to `1.8.0`, `api-version` stays `'1.20'`; `docs/06`, `docs/11` and `ROADMAP.md` (R3 marked ✅) are updated accordingly.
+
+### Added
+
+- `gui.report-entry-head.enabled`（默认 `false`）+ `ReportEntryHeadListener`：右键带 `reportdesk:report_entry_head`（BYTE=1）PDC 标记的物品打开举报目标选择，仅使用 `InventoryClickEvent`，开关关闭时不注册监听器且入口第一行短路。
+- `gui.report-entry-head.enabled` (default `false`) + `ReportEntryHeadListener`: right-clicking an item carrying the `reportdesk:report_entry_head` (BYTE=1) PDC marker opens target selection using only `InventoryClickEvent`; no listener registered when off, with a first-line switch short-circuit.
+- 新文案键 `report.head-entry-gui-disabled` 同步至 12 个语言包；`config-editor` 目录新增该配置键的中英文名称与说明；3 个 `ReportEntryHeadTest` 回归测试。
+- New message key `report.head-entry-gui-disabled` synced across all 12 language files; config editor catalog gains en_US/zh_CN name and help; three `ReportEntryHeadTest` regression tests.
+
+### Changed
+
+- `docs/06-configuration.md` 与 `docs/11-enhancements.md` 补充标记物品入口说明；`ROADMAP.md` 将 R3 标记为 ✅；构建与描述符版本同步为 `1.8.0`。
+- `docs/06-configuration.md` and `docs/11-enhancements.md` document the marked-item entry; `ROADMAP.md` marks R3 ✅; build and descriptor versions are aligned to `1.8.0`.
 
 ## [1.7.0] - 2027-01-01
 

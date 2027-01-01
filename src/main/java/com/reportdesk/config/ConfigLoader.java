@@ -280,7 +280,9 @@ public final class ConfigLoader {
             adminGuiSettings,
             string(gui, "frame-border-material", "LIGHT_BLUE_STAINED_GLASS_PANE"),
             string(gui, "frame-panel-material", "LIGHT_GRAY_STAINED_GLASS_PANE"),
-            string(gui, "frame-corner-material", "WHITE_STAINED_GLASS_PANE"));
+            string(gui, "frame-corner-material", "WHITE_STAINED_GLASS_PANE"),
+            // Optional enhancement (roadmap R3): off by default; no listener registered when off.
+            bool(gui.section("report-entry-head"), "enabled", false));
 
     String webhookUrl = string(webhook, "url", "");
 

@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>Эта категория жалоб отключена.'
   target-required: '<red>Укажите, на какого игрока подавать жалобу.'
   gui-disabled: '<red>GUI подачи жалоб отключено. Используйте /report <игрок> <категория> <описание>.'
+  head-entry-gui-disabled: '<red>GUI подачи жалоб отключено; помеченный предмет не может открыть форму.'
   help-header: '<gold>===== Справка ReportDesk ====='
   help-line-report: '<gray>/report <yellow>Открыть меню подачи жалобы'
   help-line-target: '<gray>/report <игрок> <yellow>Выбрать категорию'

@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>O şikayet kategorisi devre dışı.'
   target-required: '<red>Şikayet edeceğin oyuncuyu belirt.'
   gui-disabled: '<red>Şikayet arayüzü devre dışı. /report <oyuncu> <kategori> <ayrıntı> kullan.'
+  head-entry-gui-disabled: '<red>Şikayet arayüzü devre dışı; işaretili eşya form açamaz.'
   help-header: '<gold>===== ReportDesk Yardımı ====='
   help-line-report: '<gray>/report <yellow>Şikayet arayüzünü aç'
   help-line-target: '<gray>/report <oyuncu> <yellow>Kategori seç'

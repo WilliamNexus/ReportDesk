@@ -344,7 +344,8 @@ public record PluginConfig(
       Admin admin,
       String frameBorderMaterial,
       String framePanelMaterial,
-      String frameCornerMaterial) {}
+      String frameCornerMaterial,
+      boolean reportEntryHeadEnabled) {}
 
   /**
    * Admin management menu settings. The menu itself reuses the regular GUI

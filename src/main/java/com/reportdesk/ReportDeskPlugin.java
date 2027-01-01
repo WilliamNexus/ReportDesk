@@ -1178,6 +1178,12 @@ public final class ReportDeskPlugin extends JavaPlugin implements ReportDeskAPI 
 
       registerEvidenceListener(new ChatEvidenceListener(this));
     }
+
+    // Optional GUI entry via marked head/item (roadmap R3): not registered at all when off.
+    if (config.gui().reportEntryHeadEnabled()) {
+
+      registerEvidenceListener(new com.reportdesk.listener.ReportEntryHeadListener(this));
+    }
   }
 
   private void registerEvidenceListener(Listener listener) {

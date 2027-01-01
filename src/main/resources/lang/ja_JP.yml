@@ -116,6 +116,7 @@ report:
   category-disabled: '<red>その通報カテゴリは無効です。'
   target-required: '<red>通報するプレイヤーを指定してください。'
   gui-disabled: '<red>通報GUIは無効です。/report <player> <category> <detail> を使用してください。'
+  head-entry-gui-disabled: '<red>通報GUIが無効なため、マーク済みアイテムから通報フォームを開けません。'
   help-header: '<gold>===== ReportDesk ヘルプ ====='
   help-line-report: '<gray>/report <yellow>通報GUIを開く'
   help-line-target: '<gray>/report <player> <yellow>カテゴリを選択'
