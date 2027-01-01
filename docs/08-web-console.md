@@ -121,7 +121,8 @@ web-api:
 | POST | `/api/config/restore` | 恢复备份（需 `config`；`{name: "latest"\|编号\|文件名, confirm: bool}`；`confirm=false` 返回 `CONFIRM_REQUIRED`，`confirm=true` 自动备份当前配置、原子恢复并重载，写 `WEB_CONFIG_RESTORE` 审计） |
 | POST | `/api/maintenance/*` | 清理、备份等维护操作；执行结果记入 `/api/tasks` 并广播 `tasks` SSE 事件 |
 | GET | `/api/agent` | Agent 状态、模型、工具目录、会话历史与待确认操作（需 `admin` 且 `web-api.agent.enabled=true`） |
-| POST | `/api/agent/chat` | 发送自然语言指令 `{message, reset?}`，执行多轮工具调用并返回 `{reply, steps, history, pending}`（需 `admin`，按 `rate-limit-per-minute` 限流） |
+| POST | `/api/agent/chat` | 发送自然语言指令 `{message, reset?}`；以 `/` 开头时自动转为命令执行，执行多轮工具调用并返回 `{reply, steps, history, pending}`（需 `admin`，按 `rate-limit-per-minute` 限流） |
+| POST | `/api/agent/command` | 执行不依赖 LLM 的斜杠命令 `{command}`（需 `admin`，复用工具权限、二次确认、审计与撤回令牌） |
 | POST | `/api/agent/confirm` | 批准或取消待确认破坏性操作 `{confirmId, confirm}`（需 `admin`，令牌单次有效并限时） |
 | POST | `/api/agent/undo` | 执行工具轨迹中某次 AI 更改的撤回 `{undoId}`（需 `admin`，令牌单次有效，有效期由 `undo-ttl-seconds` 控制） |
 | POST | `/api/agent/reset` | 清空当前会话历史、待确认令牌与撤回令牌 |
@@ -156,5 +157,6 @@ web-api:
 - **工具集**：23 个工具覆盖只读分析（总览、举报检索/详情、玩家目录、关注列表、审计、配置、在线管理员）、举报处置（受理、释放、结案、重开、备注、回复、指派/转派、批量结案、关注/取消关注）与系统运维（配置修改、重载、过期清理、落盘备份）。每次调用都按会话权限逐项校验、校验参数长度与枚举，并复用服务层与异步审计日志（`WEB_AGENT_*`）。
 - **多轮执行**：按 `max-tool-rounds` 上限循环执行工具调用，按 `max-context-messages` / `history-limit` 裁剪上下文，按 `max-prompt-chars` / `max-response-bytes` / `timeout-seconds` 限制输入与响应，按 `rate-limit-per-minute` 限流。
 - **破坏性操作二次确认**：`require-confirm-destructive: true`（默认）时，删除举报、批量结案、配置修改、重载、过期清理与落盘备份不会在模型发起调用时直接执行，而是生成限时单次确认令牌，需管理员在聊天卡片中点击「确认执行」；取消或超期自动作废。
+- **命令模式（无需模型）**：只要 `web-api.agent.enabled=true`，即使未配置 `base-url` 与 `model`，管理员也可在 AI 助手输入 `/` 命令直接执行全部 23 个工具，例如 `/help`、`/overview`、`/reports status=overdue`、`/report 128`、`/claim 128`、`/close 128 resolved 已警告`、`/watch ShadowFox`、`/setconfig server-name Survival`、`/purge 30`。命令由 `WebAgentCommands` 确定性解析（支持引号与 `key=value` 选项），仍逐项校验会话权限、参数与服务层规则，破坏性命令同样需要页面二次确认，已执行的可逆步骤同样显示「撤回」按钮。页面「命令速查」面板按权限列出命令语法，点击即可填入输入框；配置模型后自然语言与命令可混用。
 - **AI 更改一键撤回**：对已成功执行且可逆的工具步骤（受理/释放/结案、指派/转派、关注/取消关注、批量结案、配置修改），轨迹行右侧显示「撤回」按钮。服务端在变更前保存逆操作快照，只向浏览器下发单次有效、与账号绑定的限时令牌（`undo-ttl-seconds`，默认 300 秒）；点击后按逆操作重新经过权限校验、参数校验、服务层、审计（`WEB_AGENT_UNDO`）与 SSE 广播。不可逆操作（备注、回复、重开、重载、过期清理、落盘备份）不显示撤回按钮。
 - **主线程零 IO**：LLM 请求与工具查询在 HTTP 工作线程执行；Bukkit 状态写仍通过 `callOnMain` 调度，存储读取通过异步 future 等待，不阻塞服务器主线程。

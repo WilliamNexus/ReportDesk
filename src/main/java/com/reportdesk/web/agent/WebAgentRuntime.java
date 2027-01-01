@@ -249,6 +249,54 @@ public final class WebAgentRuntime {
         finalContent, steps, new ArrayList<>(conversation.uiHistory), pendingPayload(conversation), truncated);
   }
 
+  /** Executes one deterministic slash command without invoking any LLM. */
+  public synchronized Response command(WebAgentBridge bridge, String input) {
+    if (!config.enabled()) {
+      throw new IllegalStateException("agent_disabled");
+    }
+    String text = validatePrompt(input);
+    Conversation conversation = conversationFor(bridge.actor());
+    enforceRateLimit(conversation);
+    conversation.uiHistory.add(userEntry(text, now.getAsLong()));
+    conversation.protocol.add(Map.of("role", "user", "content", text));
+
+    WebAgentCommands.Parsed parsed = WebAgentCommands.parse(text, bridge);
+    List<WebAgentTools.ToolOutcome> steps = new ArrayList<>();
+    String reply;
+    if (parsed.help()) {
+      reply = parsed.message();
+    } else if (!parsed.help() && parsed.message() != null) {
+      reply = parsed.message();
+    } else {
+      WebAgentTools.ToolSpec spec = WebAgentTools.find(parsed.tool());
+      try {
+        bridge.require(spec.permission());
+        if (spec.destructive() && config.requireConfirmDestructive()) {
+          Pending pending = queueConfirmation(bridge.actor(), spec, parsed.arguments(), conversation);
+          String message = "需要管理员在页面二次确认后才会执行：" + pending.summary();
+          steps.add(new WebAgentTools.ToolOutcome(
+              spec.name(), parsed.arguments(), false, message, null, true, pending.id(), 0L));
+          reply = message;
+        } else {
+          WebAgentTools.ToolOutcome outcome =
+              WebAgentTools.execute(parsed.tool(), parsed.arguments(), bridge);
+          steps.add(outcome);
+          reply = outcome.ok()
+              ? "已执行命令 " + text.split("\\s+")[0] + "：" + outcome.summary()
+              : "命令执行失败：" + outcome.summary();
+        }
+      } catch (WebAgentBridge.ForbiddenException forbidden) {
+        reply = "当前账号缺少权限：" + spec.permission();
+      }
+    }
+    conversation.uiHistory.add(
+        assistantEntry(reply, stepPayloads(conversation, steps, bridge.actor()), now.getAsLong()));
+    conversation.protocol.add(Map.of("role", "assistant", "content", reply));
+    pruneConversation(conversation);
+    return new Response(
+        reply, steps, new ArrayList<>(conversation.uiHistory), pendingPayload(conversation), false);
+  }
+
   /** Approves or cancels a pending destructive action created by the agent. */
   public synchronized Response confirm(WebAgentBridge bridge, String confirmId, boolean approved) {
     if (!config.enabled()) {
@@ -349,6 +397,8 @@ public final class WebAgentRuntime {
     Map<String, Object> map = new LinkedHashMap<>();
     map.put("enabled", config.enabled());
     map.put("configured", config.configured());
+    map.put("commandMode", !config.configured());
+    map.put("commands", WebAgentCommands.payload(bridge));
     map.put("model", config.model());
     map.put("baseUrl", config.baseUrl());
     map.put("endpointAllowed", config.endpointAllowed());

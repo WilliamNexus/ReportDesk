@@ -23,6 +23,7 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 版本 | 日期 | 状态 | 主题 |
 | --- | --- | --- | --- |
 | [Unreleased] | 未发布 | 文档 | 重建变更日志、重写路线图 |
+| [1.17.0] | 2027-01-01 | 功能更新 | AI 助手新增不依赖模型的 `/` 命令模式：23 条确定性命令覆盖全部工具，复用权限、二次确认、审计与撤回 |
 | [1.16.0] | 2027-01-01 | 功能更新 | AI 助手工具轨迹新增「撤回」按钮：可逆 AI 更改的单次限时逆向回滚、权限复核与审计 |
 | [1.15.0] | 2027-01-01 | 功能更新 | 网页管理后台新增默认关闭的 LLM 管理员助手（Agent）：23 个工具、多轮自然语言编排、破坏性操作二次确认与全新 AI 助手工作区 |
 | [1.14.0] | 2027-01-01 | 回归测试 | 交付路线图 E3 本轮基线：主线程零 IO 字节码边界、WAL 损坏恢复、Web 权限矩阵、韧性与 5000 条举报内存性能基准 |
@@ -60,11 +61,32 @@ This file documents all notable changes to ReportDesk. It was rebuilt from scrat
 | 生命周期事件 | 12 个 |
 | 扩展点 SPI | 6 类 |
 | 技术文档 | `docs/` 15 篇（含索引） |
-| 测试类 | 113 个 |
+| 测试类 | 115 个 |
 | 支持服务端 | Spigot / Paper / Purpur / Leaves / Folia 1.20+ |
 | 运行要求 | Java 17+ |
 
 ---
+
+## [1.17.0] - 2027-01-01
+
+为网页控制台 AI 助手新增不依赖 LLM 的 `/` 命令模式。只要开启 `web-api.agent.enabled`，即使未配置 `base-url` 与 `model`，管理员也可输入 `/help`、`/overview`、`/reports status=overdue`、`/claim 128`、`/close 128 resolved 已警告`、`/setconfig server-name Survival`、`/purge 30` 等 23 条确定性命令，直接完成原本需要模型或人工点击的全部操作。命令由 `WebAgentCommands` 解析，支持引号与 `key=value` 选项，逐一映射到 `WebAgentTools` 工具规格，复用会话权限校验、参数校验、服务层规则、异步审计、SSE 广播、破坏性操作二次确认与轨迹「撤回」按钮。页面新增「命令速查」面板，按权限列出命令语法并可点击填入输入框；配置模型后自然语言与命令可在同一会话混用。全部 668 个 JUnit 测试（115 类）与 `./gradlew test build` 通过；版本同步为 `1.17.0`，`api-version` 保持 `'1.20'`。
+
+The web console AI assistant gains a deterministic `/` command mode that does not require an LLM. As soon as `web-api.agent.enabled` is turned on — with no `base-url` or `model` configured — administrators can run 23 commands such as `/help`, `/overview`, `/reports status=overdue`, `/claim 128`, `/close 128 resolved 已警告`, `/setconfig server-name Survival` and `/purge 30` to perform every operation previously available through the model or manual clicks. `WebAgentCommands` parses quoted values and `key=value` options and maps each command onto a `WebAgentTools` specification, reusing session permission checks, argument validation, service-layer rules, asynchronous audit logging, SSE broadcasts, destructive-action confirmation and trace undo buttons. A "Command reference" panel lists permitted syntax and fills the input on click; once a model is configured, natural language and commands can be mixed in one conversation. All 668 JUnit tests (115 classes) and `./gradlew test build` pass; version is aligned to `1.17.0` and `api-version` remains `'1.20'`.
+
+### Added
+
+- `WebAgentCommands`：24 条命令定义（`/help` + 23 条工具命令），支持位置参数、引号包裹文本与 `key=value` 选项，提供按权限过滤的 `/help` 文本与前端命令目录。
+- `WebAgentRuntime.command` 与 `/api/agent/command`（需 `admin`）；`/api/agent/chat` 对以 `/` 开头的输入自动转为命令执行，命令模式完全不发起 LLM 请求。
+- AI 助手「命令速查」面板、`agentCmdRef` 交互与命令模式快捷指令；未配置模型时状态显示「命令模式」，输入框与空状态提示同步适配。
+- `WebAgentCommandsTest`（5 用例）与 `WebAgentCommandModeTest`（5 用例），覆盖命令清单与工具一一映射、参数解析与错误提示、权限过滤、无模型执行、破坏性确认与撤回；`WebAgentContractTest` 补充新路由与前端标记契约。
+
+### Changed
+
+- `WebAgentRuntime.status` 新增 `commandMode` 与 `commands` 字段；`docs/08-web-console.md`、`README.md`、`CHANGELOG.md` 与三处版本号（`build.gradle.kts`、`plugin.yml`、`paper-plugin.yml`）同步为 `1.17.0`，`api-version` 保持 `'1.20'`。
+
+### Security
+
+- 命令模式仍受 `web-api.agent.enabled` 总开关控制，关闭时一次布尔短路；每个命令执行前校验会话细粒度权限与参数，破坏性命令同样生成限时单次确认令牌，不绕过既有服务层与审计。
 
 ## [1.16.0] - 2027-01-01
 

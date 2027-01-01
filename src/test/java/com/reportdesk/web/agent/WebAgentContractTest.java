@@ -74,7 +74,7 @@ class WebAgentContractTest {
         "disabled short-circuit must precede admin gate and route branches");
     assertTrue(body.contains("sendJson(exchange, 404, Map.of(\"error\", \"agent_disabled\"))"));
     assertTrue(body.contains("WebAgentRuntime.RateLimitedException"));
-    for (String endpoint : List.of("/api/agent", "/api/agent/chat", "/api/agent/confirm", "/api/agent/undo", "/api/agent/reset")) {
+    for (String endpoint : List.of("/api/agent", "/api/agent/chat", "/api/agent/command", "/api/agent/confirm", "/api/agent/undo", "/api/agent/reset")) {
       assertTrue(body.contains("\"" + endpoint + "\""), "missing " + endpoint);
     }
   }
@@ -109,8 +109,10 @@ class WebAgentContractTest {
             "id=\"agentInput\"",
             "data-ag-confirm",
             "data-ag-undo",
+            "id=\"agentCmdRef\"",
             "api('/api/agent')",
-            "api('/api/agent/chat'",
+            "'/api/agent/chat'",
+            "'/api/agent/command'",
             "api('/api/agent/confirm'",
             "api('/api/agent/undo'",
             "api('/api/agent/reset'",

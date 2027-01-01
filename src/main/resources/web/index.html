@@ -1908,6 +1908,21 @@ h1,h2,h3,h4{text-wrap:balance;}
   transition:background .14s,border-color .14s,color .14s,transform .14s;
 }
 .ag-chip:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent-text);transform:translateY(-1px);}
+.ag-cmdref{
+  position:relative;z-index:1;margin:0 20px 12px;padding:12px 14px;border-radius:12px;
+  background:var(--glass-fill);border:1px solid var(--glass-line);
+  max-height:230px;overflow:auto;
+}
+.ag-cmdref-t{font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:.04em;margin-bottom:8px;}
+.ag-cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:5px 10px;}
+.ag-cmd-row{
+  display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:8px;cursor:pointer;
+  font-size:11px;color:var(--text-2);border:1px solid transparent;
+}
+.ag-cmd-row:hover{background:var(--hover);border-color:var(--glass-line);}
+.ag-cmd-row.off{opacity:.4;cursor:not-allowed;}
+.ag-cmd-row code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--accent-text);white-space:nowrap;}
+.ag-cmd-row span{color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .agent-composer{
   position:relative;z-index:1;padding:12px 16px 14px;border-top:1px solid var(--glass-line);
   background:linear-gradient(0deg,color-mix(in srgb,var(--surface-2) 44%,transparent),transparent);
@@ -2613,9 +2628,13 @@ h1,h2,h3,h4{text-wrap:balance;}
         <div class="page-head">
           <div>
             <h2>AI 管理员助手</h2>
-            <p>用自然语言向已配置的 LLM 表达想法，自动检索数据、研判风险并执行管理操作</p>
+            <p>用自然语言或 / 命令管理举报与配置；未配置 LLM 时命令模式同样可用</p>
           </div>
           <div class="agent-head-actions">
+            <button class="btn" id="agentCmdHelp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="m18 8 4 4-4 4M6 8 2 12l4 4"/><path d="m14 4-4 16"/></svg>
+              命令速查
+            </button>
             <button class="btn" id="agentNewChat">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg>
               新建会话
@@ -2644,12 +2663,8 @@ h1,h2,h3,h4{text-wrap:balance;}
 
             <div class="agent-chat" id="agentChat" role="log" aria-live="polite" aria-label="助手对话记录"></div>
 
-            <div class="agent-suggest" id="agentSuggest">
-              <button class="ag-chip" data-prompt="帮我分析当前举报现状，指出最需要优先处理的风险">分析当前风险</button>
-              <button class="ag-chip" data-prompt="找出被举报次数最多的玩家，并把前 3 名加入我的关注列表">追踪高频目标</button>
-              <button class="ag-chip" data-prompt="列出所有 SLA 逾期举报，并给出处置建议">逾期举报建议</button>
-              <button class="ag-chip" data-prompt="查看当前在线管理员名单以及网页后台的关键配置">查看在线管理员与配置</button>
-            </div>
+            <div class="agent-suggest" id="agentSuggest"></div>
+            <div class="ag-cmdref" id="agentCmdRef" style="display:none"></div>
 
             <div class="agent-composer">
               <div class="ag-input-wrap">
@@ -2670,7 +2685,7 @@ h1,h2,h3,h4{text-wrap:balance;}
               <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>连接信息</h3>
               <div id="agentConn"></div>
               <div class="ag-setup" id="agentSetupHint" style="display:none">
-                在配置中心 <code>web-api.agent.enabled</code> 开启助手，并填写 <code>base-url</code> 与 <code>model</code>（可选 <code>api-key</code>），保存后自动生效。支持任何 OpenAI 兼容接口。
+                在配置中心开启 <code>web-api.agent.enabled</code> 即可使用 <code>/help</code> 等命令；如需自然语言，再填写 <code>base-url</code> 与 <code>model</code>（可选 <code>api-key</code>）。支持任何 OpenAI 兼容接口。
               </div>
             </div>
 
@@ -5344,7 +5359,7 @@ function toggleNotif(force){
 }
 
 /* ---------------- AI 管理员助手 ---------------- */
-const AGENT = { status: null, history: [], pending: [], tools: [], busy: false, error: '' };
+const AGENT = { status: null, history: [], pending: [], tools: [], commands: [], cmdRefOpen: false, busy: false, error: '' };
 const AGENT_GROUPS = { insight: '只读分析', triage: '举报处置', system: '系统运维' };
 
 function agentMaxChars(){
@@ -5352,8 +5367,25 @@ function agentMaxChars(){
   return v > 0 ? v : 2000;
 }
 function agentEnabled(){
+  return !!(AGENT.status && AGENT.status.enabled);
+}
+function agentModelReady(){
   return !!(AGENT.status && AGENT.status.enabled && AGENT.status.configured);
 }
+const AGENT_LLM_CHIPS = [
+  ['分析当前风险', '帮我分析当前举报现状，指出最需要优先处理的风险'],
+  ['追踪高频目标', '找出被举报次数最多的玩家，并把前 3 名加入我的关注列表'],
+  ['逾期举报建议', '列出所有 SLA 逾期举报，并给出处置建议'],
+  ['查看在线管理员与配置', '查看当前在线管理员名单以及网页后台的关键配置'],
+];
+const AGENT_CMD_CHIPS = [
+  ['/help', '/help'],
+  ['/overview', '/overview'],
+  ['/reports status=overdue', '/reports status=overdue'],
+  ['/watchlist', '/watchlist'],
+  ['/staff', '/staff'],
+  ['/audit', '/audit'],
+];
 function updateAgentCount(){
   const el = $('#agentCount');
   if (!el) return;
@@ -5369,12 +5401,14 @@ async function loadAgentStatus(){
   try {
     AGENT.status = await api('/api/agent');
     AGENT.tools = AGENT.status.tools || [];
+    AGENT.commands = AGENT.status.commands || [];
     AGENT.history = AGENT.status.history || [];
     AGENT.pending = AGENT.status.pending || [];
     AGENT.error = '';
   } catch (e) {
-    AGENT.status = { enabled: false, configured: false, tools: [], history: [], pending: [], maxPromptChars: 2000 };
+    AGENT.status = { enabled: false, configured: false, tools: [], commands: [], history: [], pending: [], maxPromptChars: 2000 };
     AGENT.tools = [];
+    AGENT.commands = [];
     AGENT.history = [];
     AGENT.pending = [];
     AGENT.error = e.message || '';
@@ -5391,29 +5425,56 @@ function renderAgent(){
   const badge = $('#agentStatus');
   if (badge) {
     badge.classList.toggle('off', !on);
-    badge.innerHTML = '<i class="dot"></i>' + (on ? '已连接' : st.enabled ? '待配置' : '未开启');
+    badge.innerHTML = '<i class="dot"></i>' + (on ? (agentModelReady() ? '已连接' : '命令模式') : '未开启');
   }
   const sub = $('#agentSubtitle');
   if (sub) sub.textContent = on
-    ? '自然语言 → 工具调用 → 真实数据与服务操作，全程受权限与审计约束'
-    : (st.enabled ? '已开启但尚未填写有效的 LLM 接口地址与模型' : '在配置中心开启 web-api.agent 并填入模型信息后即可使用');
+    ? (agentModelReady()
+      ? '自然语言或 / 命令 → 工具调用 → 真实数据与服务操作，全程受权限与审计约束'
+      : '未配置模型，输入 /help 查看可用命令，直接调用工具完成管理操作')
+    : '在配置中心开启 web-api.agent 后即可使用 / 命令；配置模型后支持自然语言';
   const model = $('#agentModel');
-  if (model) model.textContent = st.model || '未配置模型';
+  if (model) model.textContent = st.model || (on ? '命令模式' : '未配置模型');
   const hint = $('#agentSetupHint');
   if (hint) hint.style.display = st.enabled ? 'none' : '';
+  const input = $('#agentInput');
+  if (input) input.placeholder = agentModelReady()
+    ? '告诉我你想做什么，或输入 /help 使用命令…'
+    : '输入 /help 查看可用命令，无需模型即可操作…';
+  const chips = agentModelReady() ? AGENT_LLM_CHIPS : AGENT_CMD_CHIPS;
+  const suggest = $('#agentSuggest');
+  if (suggest) suggest.innerHTML = chips.map(([label, prompt]) =>
+    `<button class="ag-chip" data-prompt="${escapeHTML(prompt)}">${escapeHTML(label)}</button>`).join('');
   renderAgentConn();
   renderAgentTools();
   renderAgentContext();
   renderAgentPending();
+  renderAgentCmdRef();
   renderAgentChat();
   updateAgentCount();
+}
+
+function renderAgentCmdRef(){
+  const el = $('#agentCmdRef'); if (!el) return;
+  el.style.display = AGENT.cmdRefOpen ? '' : 'none';
+  if (!AGENT.cmdRefOpen) return;
+  const items = AGENT.commands || [];
+  if (!items.length) {
+    el.innerHTML = '<div class="ag-cmdref-t">开启助手后展示可用命令</div>';
+    return;
+  }
+  el.innerHTML = '<div class="ag-cmdref-t">命令速查 · 点击填入输入框（共 ' + items.length + ' 条）</div>'
+    + '<div class="ag-cmd-grid">' + items.map(c =>
+      `<div class="ag-cmd-row ${c.allowed ? '' : 'off'}" ${c.allowed ? `data-ag-cmd="${escapeHTML(c.usage)}"` : ''} title="${escapeHTML(c.description)}">
+        <code>${escapeHTML(c.usage)}</code><span>${escapeHTML(c.description)}</span>
+      </div>`).join('') + '</div>';
 }
 
 function renderAgentConn(){
   const el = $('#agentConn'); if (!el || !AGENT.status) return;
   const st = AGENT.status;
   const rows = [
-    ['运行状态', st.enabled ? (st.configured ? '已就绪' : '待配置') : '未开启'],
+    ['运行状态', st.enabled ? (st.configured ? '已就绪' : '命令模式（无需模型）') : '未开启'],
     ['接口地址', st.baseUrl || '—'],
     ['模型', st.model || '—'],
     ['权限要求', 'admin'],
@@ -5491,7 +5552,9 @@ function renderAgentChat(){
     box.innerHTML = `<div class="ag-empty">
       <div class="ag-empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16.5 19.8 19 22 19.8 19.8 20.6 19 23l-.8-2.4L16 19.8l2.2-.8z"/></svg></div>
       <h3>今天想让我帮你处理什么？</h3>
-      <p>可以直接说「分析逾期举报」「受理 #12 并添加备注」「把高频目标加入关注」；<br/>助手会先查证真实数据，再按权限执行，破坏性操作会先向你确认。</p>
+      <p>${agentModelReady()
+        ? '可以直接说「分析逾期举报」「受理 #12 并添加备注」，或输入 /help 使用精确命令；'
+        : '当前为命令模式：输入 /help 查看全部命令，例如 /overview、/reports status=overdue、/claim 12；'}<br/>助手会先查证真实数据，再按权限执行，破坏性操作会先向你确认。</p>
     </div>`;
     return;
   }
@@ -5529,7 +5592,9 @@ function renderAgentChat(){
 async function sendAgentMessage(text){
   const msg = String(text == null ? '' : text).trim();
   if (!msg || AGENT.busy) return;
-  if (!agentEnabled()) { toast('error', 'AI 助手未开启或未配置模型，请先前往「配置模型」'); return; }
+  if (!agentEnabled()) { toast('error', 'AI 助手未开启，请在配置中心开启 web-api.agent.enabled'); return; }
+  const isCmd = msg.startsWith('/');
+  if (!isCmd && !agentModelReady()) { toast('error', '尚未配置模型，请使用 /help 查看可用命令'); return; }
   if (msg.length > agentMaxChars()) { toast('error', `指令超过最大长度 ${agentMaxChars()} 字符`); return; }
   AGENT.busy = true;
   const input = $('#agentInput');
@@ -5546,7 +5611,9 @@ async function sendAgentMessage(text){
     box.scrollTop = box.scrollHeight;
   }
   try {
-    const res = await api('/api/agent/chat', { method: 'POST', body: { message: msg } });
+    const res = await api(isCmd ? '/api/agent/command' : '/api/agent/chat', {
+      method: 'POST', body: isCmd ? { command: msg } : { message: msg }
+    });
     AGENT.history = res.history || [];
     AGENT.pending = res.pending || [];
     if (res.error === 'agent_rate_limited') toast('error', '请求过于频繁，请稍后再试');
@@ -6088,6 +6155,18 @@ function bind(){
   $('#agentSuggest').addEventListener('click', e => {
     const chip = e.target.closest('.ag-chip');
     if (chip) sendAgentMessage(chip.dataset.prompt);
+  });
+  $('#agentCmdHelp').addEventListener('click', () => {
+    AGENT.cmdRefOpen = !AGENT.cmdRefOpen;
+    renderAgentCmdRef();
+  });
+  $('#agentCmdRef').addEventListener('click', e => {
+    const row = e.target.closest('[data-ag-cmd]');
+    if (!row) return;
+    const input = $('#agentInput');
+    input.value = row.dataset.agCmd;
+    input.focus();
+    input.dispatchEvent(new Event('input'));
   });
   function bindAgentConfirm(root){
     root.addEventListener('click', e => {

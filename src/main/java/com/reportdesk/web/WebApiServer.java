@@ -1633,7 +1633,19 @@ public final class WebApiServer {
         if (reset) {
           agentRuntime.reset(bridge);
         }
-        sendJson(exchange, 200, agentRuntime.chat(bridge, string(body, "message")).payload());
+        String message = string(body, "message");
+        sendJson(
+            exchange,
+            200,
+            (message.startsWith("/")
+                    ? agentRuntime.command(bridge, message)
+                    : agentRuntime.chat(bridge, message))
+                .payload());
+        return;
+      }
+      if ("/api/agent/command".equals(path) && "POST".equals(method)) {
+        JsonObject body = body(exchange);
+        sendJson(exchange, 200, agentRuntime.command(bridge, string(body, "command")).payload());
         return;
       }
       if ("/api/agent/confirm".equals(path) && "POST".equals(method)) {
